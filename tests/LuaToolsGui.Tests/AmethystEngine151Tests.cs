@@ -313,4 +313,52 @@ public class AmethystEngine151Tests : IDisposable
         AssetIntegrity.ParseDigest("sha256:" + handoffSha)
             .Should().Be(handoffSha.ToLowerInvariant());
     }
+
+    // ── Engine v1.6.0 ─────────────────────────────────────────────────────────
+
+    [Fact]
+    public void Engine_v1_6_0_release_asset_passes_the_existing_gates()
+    {
+        // Taken from `gh release view v1.6.0 --repo ArthurS357/BetterSteamTools-Amethyst` on 2026-11-28.
+        const string name = "AmethystTool-v1.6.0.zip";
+        const string url =
+            "https://github.com/ArthurS357/BetterSteamTools-Amethyst/releases/download/v1.6.0/AmethystTool-v1.6.0.zip";
+        const string digest = "sha256:21f1430efa20411214a0d7fcb880a80b8c492c12becb45c4db24e48b28ee25e4";
+
+        name.Should().StartWith(AppConfig.AmethystToolAssetPrefix).And.EndWith(".zip");
+        GithubProxy.IsAssetUrlForRepo(url, AppConfig.AmethystToolOwner, AppConfig.AmethystToolRepo)
+            .Should().BeTrue();
+        AssetIntegrity.ParseDigest(digest)
+            .Should().Be("21f1430efa20411214a0d7fcb880a80b8c492c12becb45c4db24e48b28ee25e4");
+    }
+
+    /// <summary>The v1.6.0 <c>[shadow]</c> table as amethysttool.example.toml ships it, comments trimmed.</summary>
+    private const string V160 =
+        "[compatibility]\r\n" +
+        "denuvo_aliases = false\r\n" +
+        "\r\n" +
+        "[shadow]\r\n" +
+        "# fingerprint recorder\r\n" +
+        "record = true\r\n" +
+        "\r\n" +
+        "# Runtime pattern migration (v1.6.0).\r\n" +
+        "auto_migrate = false # pre-v1.6.0 behaviour\r\n";
+
+    [Fact]
+    public void Toggling_denuvo_mode_leaves_the_v160_shadow_table_byte_for_byte()
+    {
+        string updated = AmethystToolConfig.SetDenuvoAliases(V160, true);
+
+        updated.Should().Be(V160.Replace("denuvo_aliases = false", "denuvo_aliases = true"));
+        AmethystToolConfig.ReadShadowRecord(updated).Should().BeTrue();
+        AmethystToolConfig.ReadBool(updated, "shadow", "auto_migrate", defaultValue: true).Should().BeFalse();
+    }
+
+    [Fact]
+    public void Setting_a_shadow_key_touches_only_that_line()
+    {
+        string updated = AmethystToolConfig.SetBool(V160, "shadow", "auto_migrate", enabled: true);
+
+        updated.Should().Be(V160.Replace("auto_migrate = false", "auto_migrate = true"));
+    }
 }

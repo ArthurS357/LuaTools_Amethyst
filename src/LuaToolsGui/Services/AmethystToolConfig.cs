@@ -4,7 +4,8 @@ namespace LuaToolsGui.Services;
 
 /// <summary>
 /// The pure half of the "Denuvo Mode (Aliases)" switch: reads and rewrites the one key it owns,
-/// <c>[compatibility] denuvo_aliases</c>, in the text of <c>amethysttool.toml</c>.
+/// <c>[compatibility] denuvo_aliases</c>, in the text of <c>amethysttool.toml</c> — plus the generic
+/// <see cref="ReadBool"/> / <see cref="SetBool"/> that carry the user's <c>[shadow]</c> keys across an update.
 ///
 /// <para>
 /// <b>Line-level surgery, not a TOML round trip.</b> The file is the user's (and AmethystTool's) config,
@@ -24,26 +25,9 @@ internal static partial class AmethystToolConfig
     public const string Section = "compatibility";
     public const string Key = "denuvo_aliases";
 
-    // [compatibility] — a plain table header, NOT [[compatibility]] (array of tables). Trailing comment allowed.
-    [GeneratedRegex(@"^\s*\[\s*compatibility\s*\]\s*(#.*)?$")]
-    private static partial Regex SectionHeader();
-
     // Any table / array-of-tables header ends the current section.
     [GeneratedRegex(@"^\s*\[")]
     private static partial Regex AnyHeader();
-
-    // denuvo_aliases = <value>  [# comment] — the value group stops before a comment.
-    [GeneratedRegex(@"^(?<lead>\s*denuvo_aliases\s*=\s*)(?<value>[^#]*?)(?<tail>\s*(#.*)?)$")]
-    private static partial Regex KeyLine();
-
-    // compatibility.denuvo_aliases = ... written as a dotted key at the root, before any header.
-    [GeneratedRegex(@"^(?<lead>\s*compatibility\s*\.\s*denuvo_aliases\s*=\s*)(?<value>[^#]*?)(?<tail>\s*(#.*)?)$")]
-    private static partial Regex DottedKeyLine();
-
-    // compatibility = { ... } or any other root-level compatibility.* key: the table is defined inline or
-    // implicitly, and adding a [compatibility] header next to it would make the file invalid TOML.
-    [GeneratedRegex(@"^\s*compatibility\s*[.=]")]
-    private static partial Regex RootCompatibility();
 
     /// <summary>
     /// Whether the switch is on in <paramref name="toml"/>. Absent key, absent section or any value other
@@ -108,9 +92,27 @@ internal static partial class AmethystToolConfig
     /// the one this edits. Adding a <c>[compatibility]</c> header next to that would produce a file
     /// AmethystTool refuses to load, so the edit is refused instead.
     /// </exception>
-    public static string SetDenuvoAliases(string toml, bool enabled)
+    public static string SetDenuvoAliases(string toml, bool enabled) => SetBool(toml, Section, Key, enabled);
+
+    /// <summary>
+    /// <paramref name="toml"/> with <c>[section] key</c> set to <paramref name="enabled"/>; every other line
+    /// unchanged. Same rules as <see cref="SetDenuvoAliases"/>, for any bare-name section and key.
+    /// </summary>
+    /// <exception cref="FormatException">The section is defined inline or by root-level dotted keys.</exception>
+    internal static string SetBool(string toml, string section, string key, bool enabled)
     {
         ArgumentNullException.ThrowIfNull(toml);
+
+        string s = Regex.Escape(section), k = Regex.Escape(key);
+        // [section] — a plain table header, NOT [[section]] (array of tables). Trailing comment allowed.
+        var sectionHeader = new Regex($@"^\s*\[\s*{s}\s*\]\s*(#.*)?$");
+        // key = <value>  [# comment] — the value group stops before a comment.
+        var keyLineRx = new Regex($@"^(?<lead>\s*{k}\s*=\s*)(?<value>[^#]*?)(?<tail>\s*(#.*)?)$");
+        // section.key = ... written as a dotted key at the root, before any header.
+        var dottedKeyLine = new Regex($@"^(?<lead>\s*{s}\s*\.\s*{k}\s*=\s*)(?<value>[^#]*?)(?<tail>\s*(#.*)?)$");
+        // section = { ... } or any other root-level section.* key: the table is defined inline or implicitly,
+        // and adding a [section] header next to it would make the file invalid TOML.
+        var rootDefinition = new Regex($@"^\s*{s}\s*[.=]");
 
         string value = enabled ? "true" : "false";
         string newline = toml.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
@@ -129,27 +131,27 @@ internal static partial class AmethystToolConfig
             {
                 atRoot = false;
                 if (header >= 0 && sectionEnd == lines.Count) sectionEnd = i;
-                if (header < 0 && SectionHeader().IsMatch(line.Text)) header = i;
+                if (header < 0 && sectionHeader.IsMatch(line.Text)) header = i;
                 continue;
             }
 
             if (atRoot)
             {
-                if (DottedKeyLine().Match(line.Text) is { Success: true } dotted)
+                if (dottedKeyLine.Match(line.Text) is { Success: true } dotted)
                 {
                     lines[i] = Replace(dotted, value);
                     edited = true;
                 }
-                else if (RootCompatibility().IsMatch(line.Text))
+                else if (rootDefinition.IsMatch(line.Text))
                 {
                     rootDefinesTable = true;
                 }
                 continue;
             }
 
-            // Inside [compatibility] only. Every matching line is set, so a file that (invalidly) repeats the
+            // Inside [section] only. Every matching line is set, so a file that (invalidly) repeats the
             // key cannot end up saying both things.
-            if (header >= 0 && sectionEnd == lines.Count && KeyLine().Match(line.Text) is { Success: true } m)
+            if (header >= 0 && sectionEnd == lines.Count && keyLineRx.Match(line.Text) is { Success: true } m)
             {
                 lines[i] = Replace(m, value);
                 edited = true;
@@ -160,9 +162,9 @@ internal static partial class AmethystToolConfig
 
         if (rootDefinesTable)
             throw new FormatException(
-                $"{FileName} defines '{Section}' outside a [{Section}] header; edit it by hand.");
+                $"{FileName} defines '{section}' outside a [{section}] header; edit it by hand.");
 
-        string keyLine = $"{Key} = {value}";
+        string keyLine = $"{key} = {value}";
 
         if (header >= 0)
         {
@@ -177,7 +179,7 @@ internal static partial class AmethystToolConfig
         // No section anywhere: append one, separated by a blank line from whatever came before.
         while (lines.Count > 0 && lines[^1].Length == 0) lines.RemoveAt(lines.Count - 1);
         if (lines.Count > 0) lines.Add("");
-        lines.Add($"[{Section}]");
+        lines.Add($"[{section}]");
         lines.Add(keyLine);
         lines.Add(""); // trailing newline
         return Join(lines, newline);

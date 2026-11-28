@@ -219,17 +219,19 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     public virtual bool? ReadDenuvoAliases() =>
         ConfigPath is { } path ? ReadDenuvoAliases(path) : null;
 
-    internal static bool? ReadDenuvoAliases(string configPath)
+    internal static bool? ReadDenuvoAliases(string configPath) =>
+        ReadConfigText(configPath) is { } text ? AmethystToolConfig.ReadDenuvoAliases(text) : null;
+
+    /// <summary>The config's text, or null when it is absent or unreadable — "not available", never "off".</summary>
+    private static string? ReadConfigText(string configPath)
     {
         try
         {
-            return File.Exists(configPath)
-                ? AmethystToolConfig.ReadDenuvoAliases(Decode(File.ReadAllBytes(configPath)).Text)
-                : null;
+            return File.Exists(configPath) ? Decode(File.ReadAllBytes(configPath)).Text : null;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            return null; // unreadable reads as "not available", never as "off"
+            return null;
         }
     }
 
@@ -249,8 +251,12 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             ? SetDenuvoAliasesAsync(path, enabled, ct)
             : Task.FromResult<(bool, string?)>((false, Resources.Strings.Plugin_Err_SteamNotFound));
 
-    internal static async Task<(bool ok, string? error)> SetDenuvoAliasesAsync(
-        string configPath, bool enabled, CancellationToken ct = default)
+    internal static Task<(bool ok, string? error)> SetDenuvoAliasesAsync(
+        string configPath, bool enabled, CancellationToken ct = default) =>
+        SetBoolAsync(configPath, AmethystToolConfig.Section, AmethystToolConfig.Key, enabled, ct);
+
+    private static async Task<(bool ok, string? error)> SetBoolAsync(
+        string configPath, string section, string key, bool enabled, CancellationToken ct)
     {
         try
         {
@@ -258,7 +264,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
                 return (false, string.Format(Resources.Strings.Amethyst_Denuvo_NoConfig, AmethystToolConfig.FileName));
 
             var (text, bom) = Decode(await File.ReadAllBytesAsync(configPath, ct), strict: true);
-            string updated = AmethystToolConfig.SetDenuvoAliases(text, enabled);
+            string updated = AmethystToolConfig.SetBool(text, section, key, enabled);
             if (updated == text) return (true, null); // already in that state: no write, no mtime bump
 
             byte[] bytes = [.. (bom ? Utf8Bom : []), .. new System.Text.UTF8Encoding(false).GetBytes(updated)];
@@ -266,7 +272,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             // Temp file + one rename: a crash mid-write must never leave AmethystTool a half-written config,
             // which it would refuse to load — taking the unlocker down with it.
             AtomicFile.WriteAllBytes(configPath, bytes);
-            AppLog.Log($"amethysttool: [{AmethystToolConfig.Section}] {AmethystToolConfig.Key} = {(enabled ? "true" : "false")}");
+            AppLog.Log($"amethysttool: [{section}] {key} = {(enabled ? "true" : "false")}");
             return (true, null);
         }
         catch (OperationCanceledException) { throw; }
@@ -274,12 +280,12 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         {
             // Rewriting would replace every non-UTF-8 byte with U+FFFD: refuse instead of corrupting the file.
             string message = $"{AmethystToolConfig.FileName} is not valid UTF-8; edit it by hand.";
-            AppLog.Log($"amethysttool: could not set {AmethystToolConfig.Key}: {message}");
+            AppLog.Log($"amethysttool: could not set [{section}] {key}: {message}");
             return (false, message);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
         {
-            AppLog.Log($"amethysttool: could not set {AmethystToolConfig.Key}: {ex.Message}");
+            AppLog.Log($"amethysttool: could not set [{section}] {key}: {ex.Message}");
             return (false, ex.Message);
         }
     }
@@ -419,7 +425,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
                 await Task.Delay(1200, ct); // let handles on the DLLs release after the shutdown
             }
 
-            await ApplyPlanKeepingDenuvoAliasesAsync(plan, Path.Combine(steamDir, AmethystToolConfig.FileName));
+            await ApplyPlanKeepingUserSettingsAsync(plan, Path.Combine(steamDir, AmethystToolConfig.FileName));
 
             // Deliberately AFTER ApplyPlan rather than in a finally: if a copy threw, the Steam root holds
             // a partial payload, and relaunching Steam onto a proxy DLL whose target is missing is worse
@@ -470,21 +476,35 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     }
 
     /// <summary>
-    /// <see cref="ApplyPlan"/>, carrying <c>[compatibility] denuvo_aliases = true</c> across. The payload's
-    /// amethysttool.toml replaces the one on disk, which would silently turn Denuvo Mode back off on every
-    /// update while the card's switch was last seen on. It is the one setting this app writes into that file,
-    /// so it is the one carried across. Best effort: a failure leaves the payload's default (off) and the card
-    /// re-reads the file afterwards.
+    /// The switches carried across an update, each with the engine's default. The payload's amethysttool.toml
+    /// replaces the one on disk, so without the carry every update would silently put them back:
+    /// Denuvo Mode off, and — engine v1.6.0 — <c>[shadow] record</c> off, which leaves <c>auto_migrate</c>
+    /// with no fingerprints to migrate from on the next Steam update.
     /// </summary>
-    internal static async Task ApplyPlanKeepingDenuvoAliasesAsync(AmethystInstallPlan plan, string configPath)
+    private static readonly (string Section, string Key, bool Default)[] CarriedSettings =
+    [
+        (AmethystToolConfig.Section, AmethystToolConfig.Key, false),
+        ("shadow", "record", false),
+        ("shadow", "auto_migrate", true),
+    ];
+
+    /// <summary>
+    /// <see cref="ApplyPlan"/>, carrying across every <see cref="CarriedSettings"/> entry the user had moved
+    /// off its default. A setting left at its default takes the payload's value, so a new release can still
+    /// change it. Best effort: a failure leaves the payload's value and the card re-reads the file afterwards.
+    /// </summary>
+    internal static async Task ApplyPlanKeepingUserSettingsAsync(AmethystInstallPlan plan, string configPath)
     {
-        bool keepDenuvoAliases = ReadDenuvoAliases(configPath) == true;
+        string before = ReadConfigText(configPath) ?? "";
+        var carried = CarriedSettings
+            .Where(s => AmethystToolConfig.ReadBool(before, s.Section, s.Key, s.Default) != s.Default)
+            .ToList();
 
         ApplyPlan(plan);
 
-        if (keepDenuvoAliases)
+        foreach (var (section, key, defaultValue) in carried)
             // Not cancellable: the files are already placed, and a cancel here would skip the Steam restart.
-            await SetDenuvoAliasesAsync(configPath, true, CancellationToken.None);
+            await SetBoolAsync(configPath, section, key, !defaultValue, CancellationToken.None);
     }
 
     /// <summary>

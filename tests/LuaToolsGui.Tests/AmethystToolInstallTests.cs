@@ -123,10 +123,55 @@ public class AmethystToolInstallTests : IDisposable
         StageArchiveContents();
         File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), "[log]\nlevel = \"info\"\n\n[compatibility]\ndenuvo_aliases = false\n");
 
-        await AmethystToolService.ApplyPlanKeepingDenuvoAliasesAsync(BuildPlan(), SteamFile("amethysttool.toml"));
+        await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
 
         File.ReadAllText(SteamFile("amethysttool.toml"))
             .Should().Be("[log]\nlevel = \"info\"\n\n[compatibility]\ndenuvo_aliases = true\n");
+    }
+
+    [Fact]
+    public async Task An_update_to_v160_keeps_the_users_shadow_settings()
+    {
+        // v1.6.0's auto_migrate only has fingerprints to work from while record = true; an update that
+        // reset it to the payload's false would quietly disable the migration on the next Steam update.
+        File.WriteAllText(SteamFile("amethysttool.toml"),
+            "[compatibility]\ndenuvo_aliases = false\n\n[shadow]\nrecord = true\nauto_migrate = false\n");
+        StageArchiveContents();
+        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"),
+            "[log]\nlevel = \"info\"\n\n[shadow]\n# recorder\nrecord = false\n\n# v1.6.0\nauto_migrate = true\n");
+
+        await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
+
+        File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(
+            "[log]\nlevel = \"info\"\n\n[shadow]\n# recorder\nrecord = true\n\n# v1.6.0\nauto_migrate = false\n");
+    }
+
+    [Fact]
+    public async Task An_update_whose_payload_has_no_shadow_table_gets_one_with_both_keys()
+    {
+        File.WriteAllText(SteamFile("amethysttool.toml"), "[shadow]\nrecord = true\nauto_migrate = false\n");
+        StageArchiveContents();
+        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), "[log]\nlevel = \"info\"\n");
+
+        await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
+
+        File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(
+            "[log]\nlevel = \"info\"\n\n[shadow]\nrecord = true\nauto_migrate = false\n");
+    }
+
+    [Fact]
+    public async Task An_update_with_shadow_at_its_defaults_takes_the_payload_config_as_is()
+    {
+        // A config from before v1.6.0 has no auto_migrate key: that reads as the default (on), not as a
+        // choice to carry, so the payload's value stands.
+        File.WriteAllText(SteamFile("amethysttool.toml"), "[shadow]\nrecord = false\n");
+        StageArchiveContents();
+        const string payload = "[shadow]\nrecord = false\nauto_migrate = true\n";
+        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), payload);
+
+        await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
+
+        File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(payload);
     }
 
     [Fact]
@@ -136,7 +181,7 @@ public class AmethystToolInstallTests : IDisposable
         const string payload = "[compatibility]\ndenuvo_aliases = false\n";
         File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), payload);
 
-        await AmethystToolService.ApplyPlanKeepingDenuvoAliasesAsync(BuildPlan(), SteamFile("amethysttool.toml"));
+        await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
 
         File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(payload);
     }
