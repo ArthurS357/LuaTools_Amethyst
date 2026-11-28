@@ -39,9 +39,18 @@ internal static partial class AmethystToolConfig
     /// default in the engine, so a config written before v1.5.1 — no such key — reads as on.</summary>
     public static bool ReadManifestFailover(string toml) => ReadBool(toml, "manifest", "failover", defaultValue: true);
 
-    /// <summary><c>[shadow] record</c> (engine v1.5.0): the maintainer-only fingerprint recorder. Off by
-    /// default.</summary>
-    public static bool ReadShadowRecord(string toml) => ReadBool(toml, "shadow", "record", defaultValue: false);
+    public const string ShadowSection = "shadow";
+    public const string ShadowRecordKey = "record";
+    public const string ShadowAutoMigrateKey = "auto_migrate";
+
+    /// <summary><c>[shadow] record</c> (engine v1.5.0): the fingerprint recorder. Off by default.</summary>
+    public static bool ReadShadowRecord(string toml) =>
+        ReadBool(toml, ShadowSection, ShadowRecordKey, defaultValue: false);
+
+    /// <summary><c>[shadow] auto_migrate</c> (engine v1.6.0): runtime pattern migration from the recorded
+    /// fingerprints. On by default, so a config written before v1.6.0 — no such key — reads as on.</summary>
+    public static bool ReadShadowAutoMigrate(string toml) =>
+        ReadBool(toml, ShadowSection, ShadowAutoMigrateKey, defaultValue: true);
 
     /// <summary>
     /// A boolean key as AmethystTool would read it: <c>[section] key</c>, or <c>section.key</c> at the root.

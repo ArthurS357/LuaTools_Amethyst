@@ -503,6 +503,14 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Denuvo mód kikapcsolva. A Steam következő indításakor lép életbe.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Nem sikerült módosítani a Denuvo módot: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>A(z) {0} nem található a Steam mappában. Telepítsd újra az AmethystToolt a visszaállításhoz.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Mintaujjlenyomatok rögzítése</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Elmenti az AmethystTool által talált minden minta ujjlenyomatát, hogy az automatikus migráció egy Steam-frissítés után vissza tudja állítani őket. Alapértelmezés szerint ki.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Minták automatikus migrálása</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Ha egy Steam-frissítés elront egy mintát, az AmethystTool indításkor megpróbálja újra megtalálni a rögzített ujjlenyomatok alapján. Alapértelmezés szerint be.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Az automatikus migráció csak rögzített ujjlenyomatokkal működik. Kapcsold be az ujjlenyomatok rögzítését, hogy egy későbbi Steam-frissítés után vissza tudja állítani a mintákat.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Bekapcsolva. A Steam következő indításakor lép életbe.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Kikapcsolva. A Steam következő indításakor lép életbe.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Nem sikerült menteni a módosítást: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Eltávolítja ezt a bővítményt?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>A Steam bezárul, hogy a fájljai eltávolíthatók legyenek, és NEM nyílik meg újra automatikusan. Minden eltávolított elem a Steam mappán belüli biztonsági mentési mappába kerül.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Eltávolítva. A fájlok a Steam mappán belüli biztonsági mentési mappában maradtak.</value></data>

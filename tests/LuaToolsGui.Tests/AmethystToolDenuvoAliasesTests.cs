@@ -297,6 +297,7 @@ public class AmethystToolDenuvoAliasesTests : IDisposable
         public override Task<AmethystToolStatus> GetStatusAsync(bool force = false, CancellationToken ct = default) =>
             Task.FromResult(new AmethystToolStatus(Installed, "v1.3.5", "v1.3.5", false, false));
         public override bool? ReadDenuvoAliases() => OnDisk;
+        public override (bool Record, bool AutoMigrate)? ReadShadowSettings() => OnDisk is null ? null : (false, true);
 
         public override Task<(bool ok, string? error)> SetDenuvoAliasesAsync(bool enabled, CancellationToken ct = default)
         {
@@ -313,7 +314,7 @@ public class AmethystToolDenuvoAliasesTests : IDisposable
 
         await vm.LoadAsync();
 
-        vm.DenuvoConfigPresent.Should().BeTrue();
+        vm.ConfigPresent.Should().BeTrue();
         vm.DenuvoAliasesEnabled.Should().BeTrue();
     }
 
@@ -324,7 +325,7 @@ public class AmethystToolDenuvoAliasesTests : IDisposable
 
         await vm.LoadAsync();
 
-        vm.DenuvoConfigPresent.Should().BeFalse();
+        vm.ConfigPresent.Should().BeFalse();
         vm.DenuvoAliasesEnabled.Should().BeFalse();
     }
 
@@ -385,7 +386,7 @@ public class AmethystToolDenuvoAliasesTests : IDisposable
 
         page.IsBusy = pageBusy;
 
-        page.CanToggleDenuvoAliases.Should().Be(expected);
+        page.CanEditAmethystConfig.Should().Be(expected);
     }
 
     // ── Bindings (WPF fails them silently) ───────────────────────────────
@@ -426,11 +427,11 @@ public class AmethystToolDenuvoAliasesTests : IDisposable
         markup.Should().Contain("Command=\"{Binding ToggleDenuvoAliasesCommand}\"");
         markup.Should().Contain("IsChecked=\"{Binding DenuvoAliasesEnabled, Mode=OneWay}\"",
             "two-way would move the value before the write is known to have worked");
-        markup.Should().Contain("{Binding DataContext.CanToggleDenuvoAliases, ElementName=Root}");
+        markup.Should().Contain("{Binding DataContext.CanEditAmethystConfig, ElementName=Root}");
 
         const BindingFlags pub = BindingFlags.Public | BindingFlags.Instance;
         typeof(AmethystToolViewModel).GetProperty("ToggleDenuvoAliasesCommand", pub).Should().NotBeNull();
         typeof(AmethystToolViewModel).GetProperty("DenuvoAliasesEnabled", pub).Should().NotBeNull();
-        typeof(ModeViewModel).GetProperty("CanToggleDenuvoAliases", pub).Should().NotBeNull();
+        typeof(ModeViewModel).GetProperty("CanEditAmethystConfig", pub).Should().NotBeNull();
     }
 }

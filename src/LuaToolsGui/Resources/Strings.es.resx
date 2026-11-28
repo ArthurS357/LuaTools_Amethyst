@@ -503,6 +503,14 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Modo Denuvo desactivado. Se aplicará la próxima vez que se inicie Steam.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>No se pudo cambiar el Modo Denuvo: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>No se encontró {0} en tu carpeta de Steam. Reinstala AmethystTool para restaurarlo.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Registrar huellas de patrones</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Guarda una huella de cada patrón que encuentra AmethystTool, para que la migración automática pueda recuperarlos tras una actualización de Steam. Desactivado por defecto.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Migrar patrones automáticamente</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Cuando una actualización de Steam rompe un patrón, AmethystTool intenta encontrarlo de nuevo al iniciar usando las huellas registradas. Activado por defecto.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>La migración automática solo funciona con huellas registradas. Activa el registro de huellas para que pueda recuperar los patrones en una futura actualización de Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Activado. Se aplicará la próxima vez que se inicie Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Desactivado. Se aplicará la próxima vez que se inicie Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>No se pudo guardar el cambio: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>¿Desinstalar este complemento?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam se cerrará para poder quitar sus archivos y NO se volverá a abrir automáticamente. Todo lo que se quite queda en una carpeta de copia de seguridad dentro de la carpeta de Steam.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Quitado. Los archivos quedaron en una carpeta de copia de seguridad dentro de la carpeta de Steam.</value></data>

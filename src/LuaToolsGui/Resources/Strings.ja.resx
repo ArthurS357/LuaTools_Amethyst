@@ -503,6 +503,14 @@
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Denuvo モードをオフにしました。次回 Steam の起動時に反映されます。</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Denuvo モードを変更できませんでした: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>Steam フォルダーに {0} が見つかりません。AmethystTool を再インストールして復元してください。</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>パターンのフィンガープリントを記録</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>AmethystTool が見つけた各パターンのフィンガープリントを保存し、Steam の更新後に自動移行で復元できるようにします。既定ではオフです。</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>パターンの自動移行</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Steam の更新でパターンが壊れた場合、AmethystTool は起動時に記録済みのフィンガープリントを使って再検出を試みます。既定ではオンです。</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>自動移行は記録済みのフィンガープリントがある場合にのみ機能します。今後の Steam 更新後にパターンを復元できるよう、フィンガープリントの記録をオンにしてください。</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>オンにしました。次回 Steam の起動時に反映されます。</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>オフにしました。次回 Steam の起動時に反映されます。</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>変更を保存できませんでした: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>このプラグインをアンインストールしますか？</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>ファイルを削除できるように Steam を終了します。自動では再起動しません。削除したものはすべて Steam フォルダー内のバックアップ フォルダーに保管されます。</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>削除しました。ファイルは Steam フォルダー内のバックアップ フォルダーに保管しました。</value></data>

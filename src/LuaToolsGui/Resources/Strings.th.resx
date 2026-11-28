@@ -503,6 +503,14 @@
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>ปิดโหมด Denuvo แล้ว จะมีผลเมื่อเปิด Steam ครั้งถัดไป</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>ไม่สามารถเปลี่ยนโหมด Denuvo ได้: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>ไม่พบ {0} ในโฟลเดอร์ Steam ติดตั้ง AmethystTool ใหม่เพื่อกู้คืน</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>บันทึกลายนิ้วมือของแพตเทิร์น</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>บันทึกลายนิ้วมือของแต่ละแพตเทิร์นที่ AmethystTool พบ เพื่อให้การย้ายอัตโนมัติกู้คืนได้หลังการอัปเดต Steam ปิดเป็นค่าเริ่มต้น</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>ย้ายแพตเทิร์นอัตโนมัติ</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>เมื่อการอัปเดต Steam ทำให้แพตเทิร์นใช้ไม่ได้ AmethystTool จะพยายามค้นหาใหม่ตอนเริ่มทำงานโดยใช้ลายนิ้วมือที่บันทึกไว้ เปิดเป็นค่าเริ่มต้น</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>การย้ายอัตโนมัติทำงานได้เฉพาะเมื่อมีลายนิ้วมือที่บันทึกไว้ เปิดการบันทึกลายนิ้วมือเพื่อให้กู้คืนแพตเทิร์นได้หลังการอัปเดต Steam ครั้งต่อไป</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>เปิดแล้ว มีผลเมื่อเปิด Steam ครั้งถัดไป</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>ปิดแล้ว มีผลเมื่อเปิด Steam ครั้งถัดไป</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>บันทึกการเปลี่ยนแปลงไม่ได้: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>ต้องการถอนการติดตั้งปลั๊กอินนี้หรือไม่</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam จะถูกปิดเพื่อให้ลบไฟล์ได้ และจะไม่เปิดขึ้นใหม่ให้อัตโนมัติ ทุกอย่างที่ถูกลบจะถูกเก็บไว้ในโฟลเดอร์สำรองภายในโฟลเดอร์ Steam ของคุณ</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>ลบแล้ว ไฟล์ถูกเก็บไว้ในโฟลเดอร์สำรองภายในโฟลเดอร์ Steam ของคุณ</value></data>

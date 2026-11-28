@@ -503,6 +503,14 @@ Dette sletter .lua-filene fra Steam\config\stplug-in. Start Steam på nytt etter
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Denuvo-modus slått av. Trer i kraft neste gang Steam starter.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Kunne ikke endre Denuvo-modus: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>Fant ikke {0} i Steam-mappen. Installer AmethystTool på nytt for å gjenopprette den.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Ta opp mønsterfingeravtrykk</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Lagrer et fingeravtrykk av hvert mønster AmethystTool finner, slik at automatisk migrering kan gjenopprette dem etter en Steam-oppdatering. Av som standard.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Migrer mønstre automatisk</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Når en Steam-oppdatering ødelegger et mønster, prøver AmethystTool å finne det igjen ved oppstart ved hjelp av de innspilte fingeravtrykkene. På som standard.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Automatisk migrering fungerer bare med innspilte fingeravtrykk. Slå på opptak av fingeravtrykk slik at den kan gjenopprette mønstre etter en fremtidig Steam-oppdatering.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Slått på. Trer i kraft neste gang Steam starter.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Slått av. Trer i kraft neste gang Steam starter.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Kunne ikke lagre endringen: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Vil du avinstallere dette programtillegget?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam blir lukket slik at filene kan fjernes, og blir IKKE åpnet igjen for deg. Alt som fjernes tas vare på i en sikkerhetskopimappe inne i Steam-mappen din.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Fjernet. Filene ble tatt vare på i en sikkerhetskopimappe inne i Steam-mappen din.</value></data>

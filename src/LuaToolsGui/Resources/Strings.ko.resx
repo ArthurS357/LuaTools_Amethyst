@@ -503,6 +503,14 @@
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Denuvo 모드를 껐습니다. 다음에 Steam을 시작할 때 적용됩니다.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Denuvo 모드를 변경하지 못했습니다: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>Steam 폴더에서 {0}을(를) 찾을 수 없습니다. 복원하려면 AmethystTool을 다시 설치하세요.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>패턴 지문 기록</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>AmethystTool이 찾은 각 패턴의 지문을 저장하여 Steam 업데이트 후 자동 마이그레이션이 이를 복구할 수 있게 합니다. 기본값은 꺼짐입니다.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>패턴 자동 마이그레이션</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Steam 업데이트로 패턴이 깨지면 AmethystTool이 시작할 때 기록된 지문을 사용해 다시 찾으려고 시도합니다. 기본값은 켜짐입니다.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>자동 마이그레이션은 기록된 지문이 있어야만 작동합니다. 향후 Steam 업데이트 후 패턴을 복구할 수 있도록 지문 기록을 켜세요.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>켜졌습니다. 다음에 Steam을 시작할 때 적용됩니다.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>꺼졌습니다. 다음에 Steam을 시작할 때 적용됩니다.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>변경 사항을 저장하지 못했습니다: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>이 플러그인을 제거할까요?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>파일을 제거할 수 있도록 Steam을 종료하며, 자동으로 다시 열지 않습니다. 제거된 항목은 모두 Steam 폴더 안의 백업 폴더에 보관됩니다.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>제거했습니다. 파일은 Steam 폴더 안의 백업 폴더에 보관했습니다.</value></data>

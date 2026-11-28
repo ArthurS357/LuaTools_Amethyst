@@ -21,8 +21,9 @@ public class ToastService
         _snackbar.SetSnackbarPresenter(presenter);
     }
 
-    /// <summary>Show a transient toast (auto-dismiss). Marshals to the UI thread; no-ops if unattached.</summary>
-    public void Show(string title, string message, bool error = false, TimeSpan? duration = null)
+    /// <summary>Show a transient toast (auto-dismiss). Marshals to the UI thread; no-ops if unattached.
+    /// Virtual so tests can observe what a view model reported.</summary>
+    public virtual void Show(string title, string message, bool error = false, TimeSpan? duration = null)
     {
         // Same guard as ShowAction: SnackbarService throws "presenter was never set" otherwise, which a live
         // Application without the main window (startup, or the test suite's theme host) used to surface.

@@ -42,6 +42,7 @@ public sealed partial class AmethystToolViewModel(AmethystToolService installer,
     [NotifyPropertyChangedFor(nameof(InstallButtonText))]
     [NotifyPropertyChangedFor(nameof(InstallIsPrimary))]
     [NotifyPropertyChangedFor(nameof(ShowUpToDate))]
+    [NotifyPropertyChangedFor(nameof(ShowShadowRecordHint))]
     private bool _isInstalled;
 
     /// <summary>
@@ -88,9 +89,30 @@ public sealed partial class AmethystToolViewModel(AmethystToolService installer,
 
     /// <summary>
     /// Whether there is an <c>amethysttool.toml</c> to write into. Read by
-    /// <see cref="ModeViewModel.CanToggleDenuvoAliases"/>, which also folds in the page's busy flag.
+    /// <see cref="ModeViewModel.CanEditAmethystConfig"/>, which also folds in the page's busy flag, and
+    /// gates every switch below — they all edit that one file.
     /// </summary>
-    [ObservableProperty] private bool _denuvoConfigPresent;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowShadowRecordHint))]
+    private bool _configPresent;
+
+    /// <summary><c>[shadow] record</c>: the fingerprint recorder (engine default off). One-way bound, like
+    /// <see cref="DenuvoAliasesEnabled"/>.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowShadowRecordHint))]
+    private bool _shadowRecordEnabled;
+
+    /// <summary><c>[shadow] auto_migrate</c>: runtime pattern migration (engine default on). One-way bound.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowShadowRecordHint))]
+    private bool _shadowAutoMigrateEnabled = true;
+
+    /// <summary>
+    /// Auto-migration is on but has nothing to migrate from: it recovers patterns only from fingerprints that
+    /// <c>record</c> saved. Informational only — the two switches stay independent.
+    /// </summary>
+    public bool ShowShadowRecordHint =>
+        IsInstalled && ConfigPresent && ShadowAutoMigrateEnabled && !ShadowRecordEnabled;
 
     /// <summary>Non-null shows an info/warning line under the buttons (offline, GitHub rate limit).</summary>
     [ObservableProperty] private string? _statusLine;
@@ -160,46 +182,70 @@ public sealed partial class AmethystToolViewModel(AmethystToolService installer,
             ? string.Format(Resources.Strings.Amethyst_Backup_Line, dir)
             : null;
 
-        RefreshDenuvoAliases();
+        RefreshConfigSwitches();
     }
 
-    /// <summary>Re-read the switch from disk. No config file → off and disabled.</summary>
-    private void RefreshDenuvoAliases()
+    /// <summary>Re-read every switch from disk. No config file → engine defaults, and disabled.</summary>
+    private void RefreshConfigSwitches()
     {
-        bool? state = installer.ReadDenuvoAliases();
-        DenuvoConfigPresent = state is not null;
-        DenuvoAliasesEnabled = state == true;
+        bool? denuvo = installer.ReadDenuvoAliases();
+        var shadow = installer.ReadShadowSettings();
+        ConfigPresent = denuvo is not null;
+        DenuvoAliasesEnabled = denuvo == true;
+        ShadowRecordEnabled = shadow?.Record ?? false;
+        ShadowAutoMigrateEnabled = shadow?.AutoMigrate ?? true;
     }
+
+    [RelayCommand]
+    private Task ToggleDenuvoAliasesAsync(CancellationToken ct) =>
+        ToggleConfigSwitchAsync(nameof(DenuvoAliasesEnabled), DenuvoAliasesEnabled, v => DenuvoAliasesEnabled = v,
+            installer.SetDenuvoAliasesAsync, Resources.Strings.Amethyst_Denuvo_Label,
+            Resources.Strings.Amethyst_Denuvo_Toast_On, Resources.Strings.Amethyst_Denuvo_Toast_Off,
+            Resources.Strings.Amethyst_Denuvo_Toast_Failed, ct);
+
+    [RelayCommand]
+    private Task ToggleShadowRecordAsync(CancellationToken ct) =>
+        ToggleConfigSwitchAsync(nameof(ShadowRecordEnabled), ShadowRecordEnabled, v => ShadowRecordEnabled = v,
+            installer.SetShadowRecordAsync, Resources.Strings.Amethyst_ShadowRecord_Label,
+            Resources.Strings.Amethyst_Setting_Toast_On, Resources.Strings.Amethyst_Setting_Toast_Off,
+            Resources.Strings.Amethyst_Setting_Toast_Failed, ct);
+
+    [RelayCommand]
+    private Task ToggleShadowAutoMigrateAsync(CancellationToken ct) =>
+        ToggleConfigSwitchAsync(nameof(ShadowAutoMigrateEnabled), ShadowAutoMigrateEnabled, v => ShadowAutoMigrateEnabled = v,
+            installer.SetShadowAutoMigrateAsync, Resources.Strings.Amethyst_AutoMigrate_Label,
+            Resources.Strings.Amethyst_Setting_Toast_On, Resources.Strings.Amethyst_Setting_Toast_Off,
+            Resources.Strings.Amethyst_Setting_Toast_Failed, ct);
 
     /// <summary>
-    /// The switch was clicked: write the opposite of what the file last said. The switch has already
+    /// A config switch was clicked: write the opposite of what the file last said. The switch has already
     /// flipped itself, so on failure the property is re-announced to put it back — the value did not change,
-    /// and an unchanged <c>[ObservableProperty]</c> raises nothing on its own.
+    /// and an unchanged <c>[ObservableProperty]</c> raises nothing on its own. Only a successful write moves
+    /// the value, so nothing here can loop back into another write.
     /// </summary>
-    [RelayCommand]
-    private async Task ToggleDenuvoAliasesAsync(CancellationToken ct)
+    private async Task ToggleConfigSwitchAsync(
+        string property, bool current, Action<bool> apply,
+        Func<bool, CancellationToken, Task<(bool ok, string? error)>> write,
+        string label, string toastOn, string toastOff, string toastFailed, CancellationToken ct)
     {
-        bool target = !DenuvoAliasesEnabled;
-        if (IsBusy || !IsInstalled || !DenuvoConfigPresent)
+        bool target = !current;
+        if (IsBusy || !IsInstalled || !ConfigPresent)
         {
-            OnPropertyChanged(nameof(DenuvoAliasesEnabled));
+            OnPropertyChanged(property);
             return;
         }
 
-        var (ok, error) = await installer.SetDenuvoAliasesAsync(target, ct);
+        var (ok, error) = await write(target, ct);
         if (ok)
         {
-            DenuvoAliasesEnabled = target;
-            toast.Show(Resources.Strings.Amethyst_Denuvo_Label, target
-                ? Resources.Strings.Amethyst_Denuvo_Toast_On
-                : Resources.Strings.Amethyst_Denuvo_Toast_Off);
+            apply(target);
+            toast.Show(label, target ? toastOn : toastOff);
         }
         else
         {
-            RefreshDenuvoAliases();
-            OnPropertyChanged(nameof(DenuvoAliasesEnabled));
-            toast.Show(Resources.Strings.Amethyst_Denuvo_Label,
-                string.Format(Resources.Strings.Amethyst_Denuvo_Toast_Failed, error), error: true);
+            RefreshConfigSwitches();
+            OnPropertyChanged(property);
+            toast.Show(label, string.Format(toastFailed, error), error: true);
         }
     }
 

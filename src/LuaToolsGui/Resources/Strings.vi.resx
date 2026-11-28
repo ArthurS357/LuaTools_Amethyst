@@ -503,6 +503,14 @@ Thao tác này sẽ xóa các tệp .lua khỏi Steam\config\stplug-in. Sau đó
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Đã tắt Chế độ Denuvo. Có hiệu lực từ lần khởi động Steam tiếp theo.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Không thể thay đổi Chế độ Denuvo: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>Không tìm thấy {0} trong thư mục Steam. Hãy cài đặt lại AmethystTool để khôi phục.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Ghi dấu vân tay mẫu</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Lưu dấu vân tay của mỗi mẫu mà AmethystTool tìm thấy, để tính năng tự động di chuyển có thể khôi phục chúng sau khi Steam cập nhật. Mặc định tắt.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Tự động di chuyển mẫu</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Khi một bản cập nhật Steam làm hỏng một mẫu, AmethystTool sẽ thử tìm lại nó khi khởi động bằng các dấu vân tay đã ghi. Mặc định bật.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Tự động di chuyển chỉ hoạt động khi có dấu vân tay đã ghi. Hãy bật ghi dấu vân tay để nó có thể khôi phục các mẫu sau một bản cập nhật Steam trong tương lai.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Đã bật. Có hiệu lực vào lần khởi động Steam tiếp theo.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Đã tắt. Có hiệu lực vào lần khởi động Steam tiếp theo.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Không thể lưu thay đổi: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Gỡ cài đặt plugin này?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam sẽ được đóng để có thể gỡ các tệp của nó, và sẽ KHÔNG tự mở lại. Mọi thứ bị gỡ đều được giữ trong một thư mục sao lưu bên trong thư mục Steam của bạn.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Đã gỡ. Các tệp được giữ trong một thư mục sao lưu bên trong thư mục Steam của bạn.</value></data>

@@ -503,6 +503,14 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Režim Denuvo vypnut. Projeví se při příštím spuštění Steamu.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Režim Denuvo se nepodařilo změnit: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>{0} nebyl ve složce Steamu nalezen. Pro obnovení přeinstalujte AmethystTool.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Zaznamenávat otisky vzorů</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Ukládá otisk každého vzoru, který AmethystTool najde, aby je automatická migrace mohla obnovit po aktualizaci Steamu. Ve výchozím stavu vypnuto.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Automaticky migrovat vzory</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Když aktualizace Steamu rozbije vzor, AmethystTool se ho při spuštění pokusí znovu najít pomocí zaznamenaných otisků. Ve výchozím stavu zapnuto.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Automatická migrace funguje jen se zaznamenanými otisky. Zapněte zaznamenávání otisků, aby mohla obnovit vzory po budoucí aktualizaci Steamu.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Zapnuto. Projeví se při příštím spuštění Steamu.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Vypnuto. Projeví se při příštím spuštění Steamu.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Změnu se nepodařilo uložit: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Odinstalovat tento plugin?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam bude zavřen, aby šlo jeho soubory odstranit, a NEBUDE za vás znovu otevřen. Vše odstraněné zůstane ve složce se zálohou uvnitř složky Steamu.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Odstraněno. Soubory zůstaly ve složce se zálohou uvnitř složky Steamu.</value></data>

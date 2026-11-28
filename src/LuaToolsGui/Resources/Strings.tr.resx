@@ -503,6 +503,14 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Denuvo Modu kapatıldı. Steam bir sonraki açılışında geçerli olur.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Denuvo Modu değiştirilemedi: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>{0}, Steam klasöründe bulunamadı. Geri yüklemek için AmethystTool'u yeniden yükleyin.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Desen parmak izlerini kaydet</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>AmethystTool'un bulduğu her desenin parmak izini kaydeder; böylece otomatik geçiş bir Steam güncellemesinden sonra onları kurtarabilir. Varsayılan olarak kapalı.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Otomatik desen geçişi</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Bir Steam güncellemesi bir deseni bozduğunda AmethystTool, kayıtlı parmak izlerini kullanarak başlangıçta onu yeniden bulmaya çalışır. Varsayılan olarak açık.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Otomatik geçiş yalnızca kayıtlı parmak izleriyle çalışır. Gelecekteki bir Steam güncellemesinden sonra desenleri kurtarabilmesi için parmak izi kaydını açın.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Açıldı. Steam bir sonraki başlatılışında geçerli olur.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Kapatıldı. Steam bir sonraki başlatılışında geçerli olur.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Değişiklik kaydedilemedi: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Bu eklenti kaldırılsın mı?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Dosyalarının kaldırılabilmesi için Steam kapatılacak ve sizin yerinize yeniden AÇILMAYACAK. Kaldırılan her şey Steam klasörünüzdeki bir yedek klasöründe saklanır.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Kaldırıldı. Dosyalar Steam klasörünüzdeki bir yedek klasöründe saklandı.</value></data>

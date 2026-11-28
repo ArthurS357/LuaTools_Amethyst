@@ -255,7 +255,56 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         string configPath, bool enabled, CancellationToken ct = default) =>
         SetBoolAsync(configPath, AmethystToolConfig.Section, AmethystToolConfig.Key, enabled, ct);
 
-    private static async Task<(bool ok, string? error)> SetBoolAsync(
+    // ── [shadow] record / auto_migrate (engine v1.6.0) ───────────────────────────────────────────
+
+    /// <summary>
+    /// <c>[shadow] record</c> and <c>auto_migrate</c> as the config file has them, each with the engine's
+    /// default when absent (off / on). <see langword="null"/> when there is no <c>amethysttool.toml</c>,
+    /// which disables both switches exactly like <see cref="ReadDenuvoAliases()"/>.
+    /// </summary>
+    public virtual (bool Record, bool AutoMigrate)? ReadShadowSettings() =>
+        ConfigPath is { } path ? ReadShadowSettings(path) : null;
+
+    internal static (bool Record, bool AutoMigrate)? ReadShadowSettings(string configPath) =>
+        ReadConfigText(configPath) is { } text
+            ? (AmethystToolConfig.ReadShadowRecord(text), AmethystToolConfig.ReadShadowAutoMigrate(text))
+            : null;
+
+    /// <summary>Turn the fingerprint recorder on or off. Same guarantees as <see cref="SetDenuvoAliasesAsync(bool, CancellationToken)"/>.</summary>
+    public virtual Task<(bool ok, string? error)> SetShadowRecordAsync(bool enabled, CancellationToken ct = default) =>
+        SetConfigAsync(AmethystToolConfig.ShadowSection, AmethystToolConfig.ShadowRecordKey, enabled, ct);
+
+    /// <summary>Turn runtime pattern migration on or off. Same guarantees as <see cref="SetDenuvoAliasesAsync(bool, CancellationToken)"/>.</summary>
+    public virtual Task<(bool ok, string? error)> SetShadowAutoMigrateAsync(bool enabled, CancellationToken ct = default) =>
+        SetConfigAsync(AmethystToolConfig.ShadowSection, AmethystToolConfig.ShadowAutoMigrateKey, enabled, ct);
+
+    private Task<(bool ok, string? error)> SetConfigAsync(string section, string key, bool enabled, CancellationToken ct) =>
+        ConfigPath is { } path
+            ? SetBoolAsync(path, section, key, enabled, ct)
+            : Task.FromResult<(bool, string?)>((false, Resources.Strings.Plugin_Err_SteamNotFound));
+
+    /// <summary>
+    /// One config write at a time. Each switch is a read-modify-write of the same file, so two switches
+    /// clicked in quick succession would otherwise both read the old text and the second write would undo
+    /// the first.
+    /// </summary>
+    private static readonly SemaphoreSlim ConfigWriteLock = new(1, 1);
+
+    internal static async Task<(bool ok, string? error)> SetBoolAsync(
+        string configPath, string section, string key, bool enabled, CancellationToken ct)
+    {
+        await ConfigWriteLock.WaitAsync(ct);
+        try
+        {
+            return await SetBoolCoreAsync(configPath, section, key, enabled, ct);
+        }
+        finally
+        {
+            ConfigWriteLock.Release();
+        }
+    }
+
+    private static async Task<(bool ok, string? error)> SetBoolCoreAsync(
         string configPath, string section, string key, bool enabled, CancellationToken ct)
     {
         try
@@ -484,8 +533,8 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     private static readonly (string Section, string Key, bool Default)[] CarriedSettings =
     [
         (AmethystToolConfig.Section, AmethystToolConfig.Key, false),
-        ("shadow", "record", false),
-        ("shadow", "auto_migrate", true),
+        (AmethystToolConfig.ShadowSection, AmethystToolConfig.ShadowRecordKey, false),
+        (AmethystToolConfig.ShadowSection, AmethystToolConfig.ShadowAutoMigrateKey, true),
     ];
 
     /// <summary>
@@ -495,16 +544,26 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     /// </summary>
     internal static async Task ApplyPlanKeepingUserSettingsAsync(AmethystInstallPlan plan, string configPath)
     {
-        string before = ReadConfigText(configPath) ?? "";
-        var carried = CarriedSettings
-            .Where(s => AmethystToolConfig.ReadBool(before, s.Section, s.Key, s.Default) != s.Default)
-            .ToList();
+        // Held across read → replace → carry, so a switch write cannot land between them and be lost.
+        // SetBoolCoreAsync, not SetBoolAsync, inside: SemaphoreSlim is not reentrant.
+        await ConfigWriteLock.WaitAsync(CancellationToken.None);
+        try
+        {
+            string before = ReadConfigText(configPath) ?? "";
+            var carried = CarriedSettings
+                .Where(s => AmethystToolConfig.ReadBool(before, s.Section, s.Key, s.Default) != s.Default)
+                .ToList();
 
-        ApplyPlan(plan);
+            ApplyPlan(plan);
 
-        foreach (var (section, key, defaultValue) in carried)
-            // Not cancellable: the files are already placed, and a cancel here would skip the Steam restart.
-            await SetBoolAsync(configPath, section, key, !defaultValue, CancellationToken.None);
+            foreach (var (section, key, defaultValue) in carried)
+                // Not cancellable: the files are already placed, and a cancel here would skip the Steam restart.
+                await SetBoolCoreAsync(configPath, section, key, !defaultValue, CancellationToken.None);
+        }
+        finally
+        {
+            ConfigWriteLock.Release();
+        }
     }
 
     /// <summary>

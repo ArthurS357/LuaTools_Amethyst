@@ -758,6 +758,15 @@ public static class Strings
     public static string Amethyst_Denuvo_Toast_Off => Get(nameof(Amethyst_Denuvo_Toast_Off));
     public static string Amethyst_Denuvo_Toast_Failed => Get(nameof(Amethyst_Denuvo_Toast_Failed));
     public static string Amethyst_Denuvo_NoConfig => Get(nameof(Amethyst_Denuvo_NoConfig));
+    // [shadow] record / auto_migrate switches (engine v1.6.0)
+    public static string Amethyst_ShadowRecord_Label => Get(nameof(Amethyst_ShadowRecord_Label));
+    public static string Amethyst_ShadowRecord_Hint => Get(nameof(Amethyst_ShadowRecord_Hint));
+    public static string Amethyst_AutoMigrate_Label => Get(nameof(Amethyst_AutoMigrate_Label));
+    public static string Amethyst_AutoMigrate_Hint => Get(nameof(Amethyst_AutoMigrate_Hint));
+    public static string Amethyst_Shadow_NeedsRecord => Get(nameof(Amethyst_Shadow_NeedsRecord));
+    public static string Amethyst_Setting_Toast_On => Get(nameof(Amethyst_Setting_Toast_On));
+    public static string Amethyst_Setting_Toast_Off => Get(nameof(Amethyst_Setting_Toast_Off));
+    public static string Amethyst_Setting_Toast_Failed => Get(nameof(Amethyst_Setting_Toast_Failed));
 
     // ── Plugin removal (uninstall) ──
     public static string Removal_Confirm_Caption => Get(nameof(Removal_Confirm_Caption));

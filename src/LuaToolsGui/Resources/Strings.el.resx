@@ -503,6 +503,14 @@
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Η λειτουργία Denuvo απενεργοποιήθηκε. Θα ισχύσει την επόμενη φορά που θα ξεκινήσει το Steam.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αλλαγή της λειτουργίας Denuvo: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>Το {0} δεν βρέθηκε στον φάκελο του Steam. Επανεγκαταστήστε το AmethystTool για να το επαναφέρετε.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Καταγραφή αποτυπωμάτων μοτίβων</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Αποθηκεύει ένα αποτύπωμα για κάθε μοτίβο που βρίσκει το AmethystTool, ώστε η αυτόματη μετεγκατάσταση να τα ανακτά μετά από ενημέρωση του Steam. Απενεργοποιημένο από προεπιλογή.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Αυτόματη μετεγκατάσταση μοτίβων</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Όταν μια ενημέρωση του Steam χαλάει ένα μοτίβο, το AmethystTool προσπαθεί να το ξαναβρεί κατά την εκκίνηση με τα καταγεγραμμένα αποτυπώματα. Ενεργοποιημένο από προεπιλογή.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Η αυτόματη μετεγκατάσταση λειτουργεί μόνο με καταγεγραμμένα αποτυπώματα. Ενεργοποιήστε την καταγραφή αποτυπωμάτων ώστε να μπορεί να ανακτά τα μοτίβα σε μια μελλοντική ενημέρωση του Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Ενεργοποιήθηκε. Ισχύει από την επόμενη εκκίνηση του Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Απενεργοποιήθηκε. Ισχύει από την επόμενη εκκίνηση του Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της αλλαγής: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Να γίνει απεγκατάσταση αυτού του πρόσθετου;</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Το Steam θα κλείσει ώστε να μπορούν να αφαιρεθούν τα αρχεία του και ΔΕΝ θα ανοίξει ξανά αυτόματα. Ό,τι αφαιρεθεί φυλάσσεται σε φάκελο αντιγράφου ασφαλείας μέσα στον φάκελο του Steam.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Αφαιρέθηκε. Τα αρχεία φυλάχτηκαν σε φάκελο αντιγράφου ασφαλείας μέσα στον φάκελο του Steam.</value></data>

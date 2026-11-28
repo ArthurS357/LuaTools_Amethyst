@@ -75,7 +75,7 @@ public partial class ModeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(NotBusy))]
     [NotifyPropertyChangedFor(nameof(CanUninstallMode))]
     [NotifyPropertyChangedFor(nameof(CanUninstallAmethyst))]
-    [NotifyPropertyChangedFor(nameof(CanToggleDenuvoAliases))]
+    [NotifyPropertyChangedFor(nameof(CanEditAmethystConfig))]
     [NotifyPropertyChangedFor(nameof(CanSelectCustomMode))]
     private bool _isBusy;
     public bool NotBusy => !IsBusy;
@@ -141,11 +141,11 @@ public partial class ModeViewModel : ObservableObject
                     OnPropertyChanged(nameof(CanUninstallAmethyst));
                     break;
 
-                // Same reason for the Denuvo switch: its inputs are refreshed by the card, not the page.
+                // Same reason for the config switches: their inputs are refreshed by the card, not the page.
                 case nameof(AmethystToolViewModel.IsInstalled):
-                case nameof(AmethystToolViewModel.DenuvoConfigPresent):
+                case nameof(AmethystToolViewModel.ConfigPresent):
                 case nameof(AmethystToolViewModel.IsBusy):
-                    OnPropertyChanged(nameof(CanToggleDenuvoAliases));
+                    OnPropertyChanged(nameof(CanEditAmethystConfig));
                     break;
 
                 // The card draws no progress bar of its own. This page has one, docked at the bottom and
@@ -178,12 +178,13 @@ public partial class ModeViewModel : ObservableObject
     public bool CanUninstallAmethyst => Amethyst.HasInstallRecord && !IsBusy;
 
     /// <summary>
-    /// Whether the "Denuvo Mode (Aliases)" switch is live: AmethystTool is installed AND its
-    /// <c>amethysttool.toml</c> exists to be edited, and nothing on the page is busy — an install replaces
+    /// Whether the card's config switches (Denuvo Mode, fingerprint recording, auto-migration) are live:
+    /// AmethystTool is installed AND its <c>amethysttool.toml</c> exists to be edited, and nothing on the
+    /// page is busy — an install replaces
     /// that very file, so a write racing it would be lost or, worse, land on the old copy.
     /// </summary>
-    public bool CanToggleDenuvoAliases =>
-        Amethyst.IsInstalled && Amethyst.DenuvoConfigPresent && !Amethyst.IsBusy && !IsBusy;
+    public bool CanEditAmethystConfig =>
+        Amethyst.IsInstalled && Amethyst.ConfigPresent && !Amethyst.IsBusy && !IsBusy;
 
     /// <summary>True if a hidden mode should be shown: its reveal-file exists, or it's the active mode.</summary>
     private bool IsModeVisible(ModeDefinition def)

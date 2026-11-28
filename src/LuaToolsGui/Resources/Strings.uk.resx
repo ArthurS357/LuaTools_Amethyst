@@ -503,6 +503,14 @@
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Режим Denuvo вимкнено. Зміна набуде чинності під час наступного запуску Steam.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Не вдалося змінити режим Denuvo: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>{0} не знайдено в теці Steam. Перевстановіть AmethystTool, щоб відновити його.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Записувати відбитки шаблонів</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Зберігає відбиток кожного шаблону, знайденого AmethystTool, щоб автоміграція могла відновити їх після оновлення Steam. Типово вимкнено.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Автоміграція шаблонів</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Якщо оновлення Steam ламає шаблон, AmethystTool намагається знайти його знову під час запуску за записаними відбитками. Типово ввімкнено.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Автоміграція працює лише із записаними відбитками. Увімкніть запис відбитків, щоб вона могла відновити шаблони після майбутнього оновлення Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Увімкнено. Набуде чинності під час наступного запуску Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Вимкнено. Набуде чинності під час наступного запуску Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Не вдалося зберегти зміну: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Видалити цей плагін?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam буде закрито, щоб можна було видалити його файли, і НЕ буде відкрито знову автоматично. Усе видалене зберігається в теці резервної копії всередині теки Steam.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Видалено. Файли збережено в теці резервної копії всередині теки Steam.</value></data>

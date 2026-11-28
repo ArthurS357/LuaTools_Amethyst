@@ -175,35 +175,97 @@
                                  IsChecked is ONE-WAY on purpose: the click runs the command, and only a
                                  successful write moves the bound value, so a failed write snaps the switch
                                  back. Enabled only with AmethystTool installed and its toml present, and
-                                 never while the page is busy (an install replaces that very file). -->
+                                 never while the page is busy (an install replaces that very file).
+                                 The [shadow] record / auto_migrate switches below follow the same rules. -->
                             <Border
                                 Margin="{DynamicResource SpaceTop12}"
                                 Padding="{DynamicResource SpaceTop12}"
                                 BorderBrush="{StaticResource BorderStrongBrush}"
                                 BorderThickness="0,1,0,0">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Amethyst_Denuvo_Label}" />
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceTop4}"
-                                            Foreground="{StaticResource TextDimBrush}"
-                                            Style="{StaticResource TextCaption}"
-                                            Text="{x:Static res:Strings.Amethyst_Denuvo_Hint}" />
-                                    </StackPanel>
-                                    <ui:ToggleSwitch
-                                        Grid.Column="1"
-                                        Margin="{DynamicResource SpaceLeft12}"
-                                        VerticalAlignment="Center"
-                                        AutomationProperties.HelpText="{x:Static res:Strings.Amethyst_Denuvo_Hint}"
-                                        AutomationProperties.Name="{x:Static res:Strings.Amethyst_Denuvo_Label}"
-                                        Command="{Binding ToggleDenuvoAliasesCommand}"
-                                        IsChecked="{Binding DenuvoAliasesEnabled, Mode=OneWay}"
-                                        IsEnabled="{Binding DataContext.CanToggleDenuvoAliases, ElementName=Root}" />
-                                </Grid>
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Amethyst_Denuvo_Label}" />
+                                            <TextBlock
+                                                Margin="{DynamicResource SpaceTop4}"
+                                                Foreground="{StaticResource TextDimBrush}"
+                                                Style="{StaticResource TextCaption}"
+                                                Text="{x:Static res:Strings.Amethyst_Denuvo_Hint}" />
+                                        </StackPanel>
+                                        <ui:ToggleSwitch
+                                            Grid.Column="1"
+                                            Margin="{DynamicResource SpaceLeft12}"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.HelpText="{x:Static res:Strings.Amethyst_Denuvo_Hint}"
+                                            AutomationProperties.Name="{x:Static res:Strings.Amethyst_Denuvo_Label}"
+                                            Command="{Binding ToggleDenuvoAliasesCommand}"
+                                            IsChecked="{Binding DenuvoAliasesEnabled, Mode=OneWay}"
+                                            IsEnabled="{Binding DataContext.CanEditAmethystConfig, ElementName=Root}" />
+                                    </Grid>
+
+                                    <!-- [shadow] record: fingerprint recorder (engine default off). -->
+                                    <Grid Margin="{DynamicResource SpaceTop12}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Amethyst_ShadowRecord_Label}" />
+                                            <TextBlock
+                                                Margin="{DynamicResource SpaceTop4}"
+                                                Foreground="{StaticResource TextDimBrush}"
+                                                Style="{StaticResource TextCaption}"
+                                                Text="{x:Static res:Strings.Amethyst_ShadowRecord_Hint}" />
+                                        </StackPanel>
+                                        <ui:ToggleSwitch
+                                            Grid.Column="1"
+                                            Margin="{DynamicResource SpaceLeft12}"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.HelpText="{x:Static res:Strings.Amethyst_ShadowRecord_Hint}"
+                                            AutomationProperties.Name="{x:Static res:Strings.Amethyst_ShadowRecord_Label}"
+                                            Command="{Binding ToggleShadowRecordCommand}"
+                                            IsChecked="{Binding ShadowRecordEnabled, Mode=OneWay}"
+                                            IsEnabled="{Binding DataContext.CanEditAmethystConfig, ElementName=Root}" />
+                                    </Grid>
+
+                                    <!-- [shadow] auto_migrate: runtime pattern migration (engine default on). -->
+                                    <Grid Margin="{DynamicResource SpaceTop12}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Amethyst_AutoMigrate_Label}" />
+                                            <TextBlock
+                                                Margin="{DynamicResource SpaceTop4}"
+                                                Foreground="{StaticResource TextDimBrush}"
+                                                Style="{StaticResource TextCaption}"
+                                                Text="{x:Static res:Strings.Amethyst_AutoMigrate_Hint}" />
+                                        </StackPanel>
+                                        <ui:ToggleSwitch
+                                            Grid.Column="1"
+                                            Margin="{DynamicResource SpaceLeft12}"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.HelpText="{x:Static res:Strings.Amethyst_AutoMigrate_Hint}"
+                                            AutomationProperties.Name="{x:Static res:Strings.Amethyst_AutoMigrate_Label}"
+                                            Command="{Binding ToggleShadowAutoMigrateCommand}"
+                                            IsChecked="{Binding ShadowAutoMigrateEnabled, Mode=OneWay}"
+                                            IsEnabled="{Binding DataContext.CanEditAmethystConfig, ElementName=Root}" />
+                                    </Grid>
+
+                                    <!-- auto_migrate on with record off: nothing to migrate from. Informational only. -->
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop8}"
+                                        AutomationProperties.LiveSetting="Polite"
+                                        Foreground="{StaticResource InfoBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{x:Static res:Strings.Amethyst_Shadow_NeedsRecord}"
+                                        Visibility="{Binding ShowShadowRecordHint, Converter={StaticResource BoolToVis}}" />
+                                </StackPanel>
                             </Border>
                         </StackPanel>
 

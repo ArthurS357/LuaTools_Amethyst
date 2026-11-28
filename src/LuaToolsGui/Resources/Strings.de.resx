@@ -503,6 +503,14 @@ Dadurch werden die .lua-Dateien aus Steam\config\stplug-in gelöscht. Starte Ste
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Denuvo-Modus deaktiviert. Wirksam ab dem nächsten Start von Steam.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Denuvo-Modus konnte nicht geändert werden: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>{0} wurde im Steam-Ordner nicht gefunden. Installiere AmethystTool neu, um die Datei wiederherzustellen.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Muster-Fingerprints aufzeichnen</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Speichert einen Fingerprint jedes Musters, das AmethystTool findet, damit die automatische Migration sie nach einem Steam-Update wiederherstellen kann. Standardmäßig aus.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Muster automatisch migrieren</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Wenn ein Steam-Update ein Muster bricht, versucht AmethystTool beim Start, es anhand der aufgezeichneten Fingerprints wiederzufinden. Standardmäßig an.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Die automatische Migration funktioniert nur mit aufgezeichneten Fingerprints. Schalte die Fingerprint-Aufzeichnung ein, damit sie Muster nach einem künftigen Steam-Update wiederherstellen kann.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Eingeschaltet. Wirksam ab dem nächsten Start von Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Ausgeschaltet. Wirksam ab dem nächsten Start von Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Die Änderung konnte nicht gespeichert werden: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Dieses Plugin deinstallieren?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam wird geschlossen, damit die Dateien entfernt werden können, und NICHT automatisch wieder geöffnet. Alles Entfernte bleibt in einem Sicherungsordner im Steam-Ordner erhalten.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Entfernt. Die Dateien blieben in einem Sicherungsordner im Steam-Ordner erhalten.</value></data>

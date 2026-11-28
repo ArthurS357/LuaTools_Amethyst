@@ -503,6 +503,14 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Amethyst_Denuvo_Toast_Off" xml:space="preserve"><value>Denuvo-modus uitgeschakeld. Werkt vanaf de volgende keer dat Steam start.</value></data>
   <data name="Amethyst_Denuvo_Toast_Failed" xml:space="preserve"><value>Kon Denuvo-modus niet wijzigen: {0}</value></data>
   <data name="Amethyst_Denuvo_NoConfig" xml:space="preserve"><value>{0} is niet gevonden in je Steam-map. Installeer AmethystTool opnieuw om het te herstellen.</value></data>
+  <data name="Amethyst_ShadowRecord_Label" xml:space="preserve"><value>Patroonvingerafdrukken vastleggen</value></data>
+  <data name="Amethyst_ShadowRecord_Hint" xml:space="preserve"><value>Slaat een vingerafdruk op van elk patroon dat AmethystTool vindt, zodat automatische migratie ze na een Steam-update kan herstellen. Standaard uit.</value></data>
+  <data name="Amethyst_AutoMigrate_Label" xml:space="preserve"><value>Patronen automatisch migreren</value></data>
+  <data name="Amethyst_AutoMigrate_Hint" xml:space="preserve"><value>Als een Steam-update een patroon breekt, probeert AmethystTool het bij het opstarten terug te vinden met de vastgelegde vingerafdrukken. Standaard aan.</value></data>
+  <data name="Amethyst_Shadow_NeedsRecord" xml:space="preserve"><value>Automatische migratie werkt alleen met vastgelegde vingerafdrukken. Zet het vastleggen van vingerafdrukken aan zodat patronen na een toekomstige Steam-update hersteld kunnen worden.</value></data>
+  <data name="Amethyst_Setting_Toast_On" xml:space="preserve"><value>Ingeschakeld. Gaat in bij de volgende start van Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Off" xml:space="preserve"><value>Uitgeschakeld. Gaat in bij de volgende start van Steam.</value></data>
+  <data name="Amethyst_Setting_Toast_Failed" xml:space="preserve"><value>Kan de wijziging niet opslaan: {0}</value></data>
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Deze plug-in verwijderen?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam wordt afgesloten zodat de bestanden verwijderd kunnen worden, en wordt NIET automatisch heropend. Alles wat verwijderd wordt, blijft bewaard in een back-upmap in je Steam-map.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Verwijderd. De bestanden zijn bewaard in een back-upmap in je Steam-map.</value></data>
