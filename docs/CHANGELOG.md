@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.8.11 — 2026-11-29 (build interna, sem tag nem release)
+
+Capas do Adicionar em memoria e cards sem rosa solido, Configuracoes em 4 abas, novo Sobre com Hero + grade de 2 colunas, descricao do AmethystTool em pt-BR e sidebar recolhivel inteligente. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.
+
+### Adicionar
+
+- **Capas transitorias em memoria:** arte de busca e de destaque e baixada uma vez (`CoverCache.GetOrFetchTransientAsync`, LRU de 200 por URL, teto de 2 MB, so `https` com redirect checado, decodificada na largura do card para o DPI) e nunca gravada em `covers\` nem marca o appid como sem capa; o header local e reaproveitado quando o jogo ja esta no cache em disco.
+- **Header dos Detalhes:** quando o appid ja esta marcado sem capa ou o `EnsureAsync` falha, o header ainda aparece pelo mesmo caminho transitorio em memoria (como na 1.8.10), sem gravar em disco.
+- **Busca que falha nao fica presa:** a entrada em voo usa `Lazy` + remocao condicional apos o termino, entao um 404 rapido nao reaparece como `null` pelo resto da sessao e dois chamadores simultaneos dividem um unico download.
+- **Cards:** selecao com tint de 8% + contorno do acento (sem fundo solido), anel de foco preservado e respiro na faixa horizontal (`170 px`); estilo da busca herda do estilo dos destaques.
+
+### Configuracoes
+
+- **4 abas:** Geral, Instalacao e Rede, Backup e Manutencao, Aparencia; secao Steam e pastas de save extraida em `SettingsSteamSection`.
+- **Roteamento:** cards de backup e de Steam no Inicio abrem a aba certa (`BackupMaintenance` / `InstallNetwork`), a conta abre Geral; redirecionamento de login (banner, inclusive repetido com a mesma mensagem) e foco do codigo `/login` sempre caem em Geral.
+
+### Sobre e i18n
+
+- **Hero + grade de 2 colunas** que vira 1 coluna abaixo de 680 px; changelog recolhivel preservado; icone via `pack://application:,,,/LuaTools;component/icon.ico`.
+- `Amethyst_Description` traduzida para pt-BR; 6 chaves novas (`Settings_Tab_*`, `Nav_Sidebar_*`) nos 30 `.resx`, BOM original preservado.
+
+### Sidebar recolhivel
+
+- Trilho de icones de 64 px (expandida 212 px) com botao de recolher no topo, `ToolTip` e `AutomationProperties.Name` em todos os itens; `Reiniciar Steam` e `Configuracoes` sempre visiveis e clicaveis; rodape compacto com indicador de status.
+- `SidebarCollapsed` persistido (default `false`, omitido do `settings.json` quando `false`); o `NavigationView` do WPF-UI 4.3.0 nao recolhe sozinho ao redimensionar, entao nada e gravado sem clique.
+
 ## 1.8.10 — 2026-11-29 (build interna, sem tag nem release)
 
 Todas as paginas no mesmo layout moderno (Correcoes, Downloads, Inicio, Adicionar, Plugin, Sobre, Modo e Configuracoes), capas que nao se corrompem entre paginas, toggles `[shadow]` do AmethystTool preservados em atualizacao e um helper unico de arvore visual. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.

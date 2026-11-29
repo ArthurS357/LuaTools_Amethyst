@@ -29,6 +29,15 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.8.11", "2026-11-29",
+            "Internal build: Add art kept in memory with calmer cards, Settings in four tabs, a new About page and a collapsible sidebar.",
+            [
+                "Search and featured art on Add is fetched once into memory (never into the covers folder, never marked missing), a failed fetch is retried on the next visit, and a selected card gets a subtle tint instead of a solid accent fill.",
+                "Settings is split into four tabs (General, Install & Network, Backup & Maintenance, Appearance); Home's backup and Steam cards open the matching tab, and a sign-in redirect always lands on General.",
+                "About opens with a hero header and a two-column grid of info cards that folds to one column on narrow windows, and AmethystTool's description is now translated into Brazilian Portuguese.",
+                "The sidebar collapses to a 64 px icon rail (remembered between sessions) with tooltips on every item, and Restart Steam and Settings stay visible and clickable in both states.",
+            ]),
+
         new("1.8.10", "2026-11-29",
             "Internal build: every page on one modern layout, covers that stay correct, and AmethystTool [shadow] settings that survive updates.",
             [
