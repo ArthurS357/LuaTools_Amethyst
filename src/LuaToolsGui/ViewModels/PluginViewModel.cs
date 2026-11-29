@@ -72,6 +72,11 @@ public partial class PluginViewModel : ObservableObject
 {
     private readonly PluginInstallerService _installer;
     private readonly ToastService _toast;
+    private bool _isConfirming;
+
+    /// <summary>Set by App — dark confirmation dialog for Steam restart / source switch / uninstall.
+    /// Null = declined (fail-closed).</summary>
+    public Func<ConfirmRequest, bool>? Confirm { get; set; }
 
     public PluginViewModel(PluginInstallerService installer, ToastService toast)
     {
@@ -234,31 +239,40 @@ public partial class PluginViewModel : ObservableObject
         }
     }
 
-    private static bool ConfirmUninstall() =>
-        System.Windows.MessageBox.Show(
-            Resources.Strings.Removal_Confirm_Body,
-            Resources.Strings.Removal_Confirm_Caption,
-            System.Windows.MessageBoxButton.OKCancel,
-            System.Windows.MessageBoxImage.Warning) == System.Windows.MessageBoxResult.OK;
-
-    private bool ConfirmSteamRestart()
+    private bool Ask(ConfirmRequest request)
     {
-        var result = System.Windows.MessageBox.Show(
-            Resources.Strings.Plugin_Confirm_RestartBody,
-            Resources.Strings.Plugin_Confirm_RestartCaption,
-            System.Windows.MessageBoxButton.OKCancel,
-            System.Windows.MessageBoxImage.Warning);
-        return result == System.Windows.MessageBoxResult.OK;
+        if (_isConfirming) return false;
+        _isConfirming = true;
+        try
+        {
+            return Confirm?.Invoke(request) == true;
+        }
+        finally
+        {
+            _isConfirming = false;
+        }
     }
+
+    private bool ConfirmUninstall() => Ask(new ConfirmRequest(
+        Title: Resources.Strings.Removal_Confirm_Caption,
+        Body: Resources.Strings.Removal_Confirm_Body,
+        ConfirmText: Resources.Strings.Plugin_Btn_Uninstall,
+        IsDanger: true));
+
+    private bool ConfirmSteamRestart() => Ask(new ConfirmRequest(
+        Title: Resources.Strings.Plugin_Confirm_RestartCaption,
+        Body: Resources.Strings.Plugin_Confirm_RestartBody,
+        ConfirmText: InstallButtonText,
+        IsDanger: false));
 
     /// <summary>Its own prompt, naming the source: a switch replaces what is installed with a DIFFERENT
     /// creator's build, which the generic "restart Steam" wording does not say.</summary>
-    private static bool ConfirmSwitch(PluginSource target) =>
-        System.Windows.MessageBox.Show(
-            string.Format(Resources.Strings.Plugin_Confirm_SwitchBody, target.Slug),
-            Resources.Strings.Plugin_Confirm_SwitchCaption,
-            System.Windows.MessageBoxButton.OKCancel,
-            System.Windows.MessageBoxImage.Warning) == System.Windows.MessageBoxResult.OK;
+    private bool ConfirmSwitch(PluginSource target) => Ask(new ConfirmRequest(
+        Title: Resources.Strings.Plugin_Confirm_SwitchCaption,
+        Body: string.Format(Resources.Strings.Plugin_Confirm_SwitchBody, target.Slug),
+        ConfirmText: Resources.Strings.Plugin_Btn_Activate,
+        IsDanger: false,
+        Heading: target.Slug));
 
     private IProgress<double?> MakeProgress() => new Progress<double?>(p =>
     {

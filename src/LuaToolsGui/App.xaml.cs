@@ -1137,6 +1137,8 @@ public partial class App : Application
         builds.Confirm = confirm;
         manage.Confirm = confirm;
         _host.Services.GetRequiredService<DownloadsViewModel>().Confirm = confirm;
+        _host.Services.GetRequiredService<HomeViewModel>().Confirm = confirm;
+        _host.Services.GetRequiredService<PluginViewModel>().Confirm = confirm;
         builds.OpenCleanupDialog = (appId, name) => Dispatcher.Invoke(() =>
         {
             var dialog = new GameCleanupDialog(
@@ -1212,7 +1214,11 @@ public partial class App : Application
         home.Drop.InstallByAppId = installByAppId;
         download.Drop.InstallByAppId = installByAppId;
 
-        // Home dashboard cells → section navigation.
+        // Home dashboard cells & quick actions → section navigation.
+        home.NavigateToAdd = () => Dispatcher.Invoke(window.NavigateToAdd);
+        home.NavigateToBuilds = () => Dispatcher.Invoke(window.NavigateToBuilds);
+        home.NavigateToDownloads = () => Dispatcher.Invoke(window.NavigateToDownloads);
+        home.NavigateToFixes = () => Dispatcher.Invoke(window.NavigateToFixes);
         home.NavigateToPlugin = () => Dispatcher.Invoke(window.NavigateToPlugin);
         home.NavigateToManage = () => Dispatcher.Invoke(window.NavigateToManage);
         home.NavigateToSettings = () => Dispatcher.Invoke(window.NavigateToSettings);

@@ -1,15 +1,19 @@
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Services;
+using LuaToolsGui.Services.Backups;
+using LuaToolsGui.Services.Downloads;
 
 namespace LuaToolsGui.ViewModels;
 
 /// <summary>
-/// Home dashboard: library stats, a "recently added" cover strip, and the at-a-glance state of everything
-/// the other pages own — Steam, the active backend, the store-page plugin, and this build's own posture.
-/// Reuses the same stplug-in scan + name/cover caches as the Manage page.
+/// Home dashboard: library stats, active downloads, backup vault posture, a "recently added" cover
+/// strip, and the at-a-glance state of everything the other pages own — Steam, the active backend,
+/// the store-page plugin, and this build's own posture. Reuses the same stplug-in scan + name/cover
+/// caches as the Manage page.
 ///
 /// <para>
 /// <b>Nothing here costs a round trip except the plugin tile</b>, which is deliberately fire-and-forget so
@@ -17,18 +21,25 @@ namespace LuaToolsGui.ViewModels;
 /// lookup, which is what lets <see cref="RefreshStatusAsync"/> be safe to call on demand.
 /// </para>
 /// </summary>
-public partial class HomeViewModel : ObservableObject
+public partial class HomeViewModel : ObservableObject, IDisposable
 {
     /// <summary>Set by App: navigate to Manage and open this appid's detail (Home "recently added" click).</summary>
     public Action<long>? NavigateToGame { get; set; }
 
     // Section-navigation hooks wired by App (each → MainWindow.NavigateToXxx). Fire the matching command
-    // from the clickable dashboard cells.
+    // from the clickable dashboard cells and quick actions.
+    public Action? NavigateToAdd { get; set; }
+    public Action? NavigateToBuilds { get; set; }
+    public Action? NavigateToDownloads { get; set; }
+    public Action? NavigateToFixes { get; set; }
     public Action? NavigateToPlugin { get; set; }
     public Action? NavigateToManage { get; set; }
     public Action? NavigateToSettings { get; set; }
     public Action? NavigateToMode { get; set; }
     public Action? NavigateToAbout { get; set; }
+
+    /// <summary>Set by App — dark confirmation dialog for restarting Steam. Null = declined (fail-closed).</summary>
+    public Func<ConfirmRequest, bool>? Confirm { get; set; }
 
     private readonly SteamService _steam;
     private readonly AuthService _auth;
@@ -40,12 +51,26 @@ public partial class HomeViewModel : ObservableObject
     private readonly AmethystToolService _amethyst;
     private readonly UpdateService _updates;
     private readonly ToastService _toast;
+    private readonly DownloadQueue _downloads;
+    private readonly ManifestBackupService _backup;
+
+    private bool _disposed;
+    private bool _isConfirmingPluginInstall;
 
     /// <summary>Drag-and-drop installer shown on the page; refreshes the library after a drop.</summary>
     public DropInstallViewModel Drop { get; }
 
-    // ── Library stats ───────────────────────────────────────────────
+    // ── Library, downloads & backup stats ───────────────────────────
     [ObservableProperty] private int _gameCount;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasActiveDownloads))]
+    private int _activeDownloadsCount;
+
+    public bool HasActiveDownloads => ActiveDownloadsCount > 0;
+
+    [ObservableProperty] private bool _manifestBackupEnabled;
+    [ObservableProperty] private string _manifestBackupStatus = Resources.Strings.Settings_ManifestBackup_Mode_Off;
 
     // ── Store-page plugin status (at-a-glance on the dashboard) ─────
     [ObservableProperty] private string _pluginStatusText = Resources.Strings.Plugin_Checking;
@@ -117,7 +142,7 @@ public partial class HomeViewModel : ObservableObject
     public HomeViewModel(SteamService steam, AuthService auth,
         SteamAppListCache appList, SteamAppInfoCache appInfo, CoverCache covers, DropInstallViewModel drop,
         UnlockerService unlocker, PluginInstallerService plugin, AmethystToolService amethyst,
-        UpdateService updates, ToastService toast)
+        UpdateService updates, ToastService toast, DownloadQueue downloads, ManifestBackupService backup)
     {
         _steam = steam;
         _auth = auth;
@@ -129,8 +154,11 @@ public partial class HomeViewModel : ObservableObject
         _amethyst = amethyst;
         _updates = updates;
         _toast = toast;
+        _downloads = downloads;
+        _backup = backup;
         Drop = drop;
         _auth.AuthStateChanged += RefreshAccount;
+        _downloads.StateChanged += RefreshDownloads;
         // Library refresh on any install (drag-drop, plugin, Add page, Fixes) is driven by
         // LuaInstaller.Installed, wired in App → RefreshLibraryAsync.
     }
@@ -139,7 +167,11 @@ public partial class HomeViewModel : ObservableObject
     [RelayCommand]
     private void OpenGame(LuaTileViewModel tile) => NavigateToGame?.Invoke(tile.AppId);
 
-    // Clickable dashboard cells → section navigation.
+    // Clickable dashboard cells & quick actions → section navigation.
+    [RelayCommand] private void OpenAdd() => NavigateToAdd?.Invoke();
+    [RelayCommand] private void OpenBuilds() => NavigateToBuilds?.Invoke();
+    [RelayCommand] private void OpenDownloads() => NavigateToDownloads?.Invoke();
+    [RelayCommand] private void OpenFixes() => NavigateToFixes?.Invoke();
     [RelayCommand] private void OpenPlugin() => NavigateToPlugin?.Invoke();
     [RelayCommand] private void OpenManage() => NavigateToManage?.Invoke();
     [RelayCommand] private void OpenSettings() => NavigateToSettings?.Invoke();
@@ -158,21 +190,37 @@ public partial class HomeViewModel : ObservableObject
         RefreshAccount();
         RefreshBackend();
         RefreshPosture();
+        RefreshDownloads();
+        RefreshBackup();
         await RefreshPluginStatusAsync();
     }
 
+    private bool Ask(ConfirmRequest request)
+    {
+        if (_isConfirmingPluginInstall) return false;
+        _isConfirmingPluginInstall = true;
+        try
+        {
+            return Confirm?.Invoke(request) == true;
+        }
+        finally
+        {
+            _isConfirmingPluginInstall = false;
+        }
+    }
+
     /// <summary>Inline install of the store-page plugin from the Home tile (mirrors PluginViewModel.Install):
-    /// confirm the Steam restart, install, toast the outcome, then refresh the tile.</summary>
+    /// confirm the Steam restart via the dark confirm dialog, install, toast the outcome, then refresh the tile.</summary>
     [RelayCommand]
     private async Task InstallPlugin()
     {
         if (IsInstallingPlugin) return;
-        var confirm = System.Windows.MessageBox.Show(
-            Resources.Strings.Plugin_Confirm_RestartBody,
-            Resources.Strings.Plugin_Confirm_RestartCaption,
-            System.Windows.MessageBoxButton.OKCancel,
-            System.Windows.MessageBoxImage.Warning);
-        if (confirm != System.Windows.MessageBoxResult.OK) return;
+        if (!Ask(new ConfirmRequest(
+                Title: Resources.Strings.Plugin_Confirm_RestartCaption,
+                Body: Resources.Strings.Plugin_Confirm_RestartBody,
+                ConfirmText: Resources.Strings.Plugin_Btn_Install,
+                IsDanger: false)))
+            return;
 
         IsInstallingPlugin = true;
         PluginStatusText = Resources.Strings.Plugin_Checking;
@@ -191,13 +239,17 @@ public partial class HomeViewModel : ObservableObject
         }
     }
 
-    /// <summary>Called when the page is shown — refresh everything.</summary>
+    /// <summary>Called when the page is shown — refresh everything without blocking on HTTP.</summary>
     public async Task LoadAsync()
     {
         RefreshSteam();
         RefreshAccount();
         RefreshBackend();
         RefreshPosture();
+        RefreshDownloads();
+        RefreshBackup();
+        if (PluginStatusText == Resources.Strings.Plugin_Checking)
+            ShowPluginInstall = !_plugin.IsInstalledLocally();
         _ = RefreshPluginStatusAsync(); // fire-and-forget: may hit GitHub, must not delay the page
         await RefreshLibraryAsync();
     }
@@ -218,6 +270,26 @@ public partial class HomeViewModel : ObservableObject
                       : Resources.Strings.Plugin_Status_Installed, "SuccessTextBrush");
         }
         catch (Exception ex) { AppLog.Log($"Home: plugin status refresh failed: {ex.GetType().Name}: {ex.Message}"); /* leave the prior value (e.g. "Checking…") on any failure */ }
+    }
+
+    private void RefreshDownloads()
+    {
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is null || dispatcher.CheckAccess())
+            ActiveDownloadsCount = _downloads.ActiveCount;
+        else
+            dispatcher.BeginInvoke(() => ActiveDownloadsCount = _downloads.ActiveCount);
+    }
+
+    private void RefreshBackup()
+    {
+        // The service's own gate (policy-checked, path-only so it never stalls the UI thread on a dead drive):
+        // mode + folder alone would report "on" for a destination the service refuses to write to.
+        bool enabled = _backup.IsConfigured;
+        ManifestBackupEnabled = enabled;
+        ManifestBackupStatus = enabled
+            ? Resources.Strings.Settings_ManifestBackup_Mode_Folder
+            : Resources.Strings.Settings_ManifestBackup_Mode_Off;
     }
 
     /// <summary>
@@ -299,7 +371,7 @@ public partial class HomeViewModel : ObservableObject
 
         GameCount = tiles.Count;
 
-        var recent = tiles.Take(4).ToList();
+        var recent = tiles.Take(6).ToList();
         Recent = new ObservableCollection<LuaTileViewModel>(recent);
         foreach (var t in recent) _ = t.EnsureResolvedAsync(_appInfo, _covers); // warm covers
     }
@@ -310,5 +382,13 @@ public partial class HomeViewModel : ObservableObject
         AccountStatus = IsSignedIn
             ? (_auth.DisplayName is { } n ? string.Format(Resources.Strings.Home_SignedInAs, n) : Resources.Strings.Home_SignedIn)
             : Resources.Strings.Home_BrowsingAsGuest;
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        _auth.AuthStateChanged -= RefreshAccount;
+        _downloads.StateChanged -= RefreshDownloads;
     }
 }

@@ -3,6 +3,9 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Models;
@@ -70,7 +73,25 @@ public record DiffRow(string Title, string Meta, bool IsDlc, bool IsShared, stri
 
 /// <summary>A featured-game card on the Add page (Steam top-sellers / new-releases strips). Clicking it
 /// loads that appid's details just like picking a search result.</summary>
-public record FeaturedItem(long AppId, string Name, string? Image);
+public partial class FeaturedItem(long appId, string name, string? image) : ObservableObject
+{
+    public long AppId { get; } = appId;
+    public string Name { get; } = name;
+    public string? Image { get; } = image;
+
+    [ObservableProperty] private ImageSource? _coverImage;
+}
+
+/// <summary>One search-autocomplete entry backed by <see cref="CoverCache"/> decoded bitmaps.</summary>
+public partial class SearchResultItem(SteamSearchResult result) : ObservableObject
+{
+    public SteamSearchResult Result { get; } = result;
+    public long AppId => Result.AppId;
+    public string Name => Result.Name;
+    public string? Icon => Result.Icon;
+
+    [ObservableProperty] private ImageSource? _coverImage;
+}
 
 public partial class DownloadViewModel : ObservableObject
 {
@@ -82,6 +103,7 @@ public partial class DownloadViewModel : ObservableObject
     private readonly LuaInstaller _installer;
     private readonly SteamAppListCache _appList;
     private readonly SteamAppInfoCache _appInfo;
+    private readonly CoverCache _covers;
     private readonly SteamDepotInfo _depotInfo;
     private readonly HardwareAppIdService _hardware;
     private readonly CacheService _cache;
@@ -117,7 +139,7 @@ public partial class DownloadViewModel : ObservableObject
     /// the overwrite overlay uses it — the overlay lives here, so that is where the user has to be.</summary>
     public Action? NavigateToAdd { get; set; }
 
-    public ObservableCollection<SteamSearchResult> SearchResults { get; } = [];
+    public ObservableCollection<SearchResultItem> SearchResults { get; } = [];
     public ObservableCollection<SourceRowViewModel> Sources { get; } = [];
     public ObservableCollection<DlcDepot> DlcDepots { get; } = [];
 
@@ -147,6 +169,15 @@ public partial class DownloadViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowFeatured))]
     [NotifyCanExecuteChangedFor(nameof(FetchCommand))]
     private GameDetails? _details;
+
+    [ObservableProperty] private ImageSource? _detailsCoverImage;
+
+    partial void OnDetailsChanged(GameDetails? value)
+    {
+        DetailsCoverImage = null;
+        if (value is not null)
+            _ = ResolveDetailsCoverAsync(value);
+    }
 
     public bool HasDetails => Details is not null;
     public string GenresText => Details is null ? "" : string.Join(", ", Details.Genres);
@@ -327,7 +358,7 @@ public partial class DownloadViewModel : ObservableObject
 
     public DownloadViewModel(LuaToolsApiClient api, HubcapService hubcap, SettingsService settings,
         AuthService auth, ToastService toast, LuaInstaller installer,
-        SteamAppListCache appList, SteamAppInfoCache appInfo, SteamDepotInfo depotInfo,
+        SteamAppListCache appList, SteamAppInfoCache appInfo, CoverCache covers, SteamDepotInfo depotInfo,
         HardwareAppIdService hardware, DropInstallViewModel drop, CacheService cache,
         DownloadQueue queue, ManifestJobFactory jobs)
     {
@@ -339,6 +370,7 @@ public partial class DownloadViewModel : ObservableObject
         _installer = installer;
         _appList = appList;
         _appInfo = appInfo;
+        _covers = covers;
         _depotInfo = depotInfo;
         _hardware = hardware;
         Drop = drop;
@@ -420,7 +452,7 @@ public partial class DownloadViewModel : ObservableObject
 
             SearchResults.Clear();
             foreach (var r in results)
-                if (!_hardware.IsBlacklisted(r.AppId)) SearchResults.Add(r); // hide Steam hardware
+                if (!_hardware.IsBlacklisted(r.AppId)) SearchResults.Add(new SearchResultItem(r)); // hide Steam hardware
             IsResultsOpen = SearchResults.Count > 0;
         }
         catch (OperationCanceledException) { /* superseded by newer input */ }
@@ -448,10 +480,18 @@ public partial class DownloadViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task SelectResultAsync(SteamSearchResult result)
+    private Task SelectResultAsync(SearchResultItem? result) =>
+        result is null ? Task.CompletedTask : LoadSelectionAsync(result.AppId, result.Name);
+
+    /// <summary>Click a featured-strip card → load that game's details (same path as a search result).</summary>
+    [RelayCommand]
+    private Task SelectFeaturedAsync(FeaturedItem? item) =>
+        item is null ? Task.CompletedTask : LoadSelectionAsync(item.AppId, item.Name);
+
+    private async Task LoadSelectionAsync(long appId, string name)
     {
         _suppressSearch = true;
-        SearchText = result.Name;
+        SearchText = name;
         _suppressSearch = false;
 
         IsResultsOpen = false;
@@ -462,35 +502,119 @@ public partial class DownloadViewModel : ObservableObject
         var cts = _detailsCts = new CancellationTokenSource();
         try
         {
-            Details = await _api.GetDetailsAsync(result.AppId.ToString(), cts.Token);
+            Details = await _api.GetDetailsAsync(appId.ToString(), cts.Token);
             OnPropertyChanged(nameof(GenresText));
         }
         catch (OperationCanceledException) { }
         catch { Details = null; }
     }
 
-    /// <summary>Click a featured-strip card → load that game's details (same path as a search result).</summary>
-    [RelayCommand]
-    private async Task SelectFeaturedAsync(FeaturedItem item)
+    // ── Cover art ────────────────────────────────────────────────────
+    // Only the details card's header_image is the cover CoverCache stores (covers\<appid>.jpg, shared with
+    // Manage, Home and Fixes). Search icons and featured capsules are different art: they reuse a header that
+    // is already cached, and otherwise show their own URL in memory. They are never written into the shared
+    // cache, and no failure here marks an appid missing; that stays CoverCache's call, made only when Steam
+    // definitively has no cover (see ManageViewModel.ResolveCoverFileAsync).
+
+    public void ResolveSearchCover(SearchResultItem? item) => _ = ResolveSearchCoverAsync(item);
+
+    internal Task ResolveSearchCoverAsync(SearchResultItem? item, CancellationToken ct = default) =>
+        item is null || item.CoverImage is not null
+            ? Task.CompletedTask
+            : ResolveCoverAsync(
+                item.AppId,
+                item.Icon,
+                persistRemote: false,
+                () => item.CoverImage is null && SearchResults.Contains(item),
+                img => item.CoverImage = img,
+                ct);
+
+    public void ResolveFeaturedCover(FeaturedItem? item) => _ = ResolveFeaturedCoverAsync(item);
+
+    internal Task ResolveFeaturedCoverAsync(FeaturedItem? item, CancellationToken ct = default) =>
+        item is null || item.CoverImage is not null
+            ? Task.CompletedTask
+            : ResolveCoverAsync(
+                item.AppId,
+                item.Image,
+                persistRemote: false,
+                () => item.CoverImage is null,
+                img => item.CoverImage = img,
+                ct);
+
+    internal Task ResolveDetailsCoverAsync(GameDetails? details, CancellationToken ct = default) =>
+        details is null || details.AppId <= 0
+            ? Task.CompletedTask
+            : ResolveCoverAsync(
+                details.AppId,
+                details.HeaderImage,
+                persistRemote: true,
+                () => Details?.AppId == details.AppId,
+                img => DetailsCoverImage = img,
+                ct);
+
+    /// <summary>
+    /// Decoded cache, then the cached file, then (only when <paramref name="persistRemote"/>, i.e. the URL IS
+    /// the header) a CoverCache download, which already dedupes per appid. The relevance check and the
+    /// assignment run together ON the UI thread, which owns <see cref="SearchResults"/> and
+    /// <see cref="Details"/>, so a late result for a cleared row, or for game A after the user moved on to B,
+    /// is dropped there.
+    /// </summary>
+    private async Task ResolveCoverAsync(
+        long appId,
+        string? remoteUrl,
+        bool persistRemote,
+        Func<bool> stillRelevant,
+        Action<ImageSource> assign,
+        CancellationToken ct)
     {
-        if (item is null) return;
-        _suppressSearch = true;
-        SearchText = item.Name;
-        _suppressSearch = false;
-
-        IsResultsOpen = false;
-        ResetResults();
-
-        _detailsCts?.Cancel();
-        CancelFetch(); // the source list belongs to the app being replaced
-        var cts = _detailsCts = new CancellationTokenSource();
         try
         {
-            Details = await _api.GetDetailsAsync(item.AppId.ToString(), cts.Token);
-            OnPropertyChanged(nameof(GenresText));
+            ImageSource? img = appId > 0 ? _covers.TryGetDecoded(appId) : null;
+            if (img is null && appId > 0)
+            {
+                string? local = await Task.Run(() => _covers.GetLocalPath(appId), ct).ConfigureAwait(false);
+                if (local is null && persistRemote && !string.IsNullOrWhiteSpace(remoteUrl) && !_covers.IsKnownMissing(appId))
+                    local = await _covers.EnsureAsync(appId, remoteUrl).ConfigureAwait(false);
+                if (local is not null)
+                    img = await Task.Run(() => _covers.GetOrDecode(appId, local), ct).ConfigureAwait(false);
+            }
+
+            ct.ThrowIfCancellationRequested();
+            await OnUiAsync(() =>
+            {
+                if (stillRelevant() && (img ?? RemoteArt(remoteUrl)) is { } art)
+                    assign(art);
+            }).ConfigureAwait(false);
         }
-        catch (OperationCanceledException) { }
-        catch { Details = null; }
+        catch (OperationCanceledException) { /* caller aborted, or the dispatcher is shutting down */ }
+    }
+
+    /// <summary>Display-only art straight from its https URL, as the page bound it before CoverCache: delay-created
+    /// (nothing is fetched until it actually renders), decoded at card width, kept in memory only.</summary>
+    private static BitmapImage? RemoteArt(string? url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+            return null;
+
+        var bmp = new BitmapImage();
+        bmp.BeginInit();
+        bmp.CreateOptions = BitmapCreateOptions.DelayCreation;
+        bmp.DecodePixelWidth = CoverCache.CardDecodePixelWidth;
+        bmp.UriSource = uri;
+        bmp.EndInit();
+        return bmp;
+    }
+
+    private static Task OnUiAsync(Action action)
+    {
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is null || dispatcher.CheckAccess())
+        {
+            action();
+            return Task.CompletedTask;
+        }
+        return dispatcher.InvokeAsync(action).Task;
     }
 
     /// <summary>Fetch the Steam featured strips once (top sellers + new releases). Best-effort: on failure

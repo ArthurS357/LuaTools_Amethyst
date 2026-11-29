@@ -20,6 +20,7 @@
         <Border
             MinHeight="92"
             Padding="{DynamicResource SpaceAll16}"
+            AutomationProperties.Name="{x:Static res:Strings.Drop_Title}"
             CornerRadius="{DynamicResource RadiusLarge}"
             SnapsToDevicePixels="True">
             <Border.Style>
@@ -70,6 +71,7 @@
                     <!-- Result banner (inline under the hint) -->
                     <TextBlock
                         Margin="{DynamicResource SpaceTop8}"
+                        AutomationProperties.LiveSetting="Polite"
                         FontSize="{DynamicResource FontSizeCaption}"
                         Text="{Binding ResultText}"
                         TextWrapping="Wrap"

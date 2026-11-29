@@ -4,8 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:themes="clr-namespace:LuaToolsGui.Themes"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
     d:DataContext="{d:DesignInstance Type=vm:PluginViewModel}"
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
@@ -13,7 +14,10 @@
 
     <Grid x:Name="Root">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel MaxWidth="760" Margin="8,16,16,24">
+            <StackPanel
+                x:Name="ContentHost"
+                MaxWidth="960"
+                Margin="{DynamicResource SpaceAll16}">
 
                 <!-- Header -->
                 <HeaderedContentControl
@@ -179,6 +183,7 @@
                             <ui:Button
                                 MinWidth="120"
                                 HorizontalContentAlignment="Center"
+                                AutomationProperties.Name="{Binding InstallButtonText}"
                                 Command="{Binding InstallCommand}"
                                 Content="{Binding InstallButtonText}"
                                 IsEnabled="{Binding NotBusy}">
@@ -200,6 +205,7 @@
                                 Margin="{DynamicResource SpaceLeft8}"
                                 HorizontalContentAlignment="Center"
                                 Appearance="Danger"
+                                AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_Uninstall}"
                                 Command="{Binding UninstallCommand}"
                                 Content="{x:Static res:Strings.Plugin_Btn_Uninstall}"
                                 IsEnabled="{Binding CanUninstall}"
@@ -207,6 +213,7 @@
                             <ui:Button
                                 Margin="{DynamicResource SpaceLeft8}"
                                 HorizontalContentAlignment="Center"
+                                AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_CheckForUpdates}"
                                 Command="{Binding CheckForUpdatesCommand}"
                                 Content="{x:Static res:Strings.Plugin_Btn_CheckForUpdates}"
                                 IsEnabled="{Binding NotBusy}" />
@@ -224,6 +231,7 @@
                         <!-- Status line (offline/errors) -->
                         <TextBlock
                             Margin="{DynamicResource SpaceTop12}"
+                            AutomationProperties.LiveSetting="Polite"
                             Foreground="{StaticResource WarningStrongBrush}"
                             Style="{StaticResource TextCaption}"
                             Text="{Binding StatusLine}"
@@ -256,18 +264,23 @@
                             <!-- The active card is outlined in the accent rather than only badged:
                                  the badge alone puts the whole signal on an 11px word, and the
                                  outline is what makes "which one am I on" readable without it. -->
-                            <Border Margin="{DynamicResource SpaceTop12}">
-                                <Border.Style>
-                                    <Style BasedOn="{StaticResource CardStyle}" TargetType="Border">
-                                        <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
-                                                <Setter Property="BorderBrush" Value="{StaticResource AccentOutlineBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Border.Style>
-                                <Grid>
+                            <Grid
+                                x:Name="SourceCardHost"
+                                Margin="{DynamicResource SpaceTop12}"
+                                themes:Motion.EnableSmoothHover="True"
+                                Background="Transparent">
+                                <Border>
+                                    <Border.Style>
+                                        <Style BasedOn="{StaticResource CardStyle}" TargetType="Border">
+                                            <Setter Property="BorderBrush" Value="{StaticResource BorderStrongBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentOutlineBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
@@ -367,7 +380,16 @@
                                             Visibility="{Binding ShowActivate, Converter={StaticResource BoolToVis}}" />
                                     </StackPanel>
                                 </Grid>
-                            </Border>
+                                </Border>
+                                <Border
+                                    x:Name="HoverOverlay"
+                                    Background="{StaticResource SurfaceTintBrush}"
+                                    BorderBrush="{StaticResource BorderProminentBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusLarge}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0" />
+                            </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

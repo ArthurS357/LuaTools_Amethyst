@@ -28,6 +28,8 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("BuildsDepotPicker")]
     [InlineData("FixesDetailFlyout")]
     [InlineData("FixesListView")]
+    [InlineData("AddDlcSection")]
+    [InlineData("AddOverwriteOverlay")]
     [InlineData("ViewModeToggle")]
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
@@ -40,6 +42,10 @@ public class ViewSplitTests(ThemeHost host)
     }
 
     [Theory]
+    [InlineData("HomeView.xaml")]
+    [InlineData("DownloadView.xaml")]
+    [InlineData("AddDlcSection.xaml")]
+    [InlineData("AddOverwriteOverlay.xaml")]
     [InlineData("ManageView.xaml")]
     [InlineData("BuildsView.xaml")]
     [InlineData("BuildsDetailPane.xaml")]
@@ -47,6 +53,9 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("FixesDetailFlyout.xaml")]
     [InlineData("FixesListView.xaml")]
     [InlineData("DownloadsView.xaml")]
+    [InlineData("PluginView.xaml")]
+    [InlineData("AboutView.xaml")]
+    [InlineData("ModeView.xaml")]
     [InlineData("SettingsView.xaml")]
     public void No_page_file_creeps_back_to_800_lines(string file) =>
         File.ReadAllLines(Path.Combine(ViewsDir(), file)).Length.Should().BeLessThan(800);
@@ -77,6 +86,8 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.BuildsDepotPicker().Should().NotBeNull();
             new LuaToolsGui.Views.FixesDetailFlyout().Should().NotBeNull();
             new LuaToolsGui.Views.FixesListView().Should().NotBeNull();
+            new LuaToolsGui.Views.AddDlcSection().Should().NotBeNull();
+            new LuaToolsGui.Views.AddOverwriteOverlay().Should().NotBeNull();
             new LuaToolsGui.Views.ViewModeToggle().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsBackupsSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsManifestBackupSection().Should().NotBeNull();

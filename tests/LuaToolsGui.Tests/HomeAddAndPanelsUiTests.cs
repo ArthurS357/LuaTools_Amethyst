@@ -1,0 +1,909 @@
+using System.ComponentModel;
+using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using AwesomeAssertions;
+using LuaToolsGui.Models;
+using LuaToolsGui.Services;
+using LuaToolsGui.Services.Backups;
+using LuaToolsGui.Services.Downloads;
+using LuaToolsGui.Themes;
+using LuaToolsGui.ViewModels;
+using LuaToolsGui.Views;
+using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
+
+namespace LuaToolsGui.Tests;
+
+/// <summary>
+/// Runtime UI, virtualization, CoverCache missing-cover memoization, dark confirm dialog wiring,
+/// GPU motion reduced-motion, live palette switching, and keyboard UX tests covering Home, Add,
+/// Plugin, About, and Mode panels.
+/// </summary>
+[Collection(ThemeHostCollection.Name)]
+public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
+{
+    private readonly string _root = Path.Combine(
+        Path.GetTempPath(), "luatools-home-add-panels-tests", Guid.NewGuid().ToString("N"));
+
+    private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
+
+    public void Dispose()
+    {
+        try { Directory.Delete(_root, recursive: true); } catch (IOException) { }
+        GC.SuppressFinalize(this);
+    }
+
+    private sealed class StubHttpHandler : HttpMessageHandler
+    {
+        public int CoverRequests;
+        public string DetailsJson { get; set; } = "{}";
+        public string FeaturedJson { get; set; } = """{"top_sellers":{"items":[]},"new_releases":{"items":[]}}""";
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            string url = request.RequestUri?.ToString() ?? "";
+            if (url.Contains("covers.invalid", StringComparison.OrdinalIgnoreCase))
+            {
+                Interlocked.Increment(ref CoverRequests);
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+            }
+            if (url.Contains("featuredcategories", StringComparison.OrdinalIgnoreCase))
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(FeaturedJson),
+                });
+            }
+            if (url.Contains("appdetails", StringComparison.OrdinalIgnoreCase))
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(DetailsJson),
+                });
+            }
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+        }
+    }
+
+    private sealed class FakePluginService(
+        SteamService steam,
+        GithubProxy gh,
+        CacheService cache,
+        SettingsService settings,
+        DownloadNotice notice)
+        : PluginInstallerService(
+            steam, gh, null!, cache, settings, notice, null!, null!, NullLogger<PluginInstallerService>.Instance)
+    {
+        public Func<Task<PluginStatus>>? StatusProvider { get; set; }
+        public int InstallCalls { get; private set; }
+
+        public override Task<PluginStatus> GetStatusAsync(bool force = false, CancellationToken ct = default) =>
+            StatusProvider is not null
+                ? StatusProvider()
+                : Task.FromResult(new PluginStatus(
+                    FrontendInstalled: false,
+                    DllInstalled: false,
+                    DllMatches: false,
+                    InstalledTag: null,
+                    LatestTag: null,
+                    UpdateAvailable: false,
+                    MillenniumPresent: false,
+                    Offline: true,
+                    Port8080Busy: false,
+                    ActiveSource: AppConfig.DefaultPluginSource.Slug,
+                    Sources: []));
+
+        public override Task<(bool ok, string? error)> InstallAsync(
+            IProgress<double?>? progress, CancellationToken ct = default)
+        {
+            InstallCalls++;
+            return Task.FromResult<(bool, string?)>((true, null));
+        }
+    }
+
+    private sealed class TestEnv
+    {
+        public string Root { get; }
+        public string SteamRoot { get; }
+        public string PlugDir { get; }
+        public string BackupDir { get; }
+        public StubHttpHandler Handler { get; } = new();
+        public SettingsService Settings { get; }
+        public CacheService Cache { get; }
+        public SteamService Steam { get; }
+        public AuthService Auth { get; }
+        public SteamAppListCache AppList { get; }
+        public SteamAppInfoCache AppInfo { get; }
+        public CoverCache Covers { get; }
+        public ToastService Toast { get; } = new();
+        public GithubProxy Gh { get; }
+        public DownloadNotice Notice { get; }
+        public UnlockerService Unlocker { get; }
+        public InstallManifestService Manifests { get; }
+        public PluginRemovalService Removal { get; }
+        public FakePluginService Plugin { get; }
+        public AmethystToolService Amethyst { get; }
+        public UpdateService Updates { get; }
+        public DownloadQueue Queue { get; }
+        public LuaToolsApiClient Api { get; }
+        public HubcapService Hubcap { get; }
+        public HardwareAppIdService Hardware { get; }
+        public SteamDepotInfo DepotInfo { get; }
+        public LuaInstaller Installer { get; }
+        public ManifestJobFactory Jobs { get; }
+        public ManifestBackupService Backup { get; }
+
+        public TestEnv(string root, ThemeHost host)
+        {
+            Root = root;
+            SteamRoot = Path.Combine(root, "Steam");
+            PlugDir = Path.Combine(SteamRoot, "config", "stplug-in");
+            BackupDir = Path.Combine(root, "ManifestBackups");
+            string settingsDir = Path.Combine(root, "settings");
+            string detailsDir = Path.Combine(root, "details");
+            string cacheDir = Path.Combine(root, "cache");
+
+            Directory.CreateDirectory(PlugDir);
+            Directory.CreateDirectory(Path.Combine(SteamRoot, "steamapps"));
+            Directory.CreateDirectory(BackupDir);
+            Directory.CreateDirectory(settingsDir);
+            Directory.CreateDirectory(detailsDir);
+            Directory.CreateDirectory(cacheDir);
+
+            Settings = new SettingsService(settingsDir) { SteamPathOverride = SteamRoot };
+            Cache = new CacheService(cacheDir);
+            Steam = new SteamService(Settings);
+            AppList = new SteamAppListCache(Path.Combine(root, "applist.json"), Handler);
+            AppInfo = new SteamAppInfoCache(Cache, Handler, detailsDir);
+            Covers = new CoverCache(Handler);
+            DepotInfo = new SteamDepotInfo(Handler);
+            Gh = new GithubProxy(Handler);
+            Auth = new AuthService(Handler, Path.Combine(root, "auth.dat"));
+            Notice = new DownloadNotice();
+            var insecureNotice = new InsecureTransportNotice(Settings, Toast);
+            Api = new LuaToolsApiClient(Auth, AppInfo, Covers, insecureNotice, Settings);
+            typeof(LuaToolsApiClient).GetField("_http", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .SetValue(Api, new HttpClient(Handler));
+            Hubcap = new HubcapService(Handler, TimeSpan.FromSeconds(5));
+            var vault = new LuaVault(() => Steam.StPlugInDir, Path.Combine(root, "vault"));
+            Installer = new LuaInstaller(Steam, Settings, Cache, vault);
+            var depotTool = new DepotDownloaderService(Gh, Steam, Auth, Cache, Api, Installer);
+            Backup = new ManifestBackupService(Settings, Steam, Installer, AppList, Toast);
+            Queue = host.On(_ => new DownloadQueue(Cache));
+            Jobs = new ManifestJobFactory(Api, Hubcap, Settings, Installer, Cache, Covers, depotTool, Toast, Backup);
+            Hardware = new HardwareAppIdService(Gh, Cache);
+            Manifests = new InstallManifestService(Path.Combine(root, "manifests"));
+            Unlocker = new UnlockerService(Steam, Settings, Cache, Gh, Notice, Manifests);
+            Removal = new PluginRemovalService(Steam, Manifests, Unlocker);
+            Plugin = new FakePluginService(Steam, Gh, Cache, Settings, Notice);
+            Amethyst = new AmethystToolService(Steam, Gh, Notice, Manifests, Removal, Unlocker);
+            Updates = new UpdateService(Settings);
+        }
+
+        public HomeViewModel CreateHomeVm()
+        {
+            var drop = new DropInstallViewModel(Installer, AppList, AppInfo, DepotInfo);
+            return new HomeViewModel(
+                Steam, Auth, AppList, AppInfo, Covers, drop,
+                Unlocker, Plugin, Amethyst, Updates, Toast, Queue, Backup);
+        }
+
+        public DownloadViewModel CreateDownloadVm()
+        {
+            var drop = new DropInstallViewModel(Installer, AppList, AppInfo, DepotInfo);
+            return new DownloadViewModel(
+                Api, Hubcap, Settings, Auth, Toast, Installer,
+                AppList, AppInfo, Covers, DepotInfo, Hardware, drop, Cache, Queue, Jobs);
+        }
+    }
+
+    // ── 1. Home (HomeViewModel + HomeView) ───────────────────────────────────
+
+    [Fact]
+    public async Task HomeVm_LoadAsync_NeverBlocksOnPluginHttp_ReadsInMemoryMetrics_AndRoutesAllNavHooks()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var pluginGate = new TaskCompletionSource<PluginStatus>(TaskCreationOptions.RunContinuationsAsynchronously);
+        env.Plugin.StatusProvider = () => pluginGate.Task;
+
+        env.Settings.ManifestBackupFolder = env.BackupDir;
+        env.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+
+        File.WriteAllText(Path.Combine(env.PlugDir, "999991.lua"), "addappid(999991)\n");
+        File.WriteAllText(Path.Combine(env.PlugDir, "999992.lua"), "addappid(999992)\n");
+
+        var downloadGate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var job = new DownloadJob(
+            DownloadKind.Manifest, "manifest:999991", 999991, "Test 999991", "Source", "",
+            async (_, _, ct) =>
+            {
+                await downloadGate.Task.WaitAsync(ct);
+                throw new OperationCanceledException();
+            },
+            (_, _, _) => Task.FromResult(new JobResult(false, "noop")));
+
+        var vm = env.CreateHomeVm();
+        try
+        {
+            host.On(_ => env.Queue.Enqueue(job));
+
+            // Must complete immediately while PluginInstallerService HTTP gate is still pending.
+            await vm.LoadAsync().WaitAsync(Timeout);
+            pluginGate.Task.IsCompleted.Should().BeFalse("Home LoadAsync must not wait on remote plugin HTTP");
+
+            vm.GameCount.Should().Be(2);
+            vm.Recent.Should().HaveCount(2);
+            vm.ActiveDownloadsCount.Should().Be(1);
+            vm.HasActiveDownloads.Should().BeTrue();
+            vm.ManifestBackupEnabled.Should().BeTrue();
+            vm.ManifestBackupStatus.Should().Be(Resources.Strings.Settings_ManifestBackup_Mode_Folder);
+
+            var visited = new List<string>();
+            vm.NavigateToAdd = () => visited.Add("add");
+            vm.NavigateToManage = () => visited.Add("manage");
+            vm.NavigateToBuilds = () => visited.Add("builds");
+            vm.NavigateToDownloads = () => visited.Add("downloads");
+            vm.NavigateToFixes = () => visited.Add("fixes");
+            vm.NavigateToMode = () => visited.Add("mode");
+            vm.NavigateToPlugin = () => visited.Add("plugin");
+            vm.NavigateToSettings = () => visited.Add("settings");
+            vm.NavigateToAbout = () => visited.Add("about");
+
+            vm.OpenAddCommand.Execute(null);
+            vm.OpenManageCommand.Execute(null);
+            vm.OpenBuildsCommand.Execute(null);
+            vm.OpenDownloadsCommand.Execute(null);
+            vm.OpenFixesCommand.Execute(null);
+            vm.OpenModeCommand.Execute(null);
+            vm.OpenPluginCommand.Execute(null);
+            vm.OpenSettingsCommand.Execute(null);
+            vm.OpenAboutCommand.Execute(null);
+
+            visited.Should().Equal("add", "manage", "builds", "downloads", "fixes", "mode", "plugin", "settings", "about");
+        }
+        finally
+        {
+            downloadGate.TrySetResult();
+            pluginGate.TrySetResult(new PluginStatus(false, false, false, null, null, false, false, true, false));
+            vm.Dispose();
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task HomeVm_BackupFolderTheServiceRefuses_IsReportedOff()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        // ManifestBackupPolicy refuses a destination inside Steam: nothing is ever backed up there, so the
+        // Home card must not claim the vault is on just because mode + folder are set.
+        string insideSteam = Path.Combine(env.SteamRoot, "backups");
+        Directory.CreateDirectory(insideSteam);
+        env.Settings.ManifestBackupFolder = insideSteam;
+        env.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        var vm = env.CreateHomeVm();
+        try
+        {
+            await vm.LoadAsync().WaitAsync(Timeout);
+            vm.ManifestBackupEnabled.Should().BeFalse("Home must follow ManifestBackupService's gate, not re-implement it");
+            vm.ManifestBackupStatus.Should().Be(Resources.Strings.Settings_ManifestBackup_Mode_Off);
+        }
+        finally
+        {
+            vm.Dispose();
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task HomeVm_InstallPlugin_ConfirmsViaConfirmRequest_NeverNativeMessageBox()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateHomeVm();
+        try
+        {
+            // Fail closed when Confirm is unset.
+            await vm.InstallPluginCommand.ExecuteAsync(null);
+            env.Plugin.InstallCalls.Should().Be(0);
+
+            // Fail closed when cancelled.
+            vm.Confirm = _ => false;
+            await vm.InstallPluginCommand.ExecuteAsync(null);
+            env.Plugin.InstallCalls.Should().Be(0);
+
+            // Proceeds when confirmed with non-danger restart request.
+            ConfirmRequest? captured = null;
+            vm.Confirm = req => { captured = req; return true; };
+            await vm.InstallPluginCommand.ExecuteAsync(null);
+            env.Plugin.InstallCalls.Should().Be(1);
+            captured.Should().NotBeNull();
+            captured!.IsDanger.Should().BeFalse();
+            captured.Title.Should().Be(Resources.Strings.Plugin_Confirm_RestartCaption);
+            captured.Body.Should().Be(Resources.Strings.Plugin_Confirm_RestartBody);
+
+            string src = File.ReadAllText(Path.Combine(RepoRoot(), "src", "LuaToolsGui", "ViewModels", "HomeViewModel.cs"));
+            src.Should().NotContain("MessageBox.Show");
+        }
+        finally
+        {
+            vm.Dispose();
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Theory]
+    [InlineData(560)]
+    [InlineData(760)]
+    public async Task HomeView_AtMinAndDesktopHeights_RendersScrollableDashboardAndResetsHover(int windowHeight)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateHomeVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var view = new HomeView(vm);
+                window = MakeOffscreenWindow(view, width: 760, height: windowHeight);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                view.ActualWidth.Should().BeGreaterThan(0);
+                view.ActualHeight.Should().BeGreaterThan(0);
+                view.ContentHost.Opacity.Should().Be(1);
+
+                var tileButton = Descendant<Button>(view, b => ReferenceEquals(b.Command, vm.OpenManageCommand));
+                var tileHost = Named<Grid>(tileButton, "TileHost");
+                var overlay = Named<FrameworkElement>(tileHost, "HoverOverlay");
+                overlay.Opacity.Should().Be(0);
+
+                tileHost.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = Mouse.MouseEnterEvent });
+                overlay.Opacity.Should().Be(1);
+
+                window.Content = null;
+                Flush();
+                overlay.Opacity.Should().Be(0, "unload must reset hover overlay");
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            vm.Dispose();
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    // ── 2. Add (DownloadViewModel + DownloadView + subcontrols) ──────────────
+
+    [Fact]
+    public async Task AddVm_SearchAndFeaturedArt_NeverPersistCapsulesIntoSharedCoverCache_NorMarkMissing()
+    {
+        Directory.CreateDirectory(_root);
+        // Never use a real Steam AppID (like 620) — CoverCache writes under per-user AppData.
+        const long ImpossibleAppId = 999_999_991;
+        const string CapsuleUrl = "https://covers.invalid/capsule_sm_120.jpg";
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        try
+        {
+            var resultItem = new SearchResultItem(new SteamSearchResult
+            {
+                AppId = ImpossibleAppId,
+                Name = "Impossible Game",
+                Icon = CapsuleUrl,
+            });
+            host.On(_ => vm.SearchResults.Add(resultItem));
+            await vm.ResolveSearchCoverAsync(resultItem);
+
+            var featured = new FeaturedItem(ImpossibleAppId, "Impossible Game", CapsuleUrl);
+            await vm.ResolveFeaturedCoverAsync(featured);
+
+            // A search/featured capsule is NOT the header covers\<appid>.jpg holds for Manage/Home/Fixes:
+            // routing it through EnsureAsync would pin the wrong art on disk, and a failed fetch would
+            // poison IsKnownMissing for every other page.
+            env.Handler.CoverRequests.Should().Be(0, "capsule art must never be downloaded into the shared CoverCache");
+            env.Covers.IsKnownMissing(ImpossibleAppId).Should().BeFalse("only a definitive 'no cover' may mark missing");
+
+            host.On(_ =>
+            {
+                // Shown straight from its own URL in memory (delay-created, so nothing is fetched until rendered).
+                ((System.Windows.Media.Imaging.BitmapImage)resultItem.CoverImage!).UriSource.Should().Be(new Uri(CapsuleUrl));
+                ((System.Windows.Media.Imaging.BitmapImage)featured.CoverImage!).UriSource.Should().Be(new Uri(CapsuleUrl));
+            });
+
+            // Recycled container (same item re-bound) must not resolve again.
+            var assigned = resultItem.CoverImage;
+            await vm.ResolveSearchCoverAsync(resultItem);
+            resultItem.CoverImage.Should().BeSameAs(assigned);
+        }
+        finally
+        {
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task AddVm_DetailsCover_LateResponseForPreviousGame_NeverOverwritesCurrentGame()
+    {
+        Directory.CreateDirectory(_root);
+        const long GameA = 999_999_981;
+        const long GameB = 999_999_982;
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        try
+        {
+            // Seed A's decoded cover from a temp JPEG — never touches the user's covers folder.
+            string jpeg = Path.Combine(_root, "a.jpg");
+            host.On(_ =>
+            {
+                var encoder = new System.Windows.Media.Imaging.JpegBitmapEncoder();
+                encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(
+                    System.Windows.Media.Imaging.BitmapSource.Create(
+                        4, 4, 96, 96, PixelFormats.Gray8, null, new byte[16], 4)));
+                using var fs = File.Create(jpeg);
+                encoder.Save(fs);
+            });
+            env.Covers.GetOrDecode(GameA, jpeg).Should().NotBeNull();
+
+            var detailsA = new GameDetails { AppId = GameA, Name = "A" };
+            var detailsB = new GameDetails { AppId = GameB, Name = "B" };
+
+            // User picked A, then B before A's cover landed: A's late resolution must be dropped.
+            host.On(_ => vm.Details = detailsB);
+            await vm.ResolveDetailsCoverAsync(detailsA);
+            vm.DetailsCoverImage.Should().BeNull("a late cover for A must never paint over B's details");
+
+            host.On(_ => vm.Details = detailsA);
+            await WaitUntilAsync(() => vm.DetailsCoverImage is not null);
+            vm.DetailsCoverImage.Should().BeSameAs(env.Covers.TryGetDecoded(GameA));
+        }
+        finally
+        {
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Theory]
+    [InlineData(560)]
+    [InlineData(760)]
+    public async Task DownloadView_SearchResultsAndDlcList_RealizeBoundedVirtualizedContainers(int windowHeight)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+
+                for (int i = 0; i < 120; i++)
+                {
+                    vm.SearchResults.Add(new SearchResultItem(new SteamSearchResult
+                    {
+                        AppId = 999_900_000L + i,
+                        Name = $"Game Result {i}",
+                    }));
+                    vm.DlcDepots.Add(new DlcDepot
+                    {
+                        DepotId = (999_900_000L + i).ToString(),
+                        Language = "english",
+                        OsList = "windows",
+                        Included = i % 2 == 0,
+                    });
+                }
+                vm.IsResultsOpen = true;
+                vm.DlcInfo = new DlcInfo
+                {
+                    AppId = "999999992",
+                    DepotCount = 120,
+                    HaveCount = 60,
+                    MissingCount = 60,
+                    Depots = [.. vm.DlcDepots],
+                };
+
+                var view = new DownloadView(vm);
+                window = MakeOffscreenWindow(view, width: 900, height: windowHeight);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+                window.UpdateLayout();
+
+                foreach (var list in new[] { view.SearchResultsList, view.DlcSectionHost.DlcDepotList })
+                {
+                    VirtualizingPanel.GetIsVirtualizing(list).Should().BeTrue();
+                    VirtualizingPanel.GetVirtualizationMode(list).Should().Be(VirtualizationMode.Recycling);
+                    VirtualizingPanel.GetScrollUnit(list).Should().Be(ScrollUnit.Pixel);
+                    ScrollViewer.GetCanContentScroll(list).Should().BeTrue();
+                    list.ActualHeight.Should().BeGreaterThan(0);
+                    list.ItemContainerGenerator.ContainerFromIndex(0).Should().NotBeNull();
+                    list.ItemContainerGenerator.ContainerFromIndex(119)
+                        .Should().BeNull("120 items inside bounded max-height ListBox must virtualize");
+                }
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task DownloadView_KeyboardUx_SelectsOnlyFromListBoxItem_AndEscapeClosesResultsAndOverwrite()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Handler.DetailsJson = """{"999999993":{"success":true,"data":{"name":"Test Game","steam_appid":999999993,"type":"game","genres":[{"description":"Action"}]}}}""";
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                vm.SearchResults.Add(new SearchResultItem(new SteamSearchResult
+                {
+                    AppId = 999_999_993,
+                    Name = "Test Game",
+                }));
+                vm.IsResultsOpen = true;
+
+                var view = new DownloadView(vm);
+                window = MakeOffscreenWindow(view, width: 900, height: 760);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                // Escape on view closes open search results.
+                RaiseKey(view, Key.Escape);
+                vm.IsResultsOpen.Should().BeFalse();
+
+                // Enter inside SearchBox (TextBox) must NOT trigger list selection.
+                vm.IsResultsOpen = true;
+                window.UpdateLayout();
+                Flush();
+                RaiseKey(view.SearchBox, Key.Enter);
+                vm.HasDetails.Should().BeFalse("typing Enter inside SearchBox must not act as a ListBoxItem selection");
+
+                // Enter directly on SearchResultsList ListBoxItem selects item.
+                var itemContainer = (ListBoxItem)view.SearchResultsList.ItemContainerGenerator.ContainerFromIndex(0);
+                itemContainer.Should().NotBeNull();
+                RaiseKey(itemContainer, Key.Enter);
+            });
+
+            await WaitUntilAsync(() => vm.HasDetails);
+            vm.Details!.AppId.Should().Be(999_999_993);
+
+            // Escape cancels overwrite confirmation overlay.
+            host.On(_ =>
+            {
+                vm.IsConfirmingOverwrite = true;
+                var view = (DownloadView)window!.Content;
+                RaiseKey(view, Key.Escape);
+                vm.IsConfirmingOverwrite.Should().BeFalse();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Theory]
+    [InlineData(0, 0, 120, false)]      // nothing overflows → page scrolls
+    [InlineData(0, 500, 120, false)]    // at the left edge, wheel up → page scrolls
+    [InlineData(0, 500, -120, true)]    // at the left edge, wheel down → strip scrolls right
+    [InlineData(500, 500, -120, false)] // at the right edge, wheel down → page scrolls
+    [InlineData(500, 500, 120, true)]   // at the right edge, wheel up → strip scrolls left
+    [InlineData(250, 500, 120, true)]
+    public void FeaturedStrip_OnlyClaimsTheWheelWhenItCanActuallyScrollThatWay(
+        double offset, double scrollable, int delta, bool expected) =>
+        DownloadView.CanScrollHorizontally(offset, scrollable, delta).Should().Be(expected);
+
+    [Fact]
+    public async Task DownloadView_WheelAtStripEdge_HandsTheWheelBackToThePage()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        // Eight cards (8 x ~198 px) overflow a 600 px window. http (not https) capsule URLs: RemoteArt
+        // rejects them, so rendering never touches the network.
+        string items = string.Join(",", Enumerable.Range(1, 8).Select(i =>
+            $$"""{"id":99999997{{i}},"type":0,"name":"T{{i}}","large_capsule_image":"http://covers.invalid/{{i}}.jpg"}"""));
+        env.Handler.FeaturedJson = $$$"""{"top_sellers":{"items":[{{{items}}}]},"new_releases":{"items":[]}}""";
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        DownloadView? view = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                view = new DownloadView(vm); // its ctor kicks LoadFeaturedAsync against the stub
+                window = MakeOffscreenWindow(view, width: 600, height: 300);
+                window.Show();
+            });
+            await WaitUntilAsync(() => host.On(_ => vm.HasTopSellers));
+
+            host.On(_ =>
+            {
+                window!.UpdateLayout();
+                Flush();
+                var page = Descendant<ScrollViewer>(view!);
+                var strip = Descendant<ScrollViewer>(view!.TopSellersList);
+                strip.ScrollableWidth.Should().BeGreaterThan(0, "eight cards must overflow a 600 px strip");
+                strip.HorizontalOffset.Should().Be(0);
+                page.ScrollableHeight.Should().BeGreaterThan(0, "a 300 px window must overflow the Add page");
+                page.ScrollToVerticalOffset(page.ScrollableHeight);
+                window.UpdateLayout();
+                double bottom = page.VerticalOffset;
+
+                // Wheel UP from a card while the strip is already at its left edge: nothing to scroll
+                // horizontally, so the page must move instead of the wheel being swallowed.
+                var card = (UIElement)view.TopSellersList.ItemContainerGenerator.ContainerFromIndex(0);
+                card.Should().NotBeNull();
+                RaiseWheel(card, delta: 120);
+                window.UpdateLayout();
+
+                strip.HorizontalOffset.Should().Be(0);
+                page.VerticalOffset.Should().BeLessThan(bottom,
+                    "a strip at its edge must hand the wheel back to the page");
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    // ── 3. Plugin, About, Mode + App.xaml.cs wiring ──────────────────────────
+
+    [Fact]
+    public async Task PluginVm_ConfirmsInstallActivateUninstallViaConfirmRequest_NeverNativeMessageBox()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = new PluginViewModel(env.Plugin, env.Toast);
+        try
+        {
+            // Fail closed when Confirm is null.
+            await vm.InstallCommand.ExecuteAsync(null);
+            env.Plugin.InstallCalls.Should().Be(0);
+
+            var card = vm.Sources.First(s => !s.IsActive);
+            ConfirmRequest? captured = null;
+
+            vm.Confirm = req => { captured = req; return false; };
+            await vm.ActivateCommand.ExecuteAsync(card);
+            captured.Should().NotBeNull();
+            captured!.Heading.Should().Be(card.Slug);
+            captured.IsDanger.Should().BeFalse();
+
+            // Set IsInstalled via reflection/status refresh to test Uninstall danger confirmation.
+            vm.Confirm = req => { captured = req; return false; };
+            vm.GetType().GetProperty(nameof(PluginViewModel.IsInstalled))!.SetValue(vm, true);
+            await vm.UninstallCommand.ExecuteAsync(null);
+            captured.Should().NotBeNull();
+            captured!.IsDanger.Should().BeTrue();
+            captured.ConfirmText.Should().Be(Resources.Strings.Plugin_Btn_Uninstall);
+
+            // Confirmed Install reaches FakePluginService.
+            vm.Confirm = req => { captured = req; return true; };
+            await vm.InstallCommand.ExecuteAsync(null);
+            env.Plugin.InstallCalls.Should().Be(1);
+            captured!.IsDanger.Should().BeFalse();
+
+            string src = File.ReadAllText(Path.Combine(RepoRoot(), "src", "LuaToolsGui", "ViewModels", "PluginViewModel.cs"));
+            src.Should().NotContain("MessageBox.Show");
+        }
+        finally
+        {
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public void AppCs_WiresHomeConfirmPluginConfirmAndAllHomeNavigationHooks()
+    {
+        string appCs = File.ReadAllText(Path.Combine(RepoRoot(), "src", "LuaToolsGui", "App.xaml.cs"));
+
+        appCs.Should().Contain("HomeViewModel>().Confirm = confirm");
+        appCs.Should().Contain("PluginViewModel>().Confirm = confirm");
+        appCs.Should().Contain("home.NavigateToAdd");
+        appCs.Should().Contain("home.NavigateToBuilds");
+        appCs.Should().Contain("home.NavigateToDownloads");
+        appCs.Should().Contain("home.NavigateToFixes");
+    }
+
+    [Fact]
+    public async Task AllModernizedViews_FollowLiveAccentSwitch_HonorReducedMotion_AndPreserveModeToggles()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var homeVm = env.CreateHomeVm();
+        var addVm = env.CreateDownloadVm();
+        var pluginVm = new PluginViewModel(env.Plugin, env.Toast);
+        var aboutVm = new AboutViewModel(new MainViewModel(env.Auth, env.Steam, null!), env.Updates, env.Toast);
+        var modeRemoval = new ModeRemovalService(env.Unlocker, env.Removal);
+        var amethystVm = new AmethystToolViewModel(env.Amethyst, env.Toast);
+        var modeVm = new ModeViewModel(env.Unlocker, env.Toast, env.Steam, modeRemoval, amethystVm);
+
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+
+                var views = new UserControl[]
+                {
+                    new HomeView(homeVm),
+                    new DownloadView(addVm),
+                    new PluginView(pluginVm),
+                    new AboutView(aboutVm),
+                    new ModeView(modeVm),
+                };
+
+                window = MakeOffscreenWindow(views[0], width: 960, height: 700);
+                window.Show();
+
+                foreach (var v in views)
+                {
+                    window.Content = v;
+                    window.UpdateLayout();
+                    Flush();
+
+                    var hostPanel = Named<FrameworkElement>(v, "ContentHost");
+                    hostPanel.Opacity.Should().Be(1);
+                    if (hostPanel.RenderTransform is TranslateTransform tt)
+                    {
+                        tt.X.Should().Be(0);
+                        tt.Y.Should().Be(0);
+                    }
+                }
+
+                // Live theme switch must repaint all SurfaceCardBrush / AccentBrush tokens without freezing.
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Amethyst);
+                var amethystAccent = ((SolidColorBrush)Application.Current.TryFindResource("AccentBrush")).Color;
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Green);
+                var greenAccent = ((SolidColorBrush)Application.Current.TryFindResource("AccentBrush")).Color;
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Red);
+                var redAccent = ((SolidColorBrush)Application.Current.TryFindResource("AccentBrush")).Color;
+
+                greenAccent.Should().NotBe(amethystAccent);
+                redAccent.Should().NotBe(greenAccent);
+            });
+
+            string modeXaml = File.ReadAllText(Path.Combine(RepoRoot(), "src", "LuaToolsGui", "Views", "ModeView.xaml"));
+            modeXaml.Should().Contain("ToggleDenuvoAliasesCommand");
+            modeXaml.Should().Contain("ToggleShadowRecordCommand");
+            modeXaml.Should().Contain("ToggleShadowAutoMigrateCommand");
+            modeXaml.Should().Contain("ShowShadowRecordHint");
+            modeXaml.Should().Contain("AutomationProperties.LiveSetting=\"Polite\"");
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Amethyst);
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            homeVm.Dispose();
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+
+    private static string RepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "LuaToolsGui.sln")))
+            dir = dir.Parent;
+        return dir?.FullName ?? throw new DirectoryNotFoundException("LuaToolsGui.sln not found above the test output.");
+    }
+
+    private static void Flush() =>
+        Dispatcher.CurrentDispatcher.Invoke(static () => { }, DispatcherPriority.Background);
+
+    private static Window MakeOffscreenWindow(UIElement content, double width = 1000, double height = 760) => new()
+    {
+        Width = width,
+        Height = height,
+        WindowStartupLocation = WindowStartupLocation.Manual,
+        Left = -20000,
+        Top = -20000,
+        ShowActivated = false,
+        ShowInTaskbar = false,
+        Content = content,
+    };
+
+    private static T Named<T>(DependencyObject root, string name) where T : FrameworkElement =>
+        Descendant<T>(root, e => e.Name == name);
+
+    private static T Descendant<T>(DependencyObject root, Func<T, bool>? match = null) where T : DependencyObject
+    {
+        var queue = new Queue<DependencyObject>([root]);
+        while (queue.Count > 0)
+        {
+            var node = queue.Dequeue();
+            if (node is T hit && !ReferenceEquals(node, root) && (match is null || match(hit))) return hit;
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+                queue.Enqueue(VisualTreeHelper.GetChild(node, i));
+        }
+        throw new InvalidOperationException($"no {typeof(T).Name} under {root}");
+    }
+
+    private static void RaiseKey(UIElement source, Key key)
+    {
+        var preview = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(source), 0, key)
+        {
+            RoutedEvent = Keyboard.PreviewKeyDownEvent,
+        };
+        source.RaiseEvent(preview);
+        if (!preview.Handled)
+        {
+            source.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(source), 0, key)
+            {
+                RoutedEvent = Keyboard.KeyDownEvent,
+            });
+        }
+    }
+
+    /// <summary>Real input order: tunnelling PreviewMouseWheel first, then bubbling MouseWheel unless handled.</summary>
+    private static void RaiseWheel(UIElement source, int delta)
+    {
+        var preview = new MouseWheelEventArgs(Mouse.PrimaryDevice, 0, delta) { RoutedEvent = UIElement.PreviewMouseWheelEvent };
+        source.RaiseEvent(preview);
+        if (!preview.Handled)
+            source.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, 0, delta) { RoutedEvent = UIElement.MouseWheelEvent });
+    }
+
+    private static async Task WaitUntilAsync(Func<bool> condition)
+    {
+        var deadline = DateTime.UtcNow + Timeout;
+        while (!condition())
+        {
+            if (DateTime.UtcNow >= deadline)
+                throw new TimeoutException("Timed out waiting for test condition.");
+            await Task.Delay(15);
+        }
+    }
+}

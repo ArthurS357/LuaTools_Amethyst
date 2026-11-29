@@ -1,4 +1,5 @@
 using System.Windows.Controls;
+using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 
 namespace LuaToolsGui.Views;
@@ -9,6 +10,10 @@ public partial class PluginView : UserControl
     {
         InitializeComponent();
         DataContext = viewModel;
-        Loaded += async (_, _) => await viewModel.LoadAsync();
+        Loaded += async (_, _) =>
+        {
+            Motion.AnimateEntrance(ContentHost, fromY: 8, duration: Motion.ViewTransitionDuration);
+            await viewModel.LoadAsync();
+        };
     }
 }

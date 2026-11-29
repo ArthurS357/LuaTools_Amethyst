@@ -1,14 +1,51 @@
+using System.ComponentModel;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 
 namespace LuaToolsGui.Views;
 
 public partial class ModeView : UserControl
 {
+    private readonly ModeViewModel _viewModel;
+
     public ModeView(ModeViewModel viewModel)
     {
         InitializeComponent();
-        DataContext = viewModel;
-        Loaded += async (_, _) => await viewModel.LoadAsync();
+        DataContext = _viewModel = viewModel;
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
+    private async void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        Motion.AnimateEntrance(ContentHost, fromY: 8, duration: Motion.ViewTransitionDuration);
+        await _viewModel.LoadAsync();
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e) =>
+        _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (!IsLoaded) return;
+        if (e.PropertyName == nameof(ModeViewModel.IsConfirming) && _viewModel.IsConfirming)
+            Motion.AnimateEntrance(ConfirmOverlayHost, fromY: 0, duration: Motion.ModeSwitchDuration);
+    }
+
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        base.OnPreviewKeyDown(e);
+        if (e.Handled || e.Key != Key.Escape) return;
+
+        if (_viewModel.IsConfirming)
+        {
+            _viewModel.CancelConfirmCommand.Execute(null);
+            e.Handled = true;
+        }
     }
 }

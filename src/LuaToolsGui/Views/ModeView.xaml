@@ -5,11 +5,32 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:themes="clr-namespace:LuaToolsGui.Themes"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
     d:DataContext="{d:DesignInstance Type=vm:ModeViewModel}"
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- Reusable GPU-only smooth-hover chrome for standalone cards in the same namescope. -->
+        <ControlTemplate x:Key="HoverCardTemplate" TargetType="ContentControl">
+            <Grid
+                x:Name="CardHost"
+                themes:Motion.EnableSmoothHover="True"
+                Background="Transparent">
+                <ContentPresenter />
+                <Border
+                    x:Name="HoverOverlay"
+                    Background="{StaticResource SurfaceTintBrush}"
+                    BorderBrush="{StaticResource BorderProminentBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusLarge}"
+                    IsHitTestVisible="False"
+                    Opacity="0" />
+            </Grid>
+        </ControlTemplate>
+    </UserControl.Resources>
 
     <Grid x:Name="Root">
         <Grid.RowDefinitions>
@@ -18,7 +39,10 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
-            <StackPanel MaxWidth="760" Margin="8,16,16,8">
+            <StackPanel
+                x:Name="ContentHost"
+                MaxWidth="960"
+                Margin="{DynamicResource SpaceAll16}">
 
                 <!-- Header -->
                 <HeaderedContentControl
@@ -26,6 +50,7 @@
                     Style="{StaticResource PageHeaderStyle}"
                     Tag="{x:Static res:Strings.Mode_Subtitle}">
                     <ui:Button
+                        AutomationProperties.Name="{x:Static res:Strings.Mode_CheckForUpdates}"
                         Command="{Binding CheckForUpdatesCommand}"
                         Content="{x:Static res:Strings.Mode_CheckForUpdates}"
                         Icon="{ui:SymbolIcon ArrowSync24}"
@@ -39,11 +64,14 @@
                      which a ModeCardViewModel has nowhere to put — hence its own template and its own view
                      model, bound through Amethyst. Progress goes to the page's docked bar, not to a bar of
                      its own; confirmation goes through the page's overlay, not a MessageBox. -->
-                <Border
+                <ContentControl
                     DataContext="{Binding Amethyst}"
+                    Focusable="False"
+                    IsTabStop="False"
                     KeyboardNavigation.TabNavigation="Local"
-                    Style="{StaticResource CardStyle}">
-                    <Grid>
+                    Template="{StaticResource HoverCardTemplate}">
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
@@ -158,6 +186,7 @@
                             <!-- Offline / rate-limit line. -->
                             <TextBlock
                                 Margin="{DynamicResource SpaceTop8}"
+                                AutomationProperties.LiveSetting="Polite"
                                 Foreground="{StaticResource WarningStrongBrush}"
                                 Style="{StaticResource TextCaption}"
                                 Text="{Binding StatusLine}"
@@ -302,14 +331,20 @@
                                 Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
                     </Grid>
-                </Border>
+                    </Border>
+                </ContentControl>
 
                 <!-- Mode cards -->
                 <ItemsControl ItemsSource="{Binding Cards}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource CardStyle}">
-                                <Grid>
+                            <Grid
+                                x:Name="ModeCardHost"
+                                Margin="{DynamicResource SpaceTop12}"
+                                themes:Motion.EnableSmoothHover="True"
+                                Background="Transparent">
+                                <Border Style="{StaticResource CardStyle}">
+                                    <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
@@ -408,6 +443,7 @@
                                         <ui:Button
                                             HorizontalAlignment="Stretch"
                                             HorizontalContentAlignment="Center"
+                                            AutomationProperties.Name="{Binding ButtonText}"
                                             Command="{Binding DataContext.InstallCommand, ElementName=Root}"
                                             CommandParameter="{Binding}"
                                             Content="{Binding ButtonText}"
@@ -418,6 +454,7 @@
                                             HorizontalAlignment="Stretch"
                                             HorizontalContentAlignment="Center"
                                             Appearance="Danger"
+                                            AutomationProperties.Name="{x:Static res:Strings.Mode_Btn_Uninstall}"
                                             Command="{Binding DataContext.UninstallModeCommand, ElementName=Root}"
                                             CommandParameter="{Binding}"
                                             Content="{x:Static res:Strings.Mode_Btn_Uninstall}"
@@ -426,17 +463,29 @@
                                             Visibility="{Binding ShowUninstall, Converter={StaticResource BoolToVis}}" />
                                     </StackPanel>
                                 </Grid>
-                            </Border>
+                                </Border>
+                                <Border
+                                    x:Name="HoverOverlay"
+                                    Background="{StaticResource SurfaceTintBrush}"
+                                    BorderBrush="{StaticResource BorderProminentBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusLarge}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0" />
+                            </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
                 <!-- Custom (user-managed) mode: app manages only stplug-in/*.lua without touching Steam DLLs. -->
-                <Border
+                <ContentControl
                     Margin="{DynamicResource SpaceTop12}"
+                    Focusable="False"
+                    IsTabStop="False"
                     KeyboardNavigation.TabNavigation="Local"
-                    Style="{StaticResource CardStyle}">
-                    <Grid>
+                    Template="{StaticResource HoverCardTemplate}">
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
@@ -502,13 +551,17 @@
                                 IsEnabled="{Binding CanSelectCustomMode}" />
                         </StackPanel>
                     </Grid>
-                </Border>
+                    </Border>
+                </ContentControl>
 
             </StackPanel>
         </ScrollViewer>
 
         <!-- Fixed bottom dock: shared progress. -->
-        <StackPanel Grid.Row="1" MaxWidth="760" Margin="8,0,16,16">
+        <StackPanel
+            Grid.Row="1"
+            MaxWidth="960"
+            Margin="{DynamicResource SpaceAll16}">
 
             <!-- Shared progress while installing/switching -->
             <ProgressBar
@@ -523,6 +576,7 @@
 
         <!-- Steam-shutdown confirmation overlay (covers the whole page, both rows) -->
         <Grid
+            x:Name="ConfirmOverlayHost"
             Grid.Row="0"
             Grid.RowSpan="2"
             Background="{StaticResource ScrimBrush}"
@@ -536,7 +590,10 @@
                 BorderBrush="{StaticResource BorderProminentBrush}"
                 Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource TextSubtitle}" Text="{Binding ConfirmTitle}" />
+                    <TextBlock
+                        AutomationProperties.LiveSetting="Polite"
+                        Style="{StaticResource TextSubtitle}"
+                        Text="{Binding ConfirmTitle}" />
                     <TextBlock
                         Margin="{DynamicResource SpaceTop8}"
                         Foreground="{StaticResource TextMutedBrush}"
@@ -547,11 +604,13 @@
                         HorizontalAlignment="Right"
                         Orientation="Horizontal">
                         <ui:Button
+                            AutomationProperties.Name="{x:Static res:Strings.Mode_Cancel}"
                             Command="{Binding CancelConfirmCommand}"
                             Content="{x:Static res:Strings.Mode_Cancel}" />
                         <ui:Button
                             Margin="{DynamicResource SpaceLeft8}"
                             Appearance="Primary"
+                            AutomationProperties.Name="{x:Static res:Strings.Mode_CloseSteamContinue}"
                             Command="{Binding ConfirmCommand}"
                             Content="{x:Static res:Strings.Mode_CloseSteamContinue}"
                             Icon="{ui:SymbolIcon Power24}" />

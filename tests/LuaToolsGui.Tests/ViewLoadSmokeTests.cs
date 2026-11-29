@@ -18,6 +18,10 @@ namespace LuaToolsGui.Tests;
 public class ViewLoadSmokeTests(ThemeHost host)
 {
     [Theory]
+    [InlineData("HomeView")]
+    [InlineData("DownloadView")]
+    [InlineData("AddDlcSection")]
+    [InlineData("AddOverwriteOverlay")]
     [InlineData("SettingsView")]
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
@@ -27,6 +31,7 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("DownloadsView")]
     [InlineData("ModeView")]
     [InlineData("PluginView")]
+    [InlineData("AboutView")]
     [InlineData("OnboardingView")]
     [InlineData("ConfirmOverlay")]
     [InlineData("DropZone")]

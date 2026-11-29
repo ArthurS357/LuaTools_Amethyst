@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:themes="clr-namespace:LuaToolsGui.Themes"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:views="clr-namespace:LuaToolsGui.Views"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
@@ -13,829 +14,659 @@
     mc:Ignorable="d">
 
     <UserControl.Resources>
-        <!-- One diff row: clickable → SteamDB. Real name on top, "id · size · OS · lang" below, DLC/SHARED chip right. -->
-        <DataTemplate x:Key="DiffRowTemplate">
-            <Button
-                Margin="0,0,0,2"
-                Padding="6,4"
-                HorizontalContentAlignment="Stretch"
-                Background="Transparent"
-                BorderThickness="0"
-                Command="{Binding DataContext.OpenSteamDbCommand, ElementName=Root}"
-                CommandParameter="{Binding}"
-                Cursor="Hand"
-                ToolTip="{x:Static res:Strings.Confirm_OpenSteamDb}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <Border
-                            x:Name="Bd"
-                            Padding="{TemplateBinding Padding}"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{DynamicResource RadiusMedium}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel>
-                                    <TextBlock
-                                        FontSize="{DynamicResource FontSizeBody}"
-                                        Foreground="{StaticResource TextPrimaryBrush}"
-                                        Text="{Binding Title}"
-                                        TextTrimming="CharacterEllipsis" />
-                                    <TextBlock
-                                        Margin="0,1,0,0"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        Foreground="{StaticResource TextDimBrush}"
-                                        Text="{Binding Meta}" />
-                                </StackPanel>
-                                <Border
-                                    Grid.Column="1"
-                                    Margin="8,1,0,0"
-                                    Padding="5,1"
-                                    VerticalAlignment="Top"
-                                    Background="{StaticResource SurfaceInsetBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}"
-                                    Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource AccentSoftBrush}"
-                                        Text="DLC" />
-                                </Border>
-                                <Border
-                                    Grid.Column="1"
-                                    Margin="8,1,0,0"
-                                    Padding="5,1"
-                                    VerticalAlignment="Top"
-                                    Background="{StaticResource WarningInsetBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}"
-                                    Visibility="{Binding IsShared, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource WarningSoftBrush}"
-                                        Text="{x:Static res:Strings.Confirm_Shared}" />
-                                </Border>
-                            </Grid>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource SurfaceTintBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
-        </DataTemplate>
+        <!-- Container style for horizontal featured cards: transparent chrome + keyboard focus ring. -->
+        <Style
+            x:Key="FeaturedCardContainerStyle"
+            BasedOn="{StaticResource ListItemStyle}"
+            TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="{DynamicResource SpaceAll4}" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
 
-        <!-- One featured card: wide capsule art + name; whole card is a button. Shared by both rows. -->
+        <!-- One featured card: DPI-aware CoverCache bitmap + GPU smooth hover + name. Shared by both strips. -->
         <DataTemplate x:Key="FeaturedCardTemplate">
-            <Button
+            <Grid
+                x:Name="CardHost"
                 Width="190"
-                Margin="0,0,10,0"
-                Padding="0"
-                HorizontalContentAlignment="Stretch"
+                themes:Motion.EnableSmoothHover="True"
                 Background="Transparent"
-                BorderThickness="0"
-                Command="{Binding DataContext.SelectFeaturedCommand, ElementName=Root}"
-                CommandParameter="{Binding}"
                 Cursor="Hand"
+                DataContextChanged="FeaturedCard_DataContextChanged"
+                Loaded="FeaturedCard_Loaded"
+                MouseLeftButtonUp="FeaturedCard_Click"
                 ToolTip="{Binding Name}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
+                <Border
+                    Background="{StaticResource SurfaceCardBrush}"
+                    BorderBrush="{StaticResource BorderDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusMedium}">
+                    <Grid>
                         <Border
-                            x:Name="Bd"
-                            Background="{StaticResource SurfaceCardBrush}"
-                            BorderBrush="{StaticResource BorderDefaultBrush}"
+                            x:Name="HoverOverlay"
+                            Background="{StaticResource SurfaceElevatedBrush}"
+                            BorderBrush="{StaticResource BorderProminentBrush}"
                             BorderThickness="1"
-                            CornerRadius="{DynamicResource RadiusMedium}">
-                            <StackPanel>
-                                <Border CornerRadius="7,7,0,0">
+                            CornerRadius="{DynamicResource RadiusMedium}"
+                            IsHitTestVisible="False"
+                            Opacity="0" />
+                        <StackPanel>
+                            <Border
+                                Height="88"
+                                Margin="{DynamicResource SpaceAll4}"
+                                Background="{StaticResource SurfaceInsetBrush}"
+                                ClipToBounds="True"
+                                CornerRadius="{DynamicResource RadiusSmall}">
+                                <Grid>
+                                    <ui:SymbolIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="{DynamicResource FontSizeTitle}"
+                                        Foreground="{StaticResource TextDimBrush}"
+                                        Symbol="Games24" />
                                     <Image
-                                        Height="89"
-                                        Source="{Binding Image}"
+                                        RenderOptions.BitmapScalingMode="Fant"
+                                        Source="{Binding CoverImage}"
                                         Stretch="UniformToFill" />
-                                </Border>
-                                <TextBlock
-                                    Height="34"
-                                    Margin="8,6,8,8"
-                                    FontSize="{DynamicResource FontSizeCaption}"
-                                    Foreground="{StaticResource TextSecondaryBrush}"
-                                    Text="{Binding Name}"
-                                    TextTrimming="CharacterEllipsis"
-                                    TextWrapping="Wrap" />
-                            </StackPanel>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource SurfaceElevatedBrush}" />
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentTintActiveBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
+                                </Grid>
+                            </Border>
+                            <TextBlock
+                                Height="34"
+                                Margin="{DynamicResource SpaceAll8}"
+                                FontSize="{DynamicResource FontSizeCaption}"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource TextSecondaryBrush}"
+                                Text="{Binding Name}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
         </DataTemplate>
     </UserControl.Resources>
 
     <Grid x:Name="Root">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="640" Margin="8,16,8,24">
-
-            <HeaderedContentControl
-                Header="{x:Static res:Strings.Add_Title}"
-                Style="{StaticResource PageHeaderStyle}"
-                Tag="{x:Static res:Strings.Add_Subtitle}" />
-
-            <!-- Search -->
-            <ui:TextBox
-                Icon="{ui:SymbolIcon Search24}"
-                PlaceholderText="{x:Static res:Strings.Add_SearchPlaceholder}"
-                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-
-            <!-- Autocomplete results -->
-            <Border
-                Margin="{DynamicResource SpaceTop8}"
-                Background="{StaticResource SurfaceRaisedBrush}"
-                BorderBrush="{StaticResource BorderDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource RadiusLarge}"
-                Visibility="{Binding IsResultsOpen, Converter={StaticResource BoolToVis}}">
-                <ItemsControl ItemsSource="{Binding SearchResults}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Stretch"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                Command="{Binding DataContext.SelectResultCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                CommandParameter="{Binding}"
-                                Cursor="Hand">
-                                <Grid Margin="2">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <Border
-                                        Width="60"
-                                        Height="28"
-                                        CornerRadius="{DynamicResource RadiusSmall}">
-                                        <Border.Background>
-                                            <ImageBrush ImageSource="{Binding Icon}" Stretch="UniformToFill" />
-                                        </Border.Background>
-                                    </Border>
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Margin="10,0"
-                                        VerticalAlignment="Center"
-                                        FontSize="{DynamicResource FontSizeBody}"
-                                        Text="{Binding Name}"
-                                        TextTrimming="CharacterEllipsis" />
-                                    <TextBlock
-                                        Grid.Column="2"
-                                        VerticalAlignment="Center"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        Foreground="{StaticResource TextDimBrush}"
-                                        Text="{Binding AppId}" />
-                                </Grid>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </Border>
-
-            <!-- Search in flight (IsSearching was set by the view model but never shown). -->
-            <ContentControl
-                Content="{x:Static res:Strings.Common_Loading}"
-                Style="{StaticResource LoadingStateStyle}"
-                Visibility="{Binding IsSearching, Converter={StaticResource BoolToVis}}" />
-
-            <!-- Featured rows (Steam top-sellers / new-releases). Idle-only: the whole block hides once you
-                 search or pick a game. Two stacked labeled rows, each a horizontally-scrolling card strip. -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel
-                Margin="{DynamicResource SpaceTop16}"
-                Visibility="{Binding ShowFeatured, Converter={StaticResource BoolToVis}}">
+                x:Name="ContentHost"
+                MaxWidth="960"
+                Margin="{DynamicResource SpaceAll16}">
 
-                <!-- Top Sellers row -->
-                <StackPanel Visibility="{Binding HasTopSellers, Converter={StaticResource BoolToVis}}">
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeBody}"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource TextSecondaryBrush}"
-                        Text="{x:Static res:Strings.Add_Featured_TopSellers}" />
-                    <ScrollViewer
-                        Margin="{DynamicResource SpaceTop8}"
-                        HorizontalScrollBarVisibility="Auto"
-                        PreviewMouseWheel="FeaturedStrip_PreviewMouseWheel"
-                        VerticalScrollBarVisibility="Disabled">
-                        <ItemsControl ItemTemplate="{StaticResource FeaturedCardTemplate}" ItemsSource="{Binding TopSellers}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                        </ItemsControl>
-                    </ScrollViewer>
-                </StackPanel>
+                <HeaderedContentControl
+                    Header="{x:Static res:Strings.Add_Title}"
+                    Style="{StaticResource PageHeaderStyle}"
+                    Tag="{x:Static res:Strings.Add_Subtitle}" />
 
-                <!-- New Releases row -->
-                <StackPanel Margin="{DynamicResource SpaceTop16}" Visibility="{Binding HasNewReleases, Converter={StaticResource BoolToVis}}">
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeBody}"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource TextSecondaryBrush}"
-                        Text="{x:Static res:Strings.Add_Featured_NewReleases}" />
-                    <ScrollViewer
-                        Margin="{DynamicResource SpaceTop8}"
-                        HorizontalScrollBarVisibility="Auto"
-                        PreviewMouseWheel="FeaturedStrip_PreviewMouseWheel"
-                        VerticalScrollBarVisibility="Disabled">
-                        <ItemsControl ItemTemplate="{StaticResource FeaturedCardTemplate}" ItemsSource="{Binding NewReleases}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                        </ItemsControl>
-                    </ScrollViewer>
-                </StackPanel>
-            </StackPanel>
+                <!-- Search bar -->
+                <ui:TextBox
+                    x:Name="SearchBox"
+                    AutomationProperties.Name="{x:Static res:Strings.Add_SearchPlaceholder}"
+                    Icon="{ui:SymbolIcon Search24}"
+                    PlaceholderText="{x:Static res:Strings.Add_SearchPlaceholder}"
+                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
 
-            <!-- Game info card -->
-            <Border
-                Margin="{DynamicResource SpaceTop12}"
-                Background="{StaticResource SurfaceCardBrush}"
-                BorderBrush="{StaticResource BorderSubtleBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource RadiusMedium}"
-                Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}">
-                <StackPanel>
-                    <Border
-                        MaxHeight="180"
-                        CornerRadius="8,8,0,0">
-                        <Image Source="{Binding Details.HeaderImage}" Stretch="UniformToFill" />
-                    </Border>
-                    <StackPanel Margin="12,8,12,10">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeBody}"
-                                FontWeight="SemiBold"
-                                Text="{Binding Details.Name}" />
-                            <Border
-                                Margin="{DynamicResource SpaceLeft8}"
-                                Padding="6,1.5"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource AccentTintStrongBrush}"
-                                BorderBrush="{StaticResource AccentOutlineBrush}"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource RadiusSmall}"
-                                Visibility="{Binding Details.IsDlc, Converter={StaticResource BoolToVis}}">
-                                <TextBlock
-                                    FontSize="{DynamicResource FontSizeCaption}"
-                                    FontWeight="SemiBold"
-                                    Foreground="{StaticResource AccentBrush}"
-                                    Text="DLC" />
-                            </Border>
-                        </StackPanel>
+                <!-- Virtualized autocomplete results -->
+                <Border
+                    Margin="{DynamicResource SpaceTop8}"
+                    Padding="{DynamicResource SpaceAll4}"
+                    Background="{StaticResource SurfaceRaisedBrush}"
+                    BorderBrush="{StaticResource BorderDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusLarge}"
+                    Visibility="{Binding IsResultsOpen, Converter={StaticResource BoolToVis}}">
+                    <ListBox
+                        x:Name="SearchResultsList"
+                        MaxHeight="280"
+                        AutomationProperties.Name="{x:Static res:Strings.Add_SearchPlaceholder}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        ItemContainerStyle="{StaticResource ListItemStyle}"
+                        ItemsSource="{Binding SearchResults}"
+                        PreviewKeyDown="SearchResultsList_PreviewKeyDown"
+                        ScrollViewer.CanContentScroll="True"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto"
+                        SelectionMode="Single"
+                        VirtualizingPanel.CacheLength="1,1"
+                        VirtualizingPanel.CacheLengthUnit="Page"
+                        VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.ScrollUnit="Pixel"
+                        VirtualizingPanel.VirtualizationMode="Recycling">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid
+                                    x:Name="SearchRowHost"
+                                    themes:Motion.EnableSmoothHover="True"
+                                    Background="Transparent"
+                                    Cursor="Hand"
+                                    DataContextChanged="SearchRow_DataContextChanged"
+                                    Loaded="SearchRow_Loaded"
+                                    MouseLeftButtonUp="SearchRow_Click">
+                                    <Border
+                                        x:Name="HoverOverlay"
+                                        Background="{StaticResource SurfaceTintBrush}"
+                                        CornerRadius="{DynamicResource RadiusMedium}"
+                                        IsHitTestVisible="False"
+                                        Opacity="0" />
+                                    <Grid Margin="{DynamicResource SpaceAll4}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            Width="60"
+                                            Height="28"
+                                            Background="{StaticResource SurfaceInsetBrush}"
+                                            ClipToBounds="True"
+                                            CornerRadius="{DynamicResource RadiusSmall}">
+                                            <Grid>
+                                                <ui:SymbolIcon
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="{DynamicResource FontSizeBody}"
+                                                    Foreground="{StaticResource TextDimBrush}"
+                                                    Symbol="Games24" />
+                                                <Image
+                                                    RenderOptions.BitmapScalingMode="Fant"
+                                                    Source="{Binding CoverImage}"
+                                                    Stretch="UniformToFill" />
+                                            </Grid>
+                                        </Border>
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Margin="{DynamicResource SpaceLeft12}"
+                                            VerticalAlignment="Center"
+                                            FontSize="{DynamicResource FontSizeBody}"
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Text="{Binding Name}"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            Margin="{DynamicResource SpaceLeft8}"
+                                            VerticalAlignment="Center"
+                                            FontSize="{DynamicResource FontSizeCaption}"
+                                            Foreground="{StaticResource TextDimBrush}"
+                                            Text="{Binding AppId}" />
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+
+                <!-- Search in flight -->
+                <ContentControl
+                    Content="{x:Static res:Strings.Common_Loading}"
+                    Style="{StaticResource LoadingStateStyle}"
+                    Visibility="{Binding IsSearching, Converter={StaticResource BoolToVis}}" />
+
+                <!-- Featured rows (Steam top-sellers / new-releases), hidden once user searches or picks a game -->
+                <StackPanel
+                    Margin="{DynamicResource SpaceTop16}"
+                    Visibility="{Binding ShowFeatured, Converter={StaticResource BoolToVis}}">
+
+                    <!-- Top Sellers virtualized horizontal strip -->
+                    <StackPanel Visibility="{Binding HasTopSellers, Converter={StaticResource BoolToVis}}">
                         <TextBlock
-                            Margin="{DynamicResource SpaceTop4}"
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            Foreground="{StaticResource TextDimBrush}">
-                            <Run Text="{Binding Details.AppId, Mode=OneWay}" />
-                            <Run Text=" · " />
-                            <Run Text="{Binding GenresText, Mode=OneWay}" />
-                        </TextBlock>
+                            FontSize="{DynamicResource FontSizeBody}"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Text="{x:Static res:Strings.Add_Featured_TopSellers}" />
+                        <ListBox
+                            x:Name="TopSellersList"
+                            Height="158"
+                            Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.Name="{x:Static res:Strings.Add_Featured_TopSellers}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ItemContainerStyle="{StaticResource FeaturedCardContainerStyle}"
+                            ItemTemplate="{StaticResource FeaturedCardTemplate}"
+                            ItemsSource="{Binding TopSellers}"
+                            PreviewKeyDown="FeaturedStrip_PreviewKeyDown"
+                            PreviewMouseWheel="FeaturedStrip_PreviewMouseWheel"
+                            ScrollViewer.CanContentScroll="True"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                            SelectionMode="Single"
+                            VirtualizingPanel.CacheLength="1,1"
+                            VirtualizingPanel.CacheLengthUnit="Page"
+                            VirtualizingPanel.IsVirtualizing="True"
+                            VirtualizingPanel.ScrollUnit="Pixel"
+                            VirtualizingPanel.VirtualizationMode="Recycling">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
+                    </StackPanel>
+
+                    <!-- New Releases virtualized horizontal strip -->
+                    <StackPanel Margin="{DynamicResource SpaceTop16}" Visibility="{Binding HasNewReleases, Converter={StaticResource BoolToVis}}">
                         <TextBlock
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            Foreground="{StaticResource TextDisabledBrush}"
-                            Text="{Binding Details.ReleaseDate, StringFormat={x:Static res:Strings.Add_Released}}"
-                            Visibility="{Binding Details.ReleaseDate, Converter={StaticResource NullToCollapsed}}" />
+                            FontSize="{DynamicResource FontSizeBody}"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Text="{x:Static res:Strings.Add_Featured_NewReleases}" />
+                        <ListBox
+                            x:Name="NewReleasesList"
+                            Height="158"
+                            Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.Name="{x:Static res:Strings.Add_Featured_NewReleases}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ItemContainerStyle="{StaticResource FeaturedCardContainerStyle}"
+                            ItemTemplate="{StaticResource FeaturedCardTemplate}"
+                            ItemsSource="{Binding NewReleases}"
+                            PreviewKeyDown="FeaturedStrip_PreviewKeyDown"
+                            PreviewMouseWheel="FeaturedStrip_PreviewMouseWheel"
+                            ScrollViewer.CanContentScroll="True"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                            SelectionMode="Single"
+                            VirtualizingPanel.CacheLength="1,1"
+                            VirtualizingPanel.CacheLengthUnit="Page"
+                            VirtualizingPanel.IsVirtualizing="True"
+                            VirtualizingPanel.ScrollUnit="Pixel"
+                            VirtualizingPanel.VirtualizationMode="Recycling">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                        </ListBox>
                     </StackPanel>
                 </StackPanel>
-            </Border>
 
-            <!-- FastFetch toggle -->
-            <Grid
-                Margin="{DynamicResource SpaceTop12}"
-                Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeBody}"
-                        FontWeight="Medium"
-                        Text="{x:Static res:Strings.Add_FastFetch}" />
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeCaption}"
-                        Foreground="{StaticResource TextDimBrush}"
-                        Text="{x:Static res:Strings.Add_FastFetch_Hint}" />
-                </StackPanel>
-                <ui:ToggleSwitch
-                    Grid.Column="1"
-                    VerticalAlignment="Center"
-                    IsChecked="{Binding FastFetch, Mode=TwoWay}" />
-            </Grid>
-
-            <!-- Fetch button -->
-            <ui:Button
-                Margin="{DynamicResource SpaceTop12}"
-                HorizontalAlignment="Stretch"
-                Appearance="Primary"
-                Command="{Binding FetchCommand}"
-                Icon="{ui:SymbolIcon ArrowDownload24}"
-                Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}">
-                <ui:Button.Content>
+                <!-- Game info card -->
+                <Border
+                    x:Name="DetailsCard"
+                    Margin="{DynamicResource SpaceTop12}"
+                    Background="{StaticResource SurfaceCardBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusLarge}"
+                    Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}">
                     <Grid>
-                        <TextBlock Text="{x:Static res:Strings.Add_Fetch}" Visibility="{Binding IsChecking, Converter={StaticResource InverseBoolToVis}}" />
-                        <TextBlock Text="{x:Static res:Strings.Add_Checking}" Visibility="{Binding IsChecking, Converter={StaticResource BoolToVis}}" />
-                    </Grid>
-                </ui:Button.Content>
-            </ui:Button>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
 
-            <!-- Error -->
-            <TextBlock
-                Margin="{DynamicResource SpaceTop12}"
-                FontSize="{DynamicResource FontSizeBody}"
-                Foreground="{StaticResource DangerBrush}"
-                Text="{Binding Error}"
-                TextWrapping="Wrap"
-                Visibility="{Binding Error, Converter={StaticResource NullToCollapsed}}" />
-
-            <!-- Install result banner (green on success, amber on partial/failed) -->
-            <Border
-                Margin="{DynamicResource SpaceTop12}"
-                Padding="12,9"
-                CornerRadius="{DynamicResource RadiusMedium}"
-                Visibility="{Binding HasInstallResult, Converter={StaticResource BoolToVis}}">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
-                        <Setter Property="BorderBrush" Value="{StaticResource SuccessTintStrongBrush}" />
-                        <Setter Property="BorderThickness" Value="1" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding InstallFailed}" Value="True">
-                                <Setter Property="Background" Value="{StaticResource WarningTintBrush}" />
-                                <Setter Property="BorderBrush" Value="{StaticResource WarningTintStrongBrush}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ui:SymbolIcon VerticalAlignment="Center">
-                        <ui:SymbolIcon.Style>
-                            <Style TargetType="ui:SymbolIcon">
-                                <!-- Success: green check. Failure: orange warning (matches the banner tint). -->
-                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
-                                <Setter Property="Symbol" Value="CheckmarkCircle24" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding InstallFailed}" Value="True">
-                                        <Setter Property="Foreground" Value="{StaticResource WarningSoftBrush}" />
-                                        <Setter Property="Symbol" Value="Warning24" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </ui:SymbolIcon.Style>
-                    </ui:SymbolIcon>
-                    <TextBlock
-                        Grid.Column="1"
-                        Margin="10,0"
-                        VerticalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeBody}"
-                        Text="{Binding InstallStatus}"
-                        TextWrapping="Wrap" />
-                    <!-- Reveal only makes sense on a successful install. -->
-                    <ui:Button
-                        Grid.Column="2"
-                        Command="{Binding RevealInstalledCommand}"
-                        Content="{x:Static res:Strings.Add_Reveal}"
-                        Icon="{ui:SymbolIcon FolderOpen24}"
-                        Visibility="{Binding InstallFailed, Converter={StaticResource InverseBoolToVis}}" />
-                </Grid>
-            </Border>
-
-            <!-- Manifest sources -->
-            <ItemsControl
-                Margin="{DynamicResource SpaceTop12}"
-                ItemsSource="{Binding Sources}"
-                Visibility="{Binding HasSources, Converter={StaticResource BoolToVis}}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
                         <Border
-                            Margin="0,0,0,8"
-                            Padding="12,9"
-                            Background="{StaticResource SurfaceGhostBrush}"
-                            BorderBrush="{StaticResource BorderSubtleBrush}"
-                            BorderThickness="1"
+                            Width="248"
+                            Height="116"
+                            Margin="{DynamicResource SpaceAll12}"
+                            Background="{StaticResource SurfaceInsetBrush}"
+                            ClipToBounds="True"
                             CornerRadius="{DynamicResource RadiusMedium}">
-                            <StackPanel>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-
-                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                        <TextBlock
-                                            FontSize="{DynamicResource FontSizeBody}"
-                                            FontWeight="Medium"
-                                            Text="{Binding DisplayName}" />
-                                        <ui:SymbolIcon
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            FontSize="{DynamicResource FontSizeSubtitle}"
-                                            Foreground="{StaticResource WarningBrush}"
-                                            Symbol="Key24"
-                                            ToolTip="{x:Static res:Strings.Add_RequiresOwnKey}"
-                                            Visibility="{Binding NeedsKey, Converter={StaticResource BoolToVis}}" />
-                                    </StackPanel>
-
-                                    <!-- Usage + supporter badges -->
-                                    <StackPanel
-                                        Grid.Column="1"
-                                        Margin="0,0,8,0"
-                                        VerticalAlignment="Center"
-                                        Orientation="Horizontal">
-                                        <Border
-                                            Padding="6,2"
-                                            Background="{StaticResource SuccessTintBrush}"
-                                            BorderBrush="{StaticResource SuccessTintStrongBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="{DynamicResource RadiusSmall}"
-                                            Visibility="{Binding StatsText, Converter={StaticResource NullToCollapsed}}">
-                                            <TextBlock
-                                                FontSize="{DynamicResource FontSizeCaption}"
-                                                FontWeight="SemiBold"
-                                                Foreground="{StaticResource SuccessBrush}"
-                                                Text="{Binding StatsText}" />
-                                        </Border>
-                                        <Border
-                                            Margin="{DynamicResource SpaceLeft4}"
-                                            Padding="5,1"
-                                            Background="{StaticResource WarningTintBrush}"
-                                            CornerRadius="{DynamicResource RadiusSmall}"
-                                            Visibility="{Binding IsSupporter, Converter={StaticResource BoolToVis}}">
-                                            <StackPanel Orientation="Horizontal">
-                                                <ui:SymbolIcon
-                                                    FontSize="{DynamicResource FontSizeCaption}"
-                                                    Foreground="{StaticResource WarningStrongBrush}"
-                                                    Symbol="Star24" />
-                                                <TextBlock
-                                                    Margin="3,0,0,0"
-                                                    FontSize="{DynamicResource FontSizeCaption}"
-                                                    FontWeight="SemiBold"
-                                                    Foreground="{StaticResource WarningStrongBrush}"
-                                                    Text="{x:Static res:Strings.Add_Supporter}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </StackPanel>
-
-                                    <!-- Status badge -->
-                                    <Border
-                                        Grid.Column="2"
-                                        Margin="0,0,8,0"
-                                        Padding="6,2"
-                                        VerticalAlignment="Center"
-                                        BorderThickness="1"
-                                        CornerRadius="{DynamicResource RadiusSmall}"
-                                        Visibility="{Binding ShowStatus, Converter={StaticResource BoolToVis}}">
-                                        <Border.BorderBrush>
-                                            <Binding Converter="{StaticResource StatusToBrush}" Path="Status" />
-                                        </Border.BorderBrush>
-                                        <TextBlock
-                                            FontSize="{DynamicResource FontSizeCaption}"
-                                            FontWeight="SemiBold"
-                                            Foreground="{Binding Status, Converter={StaticResource StatusToBrush}}"
-                                            Text="{Binding StatusLabel}" />
-                                    </Border>
-
-                                    <ui:Button
-                                        Grid.Column="3"
-                                        Margin="0,0,8,0"
-                                        Padding="8,5"
-                                        Command="{Binding OpenDiscordCommand}"
-                                        Content="{x:Static res:Strings.Add_Discord}"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        ToolTip="{x:Static res:Strings.Add_JoinDiscord}"
-                                        Visibility="{Binding DiscordUrl, Converter={StaticResource NullToCollapsed}}" />
-
-                                    <ui:Button
-                                        Grid.Column="4"
-                                        Appearance="Primary"
-                                        Command="{Binding DownloadCommand}"
-                                        Content="{x:Static res:Strings.Add_Download}"
-                                        Icon="{ui:SymbolIcon ArrowDownload24}"
-                                        Visibility="{Binding CanDownload, Converter={StaticResource BoolToVis}}" />
-
-                                    <!-- Key-gated and not configured -->
-                                    <TextBlock
-                                        Grid.Column="4"
-                                        VerticalAlignment="Center"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        Foreground="{StaticResource AccentBrush}"
-                                        Text="{x:Static res:Strings.Add_NeedsHubcapKey}"
-                                        ToolTip="{x:Static res:Strings.Add_NeedsHubcapKey_Tip}"
-                                        Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}" />
-                                </Grid>
-
-                                <!--  No progress bar here any more: the download runs in the app-wide queue, so this
-                                      row only reports that the source was handed over. It had gone indeterminate the
-                                      moment the queue took ownership of the bytes, which made it a second, emptier
-                                      copy of the real one - everything live about it (bytes, speed, pause, cancel)
-                                      is on the Downloads page, which is what the link opens.  -->
-                                <StackPanel
-                                    Margin="{DynamicResource SpaceTop8}"
-                                    Orientation="Horizontal"
-                                    Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock
-                                        VerticalAlignment="Center"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        Foreground="{StaticResource TextSecondaryBrush}"
-                                        Text="{x:Static res:Strings.Downloads_Status_Queued}" />
-                                    <ui:Button
-                                        Margin="{DynamicResource SpaceLeft8}"
-                                        Padding="8,3"
-                                        AutomationProperties.Name="{x:Static res:Strings.Nav_Downloads}"
-                                        Command="{Binding DataContext.OpenDownloadsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                        Content="{x:Static res:Strings.Nav_Downloads}"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        Icon="{ui:SymbolIcon ArrowDownload24}" />
-                                </StackPanel>
-                            </StackPanel>
+                            <Grid>
+                                <ui:SymbolIcon
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeHeader}"
+                                    Foreground="{StaticResource TextDimBrush}"
+                                    Symbol="Games24" />
+                                <Image
+                                    RenderOptions.BitmapScalingMode="Fant"
+                                    Source="{Binding DetailsCoverImage}"
+                                    Stretch="UniformToFill" />
+                            </Grid>
                         </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
 
-            <!-- DLC info -->
-            <StackPanel Margin="{DynamicResource SpaceTop12}" Visibility="{Binding HasDlcInfo, Converter={StaticResource BoolToVis}}">
-                <!-- Stat tiles -->
-                <UniformGrid Columns="3">
-                    <Border
-                        Margin="0,0,4,0"
-                        Padding="0,10"
-                        Background="{StaticResource SurfaceGhostBrush}"
-                        BorderBrush="{StaticResource BorderSubtleBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{DynamicResource RadiusMedium}">
-                        <StackPanel HorizontalAlignment="Center">
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeTitle}"
-                                FontWeight="Bold"
-                                Foreground="{StaticResource AccentBrush}"
-                                Text="{Binding DlcInfo.DepotCount}" />
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Text="{x:Static res:Strings.Add_Depots}" />
-                        </StackPanel>
-                    </Border>
-                    <Border
-                        Margin="4,0"
-                        Padding="0,10"
-                        Background="{StaticResource SurfaceGhostBrush}"
-                        BorderBrush="{StaticResource BorderSubtleBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{DynamicResource RadiusMedium}">
-                        <StackPanel HorizontalAlignment="Center">
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeTitle}"
-                                FontWeight="Bold"
-                                Foreground="{StaticResource SuccessBrush}"
-                                Text="{Binding DlcInfo.HaveCount}" />
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Text="{x:Static res:Strings.Add_Available}" />
-                        </StackPanel>
-                    </Border>
-                    <Border
-                        Margin="{DynamicResource SpaceLeft4}"
-                        Padding="0,10"
-                        Background="{StaticResource SurfaceGhostBrush}"
-                        BorderBrush="{StaticResource BorderSubtleBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{DynamicResource RadiusMedium}">
-                        <StackPanel HorizontalAlignment="Center">
-                            <TextBlock
-                                HorizontalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeTitle}"
-                                FontWeight="Bold"
-                                Foreground="{StaticResource AlertBrush}"
-                                Text="{Binding DlcInfo.MissingCount}" />
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Text="{x:Static res:Strings.Add_Missing}" />
-                        </StackPanel>
-                    </Border>
-                </UniformGrid>
-
-                <!-- Depot list -->
-                <ItemsControl
-                    MaxHeight="220"
-                    Margin="{DynamicResource SpaceTop8}"
-                    ItemsSource="{Binding DlcDepots}">
-                    <ItemsControl.Template>
-                        <ControlTemplate TargetType="ItemsControl">
-                            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <ItemsPresenter />
-                            </ScrollViewer>
-                        </ControlTemplate>
-                    </ItemsControl.Template>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border
-                                Margin="0,0,0,5"
-                                Padding="10,6"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource RadiusMedium}">
-                                <Border.Style>
-                                    <Style TargetType="Border">
-                                        <Setter Property="Background" Value="{StaticResource AlertTintBrush}" />
-                                        <Setter Property="BorderBrush" Value="{StaticResource AlertTintStrongBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Included}" Value="True">
-                                                <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
-                                                <Setter Property="BorderBrush" Value="{StaticResource SuccessTintStrongBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Border.Style>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceAll12}"
+                            VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource TextPrimaryBrush}"
+                                    Text="{Binding Details.Name}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <Border
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Padding="{DynamicResource SpaceAll4}"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource AccentTintStrongBrush}"
+                                    BorderBrush="{StaticResource AccentOutlineBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                    Visibility="{Binding Details.IsDlc, Converter={StaticResource BoolToVis}}">
                                     <TextBlock
-                                        FontFamily="Consolas"
-                                        FontSize="{DynamicResource FontSizeBody}"
-                                        Text="{Binding DepotId}" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Margin="0,0,10,0"
                                         FontSize="{DynamicResource FontSizeCaption}"
-                                        Foreground="{StaticResource TextDimBrush}"
-                                        Text="{Binding Meta}" />
-                                    <TextBlock
-                                        Grid.Column="2"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="Bold"
-                                        Foreground="{StaticResource AlertBrush}"
-                                        Text="{x:Static res:Strings.Add_NoKey}"
-                                        Visibility="{Binding Included, Converter={StaticResource InverseBoolToVis}}" />
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource AccentBrush}"
+                                        Text="DLC" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop4}"
+                                FontSize="{DynamicResource FontSizeBody}"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                TextTrimming="CharacterEllipsis">
+                                <Run Text="{Binding Details.AppId, Mode=OneWay}" />
+                                <Run Text=" · " />
+                                <Run Text="{Binding GenresText, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop4}"
+                                FontSize="{DynamicResource FontSizeCaption}"
+                                Foreground="{StaticResource TextDimBrush}"
+                                Text="{Binding Details.ReleaseDate, StringFormat={x:Static res:Strings.Add_Released}}"
+                                Visibility="{Binding Details.ReleaseDate, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
 
-                <!-- Generate -->
+                <!-- FastFetch toggle -->
+                <Border
+                    Margin="{DynamicResource SpaceTop12}"
+                    Padding="{DynamicResource SpaceAll12}"
+                    Style="{StaticResource CardStyle}"
+                    Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource TextBodyStrong}"
+                                Text="{x:Static res:Strings.Add_FastFetch}" />
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop4}"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{x:Static res:Strings.Add_FastFetch_Hint}" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceLeft12}"
+                            VerticalAlignment="Center"
+                            AutomationProperties.HelpText="{x:Static res:Strings.Add_FastFetch_Hint}"
+                            AutomationProperties.Name="{x:Static res:Strings.Add_FastFetch}"
+                            IsChecked="{Binding FastFetch, Mode=TwoWay}" />
+                    </Grid>
+                </Border>
+
+                <!-- Fetch button -->
                 <ui:Button
-                    Margin="{DynamicResource SpaceTop8}"
+                    Margin="{DynamicResource SpaceTop12}"
                     HorizontalAlignment="Stretch"
                     Appearance="Primary"
-                    Command="{Binding GenerateDlcCommand}"
+                    AutomationProperties.Name="{x:Static res:Strings.Add_Fetch}"
+                    Command="{Binding FetchCommand}"
                     Icon="{ui:SymbolIcon ArrowDownload24}"
-                    Visibility="{Binding CanGenerateDlc, Converter={StaticResource BoolToVis}}">
+                    Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}">
                     <ui:Button.Content>
                         <Grid>
-                            <TextBlock Text="{x:Static res:Strings.Add_DownloadLua}" Visibility="{Binding IsGenerating, Converter={StaticResource InverseBoolToVis}}" />
-                            <TextBlock Text="{x:Static res:Strings.Add_Generating}" Visibility="{Binding IsGenerating, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock Text="{x:Static res:Strings.Add_Fetch}" Visibility="{Binding IsChecking, Converter={StaticResource InverseBoolToVis}}" />
+                            <TextBlock Text="{x:Static res:Strings.Add_Checking}" Visibility="{Binding IsChecking, Converter={StaticResource BoolToVis}}" />
                         </Grid>
                     </ui:Button.Content>
                 </ui:Button>
+
+                <!-- Error -->
                 <TextBlock
-                    Margin="{DynamicResource SpaceTop8}"
-                    HorizontalAlignment="Center"
-                    FontSize="{DynamicResource FontSizeCaption}"
-                    Foreground="{StaticResource TextDimBrush}"
-                    Text="{x:Static res:Strings.Add_DlcHint}"
-                    TextAlignment="Center"
-                    TextWrapping="Wrap" />
-            </StackPanel>
-
-            <!-- Already have files? Drag them in -->
-            <TextBlock
-                Margin="{DynamicResource SpaceTop24}"
-                FontSize="{DynamicResource FontSizeBody}"
-                FontWeight="SemiBold"
-                Foreground="{StaticResource TextSecondaryBrush}"
-                Text="{x:Static res:Strings.Add_AlreadyHaveFiles}" />
-            <views:DropZone Margin="{DynamicResource SpaceTop8}" DataContext="{Binding Drop}" />
-        </StackPanel>
-    </ScrollViewer>
-
-    <!-- Overwrite confirm: dim scrim + centered before/after diff -->
-    <Grid
-        Background="{StaticResource ScrimBrush}"
-        Visibility="{Binding IsConfirmingOverwrite, Converter={StaticResource BoolToVis}}">
-        <Border
-            Width="460"
-            MaxHeight="560"
-            Margin="{DynamicResource SpaceAll24}"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Background="{StaticResource SurfaceOverlayBrush}"
-            BorderBrush="{StaticResource BorderProminentBrush}"
-            BorderThickness="1"
-            CornerRadius="{DynamicResource RadiusLarge}">
-            <Grid Margin="20">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <TextBlock
-                    FontSize="{DynamicResource FontSizeSubtitle}"
-                    FontWeight="Bold"
-                    Text="{Binding ConfirmTitle}"
-                    TextWrapping="Wrap" />
-                <TextBlock
-                    Grid.Row="1"
-                    Margin="{DynamicResource SpaceTop4}"
-                    FontSize="{DynamicResource FontSizeCaption}"
-                    Foreground="{StaticResource TextMutedBrush}"
-                    Text="{x:Static res:Strings.Confirm_ReviewChanges}" />
-
-                <ScrollViewer
-                    Grid.Row="2"
                     Margin="{DynamicResource SpaceTop12}"
-                    VerticalScrollBarVisibility="Auto">
-                    <StackPanel>
-                        <!-- No changes note -->
+                    AutomationProperties.LiveSetting="Polite"
+                    FontSize="{DynamicResource FontSizeBody}"
+                    Foreground="{StaticResource DangerBrush}"
+                    Text="{Binding Error}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding Error, Converter={StaticResource NullToCollapsed}}" />
+
+                <!-- Install result banner (green on success, amber on partial/failed) -->
+                <Border
+                    Margin="{DynamicResource SpaceTop12}"
+                    Padding="{DynamicResource SpaceAll12}"
+                    CornerRadius="{DynamicResource RadiusMedium}"
+                    Visibility="{Binding HasInstallResult, Converter={StaticResource BoolToVis}}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource SuccessTintStrongBrush}" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding InstallFailed}" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource WarningTintBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource WarningTintStrongBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon VerticalAlignment="Center">
+                            <ui:SymbolIcon.Style>
+                                <Style TargetType="ui:SymbolIcon">
+                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                    <Setter Property="Symbol" Value="CheckmarkCircle24" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding InstallFailed}" Value="True">
+                                            <Setter Property="Foreground" Value="{StaticResource WarningSoftBrush}" />
+                                            <Setter Property="Symbol" Value="Warning24" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:SymbolIcon.Style>
+                        </ui:SymbolIcon>
                         <TextBlock
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceLeft12}"
+                            VerticalAlignment="Center"
+                            AutomationProperties.LiveSetting="Polite"
                             FontSize="{DynamicResource FontSizeBody}"
-                            Foreground="{StaticResource TextDimBrush}"
-                            Text="{Binding ConfirmNoChanges}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding ConfirmNoChanges, Converter={StaticResource NullToCollapsed}}" />
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            Text="{Binding InstallStatus}"
+                            TextWrapping="Wrap" />
+                        <ui:Button
+                            Grid.Column="2"
+                            Margin="{DynamicResource SpaceLeft8}"
+                            AutomationProperties.Name="{x:Static res:Strings.Add_Reveal}"
+                            Command="{Binding RevealInstalledCommand}"
+                            Content="{x:Static res:Strings.Add_Reveal}"
+                            Icon="{ui:SymbolIcon FolderOpen24}"
+                            Visibility="{Binding InstallFailed, Converter={StaticResource InverseBoolToVis}}" />
+                    </Grid>
+                </Border>
 
-                        <!-- Adding -->
-                        <StackPanel Visibility="{Binding HasDiffAdded, Converter={StaticResource BoolToVis}}">
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeBody}"
-                                FontWeight="SemiBold"
-                                Foreground="{StaticResource SuccessTextBrush}"
-                                Text="{Binding DiffAdded.Count, StringFormat={x:Static res:Strings.Confirm_Adding}}" />
-                            <ItemsControl
+                <!-- Manifest sources -->
+                <ItemsControl
+                    x:Name="SourcesList"
+                    Margin="{DynamicResource SpaceTop12}"
+                    ItemsSource="{Binding Sources}"
+                    Visibility="{Binding HasSources, Converter={StaticResource BoolToVis}}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                                x:Name="SourceRowHost"
                                 Margin="{DynamicResource SpaceTop8}"
-                                ItemTemplate="{StaticResource DiffRowTemplate}"
-                                ItemsSource="{Binding DiffAdded}" />
-                        </StackPanel>
+                                themes:Motion.EnableSmoothHover="True"
+                                Background="Transparent">
+                                <Border
+                                    Padding="{DynamicResource SpaceAll12}"
+                                    Background="{StaticResource SurfaceGhostBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusMedium}">
+                                    <Grid>
+                                        <Border
+                                            x:Name="HoverOverlay"
+                                            Background="{StaticResource SurfaceTintBrush}"
+                                            CornerRadius="{DynamicResource RadiusMedium}"
+                                            IsHitTestVisible="False"
+                                            Opacity="0" />
+                                        <StackPanel>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
 
-                        <!-- Removing -->
-                        <StackPanel Margin="{DynamicResource SpaceTop8}" Visibility="{Binding HasDiffRemoved, Converter={StaticResource BoolToVis}}">
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeBody}"
-                                FontWeight="SemiBold"
-                                Foreground="{StaticResource WarningSoftBrush}"
-                                Text="{Binding DiffRemoved.Count, StringFormat={x:Static res:Strings.Confirm_Removing}}" />
-                            <ItemsControl
-                                Margin="{DynamicResource SpaceTop8}"
-                                ItemTemplate="{StaticResource DiffRowTemplate}"
-                                ItemsSource="{Binding DiffRemoved}" />
-                        </StackPanel>
-                    </StackPanel>
-                </ScrollViewer>
+                                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                    <TextBlock
+                                                        FontSize="{DynamicResource FontSizeBody}"
+                                                        FontWeight="Medium"
+                                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                                        Text="{Binding DisplayName}" />
+                                                    <ui:SymbolIcon
+                                                        Margin="{DynamicResource SpaceLeft8}"
+                                                        FontSize="{DynamicResource FontSizeSubtitle}"
+                                                        Foreground="{StaticResource WarningBrush}"
+                                                        Symbol="Key24"
+                                                        ToolTip="{x:Static res:Strings.Add_RequiresOwnKey}"
+                                                        Visibility="{Binding NeedsKey, Converter={StaticResource BoolToVis}}" />
+                                                </StackPanel>
 
-                <!-- Actions -->
-                <StackPanel
-                    Grid.Row="3"
-                    Margin="{DynamicResource SpaceTop16}"
-                    HorizontalAlignment="Right"
-                    Orientation="Horizontal">
-                    <ui:Button
-                        Margin="0,0,8,0"
-                        Command="{Binding CancelOverwriteCommand}"
-                        Content="{x:Static res:Strings.Mode_Cancel}" />
-                    <ui:Button
-                        Appearance="Primary"
-                        Command="{Binding ConfirmOverwriteCommand}"
-                        Content="{x:Static res:Strings.Confirm_Replace}"
-                        Icon="{ui:SymbolIcon ArrowDownload24}" />
-                </StackPanel>
-            </Grid>
-        </Border>
-    </Grid>
+                                                <!-- Usage + supporter badges -->
+                                                <StackPanel
+                                                    Grid.Column="1"
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    VerticalAlignment="Center"
+                                                    Orientation="Horizontal">
+                                                    <Border
+                                                        Padding="{DynamicResource SpaceAll4}"
+                                                        Background="{StaticResource SuccessTintBrush}"
+                                                        BorderBrush="{StaticResource SuccessTintStrongBrush}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                                        Visibility="{Binding StatsText, Converter={StaticResource NullToCollapsed}}">
+                                                        <TextBlock
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource SuccessTextBrush}"
+                                                            Text="{Binding StatsText}" />
+                                                    </Border>
+                                                    <Border
+                                                        Margin="{DynamicResource SpaceLeft4}"
+                                                        Padding="{DynamicResource SpaceAll4}"
+                                                        Background="{StaticResource WarningTintBrush}"
+                                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                                        Visibility="{Binding IsSupporter, Converter={StaticResource BoolToVis}}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <ui:SymbolIcon
+                                                                FontSize="{DynamicResource FontSizeCaption}"
+                                                                Foreground="{StaticResource WarningStrongBrush}"
+                                                                Symbol="Star24" />
+                                                            <TextBlock
+                                                                Margin="{DynamicResource SpaceLeft4}"
+                                                                FontSize="{DynamicResource FontSizeCaption}"
+                                                                FontWeight="SemiBold"
+                                                                Foreground="{StaticResource WarningStrongBrush}"
+                                                                Text="{x:Static res:Strings.Add_Supporter}" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </StackPanel>
 
-    <!-- Drag-and-drop overwrite confirm (the DropZone's own flow), page-spanning. -->
-    <views:ConfirmOverlay DataContext="{Binding Drop}" />
+                                                <!-- Status badge -->
+                                                <Border
+                                                    Grid.Column="2"
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    Padding="{DynamicResource SpaceAll4}"
+                                                    VerticalAlignment="Center"
+                                                    BorderThickness="1"
+                                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                                    Visibility="{Binding ShowStatus, Converter={StaticResource BoolToVis}}">
+                                                    <Border.BorderBrush>
+                                                        <Binding Converter="{StaticResource StatusToBrush}" Path="Status" />
+                                                    </Border.BorderBrush>
+                                                    <TextBlock
+                                                        FontSize="{DynamicResource FontSizeCaption}"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{Binding Status, Converter={StaticResource StatusToBrush}}"
+                                                        Text="{Binding StatusLabel}" />
+                                                </Border>
+
+                                                <ui:Button
+                                                    Grid.Column="3"
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    Padding="{DynamicResource SpaceAll8}"
+                                                    AutomationProperties.Name="{x:Static res:Strings.Add_Discord}"
+                                                    Command="{Binding OpenDiscordCommand}"
+                                                    Content="{x:Static res:Strings.Add_Discord}"
+                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                    ToolTip="{x:Static res:Strings.Add_JoinDiscord}"
+                                                    Visibility="{Binding DiscordUrl, Converter={StaticResource NullToCollapsed}}" />
+
+                                                <ui:Button
+                                                    Grid.Column="4"
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    Appearance="Primary"
+                                                    AutomationProperties.Name="{x:Static res:Strings.Add_Download}"
+                                                    Command="{Binding DownloadCommand}"
+                                                    Content="{x:Static res:Strings.Add_Download}"
+                                                    Icon="{ui:SymbolIcon ArrowDownload24}"
+                                                    Visibility="{Binding CanDownload, Converter={StaticResource BoolToVis}}" />
+
+                                                <!-- Key-gated and not configured -->
+                                                <TextBlock
+                                                    Grid.Column="4"
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                    Foreground="{StaticResource AccentBrush}"
+                                                    Text="{x:Static res:Strings.Add_NeedsHubcapKey}"
+                                                    ToolTip="{x:Static res:Strings.Add_NeedsHubcapKey_Tip}"
+                                                    Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}" />
+                                            </Grid>
+
+                                            <!-- Handed over to Downloads queue (single progress source lives on Downloads page). -->
+                                            <StackPanel
+                                                Margin="{DynamicResource SpaceTop8}"
+                                                Orientation="Horizontal"
+                                                Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    AutomationProperties.LiveSetting="Polite"
+                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                                    Text="{x:Static res:Strings.Downloads_Status_Queued}" />
+                                                <ui:Button
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    Padding="{DynamicResource SpaceAll4}"
+                                                    AutomationProperties.Name="{x:Static res:Strings.Nav_Downloads}"
+                                                    Command="{Binding DataContext.OpenDownloadsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    Content="{x:Static res:Strings.Nav_Downloads}"
+                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                    Icon="{ui:SymbolIcon ArrowDownload24}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Extracted DLC breakdown + virtualized depot list -->
+                <views:AddDlcSection x:Name="DlcSectionHost" />
+
+                <!-- Already have files? Drag them in -->
+                <TextBlock
+                    Margin="{DynamicResource SpaceTop24}"
+                    FontSize="{DynamicResource FontSizeBody}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    Text="{x:Static res:Strings.Add_AlreadyHaveFiles}" />
+                <views:DropZone Margin="{DynamicResource SpaceTop8}" DataContext="{Binding Drop}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Extracted overwrite diff confirm overlay -->
+        <views:AddOverwriteOverlay x:Name="OverwriteOverlayHost" />
+
+        <!-- Drag-and-drop overwrite confirm (the DropZone's own flow), page-spanning. -->
+        <views:ConfirmOverlay DataContext="{Binding Drop}" />
     </Grid>
 </UserControl>

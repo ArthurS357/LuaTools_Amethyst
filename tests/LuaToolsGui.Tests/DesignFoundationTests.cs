@@ -268,15 +268,16 @@ public class DesignFoundationTests(ThemeHost host)
     /// Literal values still hardcoded in Views/*.xaml (pages AND dialogs, which live there) and MainWindow.xaml.
     /// Measured 2026-11-23: 209 / 485 / 50 before any page moved (Lote B), 2 / 149 / 7 after Lote H2,
     /// 1 / 126 / 6 after full-width Depots redesign and consolidated cleanup modal,
-    /// 1 / 117 / 6 after Fixes &amp; Downloads modernization.
+    /// 1 / 117 / 6 after Fixes &amp; Downloads modernization,
+    /// 1 / 66 / 3 after Home, Add (DownloadView), Plugin, About &amp; Mode modernization.
     /// What is left on purpose: FontSize 32 (ManageView empty icon);
-    /// CornerRadius for top-only corners (no token for a partial radius), the circular avatar and a 3 px bar;
-    /// Margin/Padding mostly in DownloadView and ManageView (Lotes F, G) plus each page's root margin.
+    /// CornerRadius for the circular avatar, a 3 px bar and one top-only header crop;
+    /// Margin/Padding mostly in ManageView / ManageDetailFlyout / SettingsView plus root/dialog spacing.
     /// They never go up; lower them when one of those goes.
     /// </summary>
     private const int FontSizeCeiling = 1;
-    private const int MarginPaddingCeiling = 117;
-    private const int CornerRadiusCeiling = 6;
+    private const int MarginPaddingCeiling = 66;
+    private const int CornerRadiusCeiling = 3;
 
     private static readonly (string Name, Regex Pattern, int Ceiling)[] Literals =
     [

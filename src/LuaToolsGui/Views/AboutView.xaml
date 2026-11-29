@@ -18,7 +18,10 @@
          the settings live stay on the first screen, in the first two cards. -->
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel MaxWidth="760" Margin="8,16,16,24">
+            <StackPanel
+                x:Name="ContentHost"
+                MaxWidth="960"
+                Margin="{DynamicResource SpaceAll16}">
 
                 <HeaderedContentControl Header="{x:Static res:Strings.About_Title}" Style="{StaticResource PageHeaderStyle}" />
 
@@ -106,12 +109,14 @@
                         <StackPanel Margin="{DynamicResource SpaceTop16}" Orientation="Horizontal">
                             <ui:Button
                                 Appearance="Primary"
+                                AutomationProperties.Name="{x:Static res:Strings.About_Check_Button}"
                                 Command="{Binding CheckForUpdatesCommand}"
                                 Content="{x:Static res:Strings.About_Check_Button}"
                                 Icon="{ui:SymbolIcon ArrowSync24}"
                                 IsEnabled="{Binding IsIdle}" />
                             <ui:Button
                                 Margin="{DynamicResource SpaceLeft8}"
+                                AutomationProperties.Name="{x:Static res:Strings.About_OpenRepo}"
                                 Command="{Binding OpenRepositoryCommand}"
                                 Content="{x:Static res:Strings.About_OpenRepo}"
                                 Icon="{ui:SymbolIcon Open24}" />
@@ -119,6 +124,7 @@
 
                         <TextBlock
                             Margin="{DynamicResource SpaceTop12}"
+                            AutomationProperties.LiveSetting="Polite"
                             Foreground="{StaticResource TextMutedBrush}"
                             Style="{StaticResource TextBody}"
                             Text="{Binding CheckResult}"
@@ -165,6 +171,7 @@
                         <ui:Button
                             Margin="{DynamicResource SpaceTop12}"
                             HorizontalAlignment="Left"
+                            AutomationProperties.Name="{x:Static res:Strings.About_OpenSettings}"
                             Command="{Binding OpenSettingsFolderCommand}"
                             Content="{x:Static res:Strings.About_OpenSettings}"
                             Icon="{ui:SymbolIcon FolderOpen24}" />
@@ -191,20 +198,21 @@
                         <ui:Button
                             Margin="{DynamicResource SpaceTop12}"
                             HorizontalAlignment="Left"
+                            AutomationProperties.Name="{Binding ChangelogToggleText}"
                             Command="{Binding ToggleChangelogCommand}"
                             Content="{Binding ChangelogToggleText}"
                             Icon="{ui:SymbolIcon ChevronDown24}" />
 
                         <ItemsControl
-                            Margin="{DynamicResource SpaceTop16}"
+                            x:Name="ChangelogList"
                             ItemsSource="{Binding Changelog}"
                             Visibility="{Binding IsChangelogOpen, Converter={StaticResource BoolToVis}}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <StackPanel Margin="0,0,0,16">
+                                    <StackPanel Margin="{DynamicResource SpaceTop16}">
                                         <StackPanel Orientation="Horizontal">
                                             <Border
-                                                Padding="8,4"
+                                                Padding="{DynamicResource SpaceAll4}"
                                                 Background="{StaticResource AccentBadgeBrush}"
                                                 BorderBrush="{StaticResource AccentOutlineBrush}"
                                                 BorderThickness="1"
@@ -234,11 +242,10 @@
                                                 <DataTemplate>
                                                     <StackPanel Margin="{DynamicResource SpaceTop4}" Orientation="Horizontal">
                                                         <TextBlock
-                                                            Margin="0,0,8,0"
                                                             Foreground="{StaticResource AccentSoftBrush}"
                                                             Text="•" />
                                                         <TextBlock
-                                                            MaxWidth="620"
+                                                            Margin="{DynamicResource SpaceLeft8}"
                                                             Foreground="{StaticResource TextMutedBrush}"
                                                             Style="{StaticResource TextBody}"
                                                             Text="{Binding}" />

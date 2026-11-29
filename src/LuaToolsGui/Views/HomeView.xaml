@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:themes="clr-namespace:LuaToolsGui.Themes"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:views="clr-namespace:LuaToolsGui.Views"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
@@ -13,11 +14,7 @@
     mc:Ignorable="d">
 
     <UserControl.Resources>
-        <!-- Clickable stat tile: the card look, with a hover brighten (same idiom as the recent cards).
-             Keyboard focus is WPF-UI's focus ring (FocusVisualStyle), drawn outside the border: the old
-             trigger thickened the border 1 -> 2 on focus and moved the tile by 2 px, and it also fired on a
-             mouse click. A custom template drops the chrome that would otherwise show focus, which is why
-             the ring has to be asked for here. -->
+        <!-- Clickable metric tile with GPU-only smooth hover overlay and explicit keyboard focus ring. -->
         <Style x:Key="CardTileButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusVisualStyle" Value="{StaticResource DefaultControlFocusVisualStyle}" />
@@ -26,26 +23,37 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border
-                            x:Name="B"
-                            Padding="{DynamicResource SpaceAll16}"
-                            Background="{StaticResource SurfaceCardBrush}"
-                            BorderBrush="{StaticResource BorderDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{DynamicResource RadiusLarge}">
-                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="B" Property="Background" Value="{StaticResource SurfaceElevatedBrush}" />
-                                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource BorderProminentBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
+                        <Grid
+                            x:Name="TileHost"
+                            themes:Motion.EnableSmoothHover="True"
+                            Background="Transparent">
+                            <Border
+                                Background="{StaticResource SurfaceCardBrush}"
+                                BorderBrush="{StaticResource BorderDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusLarge}">
+                                <Grid>
+                                    <Border
+                                        x:Name="HoverOverlay"
+                                        Background="{StaticResource SurfaceElevatedBrush}"
+                                        BorderBrush="{StaticResource BorderProminentBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{DynamicResource RadiusLarge}"
+                                        IsHitTestVisible="False"
+                                        Opacity="0" />
+                                    <ContentPresenter
+                                        Margin="{DynamicResource SpaceAll16}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
-        <!-- Clickable status row: transparent, hover brighten, same focus ring as the tiles. -->
+
+        <!-- Clickable status row with GPU-only smooth hover overlay and explicit keyboard focus ring. -->
         <Style x:Key="StatusRowButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="FocusVisualStyle" Value="{StaticResource DefaultControlFocusVisualStyle}" />
@@ -53,18 +61,21 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border
-                            x:Name="B"
-                            Padding="{DynamicResource SpaceAll8}"
-                            Background="Transparent"
-                            CornerRadius="{DynamicResource RadiusMedium}">
-                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="B" Property="Background" Value="{StaticResource SurfaceTintBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
+                        <Grid
+                            x:Name="RowHost"
+                            themes:Motion.EnableSmoothHover="True"
+                            Background="Transparent">
+                            <Border
+                                x:Name="HoverOverlay"
+                                Background="{StaticResource SurfaceTintBrush}"
+                                CornerRadius="{DynamicResource RadiusMedium}"
+                                IsHitTestVisible="False"
+                                Opacity="0" />
+                            <ContentPresenter
+                                Margin="{DynamicResource SpaceAll8}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center" />
+                        </Grid>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -72,367 +83,588 @@
     </UserControl.Resources>
 
     <Grid>
-    <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="760" Margin="8,16,16,24">
+        <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                x:Name="ContentHost"
+                MaxWidth="1120"
+                Margin="{DynamicResource SpaceAll16}">
 
-            <!-- Greeting (page header) · which build this is · re-read every status on demand -->
-            <HeaderedContentControl Header="{x:Static res:Strings.Home_Welcome}" Style="{StaticResource PageHeaderStyle}">
-                <StackPanel Orientation="Horizontal">
-                    <Border
-                        Padding="8,4"
-                        VerticalAlignment="Center"
-                        Background="{StaticResource AccentTintBrush}"
-                        BorderBrush="{StaticResource AccentOutlineBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{DynamicResource RadiusMedium}"
-                        ToolTip="{x:Static res:Strings.Home_Version}">
-                        <TextBlock
-                            AutomationProperties.Name="{x:Static res:Strings.Home_Version}"
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource AccentBrush}"
-                            Text="{Binding VersionLabel, Mode=OneTime}" />
-                    </Border>
-                    <ui:Button
-                        Margin="{DynamicResource SpaceLeft8}"
-                        VerticalAlignment="Center"
-                        AutomationProperties.Name="{x:Static res:Strings.Home_Refresh}"
-                        Command="{Binding RefreshStatusCommand}"
-                        Content="{x:Static res:Strings.Home_Refresh}"
-                        Icon="{ui:SymbolIcon ArrowClockwise24}"
-                        ToolTip="{x:Static res:Strings.Home_RefreshTip}" />
-                </StackPanel>
-            </HeaderedContentControl>
-
-            <!-- Stat tiles (clickable). A spacer column, not margins, makes the gutter. -->
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="8" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <!-- Luas on board → Manage -->
-                <Button Command="{Binding OpenManageCommand}" Style="{StaticResource CardTileButton}">
-                    <StackPanel>
-                        <TextBlock
-                            FontSize="{DynamicResource FontSizeHeader}"
-                            FontWeight="Bold"
-                            Foreground="{StaticResource AccentBrush}"
-                            Text="{Binding GameCount}" />
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop4}"
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            Foreground="{StaticResource TextMutedBrush}"
-                            Text="{x:Static res:Strings.Home_LuasOnBoard}" />
-                    </StackPanel>
-                </Button>
-                <!-- Plugin status → Plugin page (+ inline Install when not installed) -->
-                <Button
-                    Grid.Column="2"
-                    Command="{Binding OpenPluginCommand}"
-                    Style="{StaticResource CardTileButton}">
-                    <StackPanel>
-                        <TextBlock
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            Foreground="{StaticResource TextDimBrush}"
-                            Text="{x:Static res:Strings.Home_PluginStatus}" />
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop4}"
-                            FontSize="{DynamicResource FontSizeSubtitle}"
-                            FontWeight="SemiBold"
-                            Foreground="{Binding PluginStatusColor, Converter={StaticResource ResourceKeyToBrush}}"
-                            Text="{Binding PluginStatusText}"
-                            TextTrimming="CharacterEllipsis" />
-                        <ui:Button
-                            Margin="{DynamicResource SpaceTop12}"
-                            Appearance="Primary"
-                            Command="{Binding InstallPluginCommand}"
-                            Content="{x:Static res:Strings.Plugin_Btn_Install}"
-                            IsEnabled="{Binding NotInstallingPlugin}"
-                            Visibility="{Binding ShowPluginInstall, Converter={StaticResource BoolToVis}}" />
-                    </StackPanel>
-                </Button>
-            </Grid>
-
-            <!-- Status: Steam + account -->
-            <Border
-                Margin="{DynamicResource SpaceTop8}"
-                Padding="{DynamicResource SpaceAll8}"
-                Style="{StaticResource CardStyle}">
-                <StackPanel>
-                    <!-- Steam: where it is, and whether it is up right now → Settings -->
-                    <Button
-                        AutomationProperties.Name="{x:Static res:Strings.Home_SteamState}"
-                        Command="{Binding OpenSettingsCommand}"
-                        Style="{StaticResource StatusRowButton}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="24" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeSubtitle}"
-                                Symbol="Games24">
-                                <ui:SymbolIcon.Style>
-                                    <Style TargetType="ui:SymbolIcon">
-                                        <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SteamFound}" Value="True">
-                                                <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ui:SymbolIcon.Style>
-                            </ui:SymbolIcon>
+                <!-- Hero header · version pill · on-demand status refresh -->
+                <HeaderedContentControl Header="{x:Static res:Strings.Home_Welcome}" Style="{StaticResource PageHeaderStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <Border
+                            Padding="{DynamicResource SpaceAll4}"
+                            VerticalAlignment="Center"
+                            Background="{StaticResource AccentTintBrush}"
+                            BorderBrush="{StaticResource AccentOutlineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusMedium}"
+                            ToolTip="{x:Static res:Strings.Home_Version}">
                             <TextBlock
-                                Grid.Column="1"
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeBody}"
-                                Foreground="{StaticResource TextSecondaryBrush}"
-                                Text="{Binding SteamStatus}"
-                                TextTrimming="CharacterEllipsis" />
-                            <!-- Running/closed is a separate fact from "installed here", and it is the one
-                                 that decides whether an install can write to the Steam folder at all. The
-                                 word carries it, not the colour alone. -->
-                            <Border
-                                Grid.Column="2"
-                                Margin="{DynamicResource SpaceLeft8}"
-                                Padding="8,4"
-                                VerticalAlignment="Center"
-                                CornerRadius="{DynamicResource RadiusSmall}"
-                                Visibility="{Binding SteamFound, Converter={StaticResource BoolToVis}}">
-                                <Border.Style>
-                                    <Style TargetType="Border">
-                                        <Setter Property="Background" Value="{StaticResource SurfaceTintBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SteamRunning}" Value="True">
-                                                <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Border.Style>
-                                <TextBlock FontSize="{DynamicResource FontSizeCaption}" Text="{Binding SteamRunningText}">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding SteamRunning}" Value="True">
-                                                    <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                            </Border>
-                        </Grid>
-                    </Button>
-
-                    <Border Margin="{DynamicResource SpaceAll8}" Style="{StaticResource RowDividerStyle}" />
-
-                    <!-- Account → Settings -->
-                    <Button Command="{Binding OpenSettingsCommand}" Style="{StaticResource StatusRowButton}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="24" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeSubtitle}"
+                                Margin="{DynamicResource SpaceAll4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Home_Version}"
+                                FontSize="{DynamicResource FontSizeCaption}"
+                                FontWeight="SemiBold"
                                 Foreground="{StaticResource AccentBrush}"
-                                Symbol="Person24" />
+                                Text="{Binding VersionLabel, Mode=OneTime}" />
+                        </Border>
+                        <ui:Button
+                            Margin="{DynamicResource SpaceLeft8}"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:Strings.Home_Refresh}"
+                            Command="{Binding RefreshStatusCommand}"
+                            Content="{x:Static res:Strings.Home_Refresh}"
+                            Icon="{ui:SymbolIcon ArrowClockwise24}"
+                            ToolTip="{x:Static res:Strings.Home_RefreshTip}" />
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <!-- 2x2 KPI tiles: responsive at 760px min width through wide desktop -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Library count → Manage -->
+                    <Button
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        AutomationProperties.Name="{x:Static res:Strings.Home_LuasOnBoard}"
+                        Command="{Binding OpenManageCommand}"
+                        Style="{StaticResource CardTileButton}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Symbol="Games24" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{StaticResource TextDimBrush}"
+                                    Text="{x:Static res:Strings.Home_LuasOnBoard}" />
+                            </StackPanel>
                             <TextBlock
-                                Grid.Column="1"
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeBody}"
-                                Foreground="{StaticResource TextSecondaryBrush}"
-                                Text="{Binding AccountStatus}" />
-                        </Grid>
+                                Margin="{DynamicResource SpaceTop8}"
+                                FontSize="{DynamicResource FontSizeHeader}"
+                                FontWeight="Bold"
+                                Foreground="{StaticResource AccentBrush}"
+                                Text="{Binding GameCount}" />
+                        </StackPanel>
                     </Button>
 
-                    <Border Margin="{DynamicResource SpaceAll8}" Style="{StaticResource RowDividerStyle}" />
-
-                    <!-- Whichever backend owns the proxy DLLs — a Mode OR AmethystTool → Mode -->
+                    <!-- Active downloads → Downloads -->
                     <Button
-                        AutomationProperties.Name="{x:Static res:Strings.Home_Backend}"
-                        Command="{Binding OpenModeCommand}"
-                        Style="{StaticResource StatusRowButton}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="24" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeSubtitle}"
-                                Symbol="Options24">
-                                <ui:SymbolIcon.Style>
-                                    <Style TargetType="ui:SymbolIcon">
-                                        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Downloads}"
+                        Command="{Binding OpenDownloadsCommand}"
+                        Style="{StaticResource CardTileButton}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Symbol="ArrowDownload24" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{StaticResource TextDimBrush}"
+                                    Text="{x:Static res:Strings.Downloads_Section_Active}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop8}"
+                                FontSize="{DynamicResource FontSizeHeader}"
+                                FontWeight="Bold"
+                                Text="{Binding ActiveDownloadsCount}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding HasActiveBackend}" Value="True">
+                                            <DataTrigger Binding="{Binding HasActiveDownloads}" Value="True">
                                                 <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </ui:SymbolIcon.Style>
-                            </ui:SymbolIcon>
-                            <TextBlock
-                                Grid.Column="1"
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeBody}"
-                                Foreground="{StaticResource TextSecondaryBrush}"
-                                Text="{Binding ModeStatus}"
-                                TextTrimming="CharacterEllipsis" />
-                        </Grid>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
                     </Button>
 
-                    <Border Margin="{DynamicResource SpaceAll8}" Style="{StaticResource RowDividerStyle}" />
-
-                    <!-- What this fork does NOT do. Stated here rather than only on About: it is the
-                         reason the fork exists, and a user should not have to go looking. → About -->
+                    <!-- Store-page plugin status → Plugin (+ inline Install when absent) -->
                     <Button
-                        AutomationProperties.Name="{x:Static res:Strings.Home_Privacy}"
-                        Command="{Binding OpenAboutCommand}"
-                        Style="{StaticResource StatusRowButton}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="24" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        AutomationProperties.Name="{x:Static res:Strings.Home_PluginStatus}"
+                        Command="{Binding OpenPluginCommand}"
+                        Style="{StaticResource CardTileButton}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource InfoBrush}"
+                                    Symbol="PuzzlePiece24" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{StaticResource TextDimBrush}"
+                                    Text="{x:Static res:Strings.Home_PluginStatus}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop8}"
+                                AutomationProperties.LiveSetting="Polite"
                                 FontSize="{DynamicResource FontSizeSubtitle}"
-                                Symbol="ShieldCheckmark24">
-                                <ui:SymbolIcon.Style>
-                                    <Style TargetType="ui:SymbolIcon">
+                                FontWeight="SemiBold"
+                                Foreground="{Binding PluginStatusColor, Converter={StaticResource ResourceKeyToBrush}}"
+                                Text="{Binding PluginStatusText}"
+                                TextTrimming="CharacterEllipsis" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceTop12}"
+                                HorizontalAlignment="Left"
+                                Appearance="Primary"
+                                AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_Install}"
+                                Command="{Binding InstallPluginCommand}"
+                                Content="{x:Static res:Strings.Plugin_Btn_Install}"
+                                IsEnabled="{Binding NotInstallingPlugin}"
+                                Visibility="{Binding ShowPluginInstall, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Manifest backup vault status → Settings -->
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestBackup_Title}"
+                        Command="{Binding OpenSettingsCommand}"
+                        Style="{StaticResource CardTileButton}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    Symbol="ShieldCheckmark24">
+                                    <ui:SymbolIcon.Style>
+                                        <Style TargetType="ui:SymbolIcon">
+                                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ManifestBackupEnabled}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{StaticResource TextDimBrush}"
+                                    Text="{x:Static res:Strings.Settings_ManifestBackup_Title}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop8}"
+                                FontSize="{DynamicResource FontSizeSubtitle}"
+                                FontWeight="SemiBold"
+                                Text="{Binding ManifestBackupStatus}"
+                                TextTrimming="CharacterEllipsis">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
                                         <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding SelfUpdateDisabled}" Value="True">
+                                            <DataTrigger Binding="{Binding ManifestBackupEnabled}" Value="True">
                                                 <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
-                                </ui:SymbolIcon.Style>
-                            </ui:SymbolIcon>
-                            <TextBlock
-                                Grid.Column="1"
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeBody}"
-                                Foreground="{StaticResource TextSecondaryBrush}"
-                                Text="{Binding PrivacyText}"
-                                TextTrimming="CharacterEllipsis" />
-                        </Grid>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
                     </Button>
-                </StackPanel>
-            </Border>
+                </Grid>
 
-            <!-- Quick actions: the three pages reached from Home most often. Plain buttons, not cards —
-                 they are verbs, and giving them tile weight would compete with the stats above. -->
-            <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Home_QuickActions}" />
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="8" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="8" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <ui:Button
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Left"
-                    Command="{Binding OpenModeCommand}"
-                    Content="{x:Static res:Strings.Home_Action_Mode}"
-                    Icon="{ui:SymbolIcon Options24}"
-                    ToolTip="{x:Static res:Strings.Home_Action_Mode_Tip}" />
-                <ui:Button
-                    Grid.Column="2"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Left"
-                    Command="{Binding OpenPluginCommand}"
-                    Content="{x:Static res:Strings.Home_Action_Plugin}"
-                    Icon="{ui:SymbolIcon PuzzlePiece24}"
-                    ToolTip="{x:Static res:Strings.Home_Action_Plugin_Tip}" />
-                <ui:Button
-                    Grid.Column="4"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Left"
-                    Command="{Binding OpenAboutCommand}"
-                    Content="{x:Static res:Strings.Home_Action_Updates}"
-                    Icon="{ui:SymbolIcon ArrowDownload24}"
-                    ToolTip="{x:Static res:Strings.Home_Action_Updates_Tip}" />
-            </Grid>
+                <!-- Consolidated environment status card -->
+                <Border
+                    Margin="{DynamicResource SpaceTop12}"
+                    Padding="{DynamicResource SpaceAll8}"
+                    Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <!-- Steam: path + running state pill → Settings -->
+                        <Button
+                            AutomationProperties.Name="{x:Static res:Strings.Home_SteamState}"
+                            Command="{Binding OpenSettingsCommand}"
+                            Style="{StaticResource StatusRowButton}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    Symbol="Games24">
+                                    <ui:SymbolIcon.Style>
+                                        <Style TargetType="ui:SymbolIcon">
+                                            <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SteamFound}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Text="{Binding SteamStatus}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <Border
+                                    Grid.Column="2"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Padding="{DynamicResource SpaceAll4}"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                    Visibility="{Binding SteamFound, Converter={StaticResource BoolToVis}}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{StaticResource SurfaceTintBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SteamRunning}" Value="True">
+                                                    <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock
+                                        AutomationProperties.LiveSetting="Polite"
+                                        FontSize="{DynamicResource FontSizeCaption}"
+                                        FontWeight="SemiBold"
+                                        Text="{Binding SteamRunningText}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SteamRunning}" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </Grid>
+                        </Button>
 
-            <!-- Drag-and-drop install -->
-            <views:DropZone Margin="{DynamicResource SpaceTop16}" DataContext="{Binding Drop}" />
+                        <Border Margin="{DynamicResource SpaceAll8}" Style="{StaticResource RowDividerStyle}" />
 
-            <!-- Recently added -->
-            <StackPanel Visibility="{Binding HasRecent, Converter={StaticResource BoolToVis}}">
-                <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Home_RecentlyAdded}" />
-                <ItemsControl ItemsSource="{Binding Recent}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button
-                                Margin="0,0,12,12"
-                                Padding="0"
-                                Command="{Binding DataContext.OpenGameCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Cursor="Hand"
-                                FocusVisualStyle="{StaticResource DefaultControlFocusVisualStyle}"
-                                ToolTip="{x:Static res:Strings.Home_ViewDetails}">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border
-                                            x:Name="Card"
-                                            Width="170"
-                                            Background="{StaticResource SurfaceCardBrush}"
-                                            BorderBrush="{StaticResource BorderDefaultBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="{DynamicResource RadiusLarge}">
-                                            <StackPanel>
+                        <!-- Account → Settings -->
+                        <Button
+                            AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}"
+                            Command="{Binding OpenSettingsCommand}"
+                            Style="{StaticResource StatusRowButton}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Symbol="Person24" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Text="{Binding AccountStatus}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Button>
+
+                        <Border Margin="{DynamicResource SpaceAll8}" Style="{StaticResource RowDividerStyle}" />
+
+                        <!-- Active backend (Mode / AmethystTool / Custom) → Mode -->
+                        <Button
+                            AutomationProperties.Name="{x:Static res:Strings.Home_Backend}"
+                            Command="{Binding OpenModeCommand}"
+                            Style="{StaticResource StatusRowButton}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    Symbol="Options24">
+                                    <ui:SymbolIcon.Style>
+                                        <Style TargetType="ui:SymbolIcon">
+                                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasActiveBackend}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Text="{Binding ModeStatus}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Button>
+
+                        <Border Margin="{DynamicResource SpaceAll8}" Style="{StaticResource RowDividerStyle}" />
+
+                        <!-- Fork privacy posture → About -->
+                        <Button
+                            AutomationProperties.Name="{x:Static res:Strings.Home_Privacy}"
+                            Command="{Binding OpenAboutCommand}"
+                            Style="{StaticResource StatusRowButton}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    Symbol="ShieldCheckmark24">
+                                    <ui:SymbolIcon.Style>
+                                        <Style TargetType="ui:SymbolIcon">
+                                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelfUpdateDisabled}" Value="True">
+                                                    <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Text="{Binding PrivacyText}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Quick actions: responsive 3x3 action grid across the whole app -->
+                <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Home_QuickActions}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ui:Button
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Add}"
+                        Command="{Binding OpenAddCommand}"
+                        Content="{x:Static res:Strings.Nav_Add}"
+                        Icon="{ui:SymbolIcon Add24}" />
+                    <ui:Button
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Manage}"
+                        Command="{Binding OpenManageCommand}"
+                        Content="{x:Static res:Strings.Nav_Manage}"
+                        Icon="{ui:SymbolIcon Games24}" />
+                    <ui:Button
+                        Grid.Row="0"
+                        Grid.Column="4"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Builds}"
+                        Command="{Binding OpenBuildsCommand}"
+                        Content="{x:Static res:Strings.Nav_Builds}"
+                        Icon="{ui:SymbolIcon BranchFork24}" />
+
+                    <ui:Button
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Downloads}"
+                        Command="{Binding OpenDownloadsCommand}"
+                        Content="{x:Static res:Strings.Nav_Downloads}"
+                        Icon="{ui:SymbolIcon ArrowDownload24}" />
+                    <ui:Button
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Fixes}"
+                        Command="{Binding OpenFixesCommand}"
+                        Content="{x:Static res:Strings.Nav_Fixes}"
+                        Icon="{ui:SymbolIcon ShieldTask24}" />
+                    <ui:Button
+                        Grid.Row="2"
+                        Grid.Column="4"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}"
+                        Command="{Binding OpenSettingsCommand}"
+                        Content="{x:Static res:Strings.Nav_Settings}"
+                        Icon="{ui:SymbolIcon Settings24}" />
+
+                    <ui:Button
+                        Grid.Row="4"
+                        Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Home_Action_Mode}"
+                        Command="{Binding OpenModeCommand}"
+                        Content="{x:Static res:Strings.Home_Action_Mode}"
+                        Icon="{ui:SymbolIcon Options24}"
+                        ToolTip="{x:Static res:Strings.Home_Action_Mode_Tip}" />
+                    <ui:Button
+                        Grid.Row="4"
+                        Grid.Column="2"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Home_Action_Plugin}"
+                        Command="{Binding OpenPluginCommand}"
+                        Content="{x:Static res:Strings.Home_Action_Plugin}"
+                        Icon="{ui:SymbolIcon PuzzlePiece24}"
+                        ToolTip="{x:Static res:Strings.Home_Action_Plugin_Tip}" />
+                    <ui:Button
+                        Grid.Row="4"
+                        Grid.Column="4"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Home_Action_Updates}"
+                        Command="{Binding OpenAboutCommand}"
+                        Content="{x:Static res:Strings.Home_Action_Updates}"
+                        Icon="{ui:SymbolIcon Info24}"
+                        ToolTip="{x:Static res:Strings.Home_Action_Updates_Tip}" />
+                </Grid>
+
+                <!-- Drag-and-drop install -->
+                <views:DropZone Margin="{DynamicResource SpaceTop16}" DataContext="{Binding Drop}" />
+
+                <!-- Recently added -->
+                <StackPanel Visibility="{Binding HasRecent, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Home_RecentlyAdded}" />
+                    <ItemsControl ItemsSource="{Binding Recent}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button
+                                    Margin="{DynamicResource SpaceAll4}"
+                                    AutomationProperties.Name="{Binding Name}"
+                                    Command="{Binding DataContext.OpenGameCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}"
+                                    Cursor="Hand"
+                                    FocusVisualStyle="{StaticResource DefaultControlFocusVisualStyle}"
+                                    ToolTip="{x:Static res:Strings.Home_ViewDetails}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Grid
+                                                x:Name="RecentCardHost"
+                                                themes:Motion.EnableSmoothHover="True"
+                                                Background="Transparent">
                                                 <Border
-                                                    Height="80"
-                                                    Background="{StaticResource SurfaceCardHoverBrush}"
-                                                    ClipToBounds="True"
-                                                    CornerRadius="12,12,0,0">
-                                                    <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+                                                    Width="172"
+                                                    Background="{StaticResource SurfaceCardBrush}"
+                                                    BorderBrush="{StaticResource BorderDefaultBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="{DynamicResource RadiusLarge}">
+                                                    <Grid>
+                                                        <Border
+                                                            x:Name="HoverOverlay"
+                                                            Background="{StaticResource SurfaceElevatedBrush}"
+                                                            BorderBrush="{StaticResource BorderProminentBrush}"
+                                                            BorderThickness="1"
+                                                            CornerRadius="{DynamicResource RadiusLarge}"
+                                                            IsHitTestVisible="False"
+                                                            Opacity="0" />
+                                                        <StackPanel>
+                                                            <Border
+                                                                Height="80"
+                                                                Margin="{DynamicResource SpaceAll4}"
+                                                                Background="{StaticResource SurfaceInsetBrush}"
+                                                                ClipToBounds="True"
+                                                                CornerRadius="{DynamicResource RadiusMedium}">
+                                                                <Grid>
+                                                                    <ui:SymbolIcon
+                                                                        HorizontalAlignment="Center"
+                                                                        VerticalAlignment="Center"
+                                                                        FontSize="{DynamicResource FontSizeTitle}"
+                                                                        Foreground="{StaticResource TextDimBrush}"
+                                                                        Symbol="Games24" />
+                                                                    <Image
+                                                                        RenderOptions.BitmapScalingMode="Fant"
+                                                                        Source="{Binding Cover}"
+                                                                        Stretch="UniformToFill" />
+                                                                </Grid>
+                                                            </Border>
+                                                            <TextBlock
+                                                                Margin="{DynamicResource SpaceAll8}"
+                                                                FontSize="{DynamicResource FontSizeBody}"
+                                                                FontWeight="SemiBold"
+                                                                Foreground="{StaticResource TextPrimaryBrush}"
+                                                                Text="{Binding Name}"
+                                                                TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                    </Grid>
                                                 </Border>
-                                                <TextBlock
-                                                    Margin="12,8,12,12"
-                                                    FontSize="{DynamicResource FontSizeBody}"
-                                                    FontWeight="SemiBold"
-                                                    Text="{Binding Name}"
-                                                    TextTrimming="CharacterEllipsis" />
-                                            </StackPanel>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Card" Property="Background" Value="{StaticResource SurfaceElevatedBrush}" />
-                                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource BorderProminentBrush}" />
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
-    </ScrollViewer>
+        </ScrollViewer>
 
-    <!-- Drag-and-drop overwrite confirm (the DropZone's own flow), page-spanning. -->
-    <views:ConfirmOverlay DataContext="{Binding Drop}" />
+        <!-- Drag-and-drop overwrite confirm (the DropZone's own flow), page-spanning. -->
+        <views:ConfirmOverlay DataContext="{Binding Drop}" />
     </Grid>
 </UserControl>
