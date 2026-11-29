@@ -15,6 +15,7 @@ using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 using LuaToolsGui.Views;
 using Xunit;
+using static LuaToolsGui.Views.VisualTreeHelpers;
 
 namespace LuaToolsGui.Tests;
 
@@ -801,17 +802,5 @@ public sealed class LibraryViewModeAndPerformanceTests(ThemeHost host) : IDispos
         {
             vm.PropertyChanged -= handler;
         }
-    }
-
-    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
-    {
-        int count = VisualTreeHelper.GetChildrenCount(root);
-        for (int i = 0; i < count; i++)
-        {
-            var child = VisualTreeHelper.GetChild(root, i);
-            if (child is T match) return match;
-            if (FindDescendant<T>(child) is { } found) return found;
-        }
-        return null;
     }
 }

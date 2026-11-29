@@ -826,7 +826,6 @@ Otetaanko käyttöön?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Poistetaanko varmuuskopiot?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Poistetaanko {0} kohdetta ({1}) pysyvästi? Aiempia AmethystTool-asennuksia tai laajennusten poistoja ei voi enää palauttaa.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Poista</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Peruuta</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} kohdetta poistettu ({1} vapautettu)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} kohdetta ei voitu poistaa. Sulje Steam ja yritä uudelleen.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Nimi</value></data>

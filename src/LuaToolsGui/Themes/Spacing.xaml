@@ -7,7 +7,8 @@
     Only the shapes the views actually repeat are declared: uniform (padding), top (vertical rhythm in a
     stack, the most common margin by far: "0,8,0,0" x55, "0,12,0,0" x36, "0,4,0,0" x35) and left (gap
     between siblings in a row: "8,0,0,0" x48). A one-off thickness stays a literal at its call site; it
-    does not earn a token.
+    does not earn a token. Bottom (a banner or header that opens a stack, "0,0,0,12"/"0,0,0,8") and None (a
+    card whose rows carry their own padding, "0") earned theirs in 1.8.10, once Settings joined the rest.
 -->
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -34,6 +35,11 @@
     <Thickness x:Key="SpaceLeft8">8,0,0,0</Thickness>
     <Thickness x:Key="SpaceLeft12">12,0,0,0</Thickness>
     <Thickness x:Key="SpaceLeft16">16,0,0,0</Thickness>
+
+    <!-- ── Bottom (opens a stack) / None (rows pad themselves) ────────────────────── -->
+    <Thickness x:Key="SpaceBottom8">0,0,0,8</Thickness>
+    <Thickness x:Key="SpaceBottom12">0,0,0,12</Thickness>
+    <Thickness x:Key="SpaceNone">0</Thickness>
 
     <!-- ── Corners ────────────────────────────────────────────────────────────────── -->
     <CornerRadius x:Key="RadiusSmall">4</CornerRadius>    <!-- chips, badges, inputs -->

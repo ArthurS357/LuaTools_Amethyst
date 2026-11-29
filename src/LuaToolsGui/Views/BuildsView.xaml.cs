@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
+using static LuaToolsGui.Views.VisualTreeHelpers;
 
 namespace LuaToolsGui.Views;
 
@@ -92,18 +93,6 @@ public partial class BuildsView : UserControl
         {
             if (FindDescendant<ScrollViewer>(GameGrid) is { } sv) sv.ScrollToTop();
         }, System.Windows.Threading.DispatcherPriority.Background);
-    }
-
-    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
-    {
-        int count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
-        for (int i = 0; i < count; i++)
-        {
-            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
-            if (child is T match) return match;
-            if (FindDescendant<T>(child) is { } found) return found;
-        }
-        return null;
     }
 
     // Both fire as a virtualized game card is realized/scrolled into view — resolve its cover.

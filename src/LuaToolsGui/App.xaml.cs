@@ -329,6 +329,9 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // LiveSetting is only metadata in WPF; this makes every live TextBlock actually announce its changes.
+        Themes.LiveRegion.Register();
+
         // `async void`: an exception escaping this override cannot be observed by anyone and used to take
         // the process down silently — the app just never appeared. Route it somewhere visible instead.
         try
@@ -1139,6 +1142,7 @@ public partial class App : Application
         _host.Services.GetRequiredService<DownloadsViewModel>().Confirm = confirm;
         _host.Services.GetRequiredService<HomeViewModel>().Confirm = confirm;
         _host.Services.GetRequiredService<PluginViewModel>().Confirm = confirm;
+        _host.Services.GetRequiredService<BackupCleanupViewModel>().Confirm = confirm;
         builds.OpenCleanupDialog = (appId, name) => Dispatcher.Invoke(() =>
         {
             var dialog = new GameCleanupDialog(

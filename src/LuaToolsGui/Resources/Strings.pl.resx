@@ -826,7 +826,6 @@ Włączyć?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Usunąć kopie zapasowe?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Trwale usunąć elementy ({0}; {1})? Nie będzie można cofnąć wcześniejszych instalacji AmethystTool ani usunięć wtyczek.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Usuń</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Anuluj</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>Usunięto elementy: {0} (zwolniono {1})</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>Nie udało się usunąć elementów: {0}. Zamknij Steam i spróbuj ponownie.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Nazwa</value></data>

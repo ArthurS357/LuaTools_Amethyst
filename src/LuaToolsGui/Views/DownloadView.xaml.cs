@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
+using static LuaToolsGui.Views.VisualTreeHelpers;
 
 namespace LuaToolsGui.Views;
 
@@ -21,6 +22,8 @@ public partial class DownloadView : UserControl
         // Pull the latest FastFetch value each time the view appears (it's also toggleable in Settings).
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        // handledEventsToo: the row marks its own release handled, and a captured release never reaches a row.
+        AddHandler(MouseLeftButtonUpEvent, new MouseButtonEventHandler((_, _) => _pressedItem = null), handledEventsToo: true);
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
@@ -65,6 +68,9 @@ public partial class DownloadView : UserControl
         }
     }
 
+    // A fresh template root gets its DataContext before it is connected, so only Loaded sees the first
+    // realization; a recycled container only raises DataContextChanged. The view-model ignores the second
+    // trigger for the same item (SearchResultItem/FeaturedItem.CoverRequested).
     private void SearchRow_Loaded(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { DataContext: SearchResultItem item })
@@ -77,9 +83,32 @@ public partial class DownloadView : UserControl
             _viewModel.ResolveSearchCover(item);
     }
 
+    // A row/card "click" is a press AND a release on that same item: a release alone (pressed on the page
+    // scrollbar or another row, then dragged over) must not load a game. Every press inside the page clears the
+    // mark on its way down (tunnelling) and the pressed row sets it (bubbling); every release that reaches the
+    // page clears it after the rows had their look (see the constructor), including one the ListBox captured.
+    // The ITEM is remembered, not the element: a row recycled onto another item mid-press is not what was pressed.
+    private object? _pressedItem;
+
+    protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        _pressedItem = null;
+        base.OnPreviewMouseLeftButtonDown(e);
+    }
+
+    private void Row_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) =>
+        _pressedItem = (sender as FrameworkElement)?.DataContext;
+
+    private bool ReleasedWherePressed(object sender)
+    {
+        bool same = _pressedItem is not null && ReferenceEquals(_pressedItem, (sender as FrameworkElement)?.DataContext);
+        _pressedItem = null;
+        return same;
+    }
+
     private void SearchRow_Click(object sender, MouseButtonEventArgs e)
     {
-        if (sender is FrameworkElement { DataContext: SearchResultItem item })
+        if (ReleasedWherePressed(sender) && sender is FrameworkElement { DataContext: SearchResultItem item })
         {
             e.Handled = true;
             _viewModel.SelectResultCommand.Execute(item);
@@ -113,7 +142,7 @@ public partial class DownloadView : UserControl
 
     private void FeaturedCard_Click(object sender, MouseButtonEventArgs e)
     {
-        if (sender is FrameworkElement { DataContext: FeaturedItem item })
+        if (ReleasedWherePressed(sender) && sender is FrameworkElement { DataContext: FeaturedItem item })
         {
             e.Handled = true;
             _viewModel.SelectFeaturedCommand.Execute(item);
@@ -149,16 +178,4 @@ public partial class DownloadView : UserControl
     /// <summary>Wheel up (delta &gt; 0) scrolls left, so it needs room on the left; wheel down needs room on the right.</summary>
     internal static bool CanScrollHorizontally(double offset, double scrollableWidth, int delta) =>
         delta > 0 ? offset > 0 : delta < 0 && offset < scrollableWidth;
-
-    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
-    {
-        int count = VisualTreeHelper.GetChildrenCount(root);
-        for (int i = 0; i < count; i++)
-        {
-            var child = VisualTreeHelper.GetChild(root, i);
-            if (child is T match) return match;
-            if (FindDescendant<T>(child) is { } nested) return nested;
-        }
-        return null;
-    }
 }

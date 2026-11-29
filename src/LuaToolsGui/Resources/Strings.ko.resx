@@ -826,7 +826,6 @@ lua 파일, 옆에 있는 빌드 lua, 저장된 모든 빌드가 삭제됩니다
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>백업을 삭제할까요?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>항목 {0}개({1})를 영구 삭제할까요? 이전 AmethystTool 설치나 플러그인 제거를 되돌릴 수 없게 됩니다.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>삭제</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>취소</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>항목 {0}개 삭제됨({1} 확보)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>항목 {0}개를 삭제하지 못했습니다. Steam을 닫고 다시 시도하세요.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>이름</value></data>

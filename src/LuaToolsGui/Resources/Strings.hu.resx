@@ -826,7 +826,6 @@ Bekapcsolod?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Törlöd a biztonsági másolatokat?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Véglegesen törölsz {0} elemet ({1})? Az AmethystTool korábbi telepítéseit vagy a bővítmények eltávolításait nem tudod majd visszavonni.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Törlés</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Mégse</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} elem törölve ({1} felszabadítva)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} elemet nem sikerült törölni. Zárd be a Steamet, és próbáld újra.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Név</value></data>

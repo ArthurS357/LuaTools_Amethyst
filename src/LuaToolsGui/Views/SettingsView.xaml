@@ -13,12 +13,15 @@
     mc:Ignorable="d">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="640" Margin="8,16,8,24">
+        <StackPanel
+            x:Name="ContentHost"
+            MaxWidth="960"
+            Margin="{DynamicResource SpaceAll16}">
             <HeaderedContentControl Header="{x:Static res:Strings.Settings_Title}" Style="{StaticResource PageHeaderStyle}" />
 
             <!-- Account. The first header sits right under the page header, which already leaves the gap. -->
             <TextBlock
-                Margin="0,0,0,8"
+                Margin="{DynamicResource SpaceBottom8}"
                 Style="{StaticResource SectionHeaderStyle}"
                 Text="{x:Static res:Strings.Settings_Section_Account}" />
             <!-- One card holds the account row(s) + the lua.tools hint. -->
@@ -32,14 +35,12 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Border
-                                Width="40"
-                                Height="40"
-                                CornerRadius="20">
-                                <Border.Background>
+                            <!-- An Ellipse is the circle itself: no CornerRadius literal tied to the size. -->
+                            <Ellipse Width="40" Height="40">
+                                <Ellipse.Fill>
                                     <ImageBrush ImageSource="{Binding AvatarUrl}" Stretch="UniformToFill" />
-                                </Border.Background>
-                            </Border>
+                                </Ellipse.Fill>
+                            </Ellipse>
                             <StackPanel
                                 Grid.Column="1"
                                 Margin="{DynamicResource SpaceLeft12}"
@@ -100,6 +101,7 @@
                                 </StackPanel>
                                 <TextBlock
                                     Margin="{DynamicResource SpaceTop8}"
+                                    AutomationProperties.LiveSetting="Assertive"
                                     Foreground="{StaticResource DangerBrush}"
                                     Style="{StaticResource TextCaption}"
                                     Text="{Binding CodeError}"
@@ -113,7 +115,7 @@
 
                         <!-- Login-required banner: shown when redirected from a protected action. -->
                         <Border
-                            Margin="0,0,0,12"
+                            Margin="{DynamicResource SpaceBottom12}"
                             Padding="{DynamicResource SpaceAll12}"
                             Background="{StaticResource InfoTintBrush}"
                             BorderBrush="{StaticResource InfoOutlineBrush}"
@@ -133,6 +135,7 @@
                                     <TextBlock
                                         Margin="{DynamicResource SpaceLeft8}"
                                         VerticalAlignment="Center"
+                                        AutomationProperties.LiveSetting="Polite"
                                         Style="{StaticResource TextBody}"
                                         Text="{Binding LoginRequiredMessage}" />
                                 </StackPanel>
@@ -189,6 +192,7 @@
                         </StackPanel>
                         <TextBlock
                             Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.LiveSetting="Assertive"
                             Foreground="{StaticResource DangerBrush}"
                             Style="{StaticResource TextCaption}"
                             Text="{Binding CodeError}"
@@ -211,7 +215,7 @@
                              disagree. A failed stats call leaves it null, so a dropped connection never
                              invents a warning about a healthy key. -->
                         <Border
-                            Margin="0,0,0,12"
+                            Margin="{DynamicResource SpaceBottom12}"
                             Padding="{DynamicResource SpaceAll8}"
                             Background="{StaticResource SurfaceGhostBrush}"
                             BorderBrush="{Binding HubcapExpiryWarningColor, Converter={StaticResource ResourceKeyToBrush}}"
@@ -330,6 +334,7 @@
                              so it can never be orphaned by this collapse). -->
                         <TextBlock
                             Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.LiveSetting="Polite"
                             Foreground="{Binding HubcapKeyStatusColor, Converter={StaticResource ResourceKeyToBrush}}"
                             Style="{StaticResource TextCaption}"
                             Text="{Binding HubcapKeyStatus}"
@@ -348,7 +353,7 @@
 
             <!-- Install behavior (Auto Update Apps + FastFetch) -->
             <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Settings_Section_Install}" />
-            <Border Padding="0" Style="{StaticResource CardStyle}">
+            <Border Padding="{DynamicResource SpaceNone}" Style="{StaticResource CardStyle}">
                 <StackPanel>
                     <!-- Auto Update Apps -->
                     <Grid Margin="{DynamicResource SpaceAll16}">
@@ -625,6 +630,7 @@
                     </Grid>
                     <TextBlock
                         Margin="{DynamicResource SpaceTop8}"
+                        AutomationProperties.LiveSetting="Assertive"
                         Foreground="{StaticResource DangerBrush}"
                         Style="{StaticResource TextCaption}"
                         Text="{Binding CustomSaveFolderError}"
@@ -637,7 +643,7 @@
 
             <!-- Startup -->
             <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Settings_Section_Startup}" />
-            <Border Padding="0" Style="{StaticResource CardStyle}">
+            <Border Padding="{DynamicResource SpaceNone}" Style="{StaticResource CardStyle}">
                 <StackPanel>
                     <!-- Start with Windows -->
                     <Grid Margin="{DynamicResource SpaceAll16}">

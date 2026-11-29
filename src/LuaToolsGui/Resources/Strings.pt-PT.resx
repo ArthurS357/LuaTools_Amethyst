@@ -826,7 +826,6 @@ Ativar?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Eliminar cópias de segurança?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Eliminar permanentemente {0} item(ns) ({1})? Não poderá reverter instalações anteriores do AmethystTool nem remoções de plugins.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Eliminar</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} item(ns) eliminado(s) ({1} libertados)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>Não foi possível eliminar {0} item(ns). Feche a Steam e tente novamente.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Nome</value></data>

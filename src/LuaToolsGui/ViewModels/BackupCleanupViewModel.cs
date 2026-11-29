@@ -60,11 +60,11 @@ public partial class BackupCleanupViewModel : ObservableObject
     /// <summary>Test seam: the age filter's "now".</summary>
     internal TimeProvider Clock { get; set; } = TimeProvider.System;
 
-    /// <summary>Test seam: asks before deleting (folder count, total bytes); true = go ahead.</summary>
-    internal Func<int, long, Task<bool>> ConfirmDelete { get; set; } = ConfirmWithDialogAsync;
+    /// <summary>Set by App: the app's dark confirmation dialog (delete backups, clear appinfo.vdf).
+    /// Null = declined (fail-closed): nothing is deleted and Steam is never closed without a yes.</summary>
+    public Func<ConfirmRequest, bool>? Confirm { get; set; }
 
-    /// <summary>Test seam: asks before clearing appinfo.vdf; true = go ahead.</summary>
-    internal Func<Task<bool>> ConfirmClearAppInfo { get; set; } = ConfirmClearAppInfoWithDialogAsync;
+    private bool Ask(ConfirmRequest request) => Confirm?.Invoke(request) == true;
 
     public ObservableCollection<BackupEntryViewModel> Entries { get; } = [];
 
@@ -142,7 +142,12 @@ public partial class BackupCleanupViewModel : ObservableObject
         _busy = true;
         try
         {
-            if (!await ConfirmClearAppInfo()) return;
+            if (!Ask(new ConfirmRequest(
+                    Title: Resources.Strings.Settings_Btn_ClearAppInfo,
+                    Body: Resources.Strings.Settings_ClearAppInfo_Confirm_Body,
+                    ConfirmText: Resources.Strings.Settings_ClearAppInfo_Confirm_Go,
+                    IsDanger: false)))
+                return;
 
             // Off the UI thread: stopping Steam waits for it to exit.
             var result = await Task.Run(() => _launch.ClearAppInfo());
@@ -162,7 +167,12 @@ public partial class BackupCleanupViewModel : ObservableObject
         _busy = true;
         try
         {
-            if (!await ConfirmDelete(targets.Count, targets.Sum(t => t.SizeBytes))) return;
+            if (!Ask(new ConfirmRequest(
+                    Title: Resources.Strings.Settings_Backups_Confirm_Title,
+                    Body: string.Format(CultureInfo.CurrentCulture, Resources.Strings.Settings_Backups_Confirm_Body,
+                        targets.Count, ByteSize.Format(targets.Sum(t => t.SizeBytes))),
+                    ConfirmText: Resources.Strings.Settings_Backups_Confirm_Delete)))
+                return;
 
             var result = await _backups.DeleteAsync(targets, root);
             if (result.DeletedCount > 0)
@@ -188,29 +198,4 @@ public partial class BackupCleanupViewModel : ObservableObject
             : result.Errors.Count > 0
                 ? string.Format(CultureInfo.CurrentCulture, Resources.Strings.Settings_Backups_Toast_Failed, result.Errors.Count)
                 : null;
-
-    private static async Task<bool> ConfirmClearAppInfoWithDialogAsync()
-    {
-        var box = new Wpf.Ui.Controls.MessageBox
-        {
-            Title = Resources.Strings.Settings_Btn_ClearAppInfo,
-            Content = Resources.Strings.Settings_ClearAppInfo_Confirm_Body,
-            PrimaryButtonText = Resources.Strings.Settings_ClearAppInfo_Confirm_Go,
-            CloseButtonText = Resources.Strings.Settings_Backups_Cancel,
-        };
-        return await box.ShowDialogAsync() == Wpf.Ui.Controls.MessageBoxResult.Primary;
-    }
-
-    private static async Task<bool> ConfirmWithDialogAsync(int count, long bytes)
-    {
-        var box = new Wpf.Ui.Controls.MessageBox
-        {
-            Title = Resources.Strings.Settings_Backups_Confirm_Title,
-            Content = string.Format(CultureInfo.CurrentCulture,
-                Resources.Strings.Settings_Backups_Confirm_Body, count, ByteSize.Format(bytes)),
-            PrimaryButtonText = Resources.Strings.Settings_Backups_Confirm_Delete,
-            CloseButtonText = Resources.Strings.Settings_Backups_Cancel,
-        };
-        return await box.ShowDialogAsync() == Wpf.Ui.Controls.MessageBoxResult.Primary;
-    }
 }

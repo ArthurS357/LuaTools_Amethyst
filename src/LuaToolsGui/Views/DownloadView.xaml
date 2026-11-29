@@ -33,6 +33,7 @@
                 Cursor="Hand"
                 DataContextChanged="FeaturedCard_DataContextChanged"
                 Loaded="FeaturedCard_Loaded"
+                MouseLeftButtonDown="Row_MouseLeftButtonDown"
                 MouseLeftButtonUp="FeaturedCard_Click"
                 ToolTip="{Binding Name}">
                 <Border
@@ -141,6 +142,7 @@
                                     Cursor="Hand"
                                     DataContextChanged="SearchRow_DataContextChanged"
                                     Loaded="SearchRow_Loaded"
+                                    MouseLeftButtonDown="Row_MouseLeftButtonDown"
                                     MouseLeftButtonUp="SearchRow_Click">
                                     <Border
                                         x:Name="HoverOverlay"

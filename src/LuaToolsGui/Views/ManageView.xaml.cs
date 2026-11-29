@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
+using static LuaToolsGui.Views.VisualTreeHelpers;
 
 namespace LuaToolsGui.Views;
 
@@ -63,18 +64,6 @@ public partial class ManageView : UserControl
         }, System.Windows.Threading.DispatcherPriority.Background);
     }
 
-    private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
-    {
-        int count = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
-        for (int i = 0; i < count; i++)
-        {
-            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
-            if (child is T match) return match;
-            if (FindDescendant<T>(child) is { } found) return found;
-        }
-        return null;
-    }
-
     // Both fire as a virtualized tile is realized/scrolled into view — resolve its cover.
     // EnsureResolvedAsync is idempotent (skips if a cover is already loaded), so double-firing is safe.
     private void Tile_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -103,15 +92,5 @@ public partial class ManageView : UserControl
     {
         if (sender is FrameworkElement { DataContext: LuaTileViewModel tile })
             tile.IsSelected = !tile.IsSelected;
-    }
-
-    private static T? FindAncestor<T>(DependencyObject current) where T : DependencyObject
-    {
-        while (current is not null)
-        {
-            if (current is T match) return match;
-            current = System.Windows.Media.VisualTreeHelper.GetParent(current);
-        }
-        return null;
     }
 }

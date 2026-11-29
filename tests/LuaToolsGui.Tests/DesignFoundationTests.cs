@@ -269,15 +269,16 @@ public class DesignFoundationTests(ThemeHost host)
     /// Measured 2026-11-23: 209 / 485 / 50 before any page moved (Lote B), 2 / 149 / 7 after Lote H2,
     /// 1 / 126 / 6 after full-width Depots redesign and consolidated cleanup modal,
     /// 1 / 117 / 6 after Fixes &amp; Downloads modernization,
-    /// 1 / 66 / 3 after Home, Add (DownloadView), Plugin, About &amp; Mode modernization.
+    /// 1 / 66 / 3 after Home, Add (DownloadView), Plugin, About &amp; Mode modernization,
+    /// 1 / 59 / 2 after Settings (avatar is an Ellipse; Bottom/None spacing tokens).
     /// What is left on purpose: FontSize 32 (ManageView empty icon);
-    /// CornerRadius for the circular avatar, a 3 px bar and one top-only header crop;
+    /// CornerRadius for a 3 px bar and one top-only header crop;
     /// Margin/Padding mostly in ManageView / ManageDetailFlyout / SettingsView plus root/dialog spacing.
     /// They never go up; lower them when one of those goes.
     /// </summary>
     private const int FontSizeCeiling = 1;
-    private const int MarginPaddingCeiling = 66;
-    private const int CornerRadiusCeiling = 3;
+    private const int MarginPaddingCeiling = 59;
+    private const int CornerRadiusCeiling = 2;
 
     private static readonly (string Name, Regex Pattern, int Ceiling)[] Literals =
     [

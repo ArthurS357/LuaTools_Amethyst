@@ -169,7 +169,6 @@ public static class Strings
     public static string Settings_Backups_Confirm_Title => Get(nameof(Settings_Backups_Confirm_Title));
     public static string Settings_Backups_Confirm_Body => Get(nameof(Settings_Backups_Confirm_Body));
     public static string Settings_Backups_Confirm_Delete => Get(nameof(Settings_Backups_Confirm_Delete));
-    public static string Settings_Backups_Cancel => Get(nameof(Settings_Backups_Cancel));
     public static string Settings_Btn_ClearAppInfo => Get(nameof(Settings_Btn_ClearAppInfo));
     public static string Settings_ClearAppInfo_Tooltip => Get(nameof(Settings_ClearAppInfo_Tooltip));
     public static string Settings_ClearAppInfo_Confirm_Body => Get(nameof(Settings_ClearAppInfo_Confirm_Body));

@@ -826,7 +826,6 @@ Aktivieren?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Backups löschen?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>{0} Element(e) ({1}) endgültig löschen? Frühere AmethystTool-Installationen oder Plugin-Entfernungen lassen sich dann nicht mehr zurücksetzen.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Löschen</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} Element(e) gelöscht ({1} freigegeben)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} Element(e) konnten nicht gelöscht werden. Schließe Steam und versuche es erneut.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Name</value></data>

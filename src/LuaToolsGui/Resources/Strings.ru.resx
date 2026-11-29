@@ -826,7 +826,6 @@ SHA-256 {3}
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Удалить резервные копии?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Безвозвратно удалить элементы: {0} ({1})? Вы не сможете откатить прежние установки AmethystTool или удаления плагинов.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Удалить</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Отмена</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>Удалено элементов: {0} (освобождено {1})</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>Не удалось удалить элементов: {0}. Закройте Steam и повторите попытку.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Имя</value></data>

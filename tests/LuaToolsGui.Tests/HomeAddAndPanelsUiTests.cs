@@ -440,6 +440,40 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
     }
 
     [Fact]
+    public async Task AddVm_LoadedThenDataContextChanged_ForTheSameItem_ResolvesItsCoverOnce()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        try
+        {
+            // Cache miss (impossible appid) → the first resolution goes off-thread, so CoverImage is still null
+            // when the second trigger for the same realization arrives.
+            var search = new SearchResultItem(new SteamSearchResult
+            {
+                AppId = 999_999_931,
+                Name = "Twice",
+                Icon = "https://covers.invalid/capsule.jpg",
+            });
+            var featured = new FeaturedItem(999_999_932, "Twice", "https://covers.invalid/capsule.jpg");
+            host.On(_ => vm.SearchResults.Add(search));
+
+            var first = vm.ResolveSearchCoverAsync(search);
+            vm.ResolveSearchCoverAsync(search).Should().BeSameAs(Task.CompletedTask, "the second trigger must not start a second resolution");
+            var firstFeatured = vm.ResolveFeaturedCoverAsync(featured);
+            vm.ResolveFeaturedCoverAsync(featured).Should().BeSameAs(Task.CompletedTask);
+
+            await Task.WhenAll(first, firstFeatured).WaitAsync(Timeout);
+            search.CoverImage.Should().NotBeNull();
+            featured.CoverImage.Should().NotBeNull();
+        }
+        finally
+        {
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
     public async Task AddVm_DetailsCover_LateResponseForPreviousGame_NeverOverwritesCurrentGame()
     {
         Directory.CreateDirectory(_root);
@@ -449,18 +483,7 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
         var vm = env.CreateDownloadVm();
         try
         {
-            // Seed A's decoded cover from a temp JPEG — never touches the user's covers folder.
-            string jpeg = Path.Combine(_root, "a.jpg");
-            host.On(_ =>
-            {
-                var encoder = new System.Windows.Media.Imaging.JpegBitmapEncoder();
-                encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(
-                    System.Windows.Media.Imaging.BitmapSource.Create(
-                        4, 4, 96, 96, PixelFormats.Gray8, null, new byte[16], 4)));
-                using var fs = File.Create(jpeg);
-                encoder.Save(fs);
-            });
-            env.Covers.GetOrDecode(GameA, jpeg).Should().NotBeNull();
+            SeedDecodedCover(env, GameA).Should().NotBeNull();
 
             var detailsA = new GameDetails { AppId = GameA, Name = "A" };
             var detailsB = new GameDetails { AppId = GameB, Name = "B" };
@@ -539,6 +562,162 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
                     list.ItemContainerGenerator.ContainerFromIndex(119)
                         .Should().BeNull("120 items inside bounded max-height ListBox must virtualize");
                 }
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task DownloadView_MouseUpOnARow_SelectsOnlyWhenThePressStartedOnThatSameRow()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                vm.SearchResults.Add(new SearchResultItem(new SteamSearchResult { AppId = 999_999_961, Name = "Row A" }));
+                vm.SearchResults.Add(new SearchResultItem(new SteamSearchResult { AppId = 999_999_962, Name = "Row B" }));
+                vm.IsResultsOpen = true;
+
+                var view = new DownloadView(vm);
+                window = MakeOffscreenWindow(view, width: 900, height: 760);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                FrameworkElement Row(int i) => Named<Grid>(
+                    (DependencyObject)view.SearchResultsList.ItemContainerGenerator.ContainerFromIndex(i), "SearchRowHost");
+
+                // Pressed elsewhere (page scrollbar, another row…), released over row A: not a click.
+                RaiseMouse(Row(0), UIElement.MouseLeftButtonUpEvent);
+                vm.IsResultsOpen.Should().BeTrue("a release without a press on the row is a drag-over, not a click");
+
+                RaiseMouse(Row(1), UIElement.MouseLeftButtonDownEvent);
+                RaiseMouse(Row(0), UIElement.MouseLeftButtonUpEvent);
+                vm.IsResultsOpen.Should().BeTrue("pressed on B, released on A selects neither");
+
+                // Pressed on A, released OFF the row (the ListBox's capture delivers that release to the list,
+                // not the row): the mark must not survive to make a later bare release on A count as a click.
+                RaiseMouse(Row(0), UIElement.MouseLeftButtonDownEvent);
+                RaiseMouse(view.SearchResultsList, UIElement.MouseUpEvent); // bubbles; each element re-raises its LeftButtonUp
+                RaiseMouse(Row(0), UIElement.MouseLeftButtonUpEvent);
+                vm.IsResultsOpen.Should().BeTrue("a release elsewhere ends the press");
+
+                // A real click on A: press and release on the same row.
+                RaiseMouse(Row(0), UIElement.MouseLeftButtonDownEvent);
+                RaiseMouse(Row(0), UIElement.MouseLeftButtonUpEvent);
+                vm.IsResultsOpen.Should().BeFalse();
+                vm.SearchText.Should().Be("Row A");
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task DownloadView_FeaturedCard_MouseUpWithoutPressOnTheCard_DoesNotSelect()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Handler.FeaturedJson = """
+            {"top_sellers":{"items":[{"id":999999951,"type":0,"name":"Card A","large_capsule_image":"http://covers.invalid/a.jpg"}]},
+             "new_releases":{"items":[]}}
+            """;
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        DownloadView? view = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                view = new DownloadView(vm);
+                window = MakeOffscreenWindow(view, width: 900, height: 760);
+                window.Show();
+            });
+            await WaitUntilAsync(() => host.On(_ => vm.HasTopSellers));
+
+            host.On(_ =>
+            {
+                window!.UpdateLayout();
+                Flush();
+                var card = Named<Grid>(
+                    (DependencyObject)view!.TopSellersList.ItemContainerGenerator.ContainerFromIndex(0), "CardHost");
+
+                RaiseMouse(card, UIElement.MouseLeftButtonUpEvent);
+                vm.SearchText.Should().BeNullOrEmpty("a release without a press on the card is not a click");
+
+                RaiseMouse(card, UIElement.MouseLeftButtonDownEvent);
+                RaiseMouse(card, UIElement.MouseLeftButtonUpEvent);
+                vm.SearchText.Should().Be("Card A");
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task DownloadView_SearchRowCover_ResolvesOnFirstRealizationAndAgainForARecycledItem()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        var coverA = SeedDecodedCover(env, 999_999_941);
+        var coverB = SeedDecodedCover(env, 999_999_942);
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var itemA = new SearchResultItem(new SteamSearchResult { AppId = 999_999_941, Name = "A" });
+                vm.SearchResults.Add(itemA);
+                vm.IsResultsOpen = true;
+
+                var view = new DownloadView(vm);
+                window = MakeOffscreenWindow(view, width: 900, height: 760);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                // First realization (Loaded — DataContextChanged does not fire for a fresh template root)…
+                itemA.CoverImage.Should().BeSameAs(coverA);
+
+                // …and a container re-bound to another item resolves that item.
+                var itemB = new SearchResultItem(new SteamSearchResult { AppId = 999_999_942, Name = "B" });
+                vm.SearchResults[0] = itemB;
+                window.UpdateLayout();
+                Flush();
+                itemB.CoverImage.Should().BeSameAs(coverB);
             });
         }
         finally
@@ -885,6 +1064,24 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
                 RoutedEvent = Keyboard.KeyDownEvent,
             });
         }
+    }
+
+    private static void RaiseMouse(UIElement target, RoutedEvent routedEvent) =>
+        target.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = routedEvent });
+
+    /// <summary>Seeds CoverCache's decoded cache from a temp JPEG — never touches the user's covers folder.</summary>
+    private ImageSource SeedDecodedCover(TestEnv env, long appId)
+    {
+        string jpeg = Path.Combine(_root, $"{appId}.jpg");
+        host.On(_ =>
+        {
+            var encoder = new System.Windows.Media.Imaging.JpegBitmapEncoder();
+            encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(
+                System.Windows.Media.Imaging.BitmapSource.Create(4, 4, 96, 96, PixelFormats.Gray8, null, new byte[16], 4)));
+            using var fs = File.Create(jpeg);
+            encoder.Save(fs);
+        });
+        return env.Covers.GetOrDecode(appId, jpeg)!;
     }
 
     /// <summary>Real input order: tunnelling PreviewMouseWheel first, then bubbling MouseWheel unless handled.</summary>

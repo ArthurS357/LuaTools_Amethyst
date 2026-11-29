@@ -826,7 +826,6 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>¿Eliminar copias de seguridad?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>¿Eliminar permanentemente {0} elemento(s) ({1})? No podrás revertir instalaciones anteriores de AmethystTool ni eliminaciones de complementos.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Eliminar</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} elemento(s) eliminado(s) ({1} liberados)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>No se pudieron eliminar {0} elemento(s). Cierra Steam e inténtalo de nuevo.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Nombre</value></data>

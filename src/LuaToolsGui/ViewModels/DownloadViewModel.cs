@@ -80,6 +80,9 @@ public partial class FeaturedItem(long appId, string name, string? image) : Obse
     public string? Image { get; } = image;
 
     [ObservableProperty] private ImageSource? _coverImage;
+
+    /// <summary>Set by the first cover resolution: Loaded and DataContextChanged both fire for one realization.</summary>
+    internal bool CoverRequested { get; set; }
 }
 
 /// <summary>One search-autocomplete entry backed by <see cref="CoverCache"/> decoded bitmaps.</summary>
@@ -91,6 +94,9 @@ public partial class SearchResultItem(SteamSearchResult result) : ObservableObje
     public string? Icon => Result.Icon;
 
     [ObservableProperty] private ImageSource? _coverImage;
+
+    /// <summary>Set by the first cover resolution: Loaded and DataContextChanged both fire for one realization.</summary>
+    internal bool CoverRequested { get; set; }
 }
 
 public partial class DownloadViewModel : ObservableObject
@@ -518,29 +524,33 @@ public partial class DownloadViewModel : ObservableObject
 
     public void ResolveSearchCover(SearchResultItem? item) => _ = ResolveSearchCoverAsync(item);
 
-    internal Task ResolveSearchCoverAsync(SearchResultItem? item, CancellationToken ct = default) =>
-        item is null || item.CoverImage is not null
-            ? Task.CompletedTask
-            : ResolveCoverAsync(
-                item.AppId,
-                item.Icon,
-                persistRemote: false,
-                () => item.CoverImage is null && SearchResults.Contains(item),
-                img => item.CoverImage = img,
-                ct);
+    internal Task ResolveSearchCoverAsync(SearchResultItem? item, CancellationToken ct = default)
+    {
+        if (item is null || item.CoverImage is not null || item.CoverRequested) return Task.CompletedTask;
+        item.CoverRequested = true;
+        return ResolveCoverAsync(
+            item.AppId,
+            item.Icon,
+            persistRemote: false,
+            () => item.CoverImage is null && SearchResults.Contains(item),
+            img => item.CoverImage = img,
+            ct);
+    }
 
     public void ResolveFeaturedCover(FeaturedItem? item) => _ = ResolveFeaturedCoverAsync(item);
 
-    internal Task ResolveFeaturedCoverAsync(FeaturedItem? item, CancellationToken ct = default) =>
-        item is null || item.CoverImage is not null
-            ? Task.CompletedTask
-            : ResolveCoverAsync(
-                item.AppId,
-                item.Image,
-                persistRemote: false,
-                () => item.CoverImage is null,
-                img => item.CoverImage = img,
-                ct);
+    internal Task ResolveFeaturedCoverAsync(FeaturedItem? item, CancellationToken ct = default)
+    {
+        if (item is null || item.CoverImage is not null || item.CoverRequested) return Task.CompletedTask;
+        item.CoverRequested = true;
+        return ResolveCoverAsync(
+            item.AppId,
+            item.Image,
+            persistRemote: false,
+            () => item.CoverImage is null,
+            img => item.CoverImage = img,
+            ct);
+    }
 
     internal Task ResolveDetailsCoverAsync(GameDetails? details, CancellationToken ct = default) =>
         details is null || details.AppId <= 0

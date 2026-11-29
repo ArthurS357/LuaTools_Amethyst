@@ -826,7 +826,6 @@ Zapnout?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Smazat zálohy?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Trvale smazat položky ({0}; {1})? Dřívější instalace AmethystTool ani odebrání pluginů pak nepůjde vrátit.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Smazat</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Zrušit</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>Smazáno položek: {0} (uvolněno {1})</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>Nepodařilo se smazat položek: {0}. Zavřete Steam a zkuste to znovu.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Název</value></data>

@@ -826,7 +826,6 @@ SHA-256 {3}
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Διαγραφή αντιγράφων ασφαλείας;</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Οριστική διαγραφή {0} στοιχείου/ων ({1}); Δεν θα μπορείς να επαναφέρεις προηγούμενες εγκαταστάσεις του AmethystTool ή αφαιρέσεις πρόσθετων.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Διαγραφή</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Ακύρωση</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>Διαγράφηκαν {0} στοιχείο/α (ελευθερώθηκαν {1})</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η διαγραφή {0} στοιχείου/ων. Κλείσε το Steam και δοκίμασε ξανά.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Όνομα</value></data>

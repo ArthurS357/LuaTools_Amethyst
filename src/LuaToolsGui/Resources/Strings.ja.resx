@@ -826,7 +826,6 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>バックアップを削除しますか？</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>{0} 個の項目 ({1}) を完全に削除しますか？ 以前の AmethystTool のインストールやプラグインの削除には戻せなくなります。</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>削除</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>キャンセル</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} 個の項目を削除しました ({1} 解放)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} 個の項目を削除できませんでした。Steam を閉じてもう一度お試しください。</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>名前</value></data>

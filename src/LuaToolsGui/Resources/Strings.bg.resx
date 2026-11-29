@@ -826,7 +826,6 @@ SHA-256 {3}
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Да се изтрият ли резервните копия?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Да се изтрият ли за постоянно елементи: {0} ({1})? Няма да можете да върнете предишни инсталации на AmethystTool или премахвания на плъгини.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Изтрий</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Отказ</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>Изтрити елементи: {0} (освободени {1})</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>Не можаха да бъдат изтрити елементи: {0}. Затворете Steam и опитайте отново.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Име</value></data>

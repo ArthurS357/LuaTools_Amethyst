@@ -826,7 +826,6 @@ Inschakelen?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Back-ups verwijderen?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>{0} item(s) ({1}) definitief verwijderen? Je kunt eerdere installaties van AmethystTool of verwijderingen van plug-ins dan niet meer terugdraaien.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Verwijderen</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Annuleren</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} item(s) verwijderd ({1} vrijgemaakt)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} item(s) konden niet worden verwijderd. Sluit Steam af en probeer het opnieuw.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Naam</value></data>

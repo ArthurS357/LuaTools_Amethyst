@@ -9,7 +9,7 @@ namespace LuaToolsGui.Tests;
 
 /// <summary>
 /// Settings → Maintenance view-model over a real <see cref="BackupService"/> and a temporary Steam root.
-/// The confirmation dialog and the clock are the two seams; everything else is the production path.
+/// The confirmation hook and the clock are the two seams; everything else is the production path.
 /// </summary>
 public sealed class BackupCleanupViewModelTests : IDisposable
 {
@@ -41,7 +41,7 @@ public sealed class BackupCleanupViewModelTests : IDisposable
 
     private int _steamStops;
 
-    private BackupCleanupViewModel Vm(string steamPath, Func<int, long, Task<bool>>? confirm = null)
+    private BackupCleanupViewModel Vm(string steamPath, Func<ConfirmRequest, bool>? confirm = null)
     {
         var settings = new SettingsService(Path.Combine(_tmp, "cfg")) { SteamPathOverride = steamPath };
         return new BackupCleanupViewModel(new BackupService(), new SteamService(settings), new ToastService(),
@@ -51,7 +51,7 @@ public sealed class BackupCleanupViewModelTests : IDisposable
                 Path.Combine(_tmp, "appinfo-backup")))
         {
             Clock = new FixedClock(new DateTimeOffset(Now)),
-            ConfirmDelete = confirm ?? ((_, _) => Task.FromResult(true)),
+            Confirm = confirm ?? (_ => true),
         };
     }
 
@@ -66,7 +66,7 @@ public sealed class BackupCleanupViewModelTests : IDisposable
     {
         SeedAppInfo();
         var vm = Vm(_root);
-        vm.ConfirmClearAppInfo = () => Task.FromResult(false);
+        vm.Confirm = _ => false;
 
         await vm.ClearAppInfoCommand.ExecuteAsync(null);
 
@@ -75,11 +75,28 @@ public sealed class BackupCleanupViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task An_unwired_confirm_hook_declines_both_destructive_actions()
+    {
+        SeedAppInfo();
+        string a = Backup("AmethystTool-backup-", Now.AddDays(-40));
+        var vm = Vm(_root);
+        vm.Confirm = null; // App never wired it: fail-closed, never a silent yes
+        await vm.RefreshCommand.ExecuteAsync(null);
+
+        await vm.ClearAppInfoCommand.ExecuteAsync(null);
+        await vm.DeleteOlderThan30DaysCommand.ExecuteAsync(null);
+
+        File.Exists(AppInfoPath).Should().BeTrue();
+        _steamStops.Should().Be(0);
+        Directory.Exists(a).Should().BeTrue();
+    }
+
+    [Fact]
     public async Task Clear_appinfo_confirmed_moves_the_file_into_the_backup()
     {
         SeedAppInfo();
         var vm = Vm(_root);
-        vm.ConfirmClearAppInfo = () => Task.FromResult(true);
+        vm.Confirm = _ => true;
 
         await vm.ClearAppInfoCommand.ExecuteAsync(null);
 
@@ -91,7 +108,7 @@ public sealed class BackupCleanupViewModelTests : IDisposable
     public async Task Clear_appinfo_with_no_file_reports_and_touches_nothing()
     {
         var vm = Vm(_root);
-        vm.ConfirmClearAppInfo = () => Task.FromResult(true);
+        vm.Confirm = _ => true;
 
         await vm.ClearAppInfoCommand.ExecuteAsync(null); // error toast, no throw
 
@@ -165,14 +182,16 @@ public sealed class BackupCleanupViewModelTests : IDisposable
     {
         string a = Backup("AmethystTool-backup-", Now.AddDays(-1), bytes: 7);
         string b = Backup("Removal-backup-", Now.AddDays(-2), bytes: 3);
-        (int Count, long Bytes)? asked = null;
-        var vm = Vm(_root, (count, bytes) => { asked = (count, bytes); return Task.FromResult(true); });
+        ConfirmRequest? asked = null;
+        var vm = Vm(_root, req => { asked = req; return true; });
         await vm.RefreshCommand.ExecuteAsync(null);
         vm.Entries.Single(e => e.Entry.FullPath == a).IsSelected = true;
 
         await vm.DeleteSelectedCommand.ExecuteAsync(null);
 
-        asked.Should().Be((1, 7L));
+        asked!.Body.Should().Be(string.Format(System.Globalization.CultureInfo.CurrentCulture,
+            LuaToolsGui.Resources.Strings.Settings_Backups_Confirm_Body, 1, ByteSize.Format(7)));
+        asked.IsDanger.Should().BeTrue();
         Directory.Exists(a).Should().BeFalse();
         Directory.Exists(b).Should().BeTrue();
     }
@@ -181,7 +200,7 @@ public sealed class BackupCleanupViewModelTests : IDisposable
     public async Task Confirmation_dismissed_does_not_delete()
     {
         string a = Backup("AmethystTool-backup-", Now.AddDays(-40));
-        var vm = Vm(_root, (_, _) => Task.FromResult(false));
+        var vm = Vm(_root, _ => false);
         await vm.RefreshCommand.ExecuteAsync(null);
 
         await vm.DeleteOlderThan30DaysCommand.ExecuteAsync(null);
@@ -264,7 +283,7 @@ public sealed class BackupCleanupViewModelTests : IDisposable
     {
         Backup("AmethystTool-backup-", Now.AddDays(-1));
         bool asked = false;
-        var vm = Vm(_root, (_, _) => { asked = true; return Task.FromResult(true); });
+        var vm = Vm(_root, _ => { asked = true; return true; });
         await vm.RefreshCommand.ExecuteAsync(null);
 
         await vm.DeleteSelectedCommand.ExecuteAsync(null);
@@ -339,7 +358,7 @@ public class BackupCleanupMarkupTests
         var box = RowCheckBox();
 
         ((string?)box.Attribute("MinWidth")).Should().Be("0");
-        ((string?)box.Attribute("Padding")).Should().Be("0");
+        ((string?)box.Attribute("Padding")).Should().Be("{DynamicResource SpaceNone}", "SpaceNone is the 0 thickness token");
     }
 
     [Fact]

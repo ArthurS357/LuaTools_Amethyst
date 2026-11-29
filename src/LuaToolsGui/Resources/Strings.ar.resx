@@ -852,7 +852,6 @@ SHA-256 {3}
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>حذف النسخ الاحتياطية؟</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>حذف {0} عنصر ({1}) نهائياً؟ لن تتمكن من التراجع عن عمليات تثبيت AmethystTool السابقة أو عمليات إزالة الإضافات.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>حذف</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>إلغاء</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>تم حذف {0} عنصر (تحرّر {1})</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>تعذّر حذف {0} عنصر. أغلق Steam وحاول مجدداً.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>الاسم</value></data>

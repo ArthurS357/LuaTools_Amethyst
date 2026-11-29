@@ -1,5 +1,6 @@
 using System.Windows.Controls;
 using System.Windows.Threading;
+using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 
 namespace LuaToolsGui.Views;
@@ -17,6 +18,7 @@ public partial class SettingsView : UserControl
         _vm = viewModel;
         Loaded += (_, _) =>
         {
+            Motion.AnimateEntrance(ContentHost, fromY: 8, duration: Motion.ViewTransitionDuration);
             _vm.OnViewLoaded();
             backups.RefreshCommand.Execute(null); // rescan on every visit: the Steam folder may have changed
             FocusCodeBoxIfAsked();

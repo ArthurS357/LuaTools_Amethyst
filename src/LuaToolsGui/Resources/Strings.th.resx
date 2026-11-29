@@ -826,7 +826,6 @@ SHA-256 {3}
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>ลบข้อมูลสำรองหรือไม่</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>ลบ {0} รายการ ({1}) อย่างถาวรหรือไม่ คุณจะย้อนกลับการติดตั้ง AmethystTool หรือการลบปลั๊กอินก่อนหน้านี้ไม่ได้</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>ลบ</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>ลบ {0} รายการแล้ว (คืนพื้นที่ {1})</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>ลบ {0} รายการไม่ได้ ปิด Steam แล้วลองอีกครั้ง</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>ชื่อ</value></data>

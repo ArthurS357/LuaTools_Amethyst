@@ -826,7 +826,6 @@ Aktivér?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Slet sikkerhedskopier?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Slet {0} element(er) ({1}) permanent? Du vil ikke kunne rulle tidligere AmethystTool-installationer eller plugin-fjernelser tilbage.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Slet</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Annuller</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} element(er) slettet ({1} frigjort)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} element(er) kunne ikke slettes. Luk Steam, og prøv igen.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Navn</value></data>

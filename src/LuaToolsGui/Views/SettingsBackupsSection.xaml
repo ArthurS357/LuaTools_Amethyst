@@ -48,50 +48,73 @@
                         <TextBlock Grid.Column="4" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Settings_Backups_Column_Size}" />
                         <TextBlock Grid.Column="5" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Settings_Backups_Column_Files}" />
                     </Grid>
-                    <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
-                        <ItemsControl ItemsSource="{Binding Entries}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid Margin="{DynamicResource SpaceTop4}">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="28" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="80" />
-                                            <ColumnDefinition Width="140" />
-                                            <ColumnDefinition Width="90" />
-                                            <ColumnDefinition Width="60" />
-                                        </Grid.ColumnDefinitions>
-                                        <!-- WPF-UI's implicit CheckBox style sets MinWidth=120 and Padding 11: in a
-                                             28 px column that pushed the box out and left a sliver of accent fill.
-                                             Same fix as BuildsView's Lock box. -->
-                                        <CheckBox
-                                            MinWidth="0"
-                                            Padding="0"
-                                            VerticalAlignment="Center"
-                                            AutomationProperties.Name="{Binding Name}"
-                                            IsChecked="{Binding IsSelected, Mode=TwoWay}" />
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock FontSize="{DynamicResource FontSizeCaption}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Entry.FullPath}" />
-                                            <TextBlock
-                                                FontSize="{DynamicResource FontSizeCaption}"
-                                                Foreground="{StaticResource DangerBrush}"
-                                                Text="{x:Static res:Strings.Settings_Backups_UnknownWarning}"
-                                                TextWrapping="Wrap"
-                                                Visibility="{Binding IsUnknown, Converter={StaticResource BoolToVis}}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal">
-                                            <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Document24" Visibility="{Binding IsFile, Converter={StaticResource BoolToVis}}" />
-                                            <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Folder24" Visibility="{Binding IsFile, Converter={StaticResource InverseBoolToVis}}" />
-                                            <TextBlock Margin="{DynamicResource SpaceLeft4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding TypeLabel}" />
-                                        </StackPanel>
-                                        <TextBlock Grid.Column="3" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding CreatedLabel}" />
-                                        <TextBlock Grid.Column="4" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding SizeLabel}" />
-                                        <TextBlock Grid.Column="5" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding FileCountLabel}" />
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
+                    <!-- Virtualized: a long-lived Steam root can collect hundreds of backups. The template IS the
+                         bounded ScrollViewer, so the panel gets a finite viewport and only realizes visible rows. -->
+                    <ItemsControl
+                        x:Name="BackupList"
+                        MaxHeight="240"
+                        AutomationProperties.Name="{x:Static res:Strings.Settings_Backups_Title}"
+                        ItemsSource="{Binding Entries}"
+                        ScrollViewer.CanContentScroll="True"
+                        VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.ScrollUnit="Pixel"
+                        VirtualizingPanel.VirtualizationMode="Recycling">
+                        <ItemsControl.Template>
+                            <ControlTemplate TargetType="ItemsControl">
+                                <ScrollViewer
+                                    CanContentScroll="True"
+                                    Focusable="False"
+                                    VerticalScrollBarVisibility="Auto">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </ControlTemplate>
+                        </ItemsControl.Template>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <VirtualizingStackPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="{DynamicResource SpaceTop4}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="28" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="60" />
+                                    </Grid.ColumnDefinitions>
+                                    <!-- WPF-UI's implicit CheckBox style sets MinWidth=120 and Padding 11: in a
+                                         28 px column that pushed the box out and left a sliver of accent fill.
+                                         Same fix as BuildsView's Lock box. -->
+                                    <CheckBox
+                                        MinWidth="0"
+                                        Padding="{DynamicResource SpaceNone}"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{Binding Name}"
+                                        IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock FontSize="{DynamicResource FontSizeCaption}" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Entry.FullPath}" />
+                                        <TextBlock
+                                            FontSize="{DynamicResource FontSizeCaption}"
+                                            Foreground="{StaticResource DangerBrush}"
+                                            Text="{x:Static res:Strings.Settings_Backups_UnknownWarning}"
+                                            TextWrapping="Wrap"
+                                            Visibility="{Binding IsUnknown, Converter={StaticResource BoolToVis}}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal">
+                                        <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Document24" Visibility="{Binding IsFile, Converter={StaticResource BoolToVis}}" />
+                                        <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Folder24" Visibility="{Binding IsFile, Converter={StaticResource InverseBoolToVis}}" />
+                                        <TextBlock Margin="{DynamicResource SpaceLeft4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding TypeLabel}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="3" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding CreatedLabel}" />
+                                    <TextBlock Grid.Column="4" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding SizeLabel}" />
+                                    <TextBlock Grid.Column="5" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeCaption}" Text="{Binding FileCountLabel}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                     <WrapPanel Margin="{DynamicResource SpaceTop12}">
                         <ui:Button
                             Command="{Binding RefreshCommand}"

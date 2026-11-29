@@ -826,7 +826,6 @@ O activezi?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Ștergi copiile de siguranță?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Ștergi definitiv {0} element(e) ({1})? Nu vei mai putea reveni la instalări anterioare AmethystTool sau la eliminări de pluginuri.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Șterge</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Anulează</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} element(e) șters(e) ({1} eliberați)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} element(e) nu au putut fi șterse. Închide Steam și încearcă din nou.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Nume</value></data>

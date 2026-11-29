@@ -826,7 +826,6 @@ L’activer ?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Supprimer les sauvegardes ?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Supprimer définitivement {0} élément(s) ({1}) ? Vous ne pourrez plus revenir aux installations antérieures d’AmethystTool ni annuler des suppressions d’extensions.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Supprimer</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} élément(s) supprimé(s) ({1} libérés)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} élément(s) n’ont pas pu être supprimés. Fermez Steam et réessayez.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Nom</value></data>

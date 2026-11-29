@@ -826,7 +826,6 @@ Aktivera?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Ta bort säkerhetskopior?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Ta bort {0} objekt ({1}) permanent? Du kommer inte att kunna återställa tidigare AmethystTool-installationer eller borttagningar av tillägg.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Ta bort</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Avbryt</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} objekt borttagna ({1} frigjorda)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} objekt kunde inte tas bort. Stäng Steam och försök igen.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Namn</value></data>

@@ -826,7 +826,6 @@ Etkinleştirilsin mi?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Yedekler silinsin mi?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>{0} öge ({1}) kalıcı olarak silinsin mi? AmethystTool'un önceki yüklemelerini veya eklenti kaldırmalarını geri alamazsın.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Sil</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>İptal</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} öge silindi ({1} boşaltıldı)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} öge silinemedi. Steam'i kapatıp tekrar dene.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Ad</value></data>

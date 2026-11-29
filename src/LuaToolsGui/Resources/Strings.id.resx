@@ -826,7 +826,6 @@ Aktifkan?</value></data>
   <data name="Settings_Backups_Confirm_Title" xml:space="preserve"><value>Hapus cadangan?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Hapus permanen {0} item ({1})? Anda tidak akan dapat mengembalikan pemasangan AmethystTool sebelumnya atau penghapusan plugin.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Hapus</value></data>
-  <data name="Settings_Backups_Cancel" xml:space="preserve"><value>Batal</value></data>
   <data name="Settings_Backups_Toast_Deleted" xml:space="preserve"><value>{0} item dihapus ({1} dibebaskan)</value></data>
   <data name="Settings_Backups_Toast_Failed" xml:space="preserve"><value>{0} item tidak dapat dihapus. Tutup Steam lalu coba lagi.</value></data>
   <data name="Settings_Backups_Column_Name" xml:space="preserve"><value>Nama</value></data>
