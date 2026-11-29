@@ -14,8 +14,21 @@
     <!-- Maintenance section (split out of SettingsView, Lote H1): backup folders the app left in the Steam root.
          Own view-model (BackupCleanupViewModel), set as this control's DataContext from SettingsView's code-behind. -->
     <StackPanel>
-        <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Settings_Maintenance_Title}" />
-        <Border Style="{StaticResource CardStyle}">
+        <StackPanel Margin="{DynamicResource SpaceTop24}" Orientation="Horizontal">
+            <ui:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="{DynamicResource FontSizeBody}"
+                Foreground="{StaticResource AccentBrush}"
+                Symbol="Wrench24" />
+            <TextBlock
+                Margin="{DynamicResource SpaceLeft8}"
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TextMutedBrush}"
+                Style="{StaticResource TextBody}"
+                Text="{x:Static res:Strings.Settings_Maintenance_Title}" />
+        </StackPanel>
+        <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
             <StackPanel>
                 <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_Backups_Title}" />
                 <TextBlock

@@ -1,0 +1,193 @@
+using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using AwesomeAssertions;
+using LuaToolsGui.Services;
+using LuaToolsGui.Themes;
+using LuaToolsGui.ViewModels;
+using LuaToolsGui.Views;
+using Xunit;
+
+namespace LuaToolsGui.Tests;
+
+[Collection(ThemeHostCollection.Name)]
+public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
+{
+    private readonly string _root = Path.Combine(
+        Path.GetTempPath(), "luatools-sidebar-collapse-tests", Guid.NewGuid().ToString("N"));
+
+    public void Dispose()
+    {
+        try { Directory.Delete(_root, recursive: true); } catch (IOException) { }
+    }
+
+    private sealed class NotFoundHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+    }
+
+    private sealed class StubServices : IServiceProvider
+    {
+        public object? GetService(Type serviceType) =>
+            serviceType == typeof(HomeView) ? new UserControl() : null;
+    }
+
+    [Fact]
+    public void SidebarCollapsed_DefaultsFalse_RoundTripsTrueAndOmitsFalseInSaveCore()
+    {
+        string settingsDir = Path.Combine(_root, "settings");
+        string settingsFile = Path.Combine(settingsDir, "settings.json");
+
+        var initial = new SettingsService(settingsDir);
+        initial.SidebarCollapsed.Should().BeFalse("sidebar starts expanded by default");
+        File.Exists(settingsFile).Should().BeFalse("reading default must not write settings.json");
+
+        initial.SidebarCollapsed = true;
+        File.Exists(settingsFile).Should().BeTrue("SaveCore must keep settings.json when only SidebarCollapsed is true");
+        File.ReadAllText(settingsFile).Should().Contain("\"SidebarCollapsed\": true");
+
+        var reloaded = new SettingsService(settingsDir);
+        reloaded.SidebarCollapsed.Should().BeTrue();
+
+        reloaded.SidebarCollapsed = false;
+        File.Exists(settingsFile).Should().BeFalse("setting back to false omits SidebarCollapsed and cleans empty settings.json");
+        new SettingsService(settingsDir).SidebarCollapsed.Should().BeFalse();
+    }
+
+    [Theory]
+    [InlineData(1080, 560)]
+    [InlineData(760, 560)]
+    public void CollapsedSidebar_AtMinimumHeight_KeepsRestartSteamAndSettingsVisibleAndClickable(int width, int height)
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? mainWindow = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var settings = new SettingsService(Path.Combine(_root, "settings"))
+                {
+                    MinimizeToTray = true,
+                    SidebarCollapsed = true,
+                };
+                var auth = new AuthService(new NotFoundHandler(), Path.Combine(_root, "auth.dat"));
+                var steam = new SteamService(settings);
+                var cache = new CacheService(Path.Combine(_root, "cache"));
+                var onboarding = new OnboardingViewModel(auth, cache, settings, null!, steam, null!, new ToastService());
+                var mainVm = new MainViewModel(auth, steam, onboarding, settings);
+
+                mainWindow = new MainWindow(mainVm, new StubServices(), settings, steam)
+                {
+                    Width = width,
+                    Height = height,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                mainWindow.Show();
+                mainWindow.UpdateLayout();
+                Flush();
+
+                mainVm.IsSidebarCollapsed.Should().BeTrue();
+                mainVm.IsSidebarExpanded.Should().BeFalse();
+                mainWindow.RootNavigation.IsPaneOpen.Should().BeFalse();
+                mainWindow.RootNavigation.CompactPaneLength.Should().Be(64);
+
+                AssertFooterButtonVisible(mainWindow, mainWindow.RestartSteamNavItem);
+                AssertFooterButtonVisible(mainWindow, mainWindow.SettingsNavItem);
+                AssertToggleInsidePane(mainWindow, paneWidth: 64);
+
+                // Toggle back to expanded via command and verify persistence.
+                mainVm.ToggleSidebarCommand.Execute(null);
+                mainWindow.UpdateLayout();
+                Flush();
+
+                mainVm.IsSidebarCollapsed.Should().BeFalse();
+                mainWindow.RootNavigation.IsPaneOpen.Should().BeTrue();
+                settings.SidebarCollapsed.Should().BeFalse();
+                AssertToggleInsidePane(mainWindow, paneWidth: 212);
+
+                // Collapse again and re-verify footer buttons remain visible inside viewport.
+                mainVm.ToggleSidebarCommand.Execute(null);
+                mainWindow.UpdateLayout();
+                Flush();
+
+                mainVm.IsSidebarCollapsed.Should().BeTrue();
+                mainWindow.RootNavigation.IsPaneOpen.Should().BeFalse();
+                settings.SidebarCollapsed.Should().BeTrue();
+                AssertFooterButtonVisible(mainWindow, mainWindow.RestartSteamNavItem);
+                AssertFooterButtonVisible(mainWindow, mainWindow.SettingsNavItem);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = originalMotion;
+                if (mainWindow is null) return;
+
+                // No assertions here: a throw in finally would hide the real failure of the test body.
+                // The real close path ends in Application.Shutdown(), which would take ThemeHost down for
+                // every later test: drop the tray icon, unhook the close-to-tray handler, then close for real.
+                if (typeof(MainWindow).GetField("_tray", BindingFlags.NonPublic | BindingFlags.Instance)
+                        ?.GetValue(mainWindow) is IDisposable tray)
+                    tray.Dispose();
+                if (Delegate.CreateDelegate(typeof(System.ComponentModel.CancelEventHandler), mainWindow,
+                        "OnWindowClosing", ignoreCase: false, throwOnBindFailure: false)
+                    is System.ComponentModel.CancelEventHandler closeToTray)
+                    mainWindow.Closing -= closeToTray;
+                mainWindow.Close(); // settings.MinimizeToTray = true: worst case it only hides, never Shutdown()
+            });
+        }
+    }
+
+    private static void AssertFooterButtonVisible(MainWindow window, UIElement item)
+    {
+        item.IsVisible.Should().BeTrue();
+        item.RenderSize.Width.Should().BeGreaterThan(0);
+        item.RenderSize.Height.Should().BeGreaterThan(0);
+        var topLeft = item.TranslatePoint(new Point(0, 0), window);
+        topLeft.Y.Should().BeGreaterThanOrEqualTo(0);
+        (topLeft.Y + item.RenderSize.Height).Should().BeLessThanOrEqualTo(window.ActualHeight + 1);
+    }
+
+    private static void AssertToggleInsidePane(MainWindow window, double paneWidth)
+    {
+        var toggle = window.SidebarToggleButton;
+        double Right() => toggle.TranslatePoint(new Point(toggle.ActualWidth, 0), window.RootNavigation).X;
+
+        // WPF-UI animates the pane between its open and compact visual states: measure at rest, not mid-way.
+        PumpUntil(() => toggle.ActualWidth > 0 && Right() <= paneWidth + 1, TimeSpan.FromSeconds(3));
+
+        toggle.IsVisible.Should().BeTrue();
+        toggle.IsEnabled.Should().BeTrue();
+        toggle.ActualWidth.Should().BeGreaterThan(0);
+        toggle.TranslatePoint(new Point(0, 0), window.RootNavigation).X.Should().BeGreaterThanOrEqualTo(0);
+        Right().Should().BeLessThanOrEqualTo(paneWidth + 1, "the toggle stays clickable inside the pane");
+    }
+
+    private static void PumpUntil(Func<bool> done, TimeSpan timeout)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+        while (!done() && DateTime.UtcNow < deadline)
+        {
+            var frame = new DispatcherFrame();
+            var timer = new DispatcherTimer(TimeSpan.FromMilliseconds(16), DispatcherPriority.Background,
+                (s, _) => { ((DispatcherTimer)s!).Stop(); frame.Continue = false; }, Dispatcher.CurrentDispatcher);
+            timer.Start();
+            Dispatcher.PushFrame(frame);
+        }
+    }
+
+    private static void Flush() =>
+        Dispatcher.CurrentDispatcher.Invoke(static () => { }, DispatcherPriority.Background);
+}

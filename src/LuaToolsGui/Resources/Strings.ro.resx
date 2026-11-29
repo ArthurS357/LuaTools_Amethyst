@@ -947,4 +947,10 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Mod de afișare</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} este descărcat, instalat, salvat de rezervă sau restaurat chiar acum. Așteaptă să se termine și încearcă din nou.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Anulat. Jocurile deja procesate au fost păstrate.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>General</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Instalare și rețea</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Copii de rezervă și întreținere</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Aspect</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Restrânge bara laterală</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Extinde bara laterală</value></data>
 </root>

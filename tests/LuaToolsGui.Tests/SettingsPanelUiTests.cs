@@ -61,6 +61,34 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
         return new Page(new SettingsView(settings, backups, manifest), settings, backups, manifest);
     }
 
+    [Fact]
+    public void A_login_redirect_or_code_focus_lands_on_the_General_tab_whatever_tab_was_left_open() =>
+        host.On(_ =>
+        {
+            var page = Build();
+
+            // SettingsViewModel is a singleton: the last visit may have left Appearance open, where the
+            // login banner and the sign-in button are collapsed.
+            page.Settings.SelectedCategory = SettingsCategory.Appearance;
+            page.Settings.ShowLoginRequired(Resources.Strings.Settings_LoginRequired);
+            page.Settings.SelectedCategory.Should().Be(SettingsCategory.General, "the login banner lives on General");
+
+            // A second redirect with the SAME message while the banner is still up (no property change).
+            page.Settings.SelectedCategory = SettingsCategory.Appearance;
+            page.Settings.ShowLoginRequired(Resources.Strings.Settings_LoginRequired);
+            page.Settings.SelectedCategory.Should().Be(SettingsCategory.General, "every redirect lands on General");
+            page.Settings.LoginRequiredMessage.Should().Be(Resources.Strings.Settings_LoginRequired);
+
+            page.Settings.SelectedCategory = SettingsCategory.BackupMaintenance;
+            page.Settings.RequestCodeFocus();
+            page.Settings.SelectedCategory.Should().Be(SettingsCategory.General, "the /login code box lives on General");
+
+            // Dismissing the banner is not a redirect: it must not yank the user off the tab they chose.
+            page.Settings.SelectedCategory = SettingsCategory.Appearance;
+            page.Settings.LoginRequiredMessage = null;
+            page.Settings.SelectedCategory.Should().Be(SettingsCategory.Appearance);
+        });
+
     [Theory]
     [InlineData(560)]
     [InlineData(760)]
@@ -84,18 +112,49 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
                 content.Opacity.Should().Be(1, "reduced motion lands the entrance at rest");
                 content.ActualWidth.Should().BeGreaterThan(0);
 
-                // Nothing is cut: the page scrolls instead of squeezing a section to zero.
                 var scroller = Descendant<ScrollViewer>(page.View);
-                scroller.ScrollableHeight.Should().BeGreaterThan(0, $"the page scrolls at {height} px instead of squeezing sections");
+
+                // Tab 1: General (default) — Account, Hubcap, Language & Startup
+                page.Settings.SelectedCategory.Should().Be(SettingsCategory.General);
+                page.View.GeneralPanel.IsVisible.Should().BeTrue();
+                page.View.InstallNetworkPanel.IsVisible.Should().BeFalse();
+                page.View.BackupMaintenancePanel.IsVisible.Should().BeFalse();
+                page.View.AppearancePanel.IsVisible.Should().BeFalse();
+                scroller.ScrollableHeight.Should().BeGreaterThan(0, $"the General tab scrolls at {height} px instead of squeezing sections");
+                HasButtonFor(page.View, page.Settings.SignInCommand).Should().BeTrue();
+                HasButtonFor(page.View, page.Settings.ValidateAndSaveHubcapKeyCommand).Should().BeTrue();
+
+                // Tab 2: Install & Network — Install behavior, Network, Steam & Save folders
+                page.View.TabInstallNetwork.IsChecked = true;
+                window.UpdateLayout();
+                Flush();
+                page.Settings.SelectedCategory.Should().Be(SettingsCategory.InstallNetwork);
+                page.View.InstallNetworkPanel.IsVisible.Should().BeTrue();
+                page.View.SteamSection.ActualHeight.Should().BeGreaterThan(0);
+                HasButtonFor(page.View, page.Settings.OverrideSteamFolderCommand).Should().BeTrue();
+                HasButtonFor(page.View, page.Settings.ChangeSaveBackupFolderCommand).Should().BeTrue();
+
+                // Tab 3: Backup & Maintenance — Manifest Backup + Backups + Clear AppInfo
+                page.View.TabBackupMaintenance.IsChecked = true;
+                window.UpdateLayout();
+                Flush();
+                page.Settings.SelectedCategory.Should().Be(SettingsCategory.BackupMaintenance);
+                page.View.BackupMaintenancePanel.IsVisible.Should().BeTrue();
                 page.View.ManifestBackupSection.ActualHeight.Should().BeGreaterThan(0);
                 page.View.BackupsSection.ActualHeight.Should().BeGreaterThan(0);
-
-                // Manifest backup (run all, verify, cancel) and the appinfo rescue stay bound to their commands.
                 HasButtonFor(page.View, page.Manifest.BackupAllCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Manifest.VerifyCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Manifest.CancelRunCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Backups.ClearAppInfoCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Backups.DeleteSelectedCommand).Should().BeTrue();
+
+                // Tab 4: Appearance — Accent colour + Glassmorphism
+                page.View.TabAppearance.IsChecked = true;
+                window.UpdateLayout();
+                Flush();
+                page.Settings.SelectedCategory.Should().Be(SettingsCategory.Appearance);
+                page.View.AppearancePanel.IsVisible.Should().BeTrue();
+                HasButtonFor(page.View, page.Settings.ApplyAccentChangeCommand).Should().BeTrue();
             });
         }
         finally
@@ -119,6 +178,7 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
             {
                 Motion.AnimationsEnabledProvider = static () => false;
                 var page = Build();
+                page.Settings.IsBackupMaintenanceCategory = true;
                 window = Offscreen(page.View, 900, 760);
                 window.Show();
                 window.UpdateLayout();

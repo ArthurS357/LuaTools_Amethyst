@@ -34,7 +34,8 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     public Action? NavigateToFixes { get; set; }
     public Action? NavigateToPlugin { get; set; }
     public Action? NavigateToManage { get; set; }
-    public Action? NavigateToSettings { get; set; }
+    /// <summary>Opens Settings on the given tab; null keeps whichever tab the user left open.</summary>
+    public Action<SettingsCategory?>? NavigateToSettings { get; set; }
     public Action? NavigateToMode { get; set; }
     public Action? NavigateToAbout { get; set; }
 
@@ -174,7 +175,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     [RelayCommand] private void OpenFixes() => NavigateToFixes?.Invoke();
     [RelayCommand] private void OpenPlugin() => NavigateToPlugin?.Invoke();
     [RelayCommand] private void OpenManage() => NavigateToManage?.Invoke();
-    [RelayCommand] private void OpenSettings() => NavigateToSettings?.Invoke();
+    [RelayCommand] private void OpenSettings(SettingsCategory? category) => NavigateToSettings?.Invoke(category);
     [RelayCommand] private void OpenMode() => NavigateToMode?.Invoke();
 
     /// <summary>The "check for updates" shortcut. Goes to the About page, which owns that button, rather

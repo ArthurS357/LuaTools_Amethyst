@@ -14,7 +14,7 @@ namespace LuaToolsGui.Services;
 /// </summary>
 public class CoverCache
 {
-    private static readonly string CoversDir =
+    internal static readonly string CoversDir =
         Path.Combine(AppDataMigrator.CurrentDirectory, "covers");
 
     // Cards draw the cover 248 DIP wide. Decoding at the system DPI keeps it crisp at 125-150% instead of
@@ -80,6 +80,16 @@ public class CoverCache
     private readonly object _decodedLock = new();
     private readonly LinkedList<long> _lruOrder = new();
     private readonly Dictionary<long, (ImageSource Image, LinkedListNode<long> Node)> _strongLru = new();
+
+    // Bounded in-memory cache for display-only transient remote art (search/featured capsules).
+    // Never persisted to CoversDir and never marks appids missing on transient errors.
+    private const int MaxTransientEntries = 200;
+    private readonly object _transientLock = new();
+    private readonly LinkedList<string> _transientOrder = new();
+    private readonly Dictionary<string, (ImageSource Image, LinkedListNode<string> Node)> _transientLru =
+        new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, Lazy<Task<ImageSource?>>> _transientInFlight =
+        new(StringComparer.Ordinal);
 
     private static string PathFor(long appid) => Path.Combine(CoversDir, $"{appid}.jpg");
 
@@ -202,6 +212,118 @@ public class CoverCache
             bmp.EndInit();
             bmp.Freeze();
             return bmp;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    internal static ImageSource? DecodeCoverBytes(byte[] bytes)
+    {
+        try
+        {
+            using var stream = new MemoryStream(bytes, writable: false);
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.DecodePixelWidth = CardDecodePixelWidth;
+            bmp.StreamSource = stream;
+            bmp.EndInit();
+            bmp.Freeze();
+            return bmp;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Fetch and decode transient card/capsule art into memory (never writes to <see cref="CoversDir"/>
+    /// and never calls <see cref="MarkMissing"/> on failure). Deduplicates concurrent fetches and keeps a
+    /// bounded per-session LRU cache keyed by URL so scrolling doesn't refetch.
+    /// </summary>
+    internal Task<ImageSource?> GetOrFetchTransientAsync(string remoteUrl, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(remoteUrl) || !LuaToolsApiClient.IsFollowableSignedUrl(remoteUrl))
+            return Task.FromResult<ImageSource?>(null);
+
+        if (TryGetTransient(remoteUrl) is { } hit)
+            return Task.FromResult<ImageSource?>(hit);
+
+        if (ct.IsCancellationRequested)
+            return Task.FromCanceled<ImageSource?>(ct);
+
+        var task = StartOrJoinTransient(remoteUrl);
+        return ct.CanBeCanceled ? task.WaitAsync(ct) : task;
+    }
+
+    // Lazy makes GetOrAdd start exactly one fetch per URL (a plain factory can run once per racing caller),
+    // and the entry is removed only once that fetch is done and only if it is still ours, so a fetch that
+    // finished synchronously (a fast 404) can't be left in the map to replay null for the rest of the session.
+    private Task<ImageSource?> StartOrJoinTransient(string remoteUrl)
+    {
+        var created = new Lazy<Task<ImageSource?>>(() => FetchAndDecodeTransientAsync(remoteUrl));
+        var entry = _transientInFlight.GetOrAdd(remoteUrl, created);
+        var task = entry.Value;
+        if (ReferenceEquals(entry, created))
+            _ = task.ContinueWith(
+                _ => _transientInFlight.TryRemove(new KeyValuePair<string, Lazy<Task<ImageSource?>>>(remoteUrl, entry)),
+                CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+        return task;
+    }
+
+    private ImageSource? TryGetTransient(string url)
+    {
+        lock (_transientLock)
+        {
+            if (!_transientLru.TryGetValue(url, out var entry)) return null;
+            _transientOrder.Remove(entry.Node);
+            _transientOrder.AddFirst(entry.Node);
+            return entry.Image;
+        }
+    }
+
+    private ImageSource StoreTransient(string url, ImageSource image)
+    {
+        lock (_transientLock)
+        {
+            if (_transientLru.TryGetValue(url, out var existing))
+            {
+                _transientOrder.Remove(existing.Node);
+                _transientOrder.AddFirst(existing.Node);
+                return existing.Image;
+            }
+
+            if (_transientLru.Count >= MaxTransientEntries && _transientOrder.Last is { } oldest)
+            {
+                _transientOrder.RemoveLast();
+                _transientLru.Remove(oldest.Value);
+            }
+
+            _transientLru[url] = (image, _transientOrder.AddFirst(url));
+            return image;
+        }
+    }
+
+    private async Task<ImageSource?> FetchAndDecodeTransientAsync(string remoteUrl)
+    {
+        try
+        {
+            using var res = await LuaToolsApiClient.SendCheckingRedirectsAsync(_http, new Uri(remoteUrl), FetchBudget, CancellationToken.None)
+                .ConfigureAwait(false);
+            if (!res.IsSuccessStatusCode || res.Content.Headers.ContentLength > MaxCoverBytes)
+                return null;
+
+            using var body = new CancellationTokenSource(FetchBudget);
+            byte[]? bytes = await ReadCappedAsync(await res.Content.ReadAsStreamAsync(body.Token).ConfigureAwait(false), MaxCoverBytes, body.Token)
+                .ConfigureAwait(false);
+            if (bytes is null || bytes.Length == 0 || IsHeaderCapsulePlaceholder(bytes))
+                return null;
+
+            var decoded = await Task.Run(() => DecodeCoverBytes(bytes)).ConfigureAwait(false);
+            return decoded is null ? null : StoreTransient(remoteUrl, decoded);
         }
         catch
         {

@@ -947,4 +947,10 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Weergavemodus</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} wordt nu gedownload, geïnstalleerd, geback-upt of hersteld. Wacht tot dit klaar is en probeer het opnieuw.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Geannuleerd. Al verwerkte games zijn behouden.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Algemeen</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Installatie en netwerk</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Back-ups en onderhoud</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Vormgeving</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Zijbalk samenvouwen</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Zijbalk uitvouwen</value></data>
 </root>

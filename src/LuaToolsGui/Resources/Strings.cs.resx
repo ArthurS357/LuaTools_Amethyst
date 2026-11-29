@@ -947,4 +947,10 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Režim zobrazení knihovny</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} se právě stahuje, instaluje, zálohuje nebo obnovuje. Počkejte na dokončení a zkuste to znovu.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Zrušeno. Již zpracované hry zůstaly zachovány.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Obecné</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Instalace a síť</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Zálohy a údržba</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Vzhled</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Sbalit postranní panel</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Rozbalit postranní panel</value></data>
 </root>

@@ -947,4 +947,10 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>ライブラリ表示モード</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} は現在、ダウンロード、インストール、バックアップ、または復元の処理中です。完了してからもう一度お試しください。</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>キャンセルしました。処理済みのゲームは保持されています。</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>一般</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>インストールとネットワーク</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>バックアップとメンテナンス</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>サイドバーを折りたたむ</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>サイドバーを展開</value></data>
 </root>

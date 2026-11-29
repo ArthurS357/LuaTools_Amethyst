@@ -1067,7 +1067,7 @@ public partial class App : Application
         {
             Dispatcher.Invoke(() =>
             {
-                settingsVm.LoginRequiredMessage = LuaToolsGui.Resources.Strings.Settings_LoginRequired;
+                settingsVm.ShowLoginRequired(LuaToolsGui.Resources.Strings.Settings_LoginRequired);
                 window.NavigateToSettings();
             });
             return Task.CompletedTask;
@@ -1225,7 +1225,11 @@ public partial class App : Application
         home.NavigateToFixes = () => Dispatcher.Invoke(window.NavigateToFixes);
         home.NavigateToPlugin = () => Dispatcher.Invoke(window.NavigateToPlugin);
         home.NavigateToManage = () => Dispatcher.Invoke(window.NavigateToManage);
-        home.NavigateToSettings = () => Dispatcher.Invoke(window.NavigateToSettings);
+        home.NavigateToSettings = category => Dispatcher.Invoke(() =>
+        {
+            if (category is { } tab) settingsVm.SelectedCategory = tab;
+            window.NavigateToSettings();
+        });
         home.NavigateToMode = () => Dispatcher.Invoke(window.NavigateToMode);
         home.NavigateToAbout = () => Dispatcher.Invoke(window.NavigateToAbout);
 

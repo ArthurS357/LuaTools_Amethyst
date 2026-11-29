@@ -947,4 +947,10 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Kirjaston näyttötila</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>Peliä {0} ladataan, asennetaan, varmuuskopioidaan tai palautetaan juuri nyt. Odota, että toiminto valmistuu, ja yritä uudelleen.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Peruttu. Jo käsitellyt pelit säilytettiin.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Yleiset</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Asennus ja verkko</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Varmuuskopiot ja ylläpito</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Ulkoasu</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Kutista sivupalkki</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Laajenna sivupalkki</value></data>
 </root>

@@ -14,13 +14,46 @@
     mc:Ignorable="d">
 
     <UserControl.Resources>
-        <!-- Container style for horizontal featured cards: transparent chrome + keyboard focus ring. -->
-        <Style
-            x:Key="FeaturedCardContainerStyle"
-            BasedOn="{StaticResource ListItemStyle}"
-            TargetType="ListBoxItem">
+        <!-- Container style for horizontal featured cards: transparent chrome + subtle selection + focus ring. -->
+        <Style x:Key="FeaturedCardContainerStyle" TargetType="ListBoxItem">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource DefaultControlFocusVisualStyle}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="{DynamicResource SpaceAll4}" />
+            <Setter Property="Margin" Value="{DynamicResource SpaceBottom8}" />
             <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border
+                            x:Name="SelectionBorder"
+                            Padding="{TemplateBinding Padding}"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusMedium}">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="SelectionBorder" Property="Background" Value="{DynamicResource AccentTintBrush}" />
+                                <Setter TargetName="SelectionBorder" Property="BorderBrush" Value="{DynamicResource AccentOutlineBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Search result rows: the same transparent chrome, subtle selection and focus ring, full width. -->
+        <Style
+            x:Key="SearchResultContainerStyle"
+            BasedOn="{StaticResource FeaturedCardContainerStyle}"
+            TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         </Style>
 
         <!-- One featured card: DPI-aware CoverCache bitmap + GPU smooth hover + name. Shared by both strips. -->
@@ -121,7 +154,7 @@
                         AutomationProperties.Name="{x:Static res:Strings.Add_SearchPlaceholder}"
                         Background="Transparent"
                         BorderThickness="0"
-                        ItemContainerStyle="{StaticResource ListItemStyle}"
+                        ItemContainerStyle="{StaticResource SearchResultContainerStyle}"
                         ItemsSource="{Binding SearchResults}"
                         PreviewKeyDown="SearchResultsList_PreviewKeyDown"
                         ScrollViewer.CanContentScroll="True"
@@ -217,7 +250,7 @@
                             Text="{x:Static res:Strings.Add_Featured_TopSellers}" />
                         <ListBox
                             x:Name="TopSellersList"
-                            Height="158"
+                            Height="170"
                             Margin="{DynamicResource SpaceTop8}"
                             AutomationProperties.Name="{x:Static res:Strings.Add_Featured_TopSellers}"
                             Background="Transparent"
@@ -253,7 +286,7 @@
                             Text="{x:Static res:Strings.Add_Featured_NewReleases}" />
                         <ListBox
                             x:Name="NewReleasesList"
-                            Height="158"
+                            Height="170"
                             Margin="{DynamicResource SpaceTop8}"
                             AutomationProperties.Name="{x:Static res:Strings.Add_Featured_NewReleases}"
                             Background="Transparent"

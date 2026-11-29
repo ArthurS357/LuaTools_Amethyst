@@ -947,4 +947,10 @@ SHA-256 {3}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Λειτουργία προβολής βιβλιοθήκης</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>Το {0} λαμβάνεται, εγκαθίσταται, αντιγράφεται ή επαναφέρεται αυτή τη στιγμή. Περιμένετε να ολοκληρωθεί και δοκιμάστε ξανά.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Ακυρώθηκε. Τα παιχνίδια που είχαν ήδη επεξεργαστεί διατηρήθηκαν.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Γενικά</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Εγκατάσταση και δίκτυο</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Αντίγραφα ασφαλείας και συντήρηση</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Σύμπτυξη πλευρικής γραμμής</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Ανάπτυξη πλευρικής γραμμής</value></data>
 </root>

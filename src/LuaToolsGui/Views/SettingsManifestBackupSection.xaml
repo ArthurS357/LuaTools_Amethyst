@@ -14,7 +14,20 @@
     <!-- Manifest backup (off by default). Own view-model (ManifestBackupViewModel), set as this control's
          DataContext from SettingsView's code-behind, like SettingsBackupsSection. -->
     <StackPanel>
-        <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Settings_ManifestBackup_Title}" />
+        <StackPanel Margin="{DynamicResource SpaceBottom8}" Orientation="Horizontal">
+            <ui:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="{DynamicResource FontSizeBody}"
+                Foreground="{StaticResource AccentBrush}"
+                Symbol="Archive24" />
+            <TextBlock
+                Margin="{DynamicResource SpaceLeft8}"
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TextMutedBrush}"
+                Style="{StaticResource TextBody}"
+                Text="{x:Static res:Strings.Settings_ManifestBackup_Title}" />
+        </StackPanel>
         <Border Style="{StaticResource CardStyle}">
             <StackPanel>
                 <TextBlock Style="{StaticResource TextCaption}" Text="{x:Static res:Strings.Settings_ManifestBackup_Hint}" />

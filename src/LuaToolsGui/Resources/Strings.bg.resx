@@ -947,4 +947,10 @@ SHA-256 {3}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Режим на изглед на библиотеката</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} в момента се изтегля, инсталира, архивира или възстановява. Изчакайте да приключи и опитайте отново.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Отменено. Вече обработените игри са запазени.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Общи</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Инсталиране и мрежа</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Резервни копия и поддръжка</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Облик</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Свиване на страничната лента</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Разгъване на страничната лента</value></data>
 </root>

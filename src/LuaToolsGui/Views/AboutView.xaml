@@ -4,18 +4,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
     d:DataContext="{d:DesignInstance Type=vm:AboutViewModel}"
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <!-- Page header + cards come from Themes/Controls.xaml (PageHeaderStyle, CardStyle), type sizes from
-         Typography.xaml and spacing from Spacing.xaml, so this page reads as part of the same app as Home.
-         Every colour comes from Themes/Colors.xaml — no literals.
-         This is also the support page: the version, the update feed the updater will really use and where
-         the settings live stay on the first screen, in the first two cards. -->
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel
@@ -25,89 +20,91 @@
 
                 <HeaderedContentControl Header="{x:Static res:Strings.About_Title}" Style="{StaticResource PageHeaderStyle}" />
 
-                <!-- What this is, and WHICH build (the line a support request starts from) -->
+                <!-- Hero card: product identity, version badge, privacy summary and primary actions -->
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
-                                Foreground="{StaticResource AccentBrush}"
-                                Symbol="Info24" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource TextSubtitle}"
-                                Text="{x:Static res:Strings.About_What_Header}" />
-                        </StackPanel>
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop12}"
-                            Foreground="{StaticResource TextSecondaryBrush}"
-                            Style="{StaticResource TextBody}"
-                            Text="{x:Static res:Strings.About_What_Body}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-                        <!-- Version -->
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop16}"
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource TextDimBrush}"
-                            Text="{x:Static res:Strings.About_Version_Header}" />
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop4}"
-                            FontSize="{DynamicResource FontSizeTitle}"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource AccentBrush}">
-                            <Run Text="{Binding ProductName, Mode=OneWay}" />
-                            <Run Text="{Binding Version, Mode=OneWay}" />
-                        </TextBlock>
-                    </StackPanel>
-                </Border>
+                            <Border
+                                Width="56"
+                                Height="56"
+                                VerticalAlignment="Top"
+                                Background="{StaticResource AccentTintBrush}"
+                                BorderBrush="{StaticResource AccentOutlineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusLarge}">
+                                <Image
+                                    Width="36"
+                                    Height="36"
+                                    RenderOptions.BitmapScalingMode="HighQuality"
+                                    Source="pack://application:,,,/LuaTools;component/icon.ico" />
+                            </Border>
 
-                <!-- Updates -->
-                <Border Margin="{DynamicResource SpaceTop16}" Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
-                                Foreground="{StaticResource AccentBrush}"
-                                Symbol="ArrowSync24" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource TextSubtitle}"
-                                Text="{x:Static res:Strings.About_Updates_Header}" />
-                        </StackPanel>
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft16}"
+                                VerticalAlignment="Center">
+                                <WrapPanel>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource TextTitle}"
+                                        Text="{Binding ProductName}" />
+                                    <Border
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Padding="{DynamicResource SpaceAll4}"
+                                        VerticalAlignment="Center"
+                                        Background="{StaticResource AccentBadgeBrush}"
+                                        BorderBrush="{StaticResource AccentOutlineBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{DynamicResource RadiusSmall}">
+                                        <TextBlock
+                                            FontSize="{DynamicResource FontSizeCaption}"
+                                            FontWeight="SemiBold"
+                                            Foreground="{StaticResource AccentBrush}"
+                                            Text="{Binding Version}" />
+                                    </Border>
+                                    <Border
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        Padding="{DynamicResource SpaceAll4}"
+                                        VerticalAlignment="Center"
+                                        Background="{StaticResource SurfaceGhostBrush}"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{DynamicResource RadiusSmall}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ui:SymbolIcon
+                                                VerticalAlignment="Center"
+                                                FontSize="{DynamicResource FontSizeCaption}"
+                                                Foreground="{StaticResource AccentBrush}"
+                                                Symbol="ShieldCheckmark24" />
+                                            <TextBlock
+                                                Margin="{DynamicResource SpaceLeft4}"
+                                                VerticalAlignment="Center"
+                                                FontSize="{DynamicResource FontSizeCaption}"
+                                                Foreground="{StaticResource TextSecondaryBrush}"
+                                                Text="{x:Static res:Strings.About_What_Header}" />
+                                        </StackPanel>
+                                    </Border>
+                                </WrapPanel>
 
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop12}"
-                            Foreground="{StaticResource TextSecondaryBrush}"
-                            Style="{StaticResource TextBody}"
-                            Text="{Binding UpdateStateText}" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceTop8}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Style="{StaticResource TextBody}"
+                                    Text="{x:Static res:Strings.About_What_Body}" />
+                            </StackPanel>
+                        </Grid>
 
-                        <!-- Resolved feed: what the updater will ACTUALLY use, not what settings.json says -->
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop16}"
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            FontWeight="SemiBold"
-                            Foreground="{StaticResource TextDimBrush}"
-                            Text="{x:Static res:Strings.About_Updates_Sources}" />
-                        <Border
-                            Margin="{DynamicResource SpaceTop4}"
-                            Padding="{DynamicResource SpaceAll8}"
-                            Background="{StaticResource SurfaceGhostBrush}"
-                            BorderBrush="{StaticResource BorderSubtleBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{DynamicResource RadiusMedium}">
-                            <TextBlock
-                                FontFamily="Consolas"
-                                FontSize="{DynamicResource FontSizeBody}"
-                                Foreground="{StaticResource TextSecondaryBrush}"
-                                Text="{Binding UpdateSource}"
-                                TextWrapping="Wrap" />
-                        </Border>
+                        <Border Margin="{DynamicResource SpaceTop16}" Style="{StaticResource RowDividerStyle}" />
 
-                        <StackPanel Margin="{DynamicResource SpaceTop16}" Orientation="Horizontal">
+                        <!-- Action bar -->
+                        <WrapPanel Margin="{DynamicResource SpaceTop12}">
                             <ui:Button
+                                Margin="{DynamicResource SpaceAll4}"
                                 Appearance="Primary"
                                 AutomationProperties.Name="{x:Static res:Strings.About_Check_Button}"
                                 Command="{Binding CheckForUpdatesCommand}"
@@ -115,12 +112,18 @@
                                 Icon="{ui:SymbolIcon ArrowSync24}"
                                 IsEnabled="{Binding IsIdle}" />
                             <ui:Button
-                                Margin="{DynamicResource SpaceLeft8}"
+                                Margin="{DynamicResource SpaceAll4}"
                                 AutomationProperties.Name="{x:Static res:Strings.About_OpenRepo}"
                                 Command="{Binding OpenRepositoryCommand}"
                                 Content="{x:Static res:Strings.About_OpenRepo}"
                                 Icon="{ui:SymbolIcon Open24}" />
-                        </StackPanel>
+                            <ui:Button
+                                Margin="{DynamicResource SpaceAll4}"
+                                AutomationProperties.Name="{Binding ChangelogToggleText}"
+                                Command="{Binding ToggleChangelogCommand}"
+                                Content="{Binding ChangelogToggleText}"
+                                Icon="{ui:SymbolIcon History24}" />
+                        </WrapPanel>
 
                         <TextBlock
                             Margin="{DynamicResource SpaceTop12}"
@@ -132,56 +135,107 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Configuring updates by hand -->
-                <Border Margin="{DynamicResource SpaceTop16}" Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
-                                Foreground="{StaticResource TextMutedBrush}"
-                                Symbol="Settings24" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource TextSubtitle}"
-                                Text="{x:Static res:Strings.About_Config_Header}" />
-                        </StackPanel>
+                <!-- Responsive 2-column info cards -->
+                <UniformGrid
+                    x:Name="InfoCardsGrid"
+                    Margin="{DynamicResource SpaceTop12}"
+                    Columns="2">
+                    <!-- Updates status & resolved feed -->
+                    <Border Margin="{DynamicResource SpaceAll4}" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Symbol="ArrowSync24" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource TextSubtitle}"
+                                    Text="{x:Static res:Strings.About_Updates_Header}" />
+                            </StackPanel>
 
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop12}"
-                            Foreground="{StaticResource TextSecondaryBrush}"
-                            Style="{StaticResource TextBody}"
-                            Text="{x:Static res:Strings.About_Config_Body}" />
-
-                        <Border
-                            Margin="{DynamicResource SpaceTop12}"
-                            Padding="{DynamicResource SpaceAll8}"
-                            Background="{StaticResource SurfaceGhostBrush}"
-                            BorderBrush="{StaticResource BorderSubtleBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{DynamicResource RadiusMedium}">
                             <TextBlock
-                                FontFamily="Consolas"
-                                FontSize="{DynamicResource FontSizeBody}"
+                                Margin="{DynamicResource SpaceTop12}"
                                 Foreground="{StaticResource TextSecondaryBrush}"
-                                Text="{Binding SettingsFolder}"
-                                TextWrapping="Wrap" />
-                        </Border>
+                                Style="{StaticResource TextBody}"
+                                Text="{Binding UpdateStateText}" />
 
-                        <ui:Button
-                            Margin="{DynamicResource SpaceTop12}"
-                            HorizontalAlignment="Left"
-                            AutomationProperties.Name="{x:Static res:Strings.About_OpenSettings}"
-                            Command="{Binding OpenSettingsFolderCommand}"
-                            Content="{x:Static res:Strings.About_OpenSettings}"
-                            Icon="{ui:SymbolIcon FolderOpen24}" />
-                    </StackPanel>
-                </Border>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop16}"
+                                FontSize="{DynamicResource FontSizeCaption}"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource TextDimBrush}"
+                                Text="{x:Static res:Strings.About_Updates_Sources}" />
+                            <Border
+                                Margin="{DynamicResource SpaceTop4}"
+                                Padding="{DynamicResource SpaceAll8}"
+                                Background="{StaticResource SurfaceGhostBrush}"
+                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusMedium}">
+                                <TextBlock
+                                    FontFamily="Consolas"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Text="{Binding UpdateSource}"
+                                    TextWrapping="Wrap" />
+                            </Border>
+                        </StackPanel>
+                    </Border>
 
-                <!-- Changelog. Collapsed by default so it can't push "what this build is" below the fold.
-                     Entries come from Resources/Changelog.cs — compiled in, so this renders identically
-                     offline and cannot fail to load. -->
-                <Border Margin="{DynamicResource SpaceTop16}" Style="{StaticResource CardStyle}">
+                    <!-- Advanced configuration (settings.json) -->
+                    <Border Margin="{DynamicResource SpaceAll4}" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Symbol="Settings24" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource TextSubtitle}"
+                                    Text="{x:Static res:Strings.About_Config_Header}" />
+                            </StackPanel>
+
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop12}"
+                                Foreground="{StaticResource TextSecondaryBrush}"
+                                Style="{StaticResource TextBody}"
+                                Text="{x:Static res:Strings.About_Config_Body}" />
+
+                            <Border
+                                Margin="{DynamicResource SpaceTop12}"
+                                Padding="{DynamicResource SpaceAll8}"
+                                Background="{StaticResource SurfaceGhostBrush}"
+                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusMedium}">
+                                <TextBlock
+                                    FontFamily="Consolas"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Text="{Binding SettingsFolder}"
+                                    TextWrapping="Wrap" />
+                            </Border>
+
+                            <ui:Button
+                                Margin="{DynamicResource SpaceTop12}"
+                                HorizontalAlignment="Left"
+                                AutomationProperties.Name="{x:Static res:Strings.About_OpenSettings}"
+                                Command="{Binding OpenSettingsFolderCommand}"
+                                Content="{x:Static res:Strings.About_OpenSettings}"
+                                Icon="{ui:SymbolIcon FolderOpen24}" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Collapsible Changelog -->
+                <Border
+                    Margin="{DynamicResource SpaceTop12}"
+                    Style="{StaticResource CardStyle}"
+                    Visibility="{Binding IsChangelogOpen, Converter={StaticResource BoolToVis}}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon
@@ -195,18 +249,9 @@
                                 Text="{x:Static res:Strings.About_Changelog_Title}" />
                         </StackPanel>
 
-                        <ui:Button
-                            Margin="{DynamicResource SpaceTop12}"
-                            HorizontalAlignment="Left"
-                            AutomationProperties.Name="{Binding ChangelogToggleText}"
-                            Command="{Binding ToggleChangelogCommand}"
-                            Content="{Binding ChangelogToggleText}"
-                            Icon="{ui:SymbolIcon ChevronDown24}" />
-
                         <ItemsControl
                             x:Name="ChangelogList"
-                            ItemsSource="{Binding Changelog}"
-                            Visibility="{Binding IsChangelogOpen, Converter={StaticResource BoolToVis}}">
+                            ItemsSource="{Binding Changelog}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Margin="{DynamicResource SpaceTop16}">

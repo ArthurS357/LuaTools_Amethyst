@@ -947,4 +947,10 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Visningsmodus for bibliotek</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} blir lastet ned, installert, sikkerhetskopiert eller gjenopprettet akkurat nå. Vent til det er ferdig, og prøv igjen.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Avbrutt. Spill som allerede var behandlet, er beholdt.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Generelt</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Installasjon og nettverk</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Sikkerhetskopier og vedlikehold</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Utseende</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Skjul sidefelt</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Utvid sidefelt</value></data>
 </root>

@@ -947,4 +947,10 @@ SHA-256 {3}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>收藏庫檢視模式</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} 正在下載、安裝、備份或還原。請等待完成後再試一次。</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>已取消。已處理的遊戲皆已保留。</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>一般</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>安裝與網路</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>備份與維護</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>外觀</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>摺疊側邊欄</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>展開側邊欄</value></data>
 </root>

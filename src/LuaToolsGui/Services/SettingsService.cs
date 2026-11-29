@@ -77,6 +77,10 @@ public class AppSettings
     // (→ default ON) is distinguishable from an explicit choice; the off switch is for slower PCs.
     public bool? EnableGlassmorphism { get; set; }
 
+    // Left navigation sidebar collapsed to compact icon rail. Nullable so "never set" (→ default expanded)
+    // is omitted when false.
+    public bool? SidebarCollapsed { get; set; }
+
     // The user's own Hubcap (hubcapmanifest.com) API key. Null = not configured; key-gated sources stay
     // locked until set. NOTE: this is the ON-DISK form — a DPAPI-protected blob prefixed "dpapi:", not the
     // raw "smm_…" key. Always go through SettingsService.HubcapApiKey, which handles protect/unprotect and
@@ -499,6 +503,13 @@ public sealed class SettingsService
         set { _settings.EnableGlassmorphism = value; Save(); }
     }
 
+    /// <summary>When true, the left navigation sidebar starts collapsed to a compact icon rail (default OFF).</summary>
+    public bool SidebarCollapsed
+    {
+        get => _settings.SidebarCollapsed ?? false; // default OFF (expanded)
+        set { _settings.SidebarCollapsed = value ? true : null; Save(); }
+    }
+
     /// <summary>When true, the app is registered to launch on Windows sign-in (default OFF).</summary>
     public bool StartWithWindows
     {
@@ -693,6 +704,7 @@ public sealed class SettingsService
             && _settings.Language is null
             && _settings.AccentColor is null
             && _settings.EnableGlassmorphism is null
+            && _settings.SidebarCollapsed is null
             && _settings.HubcapApiKey is null
             && _settings.StartWithWindows is null
             && _settings.MinimizeToTray is null

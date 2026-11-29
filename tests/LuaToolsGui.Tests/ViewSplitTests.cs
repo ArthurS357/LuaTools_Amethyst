@@ -31,6 +31,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("AddDlcSection")]
     [InlineData("AddOverwriteOverlay")]
     [InlineData("ViewModeToggle")]
+    [InlineData("SettingsSteamSection")]
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
     public void The_split_controls_sit_in_the_scanned_views_folder(string name)
@@ -89,6 +90,7 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.AddDlcSection().Should().NotBeNull();
             new LuaToolsGui.Views.AddOverwriteOverlay().Should().NotBeNull();
             new LuaToolsGui.Views.ViewModeToggle().Should().NotBeNull();
+            new LuaToolsGui.Views.SettingsSteamSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsBackupsSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsManifestBackupSection().Should().NotBeNull();
         });

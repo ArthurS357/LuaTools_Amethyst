@@ -246,6 +246,7 @@
                         Grid.Column="2"
                         AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestBackup_Title}"
                         Command="{Binding OpenSettingsCommand}"
+                        CommandParameter="{x:Static vm:SettingsCategory.BackupMaintenance}"
                         Style="{StaticResource CardTileButton}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
@@ -301,6 +302,7 @@
                         <Button
                             AutomationProperties.Name="{x:Static res:Strings.Home_SteamState}"
                             Command="{Binding OpenSettingsCommand}"
+                            CommandParameter="{x:Static vm:SettingsCategory.InstallNetwork}"
                             Style="{StaticResource StatusRowButton}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -374,6 +376,7 @@
                         <Button
                             AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}"
                             Command="{Binding OpenSettingsCommand}"
+                            CommandParameter="{x:Static vm:SettingsCategory.General}"
                             Style="{StaticResource StatusRowButton}">
                             <Grid>
                                 <Grid.ColumnDefinitions>

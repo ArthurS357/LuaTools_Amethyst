@@ -952,4 +952,10 @@ public static class Strings
     public static string ViewMode_SwitchLabel => Get(nameof(ViewMode_SwitchLabel));
     public static string Cleanup_Err_OperationInProgress => Get(nameof(Cleanup_Err_OperationInProgress));
     public static string Settings_ManifestBackup_Cancelled => Get(nameof(Settings_ManifestBackup_Cancelled));
+    public static string Settings_Tab_General => Get(nameof(Settings_Tab_General));
+    public static string Settings_Tab_InstallNetwork => Get(nameof(Settings_Tab_InstallNetwork));
+    public static string Settings_Tab_BackupMaintenance => Get(nameof(Settings_Tab_BackupMaintenance));
+    public static string Settings_Tab_Appearance => Get(nameof(Settings_Tab_Appearance));
+    public static string Nav_Sidebar_Collapse => Get(nameof(Nav_Sidebar_Collapse));
+    public static string Nav_Sidebar_Expand => Get(nameof(Nav_Sidebar_Expand));
 }

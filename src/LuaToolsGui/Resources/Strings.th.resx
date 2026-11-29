@@ -947,4 +947,10 @@ SHA-256 {3}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>โหมดมุมมองคลัง</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} กำลังถูกดาวน์โหลด ติดตั้ง สำรองข้อมูล หรือกู้คืนอยู่ในขณะนี้ โปรดรอให้เสร็จแล้วลองอีกครั้ง</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>ยกเลิกแล้ว เกมที่ประมวลผลไปแล้วยังคงถูกเก็บไว้</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>ทั่วไป</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>การติดตั้งและเครือข่าย</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>การสำรองข้อมูลและการบำรุงรักษา</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>รูปลักษณ์</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>ยุบแถบด้านข้าง</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>ขยายแถบด้านข้าง</value></data>
 </root>

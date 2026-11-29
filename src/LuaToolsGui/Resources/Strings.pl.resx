@@ -947,4 +947,10 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Tryb wyświetlania biblioteki</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} jest właśnie pobierana, instalowana, archiwizowana lub przywracana. Poczekaj na zakończenie i spróbuj ponownie.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Anulowano. Już przetworzone gry zostały zachowane.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Ogólne</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Instalacja i sieć</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Kopie zapasowe i konserwacja</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Wygląd</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Zwiń pasek boczny</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Rozwiń pasek boczny</value></data>
 </root>

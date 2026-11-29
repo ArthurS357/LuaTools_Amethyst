@@ -520,7 +520,7 @@ Isso exclui os arquivos .lua de Steam\config\stplug-in. Reinicie o Steam depois 
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>O Steam recusou abrir este jogo. Verifique se o Steam está instalado corretamente.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Não foi possível iniciar o Steam. Defina o local dele em Configurações e tente novamente.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Fork independente do BetterSteamTools focado em privacidade: a atualização automática fica desativada e nada é enviado de volta. Injeta nativamente a partir da pasta da Steam — a instalação coloca quatro arquivos ali, guardando antes em uma pasta de backup o que já existia, e reinicia a Steam para que ele seja carregado.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool instalado. A Steam foi reiniciada para carregá-lo.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Falha ao instalar o AmethystTool: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>A versão mais recente do AmethystTool não publica {0}.</value></data>
@@ -947,4 +947,10 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Modo de exibição da biblioteca</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} está sendo baixado, instalado, copiado para o backup ou restaurado agora. Aguarde terminar e tente de novo.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Cancelado. Os jogos já processados foram mantidos.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Geral</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Instalação e Rede</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Backup e Manutenção</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Aparência</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Recolher barra lateral</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandir barra lateral</value></data>
 </root>

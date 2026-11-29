@@ -590,30 +590,19 @@ public partial class DownloadViewModel : ObservableObject
                     img = await Task.Run(() => _covers.GetOrDecode(appId, local), ct).ConfigureAwait(false);
             }
 
+            // Display-only fallback for every kind of art, the details header included when EnsureAsync was
+            // skipped (known missing) or failed: memory only, never covers\<appid>.jpg, never MarkMissing.
+            if (img is null && !string.IsNullOrWhiteSpace(remoteUrl))
+                img = await _covers.GetOrFetchTransientAsync(remoteUrl, ct).ConfigureAwait(false);
+
             ct.ThrowIfCancellationRequested();
             await OnUiAsync(() =>
             {
-                if (stillRelevant() && (img ?? RemoteArt(remoteUrl)) is { } art)
+                if (stillRelevant() && img is { } art)
                     assign(art);
             }).ConfigureAwait(false);
         }
         catch (OperationCanceledException) { /* caller aborted, or the dispatcher is shutting down */ }
-    }
-
-    /// <summary>Display-only art straight from its https URL, as the page bound it before CoverCache: delay-created
-    /// (nothing is fetched until it actually renders), decoded at card width, kept in memory only.</summary>
-    private static BitmapImage? RemoteArt(string? url)
-    {
-        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
-            return null;
-
-        var bmp = new BitmapImage();
-        bmp.BeginInit();
-        bmp.CreateOptions = BitmapCreateOptions.DelayCreation;
-        bmp.DecodePixelWidth = CoverCache.CardDecodePixelWidth;
-        bmp.UriSource = uri;
-        bmp.EndInit();
-        return bmp;
     }
 
     private static Task OnUiAsync(Action action)

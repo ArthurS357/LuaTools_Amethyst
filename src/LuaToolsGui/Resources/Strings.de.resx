@@ -947,4 +947,10 @@ Es werden nur die aktiven .lua-Dateien aus Steam\config\stplug-in gelöscht. {1}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Ansichtsmodus der Bibliothek</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} wird gerade heruntergeladen, installiert, gesichert oder wiederhergestellt. Warte, bis der Vorgang abgeschlossen ist, und versuche es dann erneut.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Abgebrochen. Bereits verarbeitete Spiele bleiben erhalten.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Allgemein</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Installation &amp; Netzwerk</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Backups &amp; Wartung</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Darstellung</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Seitenleiste einklappen</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Seitenleiste ausklappen</value></data>
 </root>

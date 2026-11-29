@@ -982,4 +982,10 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Library layout mode</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} is being downloaded, installed, backed up or restored right now. Wait for it to finish, then try again.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Cancelled. Games already processed were kept.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>General</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Install &amp; Network</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Backup &amp; Maintenance</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Collapse sidebar</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expand sidebar</value></data>
 </root>

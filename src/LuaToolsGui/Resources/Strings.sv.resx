@@ -947,4 +947,10 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Visningsläge för bibliotek</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} laddas ner, installeras, säkerhetskopieras eller återställs just nu. Vänta tills det är klart och försök igen.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Avbrutet. Spel som redan behandlats har behållits.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Allmänt</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Installation och nätverk</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Säkerhetskopior och underhåll</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Utseende</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Fäll ihop sidofältet</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandera sidofältet</value></data>
 </root>

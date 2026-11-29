@@ -947,4 +947,10 @@ SHA-256 {3}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Режим отображения библиотеки</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} сейчас загружается, устанавливается, резервируется или восстанавливается. Дождитесь завершения и повторите попытку.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Отменено. Уже обработанные игры сохранены.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Общее</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Установка и сеть</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Резервные копии и обслуживание</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Оформление</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Свернуть боковую панель</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Развернуть боковую панель</value></data>
 </root>

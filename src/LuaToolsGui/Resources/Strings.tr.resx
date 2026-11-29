@@ -947,4 +947,10 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Kütüphane görünüm modu</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} şu anda indiriliyor, yükleniyor, yedekleniyor veya geri yükleniyor. Bitmesini bekleyip yeniden deneyin.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>İptal edildi. Zaten işlenen oyunlar korundu.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Genel</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Kurulum ve Ağ</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Yedekleme ve Bakım</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Kenar çubuğunu daralt</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Kenar çubuğunu genişlet</value></data>
 </root>

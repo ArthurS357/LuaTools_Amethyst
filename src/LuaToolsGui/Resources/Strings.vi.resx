@@ -947,4 +947,10 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Chế độ hiển thị thư viện</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} đang được tải xuống, cài đặt, sao lưu hoặc khôi phục. Hãy đợi hoàn tất rồi thử lại.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Đã hủy. Các trò chơi đã xử lý vẫn được giữ lại.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Chung</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Cài đặt &amp; Mạng</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Sao lưu &amp; Bảo trì</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Thu gọn thanh bên</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Mở rộng thanh bên</value></data>
 </root>

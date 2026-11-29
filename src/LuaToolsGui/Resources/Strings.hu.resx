@@ -947,4 +947,10 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Könyvtár elrendezési mód</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>A(z) {0} letöltése, telepítése, biztonsági mentése vagy visszaállítása éppen folyamatban van. Várd meg, amíg befejeződik, majd próbáld újra.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Megszakítva. A már feldolgozott játékok megmaradtak.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Általános</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Telepítés és hálózat</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Biztonsági mentések és karbantartás</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Megjelenés</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Oldalsáv összecsukása</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Oldalsáv kibontása</value></data>
 </root>

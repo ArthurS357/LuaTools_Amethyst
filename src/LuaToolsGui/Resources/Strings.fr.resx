@@ -947,4 +947,10 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Mode d'affichage</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} est en cours de téléchargement, d'installation, de sauvegarde ou de restauration. Attendez la fin de l'opération, puis réessayez.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Annulé. Les jeux déjà traités ont été conservés.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Général</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Installation et réseau</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Sauvegardes et maintenance</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Apparence</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Réduire la barre latérale</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Développer la barre latérale</value></data>
 </root>

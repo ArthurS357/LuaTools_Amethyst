@@ -20,8 +20,48 @@ public record AccentOption(string Display, string Id);
 /// <see cref="Display"/> is localised and must never be stored.</summary>
 public record DnsModeOption(string Display, DnsMode Mode);
 
+/// <summary>Top-level category tabs inside the Settings view.</summary>
+public enum SettingsCategory
+{
+    General,
+    InstallNetwork,
+    BackupMaintenance,
+    Appearance,
+}
+
 public partial class SettingsViewModel : ObservableObject
 {
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsGeneralCategory))]
+    [NotifyPropertyChangedFor(nameof(IsInstallNetworkCategory))]
+    [NotifyPropertyChangedFor(nameof(IsBackupMaintenanceCategory))]
+    [NotifyPropertyChangedFor(nameof(IsAppearanceCategory))]
+    private SettingsCategory _selectedCategory = SettingsCategory.General;
+
+    public bool IsGeneralCategory
+    {
+        get => SelectedCategory == SettingsCategory.General;
+        set { if (value) SelectedCategory = SettingsCategory.General; }
+    }
+
+    public bool IsInstallNetworkCategory
+    {
+        get => SelectedCategory == SettingsCategory.InstallNetwork;
+        set { if (value) SelectedCategory = SettingsCategory.InstallNetwork; }
+    }
+
+    public bool IsBackupMaintenanceCategory
+    {
+        get => SelectedCategory == SettingsCategory.BackupMaintenance;
+        set { if (value) SelectedCategory = SettingsCategory.BackupMaintenance; }
+    }
+
+    public bool IsAppearanceCategory
+    {
+        get => SelectedCategory == SettingsCategory.Appearance;
+        set { if (value) SelectedCategory = SettingsCategory.Appearance; }
+    }
+
     private readonly SettingsService _settings;
     private readonly AuthService _auth;
     private readonly SteamService _steam;
@@ -40,6 +80,15 @@ public partial class SettingsViewModel : ObservableObject
     // ── Login-required redirect banner ─────────────────────────────
     /// <summary>Set by App when navigating here from a protected action. Null = banner hidden.</summary>
     [ObservableProperty] private string? _loginRequiredMessage;
+
+    /// <summary>Redirect from a protected action. This VM is a singleton, so the last visit may have left a tab
+    /// open where the banner and the sign-in button are collapsed: every redirect lands on General, even one
+    /// repeating the message already shown (an unchanged property raises no change callback).</summary>
+    public void ShowLoginRequired(string message)
+    {
+        LoginRequiredMessage = message;
+        SelectedCategory = SettingsCategory.General;
+    }
 
     [RelayCommand]
     private void DismissLoginRequired() => LoginRequiredMessage = null;
@@ -431,6 +480,7 @@ public partial class SettingsViewModel : ObservableObject
 
     public void RequestCodeFocus()
     {
+        SelectedCategory = SettingsCategory.General;
         _focusCodePending = true;
         FocusCodeRequested?.Invoke();
     }

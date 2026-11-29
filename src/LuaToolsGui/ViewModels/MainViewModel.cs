@@ -9,6 +9,7 @@ public partial class MainViewModel : ObservableObject
 {
     private readonly AuthService _auth;
     private readonly SteamService _steam;
+    private readonly SettingsService? _settings;
 
     /// <summary>The first-run welcome overlay VM (hosted at the window root, shown via its IsOpen).</summary>
     public OnboardingViewModel Onboarding { get; }
@@ -27,6 +28,26 @@ public partial class MainViewModel : ObservableObject
     public string FooterStatus =>
         $"{VersionLabel} · {(IsGuest ? Resources.Strings.Nav_Footer_Guest : Resources.Strings.Nav_Footer_LoggedIn)}";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSidebarExpanded))]
+    [NotifyPropertyChangedFor(nameof(SidebarToggleLabel))]
+    private bool _isSidebarCollapsed;
+
+    // Read-only on purpose: only ToggleSidebar may change (and persist) the state, never the pane itself.
+    public bool IsSidebarExpanded => !IsSidebarCollapsed;
+
+    public string SidebarToggleLabel =>
+        IsSidebarCollapsed ? Resources.Strings.Nav_Sidebar_Expand : Resources.Strings.Nav_Sidebar_Collapse;
+
+    partial void OnIsSidebarCollapsedChanged(bool value)
+    {
+        if (_settings is not null)
+            _settings.SidebarCollapsed = value;
+    }
+
+    [RelayCommand]
+    private void ToggleSidebar() => IsSidebarCollapsed = !IsSidebarCollapsed;
+
     /// <summary>
     /// Window/taskbar title. The product name now carries the distinction on its own — the temporary
     /// "privacy fork" tag next to the version is gone, since "LuaTools Amethyst" is already unambiguous.
@@ -37,10 +58,12 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _isSigningIn;
     [ObservableProperty] private string? _signInError;
 
-    public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding)
+    public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding, SettingsService? settings = null)
     {
         _auth = auth;
         _steam = steam;
+        _settings = settings;
+        _isSidebarCollapsed = settings?.SidebarCollapsed ?? false;
         Onboarding = onboarding;
         _auth.AuthStateChanged += () => IsGuest = _auth.IsGuest;
     }

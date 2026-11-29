@@ -947,4 +947,10 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>Mode tampilan pustaka</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} sedang diunduh, dipasang, dicadangkan, atau dipulihkan saat ini. Tunggu hingga selesai, lalu coba lagi.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>Dibatalkan. Game yang sudah diproses tetap disimpan.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>Umum</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>Pemasangan &amp; Jaringan</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>Cadangan &amp; Pemeliharaan</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Tampilan</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Ciutkan bilah sisi</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Perluas bilah sisi</value></data>
 </root>

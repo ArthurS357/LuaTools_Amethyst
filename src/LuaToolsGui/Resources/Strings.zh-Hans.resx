@@ -967,4 +967,10 @@ SHA-256 {3}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>库布局模式</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>{0} 正在下载、安装、备份或恢复。请等待完成后再试。</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>已取消。已处理的游戏均已保留。</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>常规</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>安装与网络</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>备份与维护</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>折叠侧边栏</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>展开侧边栏</value></data>
 </root>

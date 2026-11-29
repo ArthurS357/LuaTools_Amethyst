@@ -23,6 +23,7 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("AddDlcSection")]
     [InlineData("AddOverwriteOverlay")]
     [InlineData("SettingsView")]
+    [InlineData("SettingsSteamSection")]
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
     [InlineData("FixesView")]

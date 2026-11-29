@@ -43,6 +43,7 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
     private sealed class StubHttpHandler : HttpMessageHandler
     {
         public int CoverRequests;
+        public byte[]? CoverBytes { get; set; }
         public string DetailsJson { get; set; } = "{}";
         public string FeaturedJson { get; set; } = """{"top_sellers":{"items":[]},"new_releases":{"items":[]}}""";
 
@@ -52,6 +53,13 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
             if (url.Contains("covers.invalid", StringComparison.OrdinalIgnoreCase))
             {
                 Interlocked.Increment(ref CoverRequests);
+                if (CoverBytes is { } bytes)
+                {
+                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new ByteArrayContent(bytes),
+                    });
+                }
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
             }
             if (url.Contains("featuredcategories", StringComparison.OrdinalIgnoreCase))
@@ -254,7 +262,7 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
             vm.NavigateToFixes = () => visited.Add("fixes");
             vm.NavigateToMode = () => visited.Add("mode");
             vm.NavigateToPlugin = () => visited.Add("plugin");
-            vm.NavigateToSettings = () => visited.Add("settings");
+            vm.NavigateToSettings = category => visited.Add($"settings:{category}");
             vm.NavigateToAbout = () => visited.Add("about");
 
             vm.OpenAddCommand.Execute(null);
@@ -265,9 +273,11 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
             vm.OpenModeCommand.Execute(null);
             vm.OpenPluginCommand.Execute(null);
             vm.OpenSettingsCommand.Execute(null);
+            vm.OpenSettingsCommand.Execute(SettingsCategory.BackupMaintenance);
             vm.OpenAboutCommand.Execute(null);
 
-            visited.Should().Equal("add", "manage", "builds", "downloads", "fixes", "mode", "plugin", "settings", "about");
+            visited.Should().Equal("add", "manage", "builds", "downloads", "fixes", "mode", "plugin",
+                "settings:", "settings:BackupMaintenance", "about");
         }
         finally
         {
@@ -393,16 +403,30 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
     // ── 2. Add (DownloadViewModel + DownloadView + subcontrols) ──────────────
 
     [Fact]
-    public async Task AddVm_SearchAndFeaturedArt_NeverPersistCapsulesIntoSharedCoverCache_NorMarkMissing()
+    public async Task AddVm_SearchAndFeaturedArt_DecodesInMemoryWithoutPersistingCapsulesOrMarkingMissing()
     {
         Directory.CreateDirectory(_root);
         // Never use a real Steam AppID (like 620) — CoverCache writes under per-user AppData.
         const long ImpossibleAppId = 999_999_991;
         const string CapsuleUrl = "https://covers.invalid/capsule_sm_120.jpg";
+        const string MissingUrl = "https://covers.invalid/missing_capsule.jpg";
+        string diskCoverPath = Path.Combine(CoverCache.CoversDir, $"{ImpossibleAppId}.jpg");
+        bool existedBefore = File.Exists(diskCoverPath);
+
         var env = new TestEnv(_root, host);
         var vm = env.CreateDownloadVm();
         try
         {
+            // 1. Transient 404 must leave CoverImage null without marking missing or writing to CoversDir.
+            var failedItem = new FeaturedItem(ImpossibleAppId, "Transient Fail", MissingUrl);
+            await vm.ResolveFeaturedCoverAsync(failedItem);
+            failedItem.CoverImage.Should().BeNull();
+            env.Covers.IsKnownMissing(ImpossibleAppId).Should().BeFalse("only a definitive 'no cover' may mark missing");
+            if (!existedBefore)
+                File.Exists(diskCoverPath).Should().BeFalse("capsule art must never write into CoverCache.CoversDir");
+
+            // 2. Valid HTTP image decodes in memory to a frozen BitmapSource without writing CoversDir.
+            env.Handler.CoverBytes = CreateTinyJpegBytes();
             var resultItem = new SearchResultItem(new SteamSearchResult
             {
                 AppId = ImpossibleAppId,
@@ -415,18 +439,27 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
             var featured = new FeaturedItem(ImpossibleAppId, "Impossible Game", CapsuleUrl);
             await vm.ResolveFeaturedCoverAsync(featured);
 
-            // A search/featured capsule is NOT the header covers\<appid>.jpg holds for Manage/Home/Fixes:
-            // routing it through EnsureAsync would pin the wrong art on disk, and a failed fetch would
-            // poison IsKnownMissing for every other page.
-            env.Handler.CoverRequests.Should().Be(0, "capsule art must never be downloaded into the shared CoverCache");
-            env.Covers.IsKnownMissing(ImpossibleAppId).Should().BeFalse("only a definitive 'no cover' may mark missing");
+            env.Covers.IsKnownMissing(ImpossibleAppId).Should().BeFalse();
+            if (!existedBefore)
+                File.Exists(diskCoverPath).Should().BeFalse("capsule art must never be persisted into CoverCache.CoversDir");
 
             host.On(_ =>
             {
-                // Shown straight from its own URL in memory (delay-created, so nothing is fetched until rendered).
-                ((System.Windows.Media.Imaging.BitmapImage)resultItem.CoverImage!).UriSource.Should().Be(new Uri(CapsuleUrl));
-                ((System.Windows.Media.Imaging.BitmapImage)featured.CoverImage!).UriSource.Should().Be(new Uri(CapsuleUrl));
+                var searchBmp = resultItem.CoverImage.Should().BeAssignableTo<System.Windows.Media.Imaging.BitmapSource>().Subject;
+                searchBmp.IsFrozen.Should().BeTrue();
+                searchBmp.PixelWidth.Should().BeGreaterThan(0);
+
+                var featuredBmp = featured.CoverImage.Should().BeAssignableTo<System.Windows.Media.Imaging.BitmapSource>().Subject;
+                featuredBmp.IsFrozen.Should().BeTrue();
+                featuredBmp.PixelWidth.Should().BeGreaterThan(0);
             });
+
+            // 3. In-memory URL cache hits on second item with same URL (no extra HTTP fetch).
+            int requestsBeforeSecondFeatured = env.Handler.CoverRequests;
+            var secondFeatured = new FeaturedItem(ImpossibleAppId + 1, "Same Art", CapsuleUrl);
+            await vm.ResolveFeaturedCoverAsync(secondFeatured);
+            env.Handler.CoverRequests.Should().Be(requestsBeforeSecondFeatured);
+            secondFeatured.CoverImage.Should().BeSameAs(featured.CoverImage);
 
             // Recycled container (same item re-bound) must not resolve again.
             var assigned = resultItem.CoverImage;
@@ -444,6 +477,7 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
     {
         Directory.CreateDirectory(_root);
         var env = new TestEnv(_root, host);
+        env.Handler.CoverBytes = CreateTinyJpegBytes();
         var vm = env.CreateDownloadVm();
         try
         {
@@ -466,6 +500,116 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
             await Task.WhenAll(first, firstFeatured).WaitAsync(Timeout);
             search.CoverImage.Should().NotBeNull();
             featured.CoverImage.Should().NotBeNull();
+            search.CoverImage!.IsFrozen.Should().BeTrue();
+            featured.CoverImage!.IsFrozen.Should().BeTrue();
+        }
+        finally
+        {
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task CoverCache_TransientFetch_FailedResultIsNeverReplayed_SoTheNextVisitRetries()
+    {
+        var handler = new StubHttpHandler();
+        var covers = new CoverCache(handler);
+        const string Url = "https://covers.invalid/flaky_capsule.jpg";
+
+        (await covers.GetOrFetchTransientAsync(Url).WaitAsync(Timeout)).Should().BeNull();
+        handler.CoverRequests.Should().Be(1);
+
+        // The network recovers: the 404's finished task must not still sit in the in-flight map.
+        handler.CoverBytes = CreateTinyJpegBytes();
+        var art = await covers.GetOrFetchTransientAsync(Url).WaitAsync(Timeout);
+
+        art.Should().NotBeNull("a failed fetch must not stay in flight and replay null for the rest of the session");
+        handler.CoverRequests.Should().Be(2);
+        (await covers.GetOrFetchTransientAsync(Url).WaitAsync(Timeout)).Should().BeSameAs(art, "a success is served from the LRU");
+        handler.CoverRequests.Should().Be(2);
+    }
+
+    [Theory]
+    [InlineData("Settings_ManifestBackup_Title", "BackupMaintenance")]
+    [InlineData("Home_SteamState", "InstallNetwork")]
+    public void HomeView_SettingsShortcuts_OpenTheMatchingSettingsTab(string automationName, string category)
+    {
+        string xaml = File.ReadAllText(Path.Combine(RepoRoot(), "src", "LuaToolsGui", "Views", "HomeView.xaml"));
+        var button = System.Text.RegularExpressions.Regex.Match(
+            xaml, $@"<Button[^>]*?Strings\.{automationName}\}}""[^>]*>", System.Text.RegularExpressions.RegexOptions.Singleline);
+
+        button.Success.Should().BeTrue($"HomeView has a {automationName} shortcut");
+        button.Value.Should().Contain("OpenSettingsCommand").And.Contain($"vm:SettingsCategory.{category}");
+    }
+
+    [Fact]
+    public async Task DownloadView_FeaturedCardSelection_UsesSubtleBorderInsteadOfSolidAccentAndPreservesFocusRing()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                vm.TopSellers.Add(new FeaturedItem(999_999_941, "Selected Game", null));
+                var view = new DownloadView(vm);
+                window = MakeOffscreenWindow(view, width: 900, height: 760);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                view.TopSellersList.SelectedIndex = 0;
+                view.TopSellersList.UpdateLayout();
+                Flush();
+
+                var container = (ListBoxItem)view.TopSellersList.ItemContainerGenerator.ContainerFromIndex(0);
+                container.FocusVisualStyle.Should().BeSameAs(Application.Current.FindResource("DefaultControlFocusVisualStyle"));
+
+                var selectionBorder = Named<Border>(container, "SelectionBorder");
+                var accentSolid = ((SolidColorBrush)Application.Current.TryFindResource("AccentBrush")).Color;
+                var accentTint = ((SolidColorBrush)Application.Current.TryFindResource("AccentTintBrush")).Color;
+                var accentOutline = ((SolidColorBrush)Application.Current.TryFindResource("AccentOutlineBrush")).Color;
+
+                ((SolidColorBrush)selectionBorder.Background).Color.Should().Be(accentTint);
+                ((SolidColorBrush)selectionBorder.Background).Color.Should().NotBe(accentSolid);
+                ((SolidColorBrush)selectionBorder.BorderBrush).Color.Should().Be(accentOutline);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task AddVm_DetailsCover_KnownMissingHeader_StillShowsInMemoryWithoutTouchingDisk()
+    {
+        Directory.CreateDirectory(_root);
+        const long Game = 999_999_983;
+        var env = new TestEnv(_root, host);
+        env.Handler.CoverBytes = CreateTinyJpegBytes();
+        var vm = env.CreateDownloadVm();
+        try
+        {
+            // A network blip elsewhere (Fixes marks any failure) left this appid "known missing": EnsureAsync
+            // is skipped, but the details header must still show from its URL, as it did before 1.8.11.
+            env.Covers.MarkMissing(Game);
+            var details = new GameDetails { AppId = Game, Name = "Blip", HeaderImage = "https://covers.invalid/header_blip.jpg" };
+
+            host.On(_ => vm.Details = details);
+            await vm.ResolveDetailsCoverAsync(details).WaitAsync(Timeout);
+
+            vm.DetailsCoverImage.Should().NotBeNull();
+            env.Covers.GetLocalPath(Game).Should().BeNull("the display-only fallback never writes covers\\<appid>.jpg");
         }
         finally
         {
@@ -1009,6 +1153,55 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
         }
     }
 
+    [Theory]
+    [InlineData(560, 560, 1)]
+    [InlineData(960, 560, 2)]
+    [InlineData(960, 760, 2)]
+    public async Task AboutView_RendersCleanlyAtNarrowMinAndDesktopSizes_AndFollowsLiveAccentSwitch(
+        int width, int height, int expectedColumns)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var mainVm = new MainViewModel(env.Auth, env.Steam, null!, env.Settings);
+        var aboutVm = new AboutViewModel(mainVm, env.Updates, env.Toast);
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var view = new AboutView(aboutVm);
+                window = MakeOffscreenWindow(view, width: width, height: height);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                view.ContentHost.Opacity.Should().Be(1);
+                view.ContentHost.ActualHeight.Should().BeGreaterThan(0);
+                view.InfoCardsGrid.Columns.Should().Be(expectedColumns);
+
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Green);
+                window.UpdateLayout();
+                var greenAccent = ((SolidColorBrush)Application.Current.TryFindResource("AccentBrush")).Color;
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Red);
+                window.UpdateLayout();
+                var redAccent = ((SolidColorBrush)Application.Current.TryFindResource("AccentBrush")).Color;
+                redAccent.Should().NotBe(greenAccent);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Amethyst);
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
     // ── Helpers ──────────────────────────────────────────────────────────────
 
     private static string RepoRoot()
@@ -1073,15 +1266,23 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
     private ImageSource SeedDecodedCover(TestEnv env, long appId)
     {
         string jpeg = Path.Combine(_root, $"{appId}.jpg");
+        File.WriteAllBytes(jpeg, CreateTinyJpegBytes());
+        return env.Covers.GetOrDecode(appId, jpeg)!;
+    }
+
+    private byte[] CreateTinyJpegBytes()
+    {
+        byte[] bytes = [];
         host.On(_ =>
         {
             var encoder = new System.Windows.Media.Imaging.JpegBitmapEncoder();
             encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(
                 System.Windows.Media.Imaging.BitmapSource.Create(4, 4, 96, 96, PixelFormats.Gray8, null, new byte[16], 4)));
-            using var fs = File.Create(jpeg);
-            encoder.Save(fs);
+            using var ms = new MemoryStream();
+            encoder.Save(ms);
+            bytes = ms.ToArray();
         });
-        return env.Covers.GetOrDecode(appId, jpeg)!;
+        return bytes;
     }
 
     /// <summary>Real input order: tunnelling PreviewMouseWheel first, then bubbling MouseWheel unless handled.</summary>

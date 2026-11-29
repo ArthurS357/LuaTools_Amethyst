@@ -973,4 +973,10 @@ SHA-256 {3}
   <data name="ViewMode_SwitchLabel" xml:space="preserve"><value>وضع عرض المكتبة</value></data>
   <data name="Cleanup_Err_OperationInProgress" xml:space="preserve"><value>يجري الآن تنزيل {0} أو تثبيتها أو نسخها احتياطيًا أو استعادتها. انتظر حتى تنتهي العملية ثم حاول مجددًا.</value></data>
   <data name="Settings_ManifestBackup_Cancelled" xml:space="preserve"><value>تم الإلغاء. احتُفظ بالألعاب التي عولجت بالفعل.</value></data>
+  <data name="Settings_Tab_General" xml:space="preserve"><value>عام</value></data>
+  <data name="Settings_Tab_InstallNetwork" xml:space="preserve"><value>التثبيت والشبكة</value></data>
+  <data name="Settings_Tab_BackupMaintenance" xml:space="preserve"><value>النسخ الاحتياطي والصيانة</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>طي الشريط الجانبي</value></data>
+  <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>توسيع الشريط الجانبي</value></data>
 </root>
