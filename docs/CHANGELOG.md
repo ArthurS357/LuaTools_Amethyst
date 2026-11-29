@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.8.12 — 2026-11-29 (build interna, sem tag nem release)
+
+Inicio enxuto com recentes em destaque, sidebar recolhivel limpa, barra de abas compartilhada de alto contraste em Configuracoes e painel unificado `Extensoes` reunindo Modo e Plugin repaginados. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.
+
+### Inicio
+
+- **Sem a grade 3x3 de Acoes rapidas:** botao discreto `+ Adicionar` ao lado de `Atualizar` e *Adicionados recentemente* logo abaixo do card de ambiente, antes da zona de arrastar e soltar.
+- Comandos mortos removidos (`OpenBuilds`, `OpenFixes` e os ganchos `NavigateToBuilds`/`NavigateToFixes` da Home), junto das 9 chaves de texto da grade (`Home_QuickActions`, `Home_Action_*`, `Mode_Title`, `Plugin_Title`).
+
+### Sidebar recolhivel
+
+- Sem logo nem titulo duplicados no `PaneHeader` e sem a bolinha verde no rodape recolhido; um unico `SidebarToggleButtonStyle` (`Navigation24`, sem borda, anel de foco do WPF-UI) alinhado a coluna dos icones em 212 px e 64 px, com `ToolTip` e `AutomationProperties.Name` dinamicos.
+- `MainViewModel.IsRealUser`, que so alimentava a bolinha, foi removido.
+
+### Configuracoes
+
+- `TabBarContainerStyle` + `TabBarItemStyle` reutilizaveis em `Themes/Controls.xaml`: texto e `SymbolIcon` em `TextPrimaryBrush` (aba ativa, com sublinhado do acento) e `TextSecondaryBrush` (inativa) nas 3 paletas e apos troca de acento ao vivo; `ShowLoginRequired` continua forcando a aba Geral.
+
+### Extensoes (Modo + Plugin)
+
+- `ExtensionsView` hospeda `ModeView` e `PluginView` (singletons) em duas abas (`GroupName` proprio); `ExtensionsNavItem` substitui os dois itens antigos (8 itens principais) e os atalhos da Home abrem a aba certa.
+- A aba oculta nao toca a rede; trocar de aba repetidamente junta a carga ja em voo (`PluginViewModel.LoadAsync`, `ModeViewModel.LoadPageAsync`) em vez de empilhar chamadas concorrentes ao GitHub; uma carga antiga que termina depois do refresh de uma acao (instalar, remover, trocar fonte) e descartada em vez de repintar o estado anterior.
+- 2 chaves novas (`Nav_Extensions`, `Extensions_Subtitle`) nos 30 `.resx`, BOM preservado.
+
 ## 1.8.11 — 2026-11-29 (build interna, sem tag nem release)
 
 Capas do Adicionar em memoria e cards sem rosa solido, Configuracoes em 4 abas, novo Sobre com Hero + grade de 2 colunas, descricao do AmethystTool em pt-BR e sidebar recolhivel inteligente. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.

@@ -29,6 +29,14 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.8.12", "2026-11-29",
+            "Internal build: a leaner Home, a cleaner collapsible sidebar, a shared high-contrast tab bar and one Extensions page for Mode and Plugin.",
+            [
+                "Home drops the 3x3 quick-actions grid: a discreet Add button sits next to Refresh and Recently added comes right after the environment card.",
+                "The collapsible sidebar loses the duplicated logo and title and the green status dot; a single borderless toggle lines up with the icon column in both states.",
+                "Settings uses a reusable high-contrast tab bar whose text and icons follow the theme in every accent palette.",
+                "Mode and Plugin are now two tabs of one Extensions page; Home's shortcuts open the right tab, the hidden tab stays offline, and flicking between tabs never stacks network calls.",
+            ]),
         new("1.8.11", "2026-11-29",
             "Internal build: Add art kept in memory with calmer cards, Settings in four tabs, a new About page and a collapsible sidebar.",
             [
