@@ -17,14 +17,23 @@ public partial class ModeView : UserControl
         DataContext = _viewModel = viewModel;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        IsVisibleChanged += OnIsVisibleChanged;
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        if (!IsVisible) return;
         Motion.AnimateEntrance(ContentHost, fromY: 8, duration: Motion.ViewTransitionDuration);
-        await _viewModel.LoadAsync();
+        await _viewModel.LoadPageAsync();
+    }
+
+    private async void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (!IsLoaded || e.NewValue is not true) return;
+        Motion.AnimateEntrance(ContentHost, fromY: 6, duration: Motion.ModeSwitchDuration);
+        await _viewModel.LoadPageAsync();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e) =>

@@ -147,14 +147,10 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>إعادة فحص Steam والواجهة الخلفية النشطة والإضافة</value></data>
   <data name="Home_Version" xml:space="preserve"><value>الإصدار</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>الخصوصية</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>إجراءات سريعة</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>الأوضاع</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>التحديثات</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>حالة Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>الواجهة الخلفية النشطة</value></data>
 
   <!-- ── Mode ── -->
-  <data name="Mode_Title" xml:space="preserve"><value>الوضع</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>بدّل الواجهة الخلفية المستخدمة لفتح الألعاب المُضافة عبر LuaTools — وضع واحد نشط في كل مرة.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>التحقق من التحديثات</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>نشط</value></data>
@@ -384,7 +380,6 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>التنزيل التلقائي من أول مصدر متاح</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>لم يتم العثور على مصادر متاحة لهذه اللعبة</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· عبر {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>إضافة LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>إضافة LuaTools لمتجر Steam! — تستخدم الآن LuaLoader بدلًا من Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>الحالة</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>تحديث متاح</value></data>
@@ -675,10 +670,6 @@
   <data name="About_Changelog_Hide" xml:space="preserve"><value>إخفاء سجل التغييرات</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>التحديث الذاتي متوقف — هذه النسخة لا تجلب أي شيء من تلقاء نفسها</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>التحديث الذاتي يعمل — تُفحص الإصدارات عند البدء</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>اختر أي واجهة خلفية تملك ملفات DLL الوسيطة لـ Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>إضافة</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>تثبيت إضافة صفحة المتجر أو تحديثها</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>افتح «حول» للتحقق من وجود إصدار جديد</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>المشروع الأصلي (madoiscool). تحذير: يحتوي على القياس عن بُعد ونظام DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>المثبّتة أولاً</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>تحذير</value></data>
@@ -979,4 +970,6 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>المظهر</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>طي الشريط الجانبي</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>توسيع الشريط الجانبي</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>الإضافات</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>إدارة محرك فتح Steam وإضافة صفحة المتجر.</value></data>
 </root>

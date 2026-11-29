@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Kontrollera Steam, den aktiva backenden och tillägget igen</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Version</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Integritet</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Snabbåtgärder</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Lägen</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Uppdateringar</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam-status</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Aktiv backend</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Läge</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Byt den backend som används för att låsa upp spel som lagts till med LuaTools — bara ett aktivt åt gången.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Sök efter uppdateringar</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTIV</value></data>
@@ -358,7 +354,6 @@ Detta tar bort .lua-filerna från Steam\config\stplug-in. Starta om Steam efter�
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatisk nedladdning från första tillgängliga källan</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Inga tillgängliga källor hittades för detta spel</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools-tillägg</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools Steam-tillägget! — Använder nu LuaLoader istället för Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Uppdatering tillgänglig</value></data>
@@ -649,10 +644,6 @@ Tvinga stängning? Allt som Steam inte har sparat än kan gå förlorat. Välj N
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Dölj ändringslogg</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Självuppdatering av — den här versionen hämtar inget på egen hand</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Självuppdatering på — utgåvor kontrolleras vid start</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Välj vilken backend som äger Steams proxy-DLL:er</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Tillägg</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Installera eller uppdatera tillägget för butikssidan</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Öppna Om för att söka efter en ny version</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Originalprojektet (madoiscool). Varning: innehåller telemetri och DonateKeys-systemet.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Installerade först</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Varning</value></data>
@@ -953,4 +944,6 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Utseende</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Fäll ihop sidofältet</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandera sidofältet</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Tillägg</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Hantera Steams upplåsningsmotor och butikssidans tillägg.</value></data>
 </root>

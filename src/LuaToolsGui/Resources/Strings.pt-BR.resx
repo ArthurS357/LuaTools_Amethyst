@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Verifica novamente o Steam, o backend ativo e o plugin</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Versão</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Privacidade</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Ações rápidas</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Modos</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Atualizações</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Estado do Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend ativo</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Modo</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Troque o backend usado para desbloquear os jogos adicionados com o LuaTools — um ativo por vez.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Verificar atualizações</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ATIVO</value></data>
@@ -367,7 +363,6 @@ Isso exclui os arquivos .lua de Steam\config\stplug-in. Reinicie o Steam depois 
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Aviso</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Esta fonte não entregou manifestos para {0}. O download na Steam pode falhar. Recomendamos usar a fonte {1}.</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>O plugin LuaTools para Steam! — Agora usando LuaLoader em vez de Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Atualização disponível</value></data>
@@ -722,10 +717,6 @@ Forçar o fechamento? Tudo que a Steam ainda não salvou pode ser perdido. Escol
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Ocultar changelog</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Autoatualização desligada — esta versão não busca nada por conta própria</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Autoatualização ligada — as versões são verificadas ao iniciar</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Escolha qual backend controla as DLLs de proxy da Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Plugin</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Instalar ou atualizar o plugin da página da loja</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Abra Sobre para verificar se há uma nova versão</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} foi recusado pela verificação de segurança: {1}</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Instalando de {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versão {1} · {2} arquivo(s)
@@ -953,4 +944,6 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Aparência</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Recolher barra lateral</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandir barra lateral</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Extensões</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Gerencie o motor de desbloqueio do Steam e o plugin da página da loja.</value></data>
 </root>

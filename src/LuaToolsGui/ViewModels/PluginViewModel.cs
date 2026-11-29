@@ -167,11 +167,23 @@ public partial class PluginViewModel : ObservableObject
         ? Resources.Strings.Plugin_Btn_Install
         : UpdateAvailable ? Resources.Strings.Plugin_Btn_Update : Resources.Strings.Plugin_Btn_Reinstall;
 
-    public Task LoadAsync() => RefreshAsync(force: false);
+    private Task? _pageLoad;
+
+    /// <summary>Page shown (Extensions tab switch or navigation). Joins a load still in flight instead of
+    /// starting another, so flicking between tabs never stacks concurrent GitHub fetches and port probes —
+    /// offline, the release cache never fills, and every show would otherwise hit the network again.</summary>
+    public Task LoadAsync() =>
+        _pageLoad is { IsCompleted: false } ? _pageLoad : _pageLoad = RefreshAsync(force: false);
+
+    private int _refreshGeneration;
 
     private async Task RefreshAsync(bool force)
     {
+        // Last-started wins: a slow page load that lands after an action's forced refresh would otherwise
+        // repaint the state from before the install/uninstall/switch.
+        int generation = ++_refreshGeneration;
         var st = await _installer.GetStatusAsync(force);
+        if (generation != _refreshGeneration) return;
         // Every claim this page makes about how current the install is comes from PluginLoaderPolicy, not
         // from reading st.DllMatches / st.UpdateAvailable directly. Those two are false both when
         // everything is current and when nothing could be reached, so restating the rule here is how the

@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Kiểm tra lại Steam, backend đang hoạt động và plugin</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Phiên bản</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Quyền riêng tư</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Hành động nhanh</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Chế độ</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Cập nhật</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Trạng thái Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend đang hoạt động</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Chế độ</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Chuyển đổi backend dùng để mở khóa các trò chơi được thêm bằng LuaTools — chỉ một cái hoạt động tại một thời điểm.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Kiểm tra cập nhật</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ĐANG HOẠT ĐỘNG</value></data>
@@ -358,7 +354,6 @@ Thao tác này sẽ xóa các tệp .lua khỏi Steam\config\stplug-in. Sau đó
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Tự động tải xuống từ nguồn có sẵn đầu tiên</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Không tìm thấy nguồn khả dụng cho trò chơi này</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· qua {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools cho Steam! — Giờ đây dùng LuaLoader thay cho Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Trạng thái</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Có bản cập nhật</value></data>
@@ -649,10 +644,6 @@ Buộc đóng? Mọi thứ Steam chưa lưu có thể bị mất. Chọn Không 
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Ẩn nhật ký thay đổi</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Tự cập nhật đang tắt — bản dựng này không tự tải gì về</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Tự cập nhật đang bật — các bản phát hành được kiểm tra khi khởi động</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Chọn backend nào sở hữu các DLL proxy của Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Plugin</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Cài đặt hoặc cập nhật plugin trang cửa hàng</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Mở Giới thiệu để kiểm tra phiên bản mới</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Dự án gốc (madoiscool). Cảnh báo: có chứa telemetry và hệ thống DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Đã cài đặt lên đầu</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Cảnh báo</value></data>
@@ -953,4 +944,6 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Giao diện</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Thu gọn thanh bên</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Mở rộng thanh bên</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Tiện ích mở rộng</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Quản lý công cụ mở khóa Steam và plugin trang cửa hàng.</value></data>
 </root>

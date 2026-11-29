@@ -59,6 +59,31 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
         new SettingsService(settingsDir).SidebarCollapsed.Should().BeFalse();
     }
 
+    [Fact]
+    public void MainWindow_PaneHeader_HasNoDuplicateBranding_AndNoCollapsedDotMarkup()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "LuaToolsGui.sln")))
+            dir = dir.Parent;
+        string xaml = File.ReadAllText(Path.Combine(dir!.FullName, "src", "LuaToolsGui", "MainWindow.xaml"));
+
+        int headerStart = xaml.IndexOf("<ui:NavigationView.PaneHeader>", StringComparison.Ordinal);
+        int headerEnd = xaml.IndexOf("</ui:NavigationView.PaneHeader>", StringComparison.Ordinal);
+        headerStart.Should().BePositive();
+        headerEnd.Should().BeGreaterThan(headerStart);
+        string paneHeader = xaml[headerStart..headerEnd];
+
+        paneHeader.Should().NotContain("icon.ico", "title bar already displays the app icon");
+        paneHeader.Should().NotContain("App_DisplayName", "title bar already displays the app name");
+        paneHeader.Should().Contain("SidebarToggleButtonStyle");
+
+        int footerStart = xaml.IndexOf("<ui:NavigationView.PaneFooter>", StringComparison.Ordinal);
+        int footerEnd = xaml.IndexOf("</ui:NavigationView.PaneFooter>", StringComparison.Ordinal);
+        footerStart.Should().BePositive();
+        footerEnd.Should().BeGreaterThan(footerStart);
+        xaml[footerStart..footerEnd].Should().NotContain("<Ellipse");
+    }
+
     [Theory]
     [InlineData(1080, 560)]
     [InlineData(760, 560)]
@@ -126,6 +151,22 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 settings.SidebarCollapsed.Should().BeTrue();
                 AssertFooterButtonVisible(mainWindow, mainWindow.RestartSteamNavItem);
                 AssertFooterButtonVisible(mainWindow, mainWindow.SettingsNavItem);
+
+                // Collapsed sidebar hides PaneFooter cleanly (zero height, no green dot Ellipse) and keeps 8 items with unified Extensions.
+                var paneFooter = mainWindow.RootNavigation.PaneFooter as UIElement;
+                paneFooter.Should().NotBeNull();
+                paneFooter!.IsVisible.Should().BeFalse("collapsed rail must not show PaneFooter or a status dot");
+                paneFooter.RenderSize.Height.Should().Be(0);
+                VisualTreeHelpers.FindDescendant<System.Windows.Shapes.Ellipse>(paneFooter)
+                    .Should().BeNull("green collapsed indicator dot must be removed");
+
+                var navItems = mainWindow.RootNavigation.MenuItems
+                    .OfType<Wpf.Ui.Controls.NavigationViewItem>()
+                    .ToList();
+                navItems.Should().HaveCount(8, "Mode and Plugin are unified into Extensions");
+                navItems.Should().Contain(i => i.TargetPageType == typeof(ExtensionsView));
+                navItems.Should().NotContain(i => i.TargetPageType == typeof(ModeView));
+                navItems.Should().NotContain(i => i.TargetPageType == typeof(PluginView));
             });
         }
         finally

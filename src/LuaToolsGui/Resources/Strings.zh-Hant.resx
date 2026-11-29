@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>重新檢查 Steam、目前後端和外掛</value></data>
   <data name="Home_Version" xml:space="preserve"><value>版本</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>隱私</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>快捷操作</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>模式</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>更新</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam 狀態</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>目前後端</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>模式</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>切換用於解鎖透過 LuaTools 新增的遊戲的後端——同一時間僅有一個生效。</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>檢查更新</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>已啟用</value></data>
@@ -358,7 +354,6 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>自動從首個可用來源下載</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>未找到此遊戲的可用來源</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· 來源：{0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools 外掛</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools 的 Steam 外掛！ — 現已改用 LuaLoader 取代 Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>狀態</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>有可用更新</value></data>
@@ -649,10 +644,6 @@
   <data name="About_Changelog_Hide" xml:space="preserve"><value>隱藏更新記錄</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>自動更新已關閉——此版本不會自行擷取任何內容</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>自動更新已開啟——啟動時會檢查發行版本</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>選擇由哪個後端管理 Steam 代理 DLL</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>外掛</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>安裝或更新商店頁面外掛</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>開啟「關於」以檢查新版本</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>原始專案（madoiscool）。警告：包含遙測與 DonateKeys 系統。</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>已安裝的優先</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>警告</value></data>
@@ -953,4 +944,6 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>外觀</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>摺疊側邊欄</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>展開側邊欄</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>擴充功能</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>管理 Steam 解鎖引擎和商店頁面外掛程式。</value></data>
 </root>

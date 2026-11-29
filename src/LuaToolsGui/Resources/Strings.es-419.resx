@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Vuelve a comprobar Steam, el backend activo y el complemento</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Versión</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Privacidad</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Acciones rápidas</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Modos</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Actualizaciones</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Estado de Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend activo</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Modo</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Cambia el backend usado para desbloquear los juegos añadidos con LuaTools: solo uno activo a la vez.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Buscar actualizaciones</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ACTIVO</value></data>
@@ -358,7 +354,6 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Descargar automáticamente desde la primera fuente disponible</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>No se encontraron fuentes disponibles para este juego</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· a través de {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Complemento LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>¡El plugin de LuaTools para Steam! — Ahora usa LuaLoader en vez de Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Estado</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Actualización disponible</value></data>
@@ -649,10 +644,6 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Ocultar historial de cambios</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Autoactualización desactivada — esta versión no descarga nada por su cuenta</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Autoactualización activada — las versiones se revisan al iniciar</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Elige qué backend controla las DLL proxy de Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Complemento</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Instalar o actualizar el complemento de la página de la tienda</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Abre Acerca de para buscar una nueva versión</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Proyecto original (madoiscool). Aviso: contiene telemetría y el sistema DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Instalados primero</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Aviso</value></data>
@@ -953,4 +944,6 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Apariencia</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Contraer barra lateral</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandir barra lateral</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Extensiones</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Administra el motor de desbloqueo de Steam y el complemento de la página de la tienda.</value></data>
 </root>

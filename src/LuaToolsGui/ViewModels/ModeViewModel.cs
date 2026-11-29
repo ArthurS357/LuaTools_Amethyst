@@ -227,6 +227,14 @@ public partial class ModeViewModel : ObservableObject
     /// </summary>
     private bool _detectionAttempted;
 
+    private Task? _pageLoad;
+
+    /// <summary>Page shown (Extensions tab switch or navigation). Joins a page load still in flight instead
+    /// of starting another, so flicking between tabs never interleaves two refreshes over the same cards.
+    /// Commands keep calling <see cref="LoadAsync"/> directly: after an action the state must be re-read.</summary>
+    public Task LoadPageAsync() =>
+        _pageLoad is { IsCompleted: false } ? _pageLoad : _pageLoad = LoadAsync();
+
     public async Task LoadAsync(bool forceRefresh = false)
     {
         // First time with no backend selected: try to auto-detect an existing install by hashing the

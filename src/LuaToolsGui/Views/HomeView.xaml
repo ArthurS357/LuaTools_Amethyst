@@ -116,6 +116,14 @@
                             Content="{x:Static res:Strings.Home_Refresh}"
                             Icon="{ui:SymbolIcon ArrowClockwise24}"
                             ToolTip="{x:Static res:Strings.Home_RefreshTip}" />
+                        <ui:Button
+                            Margin="{DynamicResource SpaceLeft8}"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:Strings.Nav_Add}"
+                            Command="{Binding OpenAddCommand}"
+                            Content="{x:Static res:Strings.Nav_Add}"
+                            Icon="{ui:SymbolIcon Add24}"
+                            ToolTip="{x:Static res:Strings.Nav_Add}" />
                     </StackPanel>
                 </HeaderedContentControl>
 
@@ -477,116 +485,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Quick actions: responsive 3x3 action grid across the whole app -->
-                <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Home_QuickActions}" />
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="8" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="8" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="8" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="8" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-
-                    <ui:Button
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Add}"
-                        Command="{Binding OpenAddCommand}"
-                        Content="{x:Static res:Strings.Nav_Add}"
-                        Icon="{ui:SymbolIcon Add24}" />
-                    <ui:Button
-                        Grid.Row="0"
-                        Grid.Column="2"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Manage}"
-                        Command="{Binding OpenManageCommand}"
-                        Content="{x:Static res:Strings.Nav_Manage}"
-                        Icon="{ui:SymbolIcon Games24}" />
-                    <ui:Button
-                        Grid.Row="0"
-                        Grid.Column="4"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Builds}"
-                        Command="{Binding OpenBuildsCommand}"
-                        Content="{x:Static res:Strings.Nav_Builds}"
-                        Icon="{ui:SymbolIcon BranchFork24}" />
-
-                    <ui:Button
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Downloads}"
-                        Command="{Binding OpenDownloadsCommand}"
-                        Content="{x:Static res:Strings.Nav_Downloads}"
-                        Icon="{ui:SymbolIcon ArrowDownload24}" />
-                    <ui:Button
-                        Grid.Row="2"
-                        Grid.Column="2"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Fixes}"
-                        Command="{Binding OpenFixesCommand}"
-                        Content="{x:Static res:Strings.Nav_Fixes}"
-                        Icon="{ui:SymbolIcon ShieldTask24}" />
-                    <ui:Button
-                        Grid.Row="2"
-                        Grid.Column="4"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Settings}"
-                        Command="{Binding OpenSettingsCommand}"
-                        Content="{x:Static res:Strings.Nav_Settings}"
-                        Icon="{ui:SymbolIcon Settings24}" />
-
-                    <ui:Button
-                        Grid.Row="4"
-                        Grid.Column="0"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Home_Action_Mode}"
-                        Command="{Binding OpenModeCommand}"
-                        Content="{x:Static res:Strings.Home_Action_Mode}"
-                        Icon="{ui:SymbolIcon Options24}"
-                        ToolTip="{x:Static res:Strings.Home_Action_Mode_Tip}" />
-                    <ui:Button
-                        Grid.Row="4"
-                        Grid.Column="2"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Home_Action_Plugin}"
-                        Command="{Binding OpenPluginCommand}"
-                        Content="{x:Static res:Strings.Home_Action_Plugin}"
-                        Icon="{ui:SymbolIcon PuzzlePiece24}"
-                        ToolTip="{x:Static res:Strings.Home_Action_Plugin_Tip}" />
-                    <ui:Button
-                        Grid.Row="4"
-                        Grid.Column="4"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        AutomationProperties.Name="{x:Static res:Strings.Home_Action_Updates}"
-                        Command="{Binding OpenAboutCommand}"
-                        Content="{x:Static res:Strings.Home_Action_Updates}"
-                        Icon="{ui:SymbolIcon Info24}"
-                        ToolTip="{x:Static res:Strings.Home_Action_Updates_Tip}" />
-                </Grid>
-
-                <!-- Drag-and-drop install -->
-                <views:DropZone Margin="{DynamicResource SpaceTop16}" DataContext="{Binding Drop}" />
-
-                <!-- Recently added -->
+                <!-- Recently added (surfaced immediately below environment status) -->
                 <StackPanel Visibility="{Binding HasRecent, Converter={StaticResource BoolToVis}}">
                     <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Home_RecentlyAdded}" />
                     <ItemsControl ItemsSource="{Binding Recent}">
@@ -664,6 +563,9 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
+
+                <!-- Drag-and-drop install -->
+                <views:DropZone Margin="{DynamicResource SpaceTop16}" DataContext="{Binding Drop}" />
             </StackPanel>
         </ScrollViewer>
 

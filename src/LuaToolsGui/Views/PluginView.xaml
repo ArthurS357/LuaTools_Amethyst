@@ -19,130 +19,152 @@
                 MaxWidth="960"
                 Margin="{DynamicResource SpaceAll16}">
 
-                <!-- Header -->
-                <HeaderedContentControl
-                    Header="{x:Static res:Strings.Plugin_Title}"
-                    Style="{StaticResource PageHeaderStyle}"
-                    Tag="{x:Static res:Strings.Plugin_Subtitle}" />
+                <!-- Subview description (page header lives in ExtensionsView) -->
+                <TextBlock
+                    Margin="{DynamicResource SpaceBottom12}"
+                    Foreground="{StaticResource TextMutedBrush}"
+                    Style="{StaticResource TextBody}"
+                    Text="{x:Static res:Strings.Plugin_Subtitle}" />
 
-                <!-- Status card -->
+                <!-- Hero status card -->
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
 
-                        <StackPanel Orientation="Horizontal">
-                            <ui:SymbolIcon
-                                VerticalAlignment="Center"
-                                Foreground="{StaticResource InfoBrush}"
-                                Symbol="PuzzlePiece24" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                Style="{StaticResource TextSubtitle}"
-                                Text="{x:Static res:Strings.Plugin_CardTitle}" />
-                            <Border
-                                Margin="{DynamicResource SpaceLeft12}"
-                                Padding="{DynamicResource SpaceAll4}"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource AccentBadgeBrush}"
-                                CornerRadius="{DynamicResource RadiusSmall}"
-                                Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
-                                <TextBlock
-                                    FontSize="{DynamicResource FontSizeCaption}"
-                                    FontWeight="SemiBold"
-                                    Foreground="{StaticResource AccentSoftBrush}"
-                                    Text="{x:Static res:Strings.Plugin_Status_Installed}" />
-                            </Border>
-                            <Border
-                                Margin="{DynamicResource SpaceLeft8}"
-                                Padding="{DynamicResource SpaceAll4}"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource WarningTintBrush}"
-                                CornerRadius="{DynamicResource RadiusSmall}"
-                                Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
-                                <TextBlock
-                                    FontSize="{DynamicResource FontSizeCaption}"
-                                    FontWeight="SemiBold"
-                                    Foreground="{StaticResource WarningBrush}"
-                                    Text="{x:Static res:Strings.Plugin_Badge_UpdateAvailable}" />
-                            </Border>
-                        </StackPanel>
-
-                        <!-- Status rows: each has a leading colored status glyph so state reads at a glance.
-                             Rows breathe through a top margin on every cell (SpaceTop4), not a pair of literals. -->
-                        <Grid Margin="{DynamicResource SpaceTop16}">
+                        <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="28" />
-                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
 
-                            <!-- Version -->
-                            <ui:SymbolIcon Grid.Row="0" Grid.Column="0" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="Tag24" />
-                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_InstalledVersion}" />
-                            <StackPanel Grid.Row="0" Grid.Column="2" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" Orientation="Horizontal">
-                                <TextBlock FontSize="{DynamicResource FontSizeBody}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding InstalledVersion}" />
-                                <!-- Update available: arrow to the newer tag, amber. -->
-                                <StackPanel Orientation="Horizontal" Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock Margin="{DynamicResource SpaceLeft8}" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="→" />
-                                    <TextBlock Margin="{DynamicResource SpaceLeft8}" FontSize="{DynamicResource FontSizeBody}" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}" Text="{Binding LatestVersion}" />
-                                </StackPanel>
-                                <!-- Up to date pill, green. -->
-                                <Border Margin="{DynamicResource SpaceLeft8}" Padding="{DynamicResource SpaceAll4}" Background="{StaticResource SuccessTintBrush}" CornerRadius="{DynamicResource RadiusSmall}"
-                                        Visibility="{Binding ShowUpToDate, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="SemiBold" Foreground="{StaticResource SuccessTextBrush}" Text="{x:Static res:Strings.Plugin_Status_UpToDate}" />
-                                </Border>
-                            </StackPanel>
-
-                            <!-- Frontend -->
-                            <Grid Grid.Row="1" Grid.Column="0" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center">
-                                <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource SuccessTextBrush}" Symbol="CheckmarkCircle24" Visibility="{Binding FrontendInstalled, Converter={StaticResource BoolToVis}}" />
-                                <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="DismissCircle24" Visibility="{Binding FrontendInstalled, Converter={StaticResource InverseBoolToVis}}" />
-                            </Grid>
-                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_Frontend}" />
-                            <TextBlock Grid.Row="1" Grid.Column="2" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding FrontendStatus}" />
-
-                            <!-- Loader (winmm.dll) -->
-                            <Grid Grid.Row="2" Grid.Column="0" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center">
-                                <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource SuccessTextBrush}" Symbol="CheckmarkCircle24" Visibility="{Binding DllOk, Converter={StaticResource BoolToVis}}" />
-                                <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource WarningBrush}" Symbol="Warning24" Visibility="{Binding DllOutOfDate, Converter={StaticResource BoolToVis}}" />
-                                <!-- Installed, but nothing was published to compare it against (offline, or
-                                     the active source is broken). Neutral on purpose: amber here would be
-                                     asserting the file is stale, which is exactly what is not known. -->
-                                <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="Info24" Visibility="{Binding DllUnknown, Converter={StaticResource BoolToVis}}" />
-                                <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="DismissCircle24" Visibility="{Binding DllNotInstalled, Converter={StaticResource BoolToVis}}" />
-                            </Grid>
-                            <TextBlock Grid.Row="2" Grid.Column="1" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_Loader}" />
-                            <TextBlock Grid.Row="2" Grid.Column="2" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding DllStatus}" />
-
-                            <!-- Source: the creator this install comes from. Chosen by the user in the
-                                 cards below and never changed on their behalf, so this row states a fact
-                                 about the install rather than reporting where a fallback ended up. -->
-                            <ui:SymbolIcon Grid.Row="3" Grid.Column="0" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="CloudArrowDown24" />
-                            <TextBlock Grid.Row="3" Grid.Column="1" Margin="{DynamicResource SpaceTop4}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_Source}" />
-                            <TextBlock
-                                Grid.Row="3"
-                                Grid.Column="2"
-                                Margin="{DynamicResource SpaceTop4}"
+                            <Border
+                                Width="40"
+                                Height="40"
                                 VerticalAlignment="Center"
-                                AutomationProperties.Name="{x:Static res:Strings.Plugin_Row_Source}"
-                                FontSize="{DynamicResource FontSizeBody}"
-                                FontWeight="SemiBold"
-                                Foreground="{StaticResource TextPrimaryBrush}"
-                                Text="{Binding ActiveSource}"
-                                TextTrimming="CharacterEllipsis" />
+                                Background="{StaticResource InfoTintBrush}"
+                                BorderBrush="{StaticResource InfoOutlineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusMedium}">
+                                <ui:SymbolIcon
+                                    FontSize="{DynamicResource FontSizeTitle}"
+                                    Foreground="{StaticResource InfoBrush}"
+                                    Symbol="PuzzlePiece24" />
+                            </Border>
+
+                            <WrapPanel
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft12}"
+                                VerticalAlignment="Center">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource TextSubtitle}"
+                                    Text="{x:Static res:Strings.Plugin_CardTitle}" />
+                                <Border
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Padding="{DynamicResource SpaceAll4}"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource AccentBadgeBrush}"
+                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                    Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        FontSize="{DynamicResource FontSizeCaption}"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource AccentSoftBrush}"
+                                        Text="{x:Static res:Strings.Plugin_Status_Installed}" />
+                                </Border>
+                                <Border
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Padding="{DynamicResource SpaceAll4}"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource WarningTintBrush}"
+                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                    Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        FontSize="{DynamicResource FontSizeCaption}"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource WarningBrush}"
+                                        Text="{x:Static res:Strings.Plugin_Badge_UpdateAvailable}" />
+                                </Border>
+                            </WrapPanel>
                         </Grid>
 
-                        <!-- The active source cannot serve an install. An ERROR, not a nudge: nothing has
-                             switched to the other creator, so this is what tells the user their plugin is
-                             stuck and that picking another source below is the way out. -->
+                        <!-- Status rows inside subtle inset container -->
                         <Border
                             Margin="{DynamicResource SpaceTop16}"
+                            Padding="{DynamicResource SpaceAll12}"
+                            Background="{StaticResource SurfaceGhostBrush}"
+                            BorderBrush="{StaticResource BorderSubtleBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusMedium}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28" />
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Version -->
+                                <ui:SymbolIcon Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="Tag24" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_InstalledVersion}" />
+                                <StackPanel Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal">
+                                    <TextBlock FontSize="{DynamicResource FontSizeBody}" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding InstalledVersion}" />
+                                    <StackPanel Orientation="Horizontal" Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Margin="{DynamicResource SpaceLeft8}" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="&#x2192;" />
+                                        <TextBlock Margin="{DynamicResource SpaceLeft8}" FontSize="{DynamicResource FontSizeBody}" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}" Text="{Binding LatestVersion}" />
+                                    </StackPanel>
+                                    <Border
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        Padding="{DynamicResource SpaceAll4}"
+                                        Background="{StaticResource SuccessTintBrush}"
+                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                        Visibility="{Binding ShowUpToDate, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock FontSize="{DynamicResource FontSizeCaption}" FontWeight="SemiBold" Foreground="{StaticResource SuccessTextBrush}" Text="{x:Static res:Strings.Plugin_Status_UpToDate}" />
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Frontend -->
+                                <Grid Grid.Row="1" Grid.Column="0" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center">
+                                    <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource SuccessTextBrush}" Symbol="CheckmarkCircle24" Visibility="{Binding FrontendInstalled, Converter={StaticResource BoolToVis}}" />
+                                    <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="DismissCircle24" Visibility="{Binding FrontendInstalled, Converter={StaticResource InverseBoolToVis}}" />
+                                </Grid>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_Frontend}" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding FrontendStatus}" />
+
+                                <!-- Loader (winmm.dll) -->
+                                <Grid Grid.Row="2" Grid.Column="0" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center">
+                                    <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource SuccessTextBrush}" Symbol="CheckmarkCircle24" Visibility="{Binding DllOk, Converter={StaticResource BoolToVis}}" />
+                                    <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource WarningBrush}" Symbol="Warning24" Visibility="{Binding DllOutOfDate, Converter={StaticResource BoolToVis}}" />
+                                    <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="Info24" Visibility="{Binding DllUnknown, Converter={StaticResource BoolToVis}}" />
+                                    <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="DismissCircle24" Visibility="{Binding DllNotInstalled, Converter={StaticResource BoolToVis}}" />
+                                </Grid>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_Loader}" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding DllStatus}" />
+
+                                <!-- Active source -->
+                                <ui:SymbolIcon Grid.Row="3" Grid.Column="0" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeSubtitle}" Foreground="{StaticResource TextDimBrush}" Symbol="CloudArrowDown24" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Margin="{DynamicResource SpaceTop8}" VerticalAlignment="Center" FontSize="{DynamicResource FontSizeBody}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Plugin_Row_Source}" />
+                                <TextBlock
+                                    Grid.Row="3"
+                                    Grid.Column="2"
+                                    Margin="{DynamicResource SpaceTop8}"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.Name="{x:Static res:Strings.Plugin_Row_Source}"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource TextPrimaryBrush}"
+                                    Text="{Binding ActiveSource}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Active source broken error -->
+                        <Border
+                            Margin="{DynamicResource SpaceTop12}"
                             Padding="{DynamicResource SpaceAll12}"
                             Background="{StaticResource AlertTintStrongBrush}"
                             BorderBrush="{StaticResource DangerBrush}"
@@ -167,9 +189,11 @@
 
                         <!-- Millennium coexisting info -->
                         <Border
-                            Margin="{DynamicResource SpaceTop16}"
+                            Margin="{DynamicResource SpaceTop12}"
                             Padding="{DynamicResource SpaceAll12}"
                             Background="{StaticResource InfoTintBrush}"
+                            BorderBrush="{StaticResource InfoOutlineBrush}"
+                            BorderThickness="1"
                             CornerRadius="{DynamicResource RadiusMedium}"
                             Visibility="{Binding MillenniumCoexisting, Converter={StaticResource BoolToVis}}">
                             <TextBlock
@@ -178,17 +202,18 @@
                                 Text="{x:Static res:Strings.Plugin_Millennium_Coexisting}" />
                         </Border>
 
-                        <!-- Buttons -->
-                        <StackPanel Margin="{DynamicResource SpaceTop16}" Orientation="Horizontal">
+                        <Border Margin="{DynamicResource SpaceTop16}" Style="{StaticResource RowDividerStyle}" />
+
+                        <!-- Action bar -->
+                        <WrapPanel Margin="{DynamicResource SpaceTop12}">
                             <ui:Button
                                 MinWidth="120"
+                                Margin="{DynamicResource SpaceAll4}"
                                 HorizontalContentAlignment="Center"
                                 AutomationProperties.Name="{Binding InstallButtonText}"
                                 Command="{Binding InstallCommand}"
                                 Content="{Binding InstallButtonText}"
                                 IsEnabled="{Binding NotBusy}">
-                                <!-- Primary (green) only when there's something to do (Install/Update);
-                                     a healthy "Reinstall" stays secondary. -->
                                 <ui:Button.Style>
                                     <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
                                         <Setter Property="Appearance" Value="Secondary" />
@@ -202,27 +227,29 @@
                             </ui:Button>
                             <ui:Button
                                 MinWidth="110"
-                                Margin="{DynamicResource SpaceLeft8}"
+                                Margin="{DynamicResource SpaceAll4}"
                                 HorizontalContentAlignment="Center"
                                 Appearance="Danger"
                                 AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_Uninstall}"
                                 Command="{Binding UninstallCommand}"
                                 Content="{x:Static res:Strings.Plugin_Btn_Uninstall}"
+                                Icon="{ui:SymbolIcon Delete24}"
                                 IsEnabled="{Binding CanUninstall}"
                                 Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}" />
                             <ui:Button
-                                Margin="{DynamicResource SpaceLeft8}"
+                                Margin="{DynamicResource SpaceAll4}"
                                 HorizontalContentAlignment="Center"
                                 AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_CheckForUpdates}"
                                 Command="{Binding CheckForUpdatesCommand}"
                                 Content="{x:Static res:Strings.Plugin_Btn_CheckForUpdates}"
+                                Icon="{ui:SymbolIcon ArrowSync24}"
                                 IsEnabled="{Binding NotBusy}" />
-                        </StackPanel>
+                        </WrapPanel>
 
                         <!-- Progress -->
                         <ProgressBar
                             Height="6"
-                            Margin="{DynamicResource SpaceTop16}"
+                            Margin="{DynamicResource SpaceTop12}"
                             IsIndeterminate="{Binding IsProgressIndeterminate}"
                             Maximum="100"
                             Value="{Binding Progress}"
@@ -240,15 +267,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- ── Plugin sources ──────────────────────────────────────────────────────────
-                     One card per creator, laid out exactly like the Mode page's cards: same border,
-                     padding, ACTIVE badge and right-hand action column. Both pages answer the same
-                     question — which of several mutually exclusive things is the installed one — so
-                     they are deliberately the same control, not two takes on it.
-
-                     There is no fallback behind this list: the active card is what gets installed, and
-                     a broken source shows its reason here instead of quietly handing the install to the
-                     other creator. -->
+                <!-- Plugin sources (creator cards) -->
                 <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Plugin_Sources_Header}" />
                 <TextBlock
                     Foreground="{StaticResource TextMutedBrush}"
@@ -261,9 +280,6 @@
                     KeyboardNavigation.TabNavigation="Continue">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <!-- The active card is outlined in the accent rather than only badged:
-                                 the badge alone puts the whole signal on an 11px word, and the
-                                 outline is what makes "which one am I on" readable without it. -->
                             <Grid
                                 x:Name="SourceCardHost"
                                 Margin="{DynamicResource SpaceTop12}"
@@ -281,105 +297,127 @@
                                         </Style>
                                     </Border.Style>
                                     <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
 
-                                    <StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <ui:SymbolIcon
-                                                VerticalAlignment="Center"
-                                                Foreground="{StaticResource AccentBrush}"
-                                                Symbol="PuzzlePiece24" />
-                                            <TextBlock
-                                                Margin="{DynamicResource SpaceLeft12}"
-                                                VerticalAlignment="Center"
-                                                Style="{StaticResource TextSubtitle}"
-                                                Text="{Binding Slug}" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+
                                             <Border
-                                                Margin="{DynamicResource SpaceLeft12}"
-                                                Padding="{DynamicResource SpaceAll4}"
-                                                VerticalAlignment="Center"
-                                                Background="{StaticResource AccentBadgeBrush}"
-                                                CornerRadius="{DynamicResource RadiusSmall}"
-                                                Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
-                                                <TextBlock
-                                                    AutomationProperties.Name="{x:Static res:Strings.Plugin_Source_Active}"
-                                                    FontSize="{DynamicResource FontSizeCaption}"
-                                                    FontWeight="SemiBold"
-                                                    Foreground="{StaticResource AccentSoftBrush}"
-                                                    Text="{x:Static res:Strings.Plugin_Source_Active}" />
+                                                Width="36"
+                                                Height="36"
+                                                VerticalAlignment="Top"
+                                                CornerRadius="{DynamicResource RadiusMedium}">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{StaticResource SurfaceGhostBrush}" />
+                                                        <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+                                                        <Setter Property="BorderThickness" Value="1" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                                <Setter Property="Background" Value="{StaticResource AccentTintBrush}" />
+                                                                <Setter Property="BorderBrush" Value="{StaticResource AccentOutlineBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <ui:SymbolIcon
+                                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                                    Foreground="{StaticResource AccentBrush}"
+                                                    Symbol="PuzzlePiece24" />
                                             </Border>
-                                            <!-- Which entry a user who has never chosen is on. -->
-                                            <Border
-                                                Margin="{DynamicResource SpaceLeft8}"
-                                                Padding="{DynamicResource SpaceAll4}"
-                                                VerticalAlignment="Center"
-                                                Background="{StaticResource SurfaceStrongBrush}"
-                                                CornerRadius="{DynamicResource RadiusSmall}"
-                                                Visibility="{Binding IsDefault, Converter={StaticResource BoolToVis}}">
+
+                                            <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                                <WrapPanel>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Style="{StaticResource TextSubtitle}"
+                                                        Text="{Binding Slug}" />
+                                                    <Border
+                                                        Margin="{DynamicResource SpaceLeft8}"
+                                                        Padding="{DynamicResource SpaceAll4}"
+                                                        VerticalAlignment="Center"
+                                                        Background="{StaticResource AccentBadgeBrush}"
+                                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock
+                                                            AutomationProperties.Name="{x:Static res:Strings.Plugin_Source_Active}"
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource AccentSoftBrush}"
+                                                            Text="{x:Static res:Strings.Plugin_Source_Active}" />
+                                                    </Border>
+                                                    <Border
+                                                        Margin="{DynamicResource SpaceLeft8}"
+                                                        Padding="{DynamicResource SpaceAll4}"
+                                                        VerticalAlignment="Center"
+                                                        Background="{StaticResource SurfaceStrongBrush}"
+                                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                                        Visibility="{Binding IsDefault, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource TextMutedBrush}"
+                                                            Text="{x:Static res:Strings.Plugin_Source_Default}" />
+                                                    </Border>
+                                                </WrapPanel>
+
                                                 <TextBlock
-                                                    FontSize="{DynamicResource FontSizeCaption}"
-                                                    FontWeight="SemiBold"
+                                                    Margin="{DynamicResource SpaceTop8}"
+                                                    Foreground="{StaticResource TextDimBrush}"
+                                                    Style="{StaticResource TextCaption}"
+                                                    Text="{Binding Creator}" />
+
+                                                <TextBlock
+                                                    Margin="{DynamicResource SpaceTop8}"
                                                     Foreground="{StaticResource TextMutedBrush}"
-                                                    Text="{x:Static res:Strings.Plugin_Source_Default}" />
-                                            </Border>
+                                                    Style="{StaticResource TextBody}"
+                                                    Text="{Binding StatusText}" />
+
+                                                <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
+                                                    <TextBlock
+                                                        FontSize="{DynamicResource FontSizeBody}"
+                                                        Foreground="{StaticResource TextDimBrush}"
+                                                        Text="{x:Static res:Strings.Plugin_Source_LatestVersion}" />
+                                                    <TextBlock
+                                                        Margin="{DynamicResource SpaceLeft8}"
+                                                        FontSize="{DynamicResource FontSizeBody}"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                                        Text="{Binding LatestVersion}" />
+                                                </StackPanel>
+
+                                                <TextBlock
+                                                    Margin="{DynamicResource SpaceTop8}"
+                                                    Foreground="{StaticResource WarningStrongBrush}"
+                                                    Style="{StaticResource TextCaption}"
+                                                    Text="{Binding ProblemText}"
+                                                    Visibility="{Binding ProblemText, Converter={StaticResource NullToCollapsed}}" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            Margin="{DynamicResource SpaceLeft16}"
+                                            VerticalAlignment="Top">
+                                            <ui:Button
+                                                MinWidth="132"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Center"
+                                                AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_Activate}"
+                                                Command="{Binding DataContext.ActivateCommand, ElementName=Root}"
+                                                CommandParameter="{Binding}"
+                                                Content="{x:Static res:Strings.Plugin_Btn_Activate}"
+                                                Icon="{ui:SymbolIcon CheckmarkCircle24}"
+                                                IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}"
+                                                Visibility="{Binding ShowActivate, Converter={StaticResource BoolToVis}}" />
                                         </StackPanel>
-
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            Foreground="{StaticResource TextDimBrush}"
-                                            Style="{StaticResource TextCaption}"
-                                            Text="{Binding Creator}" />
-
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            Foreground="{StaticResource TextMutedBrush}"
-                                            Style="{StaticResource TextBody}"
-                                            Text="{Binding StatusText}" />
-
-                                        <!-- What this source publishes right now. -->
-                                        <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
-                                            <TextBlock
-                                                FontSize="{DynamicResource FontSizeBody}"
-                                                Foreground="{StaticResource TextDimBrush}"
-                                                Text="{x:Static res:Strings.Plugin_Source_LatestVersion}" />
-                                            <TextBlock
-                                                Margin="{DynamicResource SpaceLeft8}"
-                                                FontSize="{DynamicResource FontSizeBody}"
-                                                FontWeight="SemiBold"
-                                                Foreground="{StaticResource TextPrimaryBrush}"
-                                                Text="{Binding LatestVersion}" />
-                                        </StackPanel>
-
-                                        <!-- Why this source cannot be installed from. Stated on the card
-                                             it belongs to, so choosing between sources is informed. -->
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            Foreground="{StaticResource WarningStrongBrush}"
-                                            Style="{StaticResource TextCaption}"
-                                            Text="{Binding ProblemText}"
-                                            Visibility="{Binding ProblemText, Converter={StaticResource NullToCollapsed}}" />
-                                    </StackPanel>
-
-                                    <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft16}" VerticalAlignment="Center">
-                                        <!-- Switching is the only action a non-active card offers; the
-                                             active one is driven by the Install/Update button above,
-                                             which is the same split the Mode page uses. -->
-                                        <ui:Button
-                                            MinWidth="140"
-                                            HorizontalAlignment="Stretch"
-                                            HorizontalContentAlignment="Center"
-                                            AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_Activate}"
-                                            Command="{Binding DataContext.ActivateCommand, ElementName=Root}"
-                                            CommandParameter="{Binding}"
-                                            Content="{x:Static res:Strings.Plugin_Btn_Activate}"
-                                            Icon="{ui:SymbolIcon CheckmarkCircle24}"
-                                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}"
-                                            Visibility="{Binding ShowActivate, Converter={StaticResource BoolToVis}}" />
-                                    </StackPanel>
-                                </Grid>
+                                    </Grid>
                                 </Border>
                                 <Border
                                     x:Name="HoverOverlay"
@@ -394,37 +432,52 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <!-- "What this does" — fills the page and explains the plugin at a glance. -->
+                <!-- "What this does" — consolidated multi-row feature card -->
                 <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="{x:Static res:Strings.Plugin_About_Header}" />
 
-                <StackPanel>
-                    <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
-                        <StackPanel Orientation="Horizontal">
+                <Border
+                    Margin="{DynamicResource SpaceTop8}"
+                    Padding="{DynamicResource SpaceNone}"
+                    Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <Grid Margin="{DynamicResource SpaceAll16}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Border Width="36" Height="36" VerticalAlignment="Center" Background="{StaticResource AccentTintHoverBrush}" CornerRadius="{DynamicResource RadiusMedium}">
                                 <ui:SymbolIcon FontSize="{DynamicResource FontSizeTitle}" Foreground="{StaticResource AccentBrush}" Symbol="AddCircle24" />
                             </Border>
-                            <TextBlock Margin="{DynamicResource SpaceLeft12}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Style="{StaticResource TextBody}" Text="{x:Static res:Strings.Plugin_Feature_StoreButton}" />
-                        </StackPanel>
-                    </Border>
+                            <TextBlock Grid.Column="1" Margin="{DynamicResource SpaceLeft12}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Style="{StaticResource TextBody}" Text="{x:Static res:Strings.Plugin_Feature_StoreButton}" />
+                        </Grid>
 
-                    <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
-                        <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource RowDividerStyle}" />
+
+                        <Grid Margin="{DynamicResource SpaceAll16}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Border Width="36" Height="36" VerticalAlignment="Center" Background="{StaticResource AccentTintHoverBrush}" CornerRadius="{DynamicResource RadiusMedium}">
                                 <ui:SymbolIcon FontSize="{DynamicResource FontSizeTitle}" Foreground="{StaticResource AccentBrush}" Symbol="ArrowSync24" />
                             </Border>
-                            <TextBlock Margin="{DynamicResource SpaceLeft12}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Style="{StaticResource TextBody}" Text="{x:Static res:Strings.Plugin_Feature_AutoUpdate}" />
-                        </StackPanel>
-                    </Border>
+                            <TextBlock Grid.Column="1" Margin="{DynamicResource SpaceLeft12}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Style="{StaticResource TextBody}" Text="{x:Static res:Strings.Plugin_Feature_AutoUpdate}" />
+                        </Grid>
 
-                    <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
-                        <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource RowDividerStyle}" />
+
+                        <Grid Margin="{DynamicResource SpaceAll16}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <Border Width="36" Height="36" VerticalAlignment="Center" Background="{StaticResource AccentTintHoverBrush}" CornerRadius="{DynamicResource RadiusMedium}">
                                 <ui:SymbolIcon FontSize="{DynamicResource FontSizeTitle}" Foreground="{StaticResource AccentBrush}" Symbol="PuzzlePiece24" />
                             </Border>
-                            <TextBlock Margin="{DynamicResource SpaceLeft12}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Style="{StaticResource TextBody}" Text="{x:Static res:Strings.Plugin_Feature_Millennium}" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
+                            <TextBlock Grid.Column="1" Margin="{DynamicResource SpaceLeft12}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" Style="{StaticResource TextBody}" Text="{x:Static res:Strings.Plugin_Feature_Millennium}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
 
                 <TextBlock
                     Margin="{DynamicResource SpaceTop12}"

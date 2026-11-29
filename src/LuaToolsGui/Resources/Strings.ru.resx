@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Повторно проверить Steam, активный бэкенд и плагин</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Версия</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Конфиденциальность</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Быстрые действия</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Режимы</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Обновления</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Состояние Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Активный бэкенд</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Режим</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Переключите бэкенд, используемый для разблокировки игр, добавленных через LuaTools — активен только один за раз.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>АКТИВЕН</value></data>
@@ -358,7 +354,6 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Автоматическая загрузка из первого доступного источника</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Для этой игры не найдено доступных источников</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· через {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Плагин LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Плагин LuaTools для Steam! — Теперь использует LuaLoader вместо Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Статус</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>
@@ -649,10 +644,6 @@
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Скрыть список изменений</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Самообновление выключено — эта сборка ничего не загружает сама</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Самообновление включено — выпуски проверяются при запуске</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Выберите, какой бэкенд управляет прокси-DLL Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Плагин</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Установить или обновить плагин страницы магазина</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Откройте «О программе», чтобы проверить наличие новой версии</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Оригинальный проект (madoiscool). Предупреждение: содержит телеметрию и систему DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Сначала установленные</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Предупреждение</value></data>
@@ -953,4 +944,6 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Оформление</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Свернуть боковую панель</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Развернуть боковую панель</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Расширения</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Управление движком разблокировки Steam и плагином страницы магазина.</value></data>
 </root>

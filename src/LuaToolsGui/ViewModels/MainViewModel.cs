@@ -18,11 +18,8 @@ public partial class MainViewModel : ObservableObject
     public string VersionLabel { get; } = $"v{AppVersion.Current}";
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsRealUser))]
     [NotifyPropertyChangedFor(nameof(FooterStatus))]
     private bool _isGuest = true;
-
-    public bool IsRealUser => !IsGuest;
 
     /// <summary>Bottom-of-pane line: version plus auth state. No username shown (privacy).</summary>
     public string FooterStatus =>

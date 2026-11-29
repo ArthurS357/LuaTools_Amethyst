@@ -168,13 +168,10 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     /// <summary>Switch to Fixes (used by the protocol handler to open a specific game's fixes).</summary>
     public void NavigateToFixes() => RootNavigation.Navigate(typeof(FixesView));
 
-    /// <summary>Switch to Plugin (used by Home's "Plugin Status" tile).</summary>
-    public void NavigateToPlugin() => RootNavigation.Navigate(typeof(PluginView));
+    /// <summary>Switch to Extensions (used by Home's Plugin Status tile and Active Backend row).</summary>
+    public void NavigateToExtensions() => RootNavigation.Navigate(typeof(ExtensionsView));
 
-    /// <summary>Switch to Mode (used by Home's mode status row).</summary>
-    public void NavigateToMode() => RootNavigation.Navigate(typeof(ModeView));
-
-    /// <summary>Switch to About (used by Home's privacy row and its "Updates" quick action). About owns
+    /// <summary>Switch to About (used by Home's privacy row). About owns
     /// the manual update check, so Home links to it instead of holding a second path to the updater.</summary>
     public void NavigateToAbout() => RootNavigation.Navigate(typeof(AboutView));
 

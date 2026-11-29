@@ -26,6 +26,7 @@ public static class Strings
     public static string Nav_Builds => Get(nameof(Nav_Builds));
     public static string Nav_Mode => Get(nameof(Nav_Mode));
     public static string Nav_Fixes => Get(nameof(Nav_Fixes));
+    public static string Nav_Extensions => Get(nameof(Nav_Extensions));
     public static string Nav_RestartSteam => Get(nameof(Nav_RestartSteam));
     public static string Nav_Settings => Get(nameof(Nav_Settings));
     public static string Nav_Plugin => Get(nameof(Nav_Plugin));
@@ -229,18 +230,11 @@ public static class Strings
     public static string Home_Privacy => Get(nameof(Home_Privacy));
     public static string Home_Privacy_UpdatesOff => Get(nameof(Home_Privacy_UpdatesOff));
     public static string Home_Privacy_UpdatesOn => Get(nameof(Home_Privacy_UpdatesOn));
-    public static string Home_QuickActions => Get(nameof(Home_QuickActions));
-    public static string Home_Action_Mode => Get(nameof(Home_Action_Mode));
-    public static string Home_Action_Mode_Tip => Get(nameof(Home_Action_Mode_Tip));
-    public static string Home_Action_Plugin => Get(nameof(Home_Action_Plugin));
-    public static string Home_Action_Plugin_Tip => Get(nameof(Home_Action_Plugin_Tip));
-    public static string Home_Action_Updates => Get(nameof(Home_Action_Updates));
-    public static string Home_Action_Updates_Tip => Get(nameof(Home_Action_Updates_Tip));
     public static string Home_SteamState => Get(nameof(Home_SteamState));
     public static string Home_Backend => Get(nameof(Home_Backend));
 
-    // ── Mode ──
-    public static string Mode_Title => Get(nameof(Mode_Title));
+    // ── Mode & Extensions ──
+    public static string Extensions_Subtitle => Get(nameof(Extensions_Subtitle));
     public static string Mode_Subtitle => Get(nameof(Mode_Subtitle));
     public static string Mode_CheckForUpdates => Get(nameof(Mode_CheckForUpdates));
     public static string Mode_Active => Get(nameof(Mode_Active));
@@ -507,7 +501,6 @@ public static class Strings
     public static string Confirm_Removing => Get(nameof(Confirm_Removing));
     public static string Confirm_Skip => Get(nameof(Confirm_Skip));
     public static string Confirm_Replace => Get(nameof(Confirm_Replace));
-        public static string Plugin_Title => Get(nameof(Plugin_Title));
         public static string Plugin_Subtitle => Get(nameof(Plugin_Subtitle));
         public static string Plugin_CardTitle => Get(nameof(Plugin_CardTitle));
         public static string Plugin_Badge_UpdateAvailable => Get(nameof(Plugin_Badge_UpdateAvailable));

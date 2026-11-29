@@ -244,6 +244,109 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
         }
     }
 
+    [Fact]
+    public void Settings_tab_bar_uses_high_contrast_foregrounds_across_all_accent_palettes()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "LuaToolsGui.sln")))
+            dir = dir.Parent;
+        string xaml = File.ReadAllText(Path.Combine(dir!.FullName, "src", "LuaToolsGui", "Views", "SettingsView.xaml"));
+        xaml.Should().Contain("TabBarContainerStyle");
+        xaml.Should().Contain("TabBarItemStyle");
+        xaml.Should().NotContain("CategoryTabPillStyle");
+
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var page = Build();
+                window = Offscreen(page.View, 900, 700);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                RadioButton[] tabs =
+                [
+                    page.View.TabGeneral,
+                    page.View.TabInstallNetwork,
+                    page.View.TabBackupMaintenance,
+                    page.View.TabAppearance,
+                ];
+
+                foreach (var palette in AccentPalette.All)
+                {
+                    LuaToolsGui.App.ApplyAccentPalette(palette);
+                    window.UpdateLayout();
+                    Flush();
+
+                    var primaryColor = ((SolidColorBrush)Application.Current.TryFindResource("TextPrimaryBrush")).Color;
+                    var secondaryColor = ((SolidColorBrush)Application.Current.TryFindResource("TextSecondaryBrush")).Color;
+                    var baseBg = ((SolidColorBrush)Application.Current.TryFindResource("SurfaceBaseBrush")).Color;
+                    var elevatedOverlay = ((SolidColorBrush)Application.Current.TryFindResource("SurfaceElevatedBrush")).Color;
+                    var activeSurface = CompositeOver(elevatedOverlay, baseBg);
+
+                    Contrast(primaryColor, activeSurface).Should().BeGreaterThanOrEqualTo(4.5, $"active tab text on {palette.Id}");
+                    Contrast(secondaryColor, baseBg).Should().BeGreaterThanOrEqualTo(4.5, $"inactive tab text on {palette.Id}");
+
+                    foreach (var tab in tabs)
+                    {
+                        var expected = tab.IsChecked == true ? primaryColor : secondaryColor;
+                        ((SolidColorBrush)tab.Foreground).Color.Should().Be(expected, $"{tab.Name} under {palette.Id}");
+
+                        var label = VisualTreeHelpers.FindDescendant<TextBlock>(tab);
+                        label.Should().NotBeNull();
+                        ((SolidColorBrush)label!.Foreground).Color.Should().Be(expected,
+                            $"inner TextBlock on {tab.Name} under {palette.Id} must never inherit dark black");
+                    }
+                }
+
+                // Switching active tab moves TextPrimaryBrush onto the newly selected tab.
+                page.View.TabInstallNetwork.IsChecked = true;
+                window.UpdateLayout();
+                Flush();
+
+                var activeColor = ((SolidColorBrush)Application.Current.TryFindResource("TextPrimaryBrush")).Color;
+                var inactiveColor = ((SolidColorBrush)Application.Current.TryFindResource("TextSecondaryBrush")).Color;
+                ((SolidColorBrush)page.View.TabInstallNetwork.Foreground).Color.Should().Be(activeColor);
+                ((SolidColorBrush)page.View.TabGeneral.Foreground).Color.Should().Be(inactiveColor);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Amethyst);
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
+    private static Color CompositeOver(Color fg, Color bg)
+    {
+        double a = fg.A / 255.0;
+        byte Mix(byte f, byte b) => (byte)Math.Round(f * a + b * (1.0 - a));
+        return Color.FromRgb(Mix(fg.R, bg.R), Mix(fg.G, bg.G), Mix(fg.B, bg.B));
+    }
+
+    private static double Contrast(Color a, Color b)
+    {
+        static double Lum(Color c)
+        {
+            static double Ch(byte v)
+            {
+                double s = v / 255.0;
+                return s <= 0.03928 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4);
+            }
+            return 0.2126 * Ch(c.R) + 0.7152 * Ch(c.G) + 0.0722 * Ch(c.B);
+        }
+        double la = Lum(a), lb = Lum(b);
+        return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
+    }
+
     // ── Helpers ──────────────────────────────────────────────────────────────
 
     private static void Flush() =>

@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Ricontrolla Steam, il backend attivo e il plugin</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Versione</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Privacy</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Azioni rapide</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Modalità</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Aggiornamenti</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Stato di Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend attivo</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Modalità</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Cambia il backend usato per sbloccare i giochi aggiunti con LuaTools — uno attivo alla volta.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Cerca aggiornamenti</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ATTIVA</value></data>
@@ -358,7 +354,6 @@ Questo elimina i file .lua da Steam\config\stplug-in. Riavvia Steam in seguito a
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Scarica automaticamente dalla prima fonte disponibile</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Nessuna fonte disponibile trovata per questo gioco</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· tramite {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Il plugin LuaTools per Steam! — Ora usa LuaLoader invece di Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Stato</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Aggiornamento disponibile</value></data>
@@ -649,10 +644,6 @@ Forzare la chiusura? Tutto ciò che Steam non ha ancora salvato potrebbe andare 
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Nascondi changelog</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Aggiornamento automatico disattivato — questa build non scarica nulla da sola</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Aggiornamento automatico attivo — le release vengono controllate all’avvio</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Scegli quale backend gestisce le DLL proxy di Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Plugin</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Installa o aggiorna il plugin della pagina dello store</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Apri Informazioni per cercare una nuova versione</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Progetto originale (madoiscool). Attenzione: contiene telemetria e il sistema DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Installati per primi</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Avviso</value></data>
@@ -953,4 +944,6 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Aspetto</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Comprimi barra laterale</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Espandi barra laterale</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Estensioni</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Gestisci il motore di sblocco di Steam e il plugin della pagina del negozio.</value></data>
 </root>

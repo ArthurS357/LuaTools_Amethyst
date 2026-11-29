@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Повторна проверка на Steam, активния бекенд и плъгина</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Версия</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Поверителност</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Бързи действия</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Режими</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Обновления</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Състояние на Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Активен бекенд</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Режим</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Превключете бекенда, използван за отключване на игри, добавени с LuaTools — само един активен в даден момент.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Проверка за обновления</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>АКТИВЕН</value></data>
@@ -358,7 +354,6 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Автоматично изтегляне от първия наличен източник</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Няма намерени налични източници за тази игра</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· чрез {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools плъгин</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Плъгинът LuaTools за Steam! — Вече използва LuaLoader вместо Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Състояние</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Налично обновление</value></data>
@@ -649,10 +644,6 @@
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Скриване на списъка с промени</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Самообновяването е изключено — тази версия не изтегля нищо сама</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Самообновяването е включено — версиите се проверяват при стартиране</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Изберете кой бекенд управлява прокси DLL файловете на Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Плъгин</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Инсталиране или обновяване на плъгина за страницата на магазина</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Отворете „Относно“, за да проверите за нова версия</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Оригинален проект (madoiscool). Внимание: съдържа телеметрия и системата DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Първо инсталираните</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Предупреждение</value></data>
@@ -953,4 +944,6 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Облик</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Свиване на страничната лента</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Разгъване на страничната лента</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Разширения</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Управлявайте механизма за отключване на Steam и приставката за страницата на магазина.</value></data>
 </root>

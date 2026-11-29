@@ -61,6 +61,10 @@
                         <TextBlock Grid.Column="4" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Settings_Backups_Column_Size}" />
                         <TextBlock Grid.Column="5" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Settings_Backups_Column_Files}" />
                     </Grid>
+                    <Border
+                        Margin="{DynamicResource SpaceTop8}"
+                        Style="{StaticResource RowDividerStyle}"
+                        Visibility="{Binding HasEntries, Converter={StaticResource BoolToVis}}" />
                     <!-- Virtualized: a long-lived Steam root can collect hundreds of backups. The template IS the
                          bounded ScrollViewer, so the panel gets a finite viewport and only realizes visible rows. -->
                     <ItemsControl
@@ -151,19 +155,28 @@
         </Border>
         <!-- Rescue for "Invalid content configuration": closes Steam, moves appinfo.vdf aside, restarts it. -->
         <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource CardStyle}">
-            <StackPanel IsEnabled="{Binding HasSteamConfigured}">
+            <Grid IsEnabled="{Binding HasSteamConfigured}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_Btn_ClearAppInfo}" />
+                    <TextBlock
+                        Margin="{DynamicResource SpaceTop4}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{x:Static res:Strings.Settings_ClearAppInfo_Tooltip}" />
+                </StackPanel>
                 <ui:Button
-                    HorizontalAlignment="Left"
+                    Grid.Column="1"
+                    Margin="{DynamicResource SpaceLeft16}"
+                    VerticalAlignment="Center"
                     Appearance="Caution"
                     Command="{Binding ClearAppInfoCommand}"
                     Content="{x:Static res:Strings.Settings_Btn_ClearAppInfo}"
                     Icon="{ui:SymbolIcon Warning24}"
                     ToolTip="{x:Static res:Strings.Settings_ClearAppInfo_Tooltip}" />
-                <TextBlock
-                    Margin="{DynamicResource SpaceTop8}"
-                    Style="{StaticResource TextCaption}"
-                    Text="{x:Static res:Strings.Settings_ClearAppInfo_Tooltip}" />
-            </StackPanel>
+            </Grid>
         </Border>
     </StackPanel>
 </UserControl>

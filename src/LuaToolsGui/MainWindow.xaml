@@ -76,61 +76,15 @@
                 PaneDisplayMode="Left">
                 <ui:NavigationView.PaneHeader>
                     <Grid Margin="{DynamicResource SpaceAll4}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel
-                            MaxWidth="156"
-                            Margin="{DynamicResource SpaceLeft8}"
-                            VerticalAlignment="Center"
-                            Orientation="Horizontal"
-                            Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}">
-                            <Image
-                                Width="18"
-                                Height="18"
-                                RenderOptions.BitmapScalingMode="HighQuality"
-                                Source="pack://application:,,,/LuaTools;component/icon.ico" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceLeft8}"
-                                VerticalAlignment="Center"
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                FontWeight="SemiBold"
-                                Foreground="{StaticResource TextSecondaryBrush}"
-                                Text="{x:Static res:Strings.App_DisplayName}"
-                                TextTrimming="CharacterEllipsis" />
-                        </StackPanel>
-                        <ui:Button
+                        <Button
                             x:Name="SidebarToggleButton"
-                            Grid.Column="1"
-                            Padding="{DynamicResource SpaceAll8}"
-                            Appearance="Transparent"
+                            Margin="{DynamicResource SpaceLeft8}"
                             AutomationProperties.Name="{Binding SidebarToggleLabel}"
                             Command="{Binding ToggleSidebarCommand}"
+                            Style="{StaticResource SidebarToggleButtonStyle}"
                             ToolTip="{Binding SidebarToggleLabel}">
-                            <ui:Button.Style>
-                                <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
-                                    <Setter Property="HorizontalAlignment" Value="Right" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
-                                            <Setter Property="HorizontalAlignment" Value="Center" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </ui:Button.Style>
-                            <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}">
-                                <ui:SymbolIcon.Style>
-                                    <Style TargetType="ui:SymbolIcon">
-                                        <Setter Property="Symbol" Value="PanelLeftContract24" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
-                                                <Setter Property="Symbol" Value="PanelLeftExpand24" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ui:SymbolIcon.Style>
-                            </ui:SymbolIcon>
-                        </ui:Button>
+                            <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Symbol="Navigation24" />
+                        </Button>
                     </Grid>
                 </ui:NavigationView.PaneHeader>
 
@@ -181,15 +135,6 @@
                         </ui:NavigationViewItem.Icon>
                     </ui:NavigationViewItem>
                     <ui:NavigationViewItem
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Mode}"
-                        Content="{x:Static res:Strings.Nav_Mode}"
-                        TargetPageType="{x:Type views:ModeView}"
-                        ToolTip="{x:Static res:Strings.Nav_Mode}">
-                        <ui:NavigationViewItem.Icon>
-                            <ui:SymbolIcon Symbol="Options24" />
-                        </ui:NavigationViewItem.Icon>
-                    </ui:NavigationViewItem>
-                    <ui:NavigationViewItem
                         AutomationProperties.Name="{x:Static res:Strings.Nav_Fixes}"
                         Content="{x:Static res:Strings.Nav_Fixes}"
                         TargetPageType="{x:Type views:FixesView}"
@@ -199,10 +144,11 @@
                         </ui:NavigationViewItem.Icon>
                     </ui:NavigationViewItem>
                     <ui:NavigationViewItem
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Plugin}"
-                        Content="{x:Static res:Strings.Nav_Plugin}"
-                        TargetPageType="{x:Type views:PluginView}"
-                        ToolTip="{x:Static res:Strings.Nav_Plugin}">
+                        x:Name="ExtensionsNavItem"
+                        AutomationProperties.Name="{x:Static res:Strings.Nav_Extensions}"
+                        Content="{x:Static res:Strings.Nav_Extensions}"
+                        TargetPageType="{x:Type views:ExtensionsView}"
+                        ToolTip="{x:Static res:Strings.Nav_Extensions}">
                         <ui:NavigationViewItem.Icon>
                             <ui:SymbolIcon Symbol="PuzzlePiece24" />
                         </ui:NavigationViewItem.Icon>
@@ -241,90 +187,61 @@
                     </ui:NavigationViewItem>
                 </ui:NavigationView.FooterMenuItems>
 
-                <!-- Guest sign-in CTA + always-visible version/status indicator at the very bottom of the pane -->
+                <!-- Guest sign-in CTA + version/status indicator when expanded; hidden cleanly when collapsed. -->
                 <ui:NavigationView.PaneFooter>
-                  <Grid>
                     <StackPanel Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}">
-                      <StackPanel
-                          Margin="10,4,10,8"
-                          Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
-                          <ui:Button
-                              HorizontalAlignment="Stretch"
-                              Appearance="Primary"
-                              Command="{Binding SignInCommand}"
-                              Content="{x:Static res:Strings.Nav_SignInDiscord}"
-                              Icon="{ui:SymbolIcon Person24}"
-                              Visibility="{Binding IsSigningIn, Converter={StaticResource InverseBoolToVis}}" />
-                          <StackPanel
-                              HorizontalAlignment="Center"
-                              Orientation="Horizontal"
-                              Visibility="{Binding IsSigningIn, Converter={StaticResource BoolToVis}}">
-                              <ui:ProgressRing
-                                  Width="16"
-                                  Height="16"
-                                  IsIndeterminate="True" />
-                              <TextBlock
-                                  Margin="{DynamicResource SpaceLeft8}"
-                                  VerticalAlignment="Center"
-                                  FontSize="{DynamicResource FontSizeCaption}"
-                                  Foreground="{StaticResource TextMutedBrush}"
-                                  Text="{x:Static res:Strings.Nav_WaitingForBrowser}" />
-                          </StackPanel>
-                          <TextBlock
-                              Margin="{DynamicResource SpaceTop8}"
-                              FontSize="{DynamicResource FontSizeCaption}"
-                              Foreground="{StaticResource DangerBrush}"
-                              Text="{Binding SignInError}"
-                              TextWrapping="Wrap"
-                              Visibility="{Binding SignInError, Converter={StaticResource NullToCollapsed}}" />
-                          <!-- Any failed browser sign-in (mostly the 5 min timeout): one click to the /login code box. -->
-                          <ui:Button
-                              Margin="{DynamicResource SpaceTop8}"
-                              HorizontalAlignment="Stretch"
-                              Appearance="Secondary"
-                              Command="{Binding UseManualCodeCommand}"
-                              Content="{x:Static res:Strings.Auth_UseManualCode}"
-                              Icon="{ui:SymbolIcon Key24}"
-                              Visibility="{Binding SignInError, Converter={StaticResource NullToCollapsed}}" />
-                      </StackPanel>
+                        <StackPanel
+                            Margin="10,4,10,8"
+                            Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
+                            <ui:Button
+                                HorizontalAlignment="Stretch"
+                                Appearance="Primary"
+                                Command="{Binding SignInCommand}"
+                                Content="{x:Static res:Strings.Nav_SignInDiscord}"
+                                Icon="{ui:SymbolIcon Person24}"
+                                Visibility="{Binding IsSigningIn, Converter={StaticResource InverseBoolToVis}}" />
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Visibility="{Binding IsSigningIn, Converter={StaticResource BoolToVis}}">
+                                <ui:ProgressRing
+                                    Width="16"
+                                    Height="16"
+                                    IsIndeterminate="True" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{StaticResource TextMutedBrush}"
+                                    Text="{x:Static res:Strings.Nav_WaitingForBrowser}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop8}"
+                                FontSize="{DynamicResource FontSizeCaption}"
+                                Foreground="{StaticResource DangerBrush}"
+                                Text="{Binding SignInError}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding SignInError, Converter={StaticResource NullToCollapsed}}" />
+                            <!-- Any failed browser sign-in (mostly the 5 min timeout): one click to the /login code box. -->
+                            <ui:Button
+                                Margin="{DynamicResource SpaceTop8}"
+                                HorizontalAlignment="Stretch"
+                                Appearance="Secondary"
+                                Command="{Binding UseManualCodeCommand}"
+                                Content="{x:Static res:Strings.Auth_UseManualCode}"
+                                Icon="{ui:SymbolIcon Key24}"
+                                Visibility="{Binding SignInError, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
 
-                      <!-- Bottom line: "v<version> · Connected" / "Guest" when expanded. -->
-                      <TextBlock
-                          Margin="12,0,10,8"
-                          FontSize="{DynamicResource FontSizeCaption}"
-                          Foreground="{StaticResource TextDimBrush}"
-                          Text="{Binding FooterStatus}"
-                          TextTrimming="CharacterEllipsis"
-                          ToolTip="{Binding FooterStatus}" />
+                        <!-- Bottom line: "v<version> · Connected" / "Guest" when expanded. -->
+                        <TextBlock
+                            Margin="12,0,10,8"
+                            FontSize="{DynamicResource FontSizeCaption}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Text="{Binding FooterStatus}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding FooterStatus}" />
                     </StackPanel>
-
-                    <!-- Compact status indicator when collapsed to rail -->
-                    <StackPanel
-                        HorizontalAlignment="Center"
-                        Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}}">
-                        <Border
-                            Margin="{DynamicResource SpaceAll4}"
-                            Style="{StaticResource RowDividerStyle}" />
-                        <Border
-                            Padding="{DynamicResource SpaceAll8}"
-                            AutomationProperties.Name="{Binding FooterStatus}"
-                            Background="Transparent"
-                            ToolTip="{Binding FooterStatus}">
-                            <Ellipse Width="10" Height="10">
-                                <Ellipse.Style>
-                                    <Style TargetType="Ellipse">
-                                        <Setter Property="Fill" Value="{DynamicResource TextDimBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsRealUser}" Value="True">
-                                                <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Ellipse.Style>
-                            </Ellipse>
-                        </Border>
-                    </StackPanel>
-                  </Grid>
                 </ui:NavigationView.PaneFooter>
             </ui:NavigationView>
 

@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>A Steam, az aktív háttérrendszer és a bővítmény újraellenőrzése</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Verzió</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Adatvédelem</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Gyors műveletek</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Módok</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Frissítések</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>A Steam állapota</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Aktív háttérrendszer</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Mód</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Váltsd át a LuaTools-szal hozzáadott játékok feloldásához használt háttérrendszert — egyszerre csak egy aktív.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Frissítések keresése</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTÍV</value></data>
@@ -358,7 +354,6 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatikus letöltés az első elérhető forrásból</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Nem található elérhető forrás ehhez a játékhoz</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· innen: {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools bővítmény</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>A LuaTools Steam bővítmény! — Mostantól LuaLoader a Shittenium helyett</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Állapot</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el</value></data>
@@ -649,10 +644,6 @@ Erőltetett bezárás? Minden, amit a Steam még nem mentett el, elveszhet. Vál
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Változásnapló elrejtése</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Önfrissítés kikapcsolva — ez a build magától semmit nem tölt le</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Önfrissítés bekapcsolva — a kiadásokat induláskor ellenőrzi</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Válaszd ki, melyik háttérrendszer birtokolja a Steam proxy DLL-jeit</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Bővítmény</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Az áruházoldal-bővítmény telepítése vagy frissítése</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Nyisd meg a Névjegyet, hogy új verzió után nézz</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Eredeti projekt (madoiscool). Figyelem: telemetriát és DonateKeys rendszert tartalmaz.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Telepítettek elöl</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Figyelmeztetés</value></data>
@@ -953,4 +944,6 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Megjelenés</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Oldalsáv összecsukása</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Oldalsáv kibontása</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Bővítmények</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>A Steam feloldó motor és az áruházoldali bővítmény kezelése.</value></data>
 </root>

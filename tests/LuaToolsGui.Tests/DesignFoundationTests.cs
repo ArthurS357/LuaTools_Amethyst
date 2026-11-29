@@ -196,6 +196,8 @@ public class DesignFoundationTests(ThemeHost host)
     [Theory]
     [InlineData("IconButtonStyle")]
     [InlineData("ListItemStyle")]
+    [InlineData("TabBarItemStyle")]
+    [InlineData("SidebarToggleButtonStyle")]
     public void Every_focusable_component_shows_a_keyboard_focus_ring(string key)
     {
         host.On(app =>

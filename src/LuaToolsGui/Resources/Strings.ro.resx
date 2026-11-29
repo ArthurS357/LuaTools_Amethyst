@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Verifică din nou Steam, backendul activ și pluginul</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Versiune</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Confidențialitate</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Acțiuni rapide</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Moduri</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Actualizări</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Starea Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend activ</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Mod</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Schimbă backendul folosit pentru deblocarea jocurilor adăugate cu LuaTools — doar unul activ la un moment dat.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Caută actualizări</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ACTIV</value></data>
@@ -358,7 +354,6 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Descărcare automată de la prima sursă disponibilă</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Nu s-au găsit surse disponibile pentru acest joc</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· prin {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Pluginul LuaTools pentru Steam! — Acum folosește LuaLoader în loc de Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Stare</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Actualizare disponibilă</value></data>
@@ -649,10 +644,6 @@ Forțezi închiderea? Tot ce nu a salvat încă Steam se poate pierde. Alege Nu 
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Ascunde jurnalul de modificări</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Actualizare automată oprită — această versiune nu descarcă nimic singură</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Actualizare automată pornită — versiunile sunt verificate la pornire</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Alege ce backend deține DLL-urile proxy ale Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Plugin</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Instalează sau actualizează pluginul paginii magazinului</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Deschide Despre pentru a verifica dacă există o versiune nouă</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Proiectul original (madoiscool). Avertisment: conține telemetrie și sistemul DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Cele instalate primele</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Avertisment</value></data>
@@ -953,4 +944,6 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Aspect</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Restrânge bara laterală</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Extinde bara laterală</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Extensii</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Gestionează motorul de deblocare Steam și pluginul paginii magazinului.</value></data>
 </root>

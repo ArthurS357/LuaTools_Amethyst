@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Steam、有効なバックエンド、プラグインを再確認します</value></data>
   <data name="Home_Version" xml:space="preserve"><value>バージョン</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>プライバシー</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>クイック操作</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>モード</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>アップデート</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam の状態</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>有効なバックエンド</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>モード</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>LuaToolsで追加したゲームのアンロックに使うバックエンドを切り替えます — 同時に有効なのは1つだけです。</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>更新を確認</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>有効</value></data>
@@ -358,7 +354,6 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>最初の利用可能なソースから自動ダウンロード</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>このゲームで利用可能なソースが見つかりません</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· ソース：{0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools プラグイン</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools の Steam プラグイン！ — Shittenium に代わり LuaLoader を使用</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>ステータス</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>更新があります</value></data>
@@ -649,10 +644,6 @@
   <data name="About_Changelog_Hide" xml:space="preserve"><value>変更履歴を隠す</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>自動更新はオフ — このビルドは自分では何も取得しません</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>自動更新はオン — 起動時にリリースを確認します</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Steam のプロキシ DLL を管理するバックエンドを選択</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>プラグイン</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>ストアページのプラグインをインストールまたは更新</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>新しいバージョンを確認するには「情報」を開いてください</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>オリジナルのプロジェクト (madoiscool)。警告: テレメトリと DonateKeys システムを含みます。</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>インストール済みを先頭に</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>警告</value></data>
@@ -953,4 +944,6 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>外観</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>サイドバーを折りたたむ</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>サイドバーを展開</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>拡張機能</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Steamのアンロックエンジンとストアページ用プラグインを管理します。</value></data>
 </root>

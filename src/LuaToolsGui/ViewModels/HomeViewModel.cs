@@ -27,11 +27,9 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     public Action<long>? NavigateToGame { get; set; }
 
     // Section-navigation hooks wired by App (each → MainWindow.NavigateToXxx). Fire the matching command
-    // from the clickable dashboard cells and quick actions.
+    // from the clickable dashboard cells and the header's Add button.
     public Action? NavigateToAdd { get; set; }
-    public Action? NavigateToBuilds { get; set; }
     public Action? NavigateToDownloads { get; set; }
-    public Action? NavigateToFixes { get; set; }
     public Action? NavigateToPlugin { get; set; }
     public Action? NavigateToManage { get; set; }
     /// <summary>Opens Settings on the given tab; null keeps whichever tab the user left open.</summary>
@@ -170,9 +168,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable
 
     // Clickable dashboard cells & quick actions → section navigation.
     [RelayCommand] private void OpenAdd() => NavigateToAdd?.Invoke();
-    [RelayCommand] private void OpenBuilds() => NavigateToBuilds?.Invoke();
     [RelayCommand] private void OpenDownloads() => NavigateToDownloads?.Invoke();
-    [RelayCommand] private void OpenFixes() => NavigateToFixes?.Invoke();
     [RelayCommand] private void OpenPlugin() => NavigateToPlugin?.Invoke();
     [RelayCommand] private void OpenManage() => NavigateToManage?.Invoke();
     [RelayCommand] private void OpenSettings(SettingsCategory? category) => NavigateToSettings?.Invoke(category);

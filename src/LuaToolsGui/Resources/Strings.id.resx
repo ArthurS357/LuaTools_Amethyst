@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Periksa ulang Steam, backend aktif, dan plugin</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Versi</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Privasi</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Tindakan cepat</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Mode</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Pembaruan</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Status Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend aktif</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Mode</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Alihkan backend yang digunakan untuk membuka kunci gim yang ditambahkan dengan LuaTools — hanya satu yang aktif pada satu waktu.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Periksa pembaruan</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTIF</value></data>
@@ -358,7 +354,6 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Unduh otomatis dari sumber pertama yang tersedia</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Tidak ada sumber tersedia yang ditemukan untuk game ini</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· melalui {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools untuk Steam! — Kini memakai LuaLoader alih-alih Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia</value></data>
@@ -649,10 +644,6 @@ Paksa tutup? Apa pun yang belum disimpan Steam bisa hilang. Pilih Tidak untuk me
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Sembunyikan changelog</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Pembaruan otomatis mati — build ini tidak mengambil apa pun sendiri</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Pembaruan otomatis menyala — rilis diperiksa saat startup</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Pilih backend mana yang memiliki DLL proxy Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Plugin</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Pasang atau perbarui plugin halaman toko</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Buka Tentang untuk memeriksa versi baru</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Proyek asli (madoiscool). Peringatan: berisi telemetri dan sistem DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Terpasang lebih dulu</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Peringatan</value></data>
@@ -953,4 +944,6 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Tampilan</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Ciutkan bilah sisi</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Perluas bilah sisi</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Ekstensi</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Kelola mesin pembuka kunci Steam dan plugin halaman toko.</value></data>
 </root>

@@ -57,7 +57,7 @@ public class HomeDashboardBindingTests
     [InlineData("OpenModeCommand")]
     [InlineData("OpenPluginCommand")]
     [InlineData("OpenSettingsCommand")]
-    [InlineData("OpenAboutCommand")]      // privacy row + the "Updates" quick action
+    [InlineData("OpenAboutCommand")]      // privacy row
     [InlineData("RefreshStatusCommand")]  // generated from RefreshStatusAsync — the Async suffix is dropped
     public void The_commands_the_page_binds_to_exist(string command) =>
         HasPublicMember(command).Should().BeTrue($"HomeView.xaml binds {command}, and a missing one is a dead button");
@@ -205,5 +205,22 @@ public class HomeDashboardBindingTests
 
         states.Should().OnlyHaveUniqueItems();
         states.Should().OnlyContain(s => !string.IsNullOrWhiteSpace(s));
+    }
+
+    [Fact]
+    public void Quick_actions_grid_is_removed_and_recently_added_precedes_drop_zone()
+    {
+        string xaml = HomeViewXaml();
+
+        xaml.Should().NotContain("Home_QuickActions");
+        xaml.Should().NotContain("Home_Action_");
+        xaml.Should().Contain("Command=\"{Binding OpenAddCommand}\"");
+        xaml.Should().NotContain("OpenBuildsCommand").And.NotContain("OpenFixesCommand");
+        xaml.Should().Contain("res:Strings.Nav_Add");
+
+        int recentIdx = xaml.IndexOf("Home_RecentlyAdded", StringComparison.Ordinal);
+        int dropIdx = xaml.IndexOf("<views:DropZone", StringComparison.Ordinal);
+        recentIdx.Should().BeGreaterThan(0);
+        dropIdx.Should().BeGreaterThan(recentIdx, "Recently added must sit above DropZone on Home");
     }
 }

@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Znovu zkontrolovat Steam, aktivní backend a plugin</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Verze</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Soukromí</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Rychlé akce</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Režimy</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Aktualizace</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Stav Steamu</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Aktivní backend</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Režim</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Přepněte backend používaný k odemykání her přidaných pomocí LuaTools — aktivní vždy jen jeden.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTIVNÍ</value></data>
@@ -358,7 +354,6 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatické stažení z prvního dostupného zdroje</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Pro tuto hru nebyly nalezeny žádné dostupné zdroje</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· přes {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools pro Steam! — Nyní používá LuaLoader místo Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Stav</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Dostupná aktualizace</value></data>
@@ -649,10 +644,6 @@ Vynutit zavření? Vše, co Steam ještě neuložil, může být ztraceno. Zvolt
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Skrýt seznam změn</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Samoaktualizace vypnuta — tento build si sám nic nestahuje</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Samoaktualizace zapnuta — vydání se kontrolují při spuštění</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Vyberte, který backend vlastní proxy DLL Steamu</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Plugin</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Nainstalovat nebo aktualizovat plugin pro stránku obchodu</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Otevřete O aplikaci a zkontrolujte novou verzi</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Původní projekt (madoiscool). Upozornění: obsahuje telemetrii a systém DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Nainstalované první</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Upozornění</value></data>
@@ -953,4 +944,6 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Vzhled</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Sbalit postranní panel</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Rozbalit postranní panel</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Rozšíření</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Spravujte odemykací jádro Steamu a zásuvný modul stránky obchodu.</value></data>
 </root>

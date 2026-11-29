@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Revérifier Steam, le backend actif et l’extension</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Version</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Confidentialité</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Actions rapides</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Modes</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Mises à jour</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>État de Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend actif</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Mode</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Changez le backend utilisé pour débloquer les jeux ajoutés avec LuaTools — un seul actif à la fois.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Rechercher des mises à jour</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ACTIF</value></data>
@@ -358,7 +354,6 @@ Cela supprime les fichiers .lua de Steam\config\stplug-in. Redémarrez Steam ens
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Téléchargement automatique depuis la première source disponible</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Aucune source disponible pour ce jeu</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Extension LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Le plugin LuaTools pour Steam ! — Utilise désormais LuaLoader au lieu de Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>État</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Mise à jour disponible</value></data>
@@ -649,10 +644,6 @@ Forcer la fermeture ? Tout ce que Steam n’a pas encore enregistré risque d’
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Masquer le journal des modifications</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Mise à jour automatique désactivée — cette version ne récupère rien d’elle-même</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Mise à jour automatique activée — les versions sont vérifiées au démarrage</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Choisissez quel backend gère les DLL proxy de Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Extension</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Installer ou mettre à jour l’extension de la page boutique</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Ouvrez À propos pour vérifier s’il existe une nouvelle version</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Projet d’origine (madoiscool). Attention : contient de la télémétrie et le système DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Installés en premier</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Avertissement</value></data>
@@ -953,4 +944,6 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Apparence</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Réduire la barre latérale</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Développer la barre latérale</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Extensions</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Gérez le moteur de déverrouillage Steam et le plugin de la page du magasin.</value></data>
 </root>

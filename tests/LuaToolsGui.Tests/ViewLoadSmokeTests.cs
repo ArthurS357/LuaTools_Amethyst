@@ -32,6 +32,7 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("DownloadsView")]
     [InlineData("ModeView")]
     [InlineData("PluginView")]
+    [InlineData("ExtensionsView")]
     [InlineData("AboutView")]
     [InlineData("OnboardingView")]
     [InlineData("ConfirmOverlay")]

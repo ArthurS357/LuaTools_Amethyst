@@ -180,6 +180,7 @@ public partial class App : Application
                 services.AddSingleton<ModeViewModel>();
                 services.AddSingleton<FixesViewModel>();
                 services.AddSingleton<PluginViewModel>();
+                services.AddSingleton<ExtensionsViewModel>();
                 services.AddSingleton<AboutViewModel>();
                 services.AddSingleton<OnboardingViewModel>();
                 services.AddSingleton<MainViewModel>();
@@ -192,6 +193,7 @@ public partial class App : Application
                 services.AddSingleton<ModeView>();
                 services.AddSingleton<FixesView>();
                 services.AddSingleton<PluginView>();
+                services.AddSingleton<ExtensionsView>();
                 services.AddSingleton<AboutView>();
                 services.AddSingleton<SettingsView>();
                 services.AddSingleton<MainWindow>();
@@ -1218,19 +1220,26 @@ public partial class App : Application
         home.Drop.InstallByAppId = installByAppId;
         download.Drop.InstallByAppId = installByAppId;
 
-        // Home dashboard cells & quick actions → section navigation.
+        // Home dashboard cells & shortcuts → section navigation.
+        var extensionsVm = _host.Services.GetRequiredService<ExtensionsViewModel>();
         home.NavigateToAdd = () => Dispatcher.Invoke(window.NavigateToAdd);
-        home.NavigateToBuilds = () => Dispatcher.Invoke(window.NavigateToBuilds);
         home.NavigateToDownloads = () => Dispatcher.Invoke(window.NavigateToDownloads);
-        home.NavigateToFixes = () => Dispatcher.Invoke(window.NavigateToFixes);
-        home.NavigateToPlugin = () => Dispatcher.Invoke(window.NavigateToPlugin);
+        home.NavigateToPlugin = () => Dispatcher.Invoke(() =>
+        {
+            extensionsVm.SelectedTab = ExtensionsTab.Plugin;
+            window.NavigateToExtensions();
+        });
         home.NavigateToManage = () => Dispatcher.Invoke(window.NavigateToManage);
         home.NavigateToSettings = category => Dispatcher.Invoke(() =>
         {
             if (category is { } tab) settingsVm.SelectedCategory = tab;
             window.NavigateToSettings();
         });
-        home.NavigateToMode = () => Dispatcher.Invoke(window.NavigateToMode);
+        home.NavigateToMode = () => Dispatcher.Invoke(() =>
+        {
+            extensionsVm.SelectedTab = ExtensionsTab.Mode;
+            window.NavigateToExtensions();
+        });
         home.NavigateToAbout = () => Dispatcher.Invoke(window.NavigateToAbout);
 
         // Onboarding finished applying its actions → refresh the Home dashboard tiles (mode + plugin status).

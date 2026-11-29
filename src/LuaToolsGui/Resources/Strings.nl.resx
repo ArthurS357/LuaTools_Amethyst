@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Steam, de actieve backend en de plug-in opnieuw controleren</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Versie</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Privacy</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Snelle acties</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Modi</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam-status</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Actieve backend</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Modus</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Wissel de backend die wordt gebruikt om met LuaTools toegevoegde games te ontgrendelen — slechts één tegelijk actief.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Controleren op updates</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ACTIEF</value></data>
@@ -358,7 +354,6 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatisch downloaden van de eerste beschikbare bron</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Geen beschikbare bronnen gevonden voor dit spel</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools-plug-in</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>De LuaTools Steam-plugin! — Gebruikt nu LuaLoader in plaats van Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Update beschikbaar</value></data>
@@ -649,10 +644,6 @@ Afsluiten forceren? Alles wat Steam nog niet heeft opgeslagen kan verloren gaan.
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Wijzigingslogboek verbergen</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Zelf bijwerken uit — deze build haalt niets uit zichzelf op</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Zelf bijwerken aan — releases worden bij het opstarten gecontroleerd</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Kies welke backend de Steam-proxy-DLL's beheert</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Plug-in</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>De plug-in voor de winkelpagina installeren of bijwerken</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Open Info om op een nieuwe versie te controleren</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Oorspronkelijk project (madoiscool). Waarschuwing: bevat telemetrie en het DonateKeys-systeem.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Geïnstalleerd eerst</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Waarschuwing</value></data>
@@ -953,4 +944,6 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Vormgeving</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Zijbalk samenvouwen</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Zijbalk uitvouwen</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Extensies</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Beheer de Steam-ontgrendelingsengine en de winkelpagina-plug-in.</value></data>
 </root>

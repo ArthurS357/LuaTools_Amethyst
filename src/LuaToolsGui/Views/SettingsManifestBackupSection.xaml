@@ -28,84 +28,88 @@
                 Style="{StaticResource TextBody}"
                 Text="{x:Static res:Strings.Settings_ManifestBackup_Title}" />
         </StackPanel>
-        <Border Style="{StaticResource CardStyle}">
+        <Border Padding="{DynamicResource SpaceNone}" Style="{StaticResource CardStyle}">
             <StackPanel>
-                <TextBlock Style="{StaticResource TextCaption}" Text="{x:Static res:Strings.Settings_ManifestBackup_Hint}" />
-                <ComboBox
-                    MinWidth="220"
-                    Margin="{DynamicResource SpaceTop8}"
-                    HorizontalAlignment="Left"
-                    AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestBackup_Title}"
-                    DisplayMemberPath="Display"
-                    IsEnabled="{Binding IsNotRunning}"
-                    ItemsSource="{Binding ModeOptions}"
-                    SelectedItem="{Binding SelectedMode}" />
+                <StackPanel Margin="{DynamicResource SpaceAll16}">
+                    <TextBlock Style="{StaticResource TextCaption}" Text="{x:Static res:Strings.Settings_ManifestBackup_Hint}" />
+                    <ComboBox
+                        MinWidth="220"
+                        Margin="{DynamicResource SpaceTop8}"
+                        HorizontalAlignment="Left"
+                        AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestBackup_Title}"
+                        DisplayMemberPath="Display"
+                        IsEnabled="{Binding IsNotRunning}"
+                        ItemsSource="{Binding ModeOptions}"
+                        SelectedItem="{Binding SelectedMode}" />
+                </StackPanel>
 
                 <StackPanel Visibility="{Binding IsOn, Converter={StaticResource BoolToVis}}">
-                    <TextBlock
-                        Margin="{DynamicResource SpaceTop16}"
-                        Style="{StaticResource TextBodyStrong}"
-                        Text="{x:Static res:Strings.Settings_ManifestBackup_Folder}" />
-                    <Grid Margin="{DynamicResource SpaceTop8}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <ui:TextBox
-                            AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestBackup_Folder}"
-                            IsReadOnly="True"
-                            Text="{Binding Folder, Mode=OneWay}" />
-                        <ui:Button
-                            Grid.Column="1"
-                            Margin="{DynamicResource SpaceLeft8}"
-                            Command="{Binding BrowseCommand}"
-                            Content="{x:Static res:Strings.Settings_ManifestBackup_Browse}"
-                            Icon="{ui:SymbolIcon FolderOpen24}" />
-                    </Grid>
-                    <TextBlock
-                        Margin="{DynamicResource SpaceTop8}"
-                        AutomationProperties.LiveSetting="Assertive"
-                        Foreground="{StaticResource DangerBrush}"
-                        Style="{StaticResource TextCaption}"
-                        Text="{Binding FolderError}"
-                        TextWrapping="Wrap"
-                        Visibility="{Binding FolderError, Converter={StaticResource NullToCollapsed}}" />
-                    <!-- Disabled until a valid folder is set (CanExecute), and while either run is in progress. -->
-                    <StackPanel Margin="{DynamicResource SpaceTop12}" Orientation="Horizontal">
-                        <ui:Button
-                            Command="{Binding BackupAllCommand}"
-                            Content="{x:Static res:Strings.Settings_ManifestBackup_RunAll}"
-                            Icon="{ui:SymbolIcon Archive24}" />
-                        <!-- Read-only check of every zip in the vault (hydrates cloud placeholders, so only on demand). -->
-                        <ui:Button
-                            Margin="{DynamicResource SpaceLeft8}"
-                            AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}"
-                            Command="{Binding VerifyCommand}"
-                            Content="{x:Static res:Strings.Settings_ManifestBackup_Verify}"
-                            Icon="{ui:SymbolIcon CheckmarkCircle24}"
-                            ToolTip="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}" />
-                        <ui:ProgressRing
-                            Width="16"
-                            Height="16"
-                            Margin="{DynamicResource SpaceLeft8}"
-                            VerticalAlignment="Center"
-                            IsIndeterminate="True"
-                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
-                        <!-- Only while a batch or verify runs; stops it between games (index.json re-synced). -->
-                        <ui:Button
-                            Margin="{DynamicResource SpaceLeft8}"
-                            Command="{Binding CancelRunCommand}"
-                            Content="{x:Static res:Strings.Builds_Action_Cancel}"
-                            Icon="{ui:SymbolIcon Dismiss24}"
-                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
+                    <Border Style="{StaticResource RowDividerStyle}" />
+                    <StackPanel Margin="{DynamicResource SpaceAll16}">
+                        <TextBlock
+                            Style="{StaticResource TextBodyStrong}"
+                            Text="{x:Static res:Strings.Settings_ManifestBackup_Folder}" />
+                        <Grid Margin="{DynamicResource SpaceTop8}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:TextBox
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestBackup_Folder}"
+                                IsReadOnly="True"
+                                Text="{Binding Folder, Mode=OneWay}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                Command="{Binding BrowseCommand}"
+                                Content="{x:Static res:Strings.Settings_ManifestBackup_Browse}"
+                                Icon="{ui:SymbolIcon FolderOpen24}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.LiveSetting="Assertive"
+                            Foreground="{StaticResource DangerBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding FolderError}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding FolderError, Converter={StaticResource NullToCollapsed}}" />
+                        <!-- Disabled until a valid folder is set (CanExecute), and while either run is in progress. -->
+                        <StackPanel Margin="{DynamicResource SpaceTop12}" Orientation="Horizontal">
+                            <ui:Button
+                                Command="{Binding BackupAllCommand}"
+                                Content="{x:Static res:Strings.Settings_ManifestBackup_RunAll}"
+                                Icon="{ui:SymbolIcon Archive24}" />
+                            <!-- Read-only check of every zip in the vault (hydrates cloud placeholders, so only on demand). -->
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft8}"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}"
+                                Command="{Binding VerifyCommand}"
+                                Content="{x:Static res:Strings.Settings_ManifestBackup_Verify}"
+                                Icon="{ui:SymbolIcon CheckmarkCircle24}"
+                                ToolTip="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}" />
+                            <ui:ProgressRing
+                                Width="16"
+                                Height="16"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                VerticalAlignment="Center"
+                                IsIndeterminate="True"
+                                Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
+                            <!-- Only while a batch or verify runs; stops it between games (index.json re-synced). -->
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft8}"
+                                Command="{Binding CancelRunCommand}"
+                                Content="{x:Static res:Strings.Builds_Action_Cancel}"
+                                Icon="{ui:SymbolIcon Dismiss24}"
+                                Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.LiveSetting="Polite"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding Status}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
                     </StackPanel>
-                    <TextBlock
-                        Margin="{DynamicResource SpaceTop8}"
-                        AutomationProperties.LiveSetting="Polite"
-                        Style="{StaticResource TextCaption}"
-                        Text="{Binding Status}"
-                        TextWrapping="Wrap"
-                        Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
                 </StackPanel>
             </StackPanel>
         </Border>

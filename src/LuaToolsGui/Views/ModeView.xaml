@@ -44,175 +44,238 @@
                 MaxWidth="960"
                 Margin="{DynamicResource SpaceAll16}">
 
-                <!-- Header -->
-                <HeaderedContentControl
-                    Header="{x:Static res:Strings.Mode_Title}"
-                    Style="{StaticResource PageHeaderStyle}"
-                    Tag="{x:Static res:Strings.Mode_Subtitle}">
+                <!-- Subview description + on-demand update check -->
+                <Grid Margin="{DynamicResource SpaceBottom12}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        Foreground="{StaticResource TextMutedBrush}"
+                        Style="{StaticResource TextBody}"
+                        Text="{x:Static res:Strings.Mode_Subtitle}" />
                     <ui:Button
+                        Grid.Column="1"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Center"
                         AutomationProperties.Name="{x:Static res:Strings.Mode_CheckForUpdates}"
                         Command="{Binding CheckForUpdatesCommand}"
                         Content="{x:Static res:Strings.Mode_CheckForUpdates}"
                         Icon="{ui:SymbolIcon ArrowSync24}"
                         IsEnabled="{Binding NotBusy}" />
-                </HeaderedContentControl>
+                </Grid>
 
                 <!-- AmethystTool, first on the page. A Mode, not a plugin: it writes the same dwmapi.dll /
                      xinput1_4.dll next to steam.exe that every card below does, so it competes for the same
-                     slot. It is not in the ItemsControl because the ordering is fixed (it leads) and because
-                     it reports versions, a backup folder and an install record,
-                     which a ModeCardViewModel has nowhere to put — hence its own template and its own view
-                     model, bound through Amethyst. Progress goes to the page's docked bar, not to a bar of
-                     its own; confirmation goes through the page's overlay, not a MessageBox. -->
+                     slot. Progress goes to the page's docked bar; confirmation goes through ConfirmOverlayHost. -->
                 <ContentControl
                     DataContext="{Binding Amethyst}"
                     Focusable="False"
                     IsTabStop="False"
                     KeyboardNavigation.TabNavigation="Local"
                     Template="{StaticResource HoverCardTemplate}">
-                    <Border Style="{StaticResource CardStyle}">
-                        <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
+                    <Border>
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource CardStyle}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                        <Setter Property="BorderBrush" Value="{StaticResource AccentOutlineBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <ui:SymbolIcon
-                                    VerticalAlignment="Center"
-                                    Foreground="{StaticResource AccentBrush}"
-                                    Symbol="Wrench24" />
-                                <TextBlock
-                                    Margin="{DynamicResource SpaceLeft12}"
-                                    VerticalAlignment="Center"
-                                    Style="{StaticResource TextSubtitle}"
-                                    Text="{x:Static res:Strings.Amethyst_CardTitle}" />
-                                <!-- Recommended: unconditional, this template is the AmethystTool card only. -->
-                                <Border
-                                    Margin="{DynamicResource SpaceLeft12}"
-                                    Padding="{DynamicResource SpaceAll4}"
-                                    VerticalAlignment="Center"
-                                    Background="{StaticResource SuccessTintBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}">
-                                    <TextBlock
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource SuccessTextBrush}"
-                                        Text="{x:Static res:Strings.Mode_Recommended}" />
-                                </Border>
-                                <!-- IsActive, NOT IsInstalled: installing a Mode overwrites the two proxy
-                                     DLLs but leaves AmethystTool.dll and amethysttool.toml in place, so the
-                                     files stay present after the slot has moved on. Binding this badge to
-                                     file presence is what used to light ACTIVE here and on a Mode card at
-                                     the same time. -->
-                                <Border
-                                    Margin="{DynamicResource SpaceLeft12}"
-                                    Padding="{DynamicResource SpaceAll4}"
-                                    VerticalAlignment="Center"
-                                    Background="{StaticResource AccentBadgeBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}"
-                                    Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource AccentSoftBrush}"
-                                        Text="{x:Static res:Strings.Mode_Active}" />
-                                </Border>
-                                <Border
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    Padding="{DynamicResource SpaceAll4}"
-                                    VerticalAlignment="Center"
-                                    Background="{StaticResource WarningTintBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}"
-                                    Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource WarningBrush}"
-                                        Text="{x:Static res:Strings.Mode_UpdateAvailable}" />
-                                </Border>
-                            </StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
 
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{x:Static res:Strings.Amethyst_Description}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
 
-                            <!-- Status line, worded like the cards above it. -->
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Foreground="{StaticResource TextMutedBrush}"
-                                Style="{StaticResource TextBody}"
-                                Text="{Binding Status}" />
+                                    <Border
+                                        Width="40"
+                                        Height="40"
+                                        VerticalAlignment="Top"
+                                        Background="{StaticResource AccentTintBrush}"
+                                        BorderBrush="{StaticResource AccentOutlineBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{DynamicResource RadiusMedium}">
+                                        <ui:SymbolIcon
+                                            FontSize="{DynamicResource FontSizeTitle}"
+                                            Foreground="{StaticResource AccentBrush}"
+                                            Symbol="Wrench24" />
+                                    </Border>
 
-                            <!-- Installed version, and where it is going if an update is pending. -->
-                            <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
-                                <TextBlock
-                                    FontSize="{DynamicResource FontSizeBody}"
-                                    Foreground="{StaticResource TextDimBrush}"
-                                    Text="{x:Static res:Strings.Plugin_Row_InstalledVersion}" />
-                                <TextBlock
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    FontSize="{DynamicResource FontSizeBody}"
-                                    FontWeight="SemiBold"
-                                    Foreground="{StaticResource TextPrimaryBrush}"
-                                    Text="{Binding InstalledVersion}" />
-                                <StackPanel Orientation="Horizontal" Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock
-                                        Margin="{DynamicResource SpaceLeft8}"
-                                        FontSize="{DynamicResource FontSizeBody}"
-                                        Foreground="{StaticResource TextDimBrush}"
-                                        Text="&#x2192;" />
-                                    <TextBlock
-                                        Margin="{DynamicResource SpaceLeft8}"
-                                        FontSize="{DynamicResource FontSizeBody}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource WarningBrush}"
-                                        Text="{Binding LatestVersion}" />
+                                    <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                        <WrapPanel>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource TextSubtitle}"
+                                                Text="{x:Static res:Strings.Amethyst_CardTitle}" />
+                                            <!-- Recommended: unconditional, this template is the AmethystTool card only. -->
+                                            <Border
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                Padding="{DynamicResource SpaceAll4}"
+                                                VerticalAlignment="Center"
+                                                Background="{StaticResource SuccessTintBrush}"
+                                                CornerRadius="{DynamicResource RadiusSmall}">
+                                                <TextBlock
+                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{StaticResource SuccessTextBrush}"
+                                                    Text="{x:Static res:Strings.Mode_Recommended}" />
+                                            </Border>
+                                            <!-- IsActive, NOT IsInstalled: installing another Mode leaves engine files
+                                                 behind, so slot ownership comes from ActiveBackendPolicy. -->
+                                            <Border
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                Padding="{DynamicResource SpaceAll4}"
+                                                VerticalAlignment="Center"
+                                                Background="{StaticResource AccentBadgeBrush}"
+                                                CornerRadius="{DynamicResource RadiusSmall}"
+                                                Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock
+                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{StaticResource AccentSoftBrush}"
+                                                    Text="{x:Static res:Strings.Mode_Active}" />
+                                            </Border>
+                                            <Border
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                Padding="{DynamicResource SpaceAll4}"
+                                                VerticalAlignment="Center"
+                                                Background="{StaticResource WarningTintBrush}"
+                                                CornerRadius="{DynamicResource RadiusSmall}"
+                                                Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock
+                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{StaticResource WarningBrush}"
+                                                    Text="{x:Static res:Strings.Mode_UpdateAvailable}" />
+                                            </Border>
+                                        </WrapPanel>
+
+                                        <TextBlock
+                                            Margin="{DynamicResource SpaceTop8}"
+                                            Foreground="{StaticResource TextDimBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{x:Static res:Strings.Amethyst_Description}" />
+
+                                        <TextBlock
+                                            Margin="{DynamicResource SpaceTop8}"
+                                            Foreground="{StaticResource TextMutedBrush}"
+                                            Style="{StaticResource TextBody}"
+                                            Text="{Binding Status}" />
+
+                                        <!-- Installed version, and where it is going if an update is pending. -->
+                                        <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
+                                            <TextBlock
+                                                FontSize="{DynamicResource FontSizeBody}"
+                                                Foreground="{StaticResource TextDimBrush}"
+                                                Text="{x:Static res:Strings.Plugin_Row_InstalledVersion}" />
+                                            <TextBlock
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                FontSize="{DynamicResource FontSizeBody}"
+                                                FontWeight="SemiBold"
+                                                Foreground="{StaticResource TextPrimaryBrush}"
+                                                Text="{Binding InstalledVersion}" />
+                                            <StackPanel Orientation="Horizontal" Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    FontSize="{DynamicResource FontSizeBody}"
+                                                    Foreground="{StaticResource TextDimBrush}"
+                                                    Text="&#x2192;" />
+                                                <TextBlock
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    FontSize="{DynamicResource FontSizeBody}"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{StaticResource WarningBrush}"
+                                                    Text="{Binding LatestVersion}" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <!-- Installed, but placed before install records existed: explain why Uninstall is disabled. -->
+                                        <TextBlock
+                                            Margin="{DynamicResource SpaceTop8}"
+                                            Foreground="{StaticResource TextDimBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{x:Static res:Strings.Mode_Uninstall_NoRecord}"
+                                            Visibility="{Binding ShowNoRecordHint, Converter={StaticResource BoolToVis}}" />
+
+                                        <!-- Offline / rate-limit line. -->
+                                        <TextBlock
+                                            Margin="{DynamicResource SpaceTop8}"
+                                            AutomationProperties.LiveSetting="Polite"
+                                            Foreground="{StaticResource WarningStrongBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding StatusLine}"
+                                            Visibility="{Binding StatusLine, Converter={StaticResource NullToCollapsed}}" />
+
+                                        <!-- Where displaced files were backed up. -->
+                                        <TextBlock
+                                            Margin="{DynamicResource SpaceTop8}"
+                                            Foreground="{StaticResource InfoBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding BackupLine}"
+                                            Visibility="{Binding BackupLine, Converter={StaticResource NullToCollapsed}}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft16}"
+                                    VerticalAlignment="Top">
+                                    <ui:Button
+                                        MinWidth="132"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        AutomationProperties.Name="{Binding InstallButtonText}"
+                                        Command="{Binding DataContext.InstallAmethystCommand, ElementName=Root}"
+                                        Content="{Binding InstallButtonText}"
+                                        IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}">
+                                        <ui:Button.Style>
+                                            <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
+                                                <Setter Property="Appearance" Value="Secondary" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding InstallIsPrimary}" Value="True">
+                                                        <Setter Property="Appearance" Value="Primary" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                    <ui:Button
+                                        MinWidth="132"
+                                        Margin="{DynamicResource SpaceTop8}"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Appearance="Danger"
+                                        AutomationProperties.Name="{x:Static res:Strings.Mode_Btn_Uninstall}"
+                                        Command="{Binding DataContext.UninstallAmethystCommand, ElementName=Root}"
+                                        Content="{x:Static res:Strings.Mode_Btn_Uninstall}"
+                                        Icon="{ui:SymbolIcon Delete24}"
+                                        IsEnabled="{Binding DataContext.CanUninstallAmethyst, ElementName=Root}"
+                                        Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}" />
                                 </StackPanel>
-                            </StackPanel>
+                            </Grid>
 
-                            <!-- Installed, but placed before install records existed: say why Uninstall is
-                                 unavailable instead of leaving a button that does nothing. -->
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{x:Static res:Strings.Mode_Uninstall_NoRecord}"
-                                Visibility="{Binding ShowNoRecordHint, Converter={StaticResource BoolToVis}}" />
-
-                            <!-- Offline / rate-limit line. -->
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                AutomationProperties.LiveSetting="Polite"
-                                Foreground="{StaticResource WarningStrongBrush}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{Binding StatusLine}"
-                                Visibility="{Binding StatusLine, Converter={StaticResource NullToCollapsed}}" />
-
-                            <!-- Where the files this install displaced were kept. -->
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Foreground="{StaticResource InfoBrush}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{Binding BackupLine}"
-                                Visibility="{Binding BackupLine, Converter={StaticResource NullToCollapsed}}" />
-
-                            <!-- Denuvo Mode (Aliases): [compatibility] denuvo_aliases in amethysttool.toml.
-                                 IsChecked is ONE-WAY on purpose: the click runs the command, and only a
-                                 successful write moves the bound value, so a failed write snaps the switch
-                                 back. Enabled only with AmethystTool installed and its toml present, and
-                                 never while the page is busy (an install replaces that very file).
-                                 The [shadow] record / auto_migrate switches below follow the same rules. -->
+                            <!-- Compatibility & [shadow] switches in amethysttool.toml (ONE-WAY IsChecked: only a successful write moves the toggle). -->
                             <Border
-                                Margin="{DynamicResource SpaceTop12}"
-                                Padding="{DynamicResource SpaceTop12}"
-                                BorderBrush="{StaticResource BorderStrongBrush}"
-                                BorderThickness="0,1,0,0">
+                                Margin="{DynamicResource SpaceTop16}"
+                                Padding="{DynamicResource SpaceNone}"
+                                Background="{StaticResource SurfaceGhostBrush}"
+                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusMedium}">
                                 <StackPanel>
-                                    <Grid>
+                                    <Grid Margin="{DynamicResource SpaceAll12}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
@@ -236,8 +299,10 @@
                                             IsEnabled="{Binding DataContext.CanEditAmethystConfig, ElementName=Root}" />
                                     </Grid>
 
+                                    <Border Style="{StaticResource RowDividerStyle}" />
+
                                     <!-- [shadow] record: fingerprint recorder (engine default off). -->
-                                    <Grid Margin="{DynamicResource SpaceTop12}">
+                                    <Grid Margin="{DynamicResource SpaceAll12}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
@@ -261,8 +326,10 @@
                                             IsEnabled="{Binding DataContext.CanEditAmethystConfig, ElementName=Root}" />
                                     </Grid>
 
+                                    <Border Style="{StaticResource RowDividerStyle}" />
+
                                     <!-- [shadow] auto_migrate: runtime pattern migration (engine default on). -->
-                                    <Grid Margin="{DynamicResource SpaceTop12}">
+                                    <Grid Margin="{DynamicResource SpaceAll12}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
@@ -287,50 +354,23 @@
                                     </Grid>
 
                                     <!-- auto_migrate on with record off: nothing to migrate from. Informational only. -->
-                                    <TextBlock
-                                        Margin="{DynamicResource SpaceTop8}"
-                                        AutomationProperties.LiveSetting="Polite"
-                                        Foreground="{StaticResource InfoBrush}"
-                                        Style="{StaticResource TextCaption}"
-                                        Text="{x:Static res:Strings.Amethyst_Shadow_NeedsRecord}"
-                                        Visibility="{Binding ShowShadowRecordHint, Converter={StaticResource BoolToVis}}" />
+                                    <Border
+                                        Margin="{DynamicResource SpaceAll12}"
+                                        Padding="{DynamicResource SpaceAll8}"
+                                        Background="{StaticResource InfoTintBrush}"
+                                        BorderBrush="{StaticResource InfoOutlineBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                        Visibility="{Binding ShowShadowRecordHint, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock
+                                            AutomationProperties.LiveSetting="Polite"
+                                            Foreground="{StaticResource InfoBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{x:Static res:Strings.Amethyst_Shadow_NeedsRecord}" />
+                                    </Border>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
-
-                        <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft16}" VerticalAlignment="Center">
-                            <ui:Button
-                                MinWidth="120"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                AutomationProperties.Name="{Binding InstallButtonText}"
-                                Command="{Binding DataContext.InstallAmethystCommand, ElementName=Root}"
-                                Content="{Binding InstallButtonText}"
-                                IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}">
-                                <ui:Button.Style>
-                                    <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
-                                        <Setter Property="Appearance" Value="Secondary" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding InstallIsPrimary}" Value="True">
-                                                <Setter Property="Appearance" Value="Primary" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ui:Button.Style>
-                            </ui:Button>
-                            <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                AutomationProperties.Name="{x:Static res:Strings.Mode_Btn_Uninstall}"
-                                Appearance="Danger"
-                                Command="{Binding DataContext.UninstallAmethystCommand, ElementName=Root}"
-                                Content="{x:Static res:Strings.Mode_Btn_Uninstall}"
-                                Icon="{ui:SymbolIcon Delete24}"
-                                IsEnabled="{Binding DataContext.CanUninstallAmethyst, ElementName=Root}"
-                                Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}" />
-                        </StackPanel>
-                    </Grid>
                     </Border>
                 </ContentControl>
 
@@ -343,126 +383,162 @@
                                 Margin="{DynamicResource SpaceTop12}"
                                 themes:Motion.EnableSmoothHover="True"
                                 Background="Transparent">
-                                <Border Style="{StaticResource CardStyle}">
+                                <Border>
+                                    <Border.Style>
+                                        <Style BasedOn="{StaticResource CardStyle}" TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentOutlineBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
                                     <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <ui:SymbolIcon
-                                                VerticalAlignment="Center"
-                                                Foreground="{StaticResource AccentBrush}"
-                                                Symbol="Wrench24" />
-                                            <TextBlock
-                                                Margin="{DynamicResource SpaceLeft12}"
-                                                VerticalAlignment="Center"
-                                                Style="{StaticResource TextSubtitle}"
-                                                Text="{Binding Title}" />
-                                            <!-- BetterSteamTools: blue "Upstream" badge (the project AmethystTool forks). -->
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
                                             <Border
-                                                Margin="{DynamicResource SpaceLeft12}"
-                                                Padding="{DynamicResource SpaceAll4}"
-                                                VerticalAlignment="Center"
-                                                Background="{StaticResource InfoTintBrush}"
-                                                CornerRadius="{DynamicResource RadiusSmall}"
-                                                Visibility="{Binding IsUpstream, Converter={StaticResource BoolToVis}}">
-                                                <TextBlock
-                                                    FontSize="{DynamicResource FontSizeCaption}"
-                                                    FontWeight="SemiBold"
-                                                    Foreground="{StaticResource InfoBrush}"
-                                                    Text="{x:Static res:Strings.Mode_Badge_Upstream}" />
-                                            </Border>
-                                            <!-- Nightly: amber "Experimental" badge. -->
-                                            <Border
-                                                Margin="{DynamicResource SpaceLeft12}"
-                                                Padding="{DynamicResource SpaceAll4}"
-                                                VerticalAlignment="Center"
-                                                Background="{StaticResource WarningTintBrush}"
-                                                CornerRadius="{DynamicResource RadiusSmall}"
-                                                Visibility="{Binding IsExperimental, Converter={StaticResource BoolToVis}}">
-                                                <TextBlock
-                                                    FontSize="{DynamicResource FontSizeCaption}"
-                                                    FontWeight="SemiBold"
-                                                    Foreground="{StaticResource WarningBrush}"
-                                                    Text="{x:Static res:Strings.Mode_Experimental}" />
-                                            </Border>
-                                            <Border
-                                                Margin="{DynamicResource SpaceLeft8}"
-                                                Padding="{DynamicResource SpaceAll4}"
-                                                VerticalAlignment="Center"
-                                                Background="{StaticResource AccentBadgeBrush}"
-                                                CornerRadius="{DynamicResource RadiusSmall}"
-                                                Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
-                                                <TextBlock
-                                                    FontSize="{DynamicResource FontSizeCaption}"
-                                                    FontWeight="SemiBold"
-                                                    Foreground="{StaticResource AccentSoftBrush}"
-                                                    Text="{x:Static res:Strings.Mode_Active}" />
-                                            </Border>
-                                        </StackPanel>
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            Foreground="{StaticResource TextDimBrush}"
-                                            Style="{StaticResource TextCaption}"
-                                            Text="{Binding Description}" />
-                                        <!-- Third-party warning: telemetry + DonateKeys (BetterSteamTools card only). -->
-                                        <StackPanel
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            Orientation="Horizontal"
-                                            Visibility="{Binding ShowPrivacyWarning, Converter={StaticResource BoolToVis}}">
-                                            <ui:SymbolIcon
+                                                Width="36"
+                                                Height="36"
                                                 VerticalAlignment="Top"
-                                                Foreground="{StaticResource WarningBrush}"
-                                                Symbol="Warning24" />
-                                            <TextBlock
-                                                MaxWidth="560"
-                                                Margin="{DynamicResource SpaceLeft8}"
-                                                Foreground="{StaticResource WarningBrush}"
-                                                Style="{StaticResource TextBody}"
-                                                Text="{x:Static res:Strings.Mode_Warn_Telemetry}" />
+                                                Background="{StaticResource SurfaceGhostBrush}"
+                                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="{DynamicResource RadiusMedium}">
+                                                <ui:SymbolIcon
+                                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                                    Foreground="{StaticResource AccentBrush}"
+                                                    Symbol="Wrench24" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                                <WrapPanel>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Style="{StaticResource TextSubtitle}"
+                                                        Text="{Binding Title}" />
+                                                    <!-- BetterSteamTools: blue "Upstream" badge. -->
+                                                    <Border
+                                                        Margin="{DynamicResource SpaceLeft8}"
+                                                        Padding="{DynamicResource SpaceAll4}"
+                                                        VerticalAlignment="Center"
+                                                        Background="{StaticResource InfoTintBrush}"
+                                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                                        Visibility="{Binding IsUpstream, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource InfoBrush}"
+                                                            Text="{x:Static res:Strings.Mode_Badge_Upstream}" />
+                                                    </Border>
+                                                    <!-- Nightly: amber "Experimental" badge. -->
+                                                    <Border
+                                                        Margin="{DynamicResource SpaceLeft8}"
+                                                        Padding="{DynamicResource SpaceAll4}"
+                                                        VerticalAlignment="Center"
+                                                        Background="{StaticResource WarningTintBrush}"
+                                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                                        Visibility="{Binding IsExperimental, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource WarningBrush}"
+                                                            Text="{x:Static res:Strings.Mode_Experimental}" />
+                                                    </Border>
+                                                    <Border
+                                                        Margin="{DynamicResource SpaceLeft8}"
+                                                        Padding="{DynamicResource SpaceAll4}"
+                                                        VerticalAlignment="Center"
+                                                        Background="{StaticResource AccentBadgeBrush}"
+                                                        CornerRadius="{DynamicResource RadiusSmall}"
+                                                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
+                                                        <TextBlock
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource AccentSoftBrush}"
+                                                            Text="{x:Static res:Strings.Mode_Active}" />
+                                                    </Border>
+                                                </WrapPanel>
+                                                <TextBlock
+                                                    Margin="{DynamicResource SpaceTop8}"
+                                                    Foreground="{StaticResource TextDimBrush}"
+                                                    Style="{StaticResource TextCaption}"
+                                                    Text="{Binding Description}" />
+                                                <!-- Third-party warning: telemetry + DonateKeys (BetterSteamTools card only). -->
+                                                <Border
+                                                    Margin="{DynamicResource SpaceTop8}"
+                                                    Padding="{DynamicResource SpaceAll8}"
+                                                    Background="{StaticResource WarningTintBrush}"
+                                                    BorderBrush="{StaticResource WarningOutlineBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="{DynamicResource RadiusMedium}"
+                                                    Visibility="{Binding ShowPrivacyWarning, Converter={StaticResource BoolToVis}}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <ui:SymbolIcon
+                                                            VerticalAlignment="Top"
+                                                            Foreground="{StaticResource WarningBrush}"
+                                                            Symbol="Warning24" />
+                                                        <TextBlock
+                                                            Grid.Column="1"
+                                                            MaxWidth="560"
+                                                            Margin="{DynamicResource SpaceLeft8}"
+                                                            Foreground="{StaticResource WarningBrush}"
+                                                            Style="{StaticResource TextCaption}"
+                                                            Text="{x:Static res:Strings.Mode_Warn_Telemetry}" />
+                                                    </Grid>
+                                                </Border>
+                                                <TextBlock
+                                                    Margin="{DynamicResource SpaceTop8}"
+                                                    Foreground="{StaticResource TextMutedBrush}"
+                                                    Style="{StaticResource TextBody}"
+                                                    Text="{Binding StatusText}" />
+                                                <!-- Active, but nothing recorded: explain why Uninstall is disabled. -->
+                                                <TextBlock
+                                                    Margin="{DynamicResource SpaceTop8}"
+                                                    Foreground="{StaticResource TextDimBrush}"
+                                                    Style="{StaticResource TextCaption}"
+                                                    Text="{x:Static res:Strings.Mode_Uninstall_NoRecord}"
+                                                    Visibility="{Binding ShowNoRecordHint, Converter={StaticResource BoolToVis}}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            Margin="{DynamicResource SpaceLeft16}"
+                                            VerticalAlignment="Top">
+                                            <ui:Button
+                                                MinWidth="132"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Center"
+                                                AutomationProperties.Name="{Binding ButtonText}"
+                                                Command="{Binding DataContext.InstallCommand, ElementName=Root}"
+                                                CommandParameter="{Binding}"
+                                                Content="{Binding ButtonText}"
+                                                IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
+                                            <!-- Active mode only: removes the recorded files. -->
+                                            <ui:Button
+                                                MinWidth="132"
+                                                Margin="{DynamicResource SpaceTop8}"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Center"
+                                                Appearance="Danger"
+                                                AutomationProperties.Name="{x:Static res:Strings.Mode_Btn_Uninstall}"
+                                                Command="{Binding DataContext.UninstallModeCommand, ElementName=Root}"
+                                                CommandParameter="{Binding}"
+                                                Content="{x:Static res:Strings.Mode_Btn_Uninstall}"
+                                                Icon="{ui:SymbolIcon Delete24}"
+                                                IsEnabled="{Binding DataContext.CanUninstallMode, ElementName=Root}"
+                                                Visibility="{Binding ShowUninstall, Converter={StaticResource BoolToVis}}" />
                                         </StackPanel>
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            Foreground="{StaticResource TextMutedBrush}"
-                                            Style="{StaticResource TextBody}"
-                                            Text="{Binding StatusText}" />
-                                        <!-- Active, but nothing recorded: say why Uninstall is disabled. -->
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            Foreground="{StaticResource TextDimBrush}"
-                                            Style="{StaticResource TextCaption}"
-                                            Text="{x:Static res:Strings.Mode_Uninstall_NoRecord}"
-                                            Visibility="{Binding ShowNoRecordHint, Converter={StaticResource BoolToVis}}" />
-                                    </StackPanel>
-                                    <StackPanel
-                                        Grid.Column="1"
-                                        Margin="{DynamicResource SpaceLeft16}"
-                                        VerticalAlignment="Center">
-                                        <ui:Button
-                                            HorizontalAlignment="Stretch"
-                                            HorizontalContentAlignment="Center"
-                                            AutomationProperties.Name="{Binding ButtonText}"
-                                            Command="{Binding DataContext.InstallCommand, ElementName=Root}"
-                                            CommandParameter="{Binding}"
-                                            Content="{Binding ButtonText}"
-                                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
-                                        <!-- Active mode only: takes the files it recorded back out. -->
-                                        <ui:Button
-                                            Margin="{DynamicResource SpaceTop8}"
-                                            HorizontalAlignment="Stretch"
-                                            HorizontalContentAlignment="Center"
-                                            Appearance="Danger"
-                                            AutomationProperties.Name="{x:Static res:Strings.Mode_Btn_Uninstall}"
-                                            Command="{Binding DataContext.UninstallModeCommand, ElementName=Root}"
-                                            CommandParameter="{Binding}"
-                                            Content="{x:Static res:Strings.Mode_Btn_Uninstall}"
-                                            Icon="{ui:SymbolIcon Delete24}"
-                                            IsEnabled="{Binding DataContext.CanUninstallMode, ElementName=Root}"
-                                            Visibility="{Binding ShowUninstall, Converter={StaticResource BoolToVis}}" />
-                                    </StackPanel>
-                                </Grid>
+                                    </Grid>
                                 </Border>
                                 <Border
                                     x:Name="HoverOverlay"
@@ -484,73 +560,97 @@
                     IsTabStop="False"
                     KeyboardNavigation.TabNavigation="Local"
                     Template="{StaticResource HoverCardTemplate}">
-                    <Border Style="{StaticResource CardStyle}">
+                    <Border>
+                        <Border.Style>
+                            <Style BasedOn="{StaticResource CardStyle}" TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCustomActive}" Value="True">
+                                        <Setter Property="BorderBrush" Value="{StaticResource AccentOutlineBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <ui:SymbolIcon
-                                    VerticalAlignment="Center"
-                                    Foreground="{StaticResource AccentBrush}"
-                                    Symbol="Options24" />
-                                <TextBlock
-                                    Margin="{DynamicResource SpaceLeft12}"
-                                    VerticalAlignment="Center"
-                                    Style="{StaticResource TextSubtitle}"
-                                    Text="{x:Static res:Strings.Mode_Custom_Title}" />
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
                                 <Border
-                                    Margin="{DynamicResource SpaceLeft12}"
-                                    Padding="{DynamicResource SpaceAll4}"
-                                    VerticalAlignment="Center"
-                                    Background="{StaticResource InfoTintBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}">
-                                    <TextBlock
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource InfoBrush}"
-                                        Text="{x:Static res:Strings.Mode_Custom_Badge}" />
+                                    Width="36"
+                                    Height="36"
+                                    VerticalAlignment="Top"
+                                    Background="{StaticResource SurfaceGhostBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusMedium}">
+                                    <ui:SymbolIcon
+                                        FontSize="{DynamicResource FontSizeSubtitle}"
+                                        Foreground="{StaticResource AccentBrush}"
+                                        Symbol="Options24" />
                                 </Border>
-                                <Border
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    Padding="{DynamicResource SpaceAll4}"
-                                    VerticalAlignment="Center"
-                                    Background="{StaticResource AccentBadgeBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}"
-                                    Visibility="{Binding IsCustomActive, Converter={StaticResource BoolToVis}}">
+                                <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                    <WrapPanel>
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource TextSubtitle}"
+                                            Text="{x:Static res:Strings.Mode_Custom_Title}" />
+                                        <Border
+                                            Margin="{DynamicResource SpaceLeft8}"
+                                            Padding="{DynamicResource SpaceAll4}"
+                                            VerticalAlignment="Center"
+                                            Background="{StaticResource InfoTintBrush}"
+                                            CornerRadius="{DynamicResource RadiusSmall}">
+                                            <TextBlock
+                                                FontSize="{DynamicResource FontSizeCaption}"
+                                                FontWeight="SemiBold"
+                                                Foreground="{StaticResource InfoBrush}"
+                                                Text="{x:Static res:Strings.Mode_Custom_Badge}" />
+                                        </Border>
+                                        <Border
+                                            Margin="{DynamicResource SpaceLeft8}"
+                                            Padding="{DynamicResource SpaceAll4}"
+                                            VerticalAlignment="Center"
+                                            Background="{StaticResource AccentBadgeBrush}"
+                                            CornerRadius="{DynamicResource RadiusSmall}"
+                                            Visibility="{Binding IsCustomActive, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock
+                                                FontSize="{DynamicResource FontSizeCaption}"
+                                                FontWeight="SemiBold"
+                                                Foreground="{StaticResource AccentSoftBrush}"
+                                                Text="{x:Static res:Strings.Mode_Active}" />
+                                        </Border>
+                                    </WrapPanel>
                                     <TextBlock
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        FontWeight="SemiBold"
-                                        Foreground="{StaticResource AccentSoftBrush}"
-                                        Text="{x:Static res:Strings.Mode_Active}" />
-                                </Border>
+                                        Margin="{DynamicResource SpaceTop8}"
+                                        Foreground="{StaticResource TextDimBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{x:Static res:Strings.Mode_Custom_Description}" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop8}"
+                                        Foreground="{StaticResource TextMutedBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{Binding CustomStatusText}" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft16}"
+                                VerticalAlignment="Top">
+                                <ui:Button
+                                    MinWidth="132"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center"
+                                    AutomationProperties.Name="{x:Static res:Strings.Mode_Custom_Btn_Use}"
+                                    Command="{Binding SelectCustomModeCommand}"
+                                    Content="{x:Static res:Strings.Mode_Custom_Btn_Use}"
+                                    IsEnabled="{Binding CanSelectCustomMode}" />
                             </StackPanel>
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{x:Static res:Strings.Mode_Custom_Description}" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Foreground="{StaticResource TextMutedBrush}"
-                                Style="{StaticResource TextBody}"
-                                Text="{Binding CustomStatusText}" />
-                        </StackPanel>
-                        <StackPanel
-                            Grid.Column="1"
-                            Margin="{DynamicResource SpaceLeft16}"
-                            VerticalAlignment="Center">
-                            <ui:Button
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Center"
-                                AutomationProperties.Name="{x:Static res:Strings.Mode_Custom_Btn_Use}"
-                                Command="{Binding SelectCustomModeCommand}"
-                                Content="{x:Static res:Strings.Mode_Custom_Btn_Use}"
-                                IsEnabled="{Binding CanSelectCustomMode}" />
-                        </StackPanel>
-                    </Grid>
+                        </Grid>
                     </Border>
                 </ContentControl>
 
@@ -561,17 +661,13 @@
         <StackPanel
             Grid.Row="1"
             MaxWidth="960"
-            Margin="{DynamicResource SpaceAll16}">
-
-            <!-- Shared progress while installing/switching -->
+            Margin="{DynamicResource SpaceAll16}"
+            Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
             <ProgressBar
                 Height="6"
-                Margin="{DynamicResource SpaceTop4}"
                 IsIndeterminate="{Binding IsProgressIndeterminate}"
                 Maximum="100"
-                Value="{Binding Progress}"
-                Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
-
+                Value="{Binding Progress}" />
         </StackPanel>
 
         <!-- Steam-shutdown confirmation overlay (covers the whole page, both rows) -->

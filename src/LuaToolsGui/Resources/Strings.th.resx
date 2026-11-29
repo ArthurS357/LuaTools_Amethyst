@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>ตรวจสอบ Steam แบ็กเอนด์ที่ใช้งาน และปลั๊กอินอีกครั้ง</value></data>
   <data name="Home_Version" xml:space="preserve"><value>เวอร์ชัน</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>ความเป็นส่วนตัว</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>การดำเนินการด่วน</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>โหมด</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>อัปเดต</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>สถานะ Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>แบ็กเอนด์ที่ใช้งาน</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>โหมด</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>สลับแบ็กเอนด์ที่ใช้ปลดล็อกเกมที่เพิ่มด้วย LuaTools — ใช้งานได้ครั้งละหนึ่งโหมดเท่านั้น</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>ตรวจหาการอัปเดต</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ใช้งานอยู่</value></data>
@@ -358,7 +354,6 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>ดาวน์โหลดอัตโนมัติจากแหล่งแรกที่พร้อมใช้งาน</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>ไม่พบแหล่งที่พร้อมใช้งานสำหรับเกมนี้</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· ผ่าน {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>ปลั๊กอิน LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>ปลั๊กอิน LuaTools สำหรับ Steam! — ตอนนี้ใช้ LuaLoader แทน Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>สถานะ</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>มีอัปเดต</value></data>
@@ -649,10 +644,6 @@
   <data name="About_Changelog_Hide" xml:space="preserve"><value>ซ่อนบันทึกการเปลี่ยนแปลง</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>อัปเดตตัวเองปิดอยู่ — บิลด์นี้ไม่ดึงอะไรด้วยตัวเอง</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>อัปเดตตัวเองเปิดอยู่ — ตรวจสอบรุ่นที่ออกใหม่เมื่อเริ่มต้น</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>เลือกแบ็กเอนด์ที่เป็นเจ้าของ DLL พร็อกซีของ Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>ปลั๊กอิน</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>ติดตั้งหรืออัปเดตปลั๊กอินหน้าร้านค้า</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>เปิด เกี่ยวกับ เพื่อตรวจสอบเวอร์ชันใหม่</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>โปรเจกต์ต้นฉบับ (madoiscool) คำเตือน: มีเทเลเมทรีและระบบ DonateKeys</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>ที่ติดตั้งแล้วก่อน</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>คำเตือน</value></data>
@@ -953,4 +944,6 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>รูปลักษณ์</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>ยุบแถบด้านข้าง</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>ขยายแถบด้านข้าง</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>ส่วนขยาย</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>จัดการเอนจินปลดล็อก Steam และปลั๊กอินหน้าร้านค้า</value></data>
 </root>

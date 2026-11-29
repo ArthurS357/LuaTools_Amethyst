@@ -86,15 +86,23 @@ public class ShellIdentityTests
     }
 
     [Fact]
-    public void The_plugin_item_reads_its_label_from_resources() =>
-        MainWindowXaml().Should().Contain("Content=\"{x:Static res:Strings.Nav_Plugin}\"");
+    public void The_extensions_item_reads_its_label_from_resources() =>
+        MainWindowXaml().Should().Contain("Content=\"{x:Static res:Strings.Nav_Extensions}\"");
 
     [Fact]
     public void The_new_nav_key_exists_and_has_an_accessor()
     {
         // Strings.Get falls back to returning the key NAME when the key is missing, so a binding to a
-        // non-existent key renders "Nav_Plugin" in the rail instead of throwing.
-        ValuesOf("Nav_Plugin").Should().NotBeEmpty();
-        LuaToolsGui.Resources.Strings.Nav_Plugin.Should().Be("Plugin");
+        // non-existent key renders "Nav_Extensions" in the rail instead of throwing.
+        ValuesOf("Nav_Extensions").Should().HaveCount(30)
+            .And.Contain(("Strings.resx", "Extensions"))
+            .And.Contain(("Strings.pt-BR.resx", "Extensões"));
+        ValuesOf("Extensions_Subtitle").Should().HaveCount(30);
+        ValuesOf("Nav_Plugin").Should().HaveCount(30);
+        ValuesOf("Nav_Mode").Should().HaveCount(30);
+        LuaToolsGui.Resources.Strings.Nav_Extensions.Should().NotBeNullOrWhiteSpace().And.NotBe("Nav_Extensions");
+        LuaToolsGui.Resources.Strings.Extensions_Subtitle.Should().NotBeNullOrWhiteSpace().And.NotBe("Extensions_Subtitle");
+        LuaToolsGui.Resources.Strings.Nav_Plugin.Should().NotBeNullOrWhiteSpace().And.NotBe("Nav_Plugin");
+        LuaToolsGui.Resources.Strings.Nav_Mode.Should().NotBeNullOrWhiteSpace().And.NotBe("Nav_Mode");
     }
 }

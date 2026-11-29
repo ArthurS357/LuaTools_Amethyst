@@ -55,6 +55,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("FixesListView.xaml")]
     [InlineData("DownloadsView.xaml")]
     [InlineData("PluginView.xaml")]
+    [InlineData("ExtensionsView.xaml")]
     [InlineData("AboutView.xaml")]
     [InlineData("ModeView.xaml")]
     [InlineData("SettingsView.xaml")]

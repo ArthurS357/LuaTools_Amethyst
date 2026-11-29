@@ -141,12 +141,8 @@
   <data name="Home_RefreshTip" xml:space="preserve"><value>Επανέλεγχος του Steam, του ενεργού backend και του πρόσθετου</value></data>
   <data name="Home_Version" xml:space="preserve"><value>Έκδοση</value></data>
   <data name="Home_Privacy" xml:space="preserve"><value>Απόρρητο</value></data>
-  <data name="Home_QuickActions" xml:space="preserve"><value>Γρήγορες ενέργειες</value></data>
-  <data name="Home_Action_Mode" xml:space="preserve"><value>Λειτουργίες</value></data>
-  <data name="Home_Action_Updates" xml:space="preserve"><value>Ενημερώσεις</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Κατάσταση Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Ενεργό backend</value></data>
-  <data name="Mode_Title" xml:space="preserve"><value>Λειτουργία</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Αλλάξτε το backend που χρησιμοποιείται για το ξεκλείδωμα παιχνιδιών που προστέθηκαν με το LuaTools — μόνο ένα ενεργό κάθε φορά.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ΕΝΕΡΓΟ</value></data>
@@ -358,7 +354,6 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Αυτόματη λήψη από την πρώτη διαθέσιμη πηγή</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Δεν βρέθηκαν διαθέσιμες πηγές για αυτό το παιχνίδι</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· μέσω {0}</value></data>
-  <data name="Plugin_Title" xml:space="preserve"><value>Πρόσθετο LuaTools</value></data>
   <data name="Plugin_Subtitle" xml:space="preserve"><value>Το πρόσθετο LuaTools για το Steam! — Χρησιμοποιεί πλέον LuaLoader αντί για Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Κατάσταση</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Διαθέσιμη ενημέρωση</value></data>
@@ -649,10 +644,6 @@
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Απόκρυψη καταγραφής αλλαγών</value></data>
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Αυτόματη ενημέρωση ανενεργή — αυτή η έκδοση δεν κατεβάζει τίποτα μόνη της</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Αυτόματη ενημέρωση ενεργή — οι εκδόσεις ελέγχονται κατά την εκκίνηση</value></data>
-  <data name="Home_Action_Mode_Tip" xml:space="preserve"><value>Επίλεξε ποιο backend κατέχει τα proxy DLL του Steam</value></data>
-  <data name="Home_Action_Plugin" xml:space="preserve"><value>Πρόσθετο</value></data>
-  <data name="Home_Action_Plugin_Tip" xml:space="preserve"><value>Εγκατάσταση ή ενημέρωση του πρόσθετου της σελίδας καταστήματος</value></data>
-  <data name="Home_Action_Updates_Tip" xml:space="preserve"><value>Άνοιξε το Σχετικά για να ελέγξεις για νέα έκδοση</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Αρχικό έργο (madoiscool). Προειδοποίηση: περιέχει τηλεμετρία και το σύστημα DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Πρώτα τα εγκατεστημένα</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Προειδοποίηση</value></data>
@@ -953,4 +944,6 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Εμφάνιση</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Σύμπτυξη πλευρικής γραμμής</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Ανάπτυξη πλευρικής γραμμής</value></data>
+  <data name="Nav_Extensions" xml:space="preserve"><value>Επεκτάσεις</value></data>
+  <data name="Extensions_Subtitle" xml:space="preserve"><value>Διαχειριστείτε τη μηχανή ξεκλειδώματος του Steam και το πρόσθετο της σελίδας του καταστήματος.</value></data>
 </root>

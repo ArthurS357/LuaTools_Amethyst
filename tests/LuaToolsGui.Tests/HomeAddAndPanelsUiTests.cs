@@ -257,9 +257,7 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
             var visited = new List<string>();
             vm.NavigateToAdd = () => visited.Add("add");
             vm.NavigateToManage = () => visited.Add("manage");
-            vm.NavigateToBuilds = () => visited.Add("builds");
             vm.NavigateToDownloads = () => visited.Add("downloads");
-            vm.NavigateToFixes = () => visited.Add("fixes");
             vm.NavigateToMode = () => visited.Add("mode");
             vm.NavigateToPlugin = () => visited.Add("plugin");
             vm.NavigateToSettings = category => visited.Add($"settings:{category}");
@@ -267,16 +265,14 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
 
             vm.OpenAddCommand.Execute(null);
             vm.OpenManageCommand.Execute(null);
-            vm.OpenBuildsCommand.Execute(null);
             vm.OpenDownloadsCommand.Execute(null);
-            vm.OpenFixesCommand.Execute(null);
             vm.OpenModeCommand.Execute(null);
             vm.OpenPluginCommand.Execute(null);
             vm.OpenSettingsCommand.Execute(null);
             vm.OpenSettingsCommand.Execute(SettingsCategory.BackupMaintenance);
             vm.OpenAboutCommand.Execute(null);
 
-            visited.Should().Equal("add", "manage", "builds", "downloads", "fixes", "mode", "plugin",
+            visited.Should().Equal("add", "manage", "downloads", "mode", "plugin",
                 "settings:", "settings:BackupMaintenance", "about");
         }
         finally
@@ -1067,10 +1063,15 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
 
         appCs.Should().Contain("HomeViewModel>().Confirm = confirm");
         appCs.Should().Contain("PluginViewModel>().Confirm = confirm");
+        appCs.Should().Contain("AddSingleton<ExtensionsViewModel>");
+        appCs.Should().Contain("AddSingleton<ExtensionsView>");
         appCs.Should().Contain("home.NavigateToAdd");
-        appCs.Should().Contain("home.NavigateToBuilds");
+        appCs.Should().NotContain("home.NavigateToBuilds", "Home no longer has a Builds shortcut");
         appCs.Should().Contain("home.NavigateToDownloads");
-        appCs.Should().Contain("home.NavigateToFixes");
+        appCs.Should().NotContain("home.NavigateToFixes", "Home no longer has a Fixes shortcut");
+        appCs.Should().Contain("ExtensionsTab.Plugin");
+        appCs.Should().Contain("ExtensionsTab.Mode");
+        appCs.Should().Contain("window.NavigateToExtensions()");
     }
 
     [Fact]

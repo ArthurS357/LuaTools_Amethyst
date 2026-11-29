@@ -12,48 +12,6 @@
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <UserControl.Resources>
-        <Style x:Key="CategoryTabPillStyle" TargetType="RadioButton">
-            <Setter Property="FocusVisualStyle" Value="{StaticResource DefaultControlFocusVisualStyle}" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Margin" Value="{DynamicResource SpaceAll4}" />
-            <Setter Property="Padding" Value="{DynamicResource SpaceAll8}" />
-            <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="RadioButton">
-                        <Border
-                            x:Name="PillBorder"
-                            Padding="{TemplateBinding Padding}"
-                            Background="{DynamicResource SurfaceCardBrush}"
-                            BorderBrush="{DynamicResource BorderDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{DynamicResource RadiusMedium}">
-                            <ContentPresenter
-                                x:Name="PillContent"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                TextElement.Foreground="{DynamicResource TextSecondaryBrush}" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="PillBorder" Property="Background" Value="{DynamicResource SurfaceElevatedBrush}" />
-                                <Setter TargetName="PillBorder" Property="BorderBrush" Value="{DynamicResource BorderProminentBrush}" />
-                                <Setter TargetName="PillContent" Property="TextElement.Foreground" Value="{DynamicResource TextPrimaryBrush}" />
-                            </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="PillBorder" Property="Background" Value="{DynamicResource AccentTintBrush}" />
-                                <Setter TargetName="PillBorder" Property="BorderBrush" Value="{DynamicResource AccentOutlineBrush}" />
-                                <Setter TargetName="PillContent" Property="TextElement.Foreground" Value="{DynamicResource AccentBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </UserControl.Resources>
-
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel
             x:Name="ContentHost"
@@ -62,21 +20,15 @@
 
             <HeaderedContentControl Header="{x:Static res:Strings.Settings_Title}" Style="{StaticResource PageHeaderStyle}" />
 
-            <!-- Category navigation pills -->
-            <Border
-                Margin="{DynamicResource SpaceBottom12}"
-                Padding="{DynamicResource SpaceAll4}"
-                Background="{StaticResource SurfaceInsetBrush}"
-                BorderBrush="{StaticResource BorderSubtleBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource RadiusLarge}">
+            <!-- Category navigation tabs (shared segmented bar style) -->
+            <Border Margin="{DynamicResource SpaceBottom12}" Style="{StaticResource TabBarContainerStyle}">
                 <WrapPanel>
                     <RadioButton
                         x:Name="TabGeneral"
                         AutomationProperties.Name="{x:Static res:Strings.Settings_Tab_General}"
                         GroupName="SettingsCategoryTabs"
                         IsChecked="{Binding IsGeneralCategory, Mode=TwoWay}"
-                        Style="{StaticResource CategoryTabPillStyle}">
+                        Style="{StaticResource TabBarItemStyle}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Settings24" />
                             <TextBlock Margin="{DynamicResource SpaceLeft8}" Text="{x:Static res:Strings.Settings_Tab_General}" />
@@ -87,7 +39,7 @@
                         AutomationProperties.Name="{x:Static res:Strings.Settings_Tab_InstallNetwork}"
                         GroupName="SettingsCategoryTabs"
                         IsChecked="{Binding IsInstallNetworkCategory, Mode=TwoWay}"
-                        Style="{StaticResource CategoryTabPillStyle}">
+                        Style="{StaticResource TabBarItemStyle}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Globe24" />
                             <TextBlock Margin="{DynamicResource SpaceLeft8}" Text="{x:Static res:Strings.Settings_Tab_InstallNetwork}" />
@@ -98,7 +50,7 @@
                         AutomationProperties.Name="{x:Static res:Strings.Settings_Tab_BackupMaintenance}"
                         GroupName="SettingsCategoryTabs"
                         IsChecked="{Binding IsBackupMaintenanceCategory, Mode=TwoWay}"
-                        Style="{StaticResource CategoryTabPillStyle}">
+                        Style="{StaticResource TabBarItemStyle}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Archive24" />
                             <TextBlock Margin="{DynamicResource SpaceLeft8}" Text="{x:Static res:Strings.Settings_Tab_BackupMaintenance}" />
@@ -109,7 +61,7 @@
                         AutomationProperties.Name="{x:Static res:Strings.Settings_Tab_Appearance}"
                         GroupName="SettingsCategoryTabs"
                         IsChecked="{Binding IsAppearanceCategory, Mode=TwoWay}"
-                        Style="{StaticResource CategoryTabPillStyle}">
+                        Style="{StaticResource TabBarItemStyle}">
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Color24" />
                             <TextBlock Margin="{DynamicResource SpaceLeft8}" Text="{x:Static res:Strings.Settings_Tab_Appearance}" />
