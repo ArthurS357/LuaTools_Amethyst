@@ -2,7 +2,10 @@ using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
+using System.Windows;
+using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Models;
@@ -11,10 +14,12 @@ using LuaToolsGui.Services.Downloads;
 
 namespace LuaToolsGui.ViewModels;
 
-/// <summary>A game card in the Fixes grid.</summary>
+/// <summary>A game card in the Fixes grid and list views.</summary>
 public partial class FixGameCardVm(DenuvoGameListing g) : ObservableObject
 {
     public string AppId { get; } = g.AppId;
+    public long ParsedAppId { get; } = long.TryParse(g.AppId, NumberStyles.Integer, CultureInfo.InvariantCulture, out long id) ? id : -1;
+    public string AppIdText => ParsedAppId > 0 ? AppId : "";
     public string Name { get; } = g.Name;
     public string? HeaderImage { get; } = g.HeaderImage;
     public int FixCount { get; } = g.FixCount;
@@ -24,25 +29,68 @@ public partial class FixGameCardVm(DenuvoGameListing g) : ObservableObject
     public IReadOnlyList<string> TagIds { get; } = g.Tags.Select(t => t.Id).ToList();
     public string FixCountLabel => string.Format(Resources.Strings.Fixes_Count, FixCount);
 
-    /// <summary>Local cached cover path (set after CoverCache resolves it); bound via ImagePathToSource.</summary>
+    /// <summary>Local cached cover path (set after CoverCache resolves it).</summary>
     [ObservableProperty] private string? _cover;
+
+    /// <summary>DPI-aware frozen cover bitmap shared through <see cref="CoverCache"/> (decoded off the UI thread).</summary>
+    [ObservableProperty] private ImageSource? _coverImage;
     private int _resolving;
 
-    public bool Matches(string q) =>
-        Name.Contains(q, StringComparison.OrdinalIgnoreCase) || AppId.Contains(q);
+    public bool HasTag(string tagId) => TagIds.Contains(tagId);
 
-    /// <summary>Cache the header image to disk once (CoverCache, keyed by appid), then expose its path.</summary>
+    public bool Matches(string q) =>
+        Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+        AppId.Contains(q, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Reuse a decoded cover from <see cref="CoverCache"/> in RAM when warm, otherwise cache to disk
+    /// once and decode off the UI thread at DPI-aware thumbnail width.
+    /// </summary>
     public async Task EnsureCoverAsync(CoverCache covers)
     {
-        if (Cover is not null || string.IsNullOrWhiteSpace(HeaderImage)) return;
-        if (!long.TryParse(AppId, out long appid)) return;
-        if (Interlocked.Exchange(ref _resolving, 1) == 1) return;
+        if (CoverImage is not null || ParsedAppId <= 0) return;
+
+        if (covers.TryGetDecoded(ParsedAppId) is { } cached)
+        {
+            string? known = covers.GetLocalPath(ParsedAppId);
+            OnUi(() =>
+            {
+                if (known is not null && Cover is null) Cover = known;
+                CoverImage = cached;
+            });
+            return;
+        }
+
+        // Every container realization calls this again, so a cover with no source must be remembered (as
+        // ManageViewModel does) or each scroll past the row re-downloads it.
+        if (covers.IsKnownMissing(ParsedAppId) || Interlocked.Exchange(ref _resolving, 1) == 1) return;
         try
         {
-            string? local = covers.GetLocalPath(appid) ?? await covers.EnsureAsync(appid, HeaderImage!);
-            if (local is not null) Cover = local;
+            string? local = covers.GetLocalPath(ParsedAppId);
+            if (local is null && !string.IsNullOrWhiteSpace(HeaderImage))
+                local = await covers.EnsureAsync(ParsedAppId, HeaderImage!);
+            if (local is null)
+            {
+                covers.MarkMissing(ParsedAppId);
+                return;
+            }
+
+            var decoded = covers.TryGetDecoded(ParsedAppId)
+                ?? await Task.Run(() => covers.GetOrDecode(ParsedAppId, local));
+            OnUi(() =>
+            {
+                Cover = local;
+                if (decoded is not null) CoverImage = decoded;
+            });
         }
         finally { Interlocked.Exchange(ref _resolving, 0); }
+    }
+
+    private static void OnUi(Action action)
+    {
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is null || dispatcher.CheckAccess()) action();
+        else dispatcher.Invoke(action);
     }
 }
 
@@ -276,6 +324,7 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         _queue.Items.CollectionChanged += OnQueueItemsChanged;
         _queue.StateChanged += SyncFixesWithQueue;
         InitPageSize(settings.FixesPageSize);
+        ViewMode = settings.FixesViewMode;
     }
 
     /// <summary>Unique dedupe key for a fix slot in <see cref="DownloadQueue"/> (<c>fix:&lt;fixId&gt;:&lt;slot&gt;</c>).</summary>
@@ -290,8 +339,28 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
 
     // The master list; the displayed page slice lives in the base's Items collection.
     private List<FixGameCardVm> _allGames = [];
+    private int _myGamesWithFixesCount;
 
     public ObservableCollection<TagPillVm> Tags { get; } = [];
+
+    /// <summary>Persisted layout mode (Grid tiles vs compact Steam-style List).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsGridMode))]
+    [NotifyPropertyChangedFor(nameof(IsListMode))]
+    [NotifyPropertyChangedFor(nameof(GridItems))]
+    [NotifyPropertyChangedFor(nameof(ListItems))]
+    private LibraryViewMode _viewMode = LibraryViewMode.Grid;
+
+    public bool IsGridMode => ViewMode == LibraryViewMode.Grid;
+    public bool IsListMode => ViewMode == LibraryViewMode.List;
+    public ObservableCollection<FixGameCardVm>? GridItems => IsGridMode ? Items : null;
+    public ObservableCollection<FixGameCardVm>? ListItems => IsListMode ? Items : null;
+
+    partial void OnViewModeChanged(LibraryViewMode value)
+    {
+        if (settings.FixesViewMode != value)
+            settings.FixesViewMode = value;
+    }
 
     // IsLoading, EmptyMessage and the IsEmpty gating are inherited from PagedListViewModel<FixGameCardVm>.
     // Page size persists via SavePageSizeSetting below.
@@ -300,8 +369,14 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     /// <summary>Warm the cover images for just the freshly-shown page (idempotent, off-UI).</summary>
     protected override void OnPageSliced(IReadOnlyList<FixGameCardVm> slice)
     {
-        foreach (var g in slice) _ = g.EnsureCoverAsync(covers);
+        OnPropertyChanged(nameof(GridItems));
+        OnPropertyChanged(nameof(ListItems));
+        for (int i = 0; i < slice.Count; i++)
+            _ = slice[i].EnsureCoverAsync(covers);
     }
+
+    /// <summary>Resolve a visible card/row's cover on container realization/recycling (idempotent).</summary>
+    public void ResolveCover(FixGameCardVm game) => _ = game.EnsureCoverAsync(covers);
 
     [ObservableProperty] private string _searchText = "";
     partial void OnSearchTextChanged(string value) => ApplyFilter();
@@ -334,17 +409,9 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     /// added games advertised 243 fixes while the filtered grid showed a dozen. This mirrors exactly what
     /// <see cref="ApplyFilter"/> puts on screen when My games is on.
     /// </remarks>
-    public string MyGamesHint
-    {
-        get
-        {
-            if (_installedAppIds.Count == 0) return Resources.Strings.Fixes_MyGames_NotInstalled;
-
-            int withFixes = _allGames.Count(g =>
-                long.TryParse(g.AppId, out long id) && _installedAppIds.Contains(id));
-            return string.Format(Resources.Strings.Fixes_MyGames_Count, withFixes);
-        }
-    }
+    public string MyGamesHint => _installedAppIds.Count == 0
+        ? Resources.Strings.Fixes_MyGames_NotInstalled
+        : string.Format(Resources.Strings.Fixes_MyGames_Count, _myGamesWithFixesCount);
 
     partial void OnMyGamesOnlyChanged(bool value)
     {
@@ -504,6 +571,18 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         _allGames = InstalledFixes.JoinCatalogWithInstalled(games, installedIds)
             .Select(c => new FixGameCardVm(c.Listing) { IsInstalled = state.ShowBadges && c.IsInstalled }).ToList();
 
+        int myGamesCount = 0;
+        if (_installedAppIds.Count > 0)
+        {
+            for (int i = 0; i < _allGames.Count; i++)
+            {
+                long id = _allGames[i].ParsedAppId;
+                if (id > 0 && _installedAppIds.Contains(id))
+                    myGamesCount++;
+            }
+        }
+        _myGamesWithFixesCount = myGamesCount;
+
         Tags.Clear();
         var used = _allGames.SelectMany(g => g.TagIds).ToHashSet();
         if (SelectedTagId is { } sel && !used.Contains(sel)) SelectedTagId = null; // its games are gone
@@ -549,14 +628,23 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     private void ApplyFilter()
     {
         string q = SearchText.Trim();
-        IEnumerable<FixGameCardVm> shown = _allGames;
-        if (SelectedTagId is { } tag) shown = shown.Where(g => g.TagIds.Contains(tag));
-        if (MyGamesOnly) shown = shown.Where(g => long.TryParse(g.AppId, out long id) && _installedAppIds.Contains(id));
-        if (q.Length > 0) shown = shown.Where(g => g.Matches(q));
+        string? tag = SelectedTagId;
+        bool myGames = MyGamesOnly;
+        bool hasQuery = q.Length > 0;
+
+        var matched = new List<FixGameCardVm>(_allGames.Count);
+        for (int i = 0; i < _allGames.Count; i++)
+        {
+            var g = _allGames[i];
+            if (tag is not null && !g.HasTag(tag)) continue;
+            if (myGames && (g.ParsedAppId <= 0 || !_installedAppIds.Contains(g.ParsedAppId))) continue;
+            if (hasQuery && !g.Matches(q)) continue;
+            matched.Add(g);
+        }
 
         // Hand the filtered list to the base — it slices the visible page and (via OnPageSliced) warms
         // that page's covers.
-        SetFiltered(shown);
+        SetFiltered(matched);
     }
 
     // ── Detail flyout ───────────────────────────────────────────────
@@ -658,10 +746,14 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
 
     private void ApplyFixFilter()
     {
-        IEnumerable<FixItemVm> shown = _allFixes;
-        if (SelectedFixTagId is { } tag) shown = shown.Where(f => f.Tags.Any(t => t.Id == tag));
+        string? tag = SelectedFixTagId;
         Fixes.Clear();
-        foreach (var f in shown) Fixes.Add(f);
+        for (int i = 0; i < _allFixes.Count; i++)
+        {
+            var f = _allFixes[i];
+            if (tag is null || f.Tags.Any(t => t.Id == tag))
+                Fixes.Add(f);
+        }
     }
 
     [RelayCommand]
@@ -876,8 +968,19 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
 
     private void SyncSlotWithQueue(FixSlotDownloadVm slotVm)
     {
-        var active = _queue.Items.FirstOrDefault(i =>
-            i.IsActive && string.Equals(i.Job.DedupeKey, slotVm.DedupeKey, StringComparison.OrdinalIgnoreCase));
+        DownloadItem? active = null;
+        DownloadItem? latest = null;
+        var items = _queue.Items;
+        for (int i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+            if (!string.Equals(item.Job.DedupeKey, slotVm.DedupeKey, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            latest = item;
+            if (item.IsActive && active is null)
+                active = item;
+        }
 
         if (active is not null)
         {
@@ -887,14 +990,12 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
 
         // If the currently attached item is still in Queue.Items (e.g. settled as Failed/Cancelled or
         // waiting for the 3s Completed auto-dismiss), keep it bound so the card shows the terminal status.
-        if (slotVm.AttachedItem is { } current && _queue.Items.Contains(current))
+        if (slotVm.AttachedItem is { } current && items.Contains(current))
         {
             slotVm.RefreshFromItem();
             return;
         }
 
-        var latest = _queue.Items.LastOrDefault(i =>
-            string.Equals(i.Job.DedupeKey, slotVm.DedupeKey, StringComparison.OrdinalIgnoreCase));
         slotVm.Bind(latest);
     }
 

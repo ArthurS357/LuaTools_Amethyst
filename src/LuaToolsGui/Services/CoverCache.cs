@@ -188,7 +188,7 @@ public class CoverCache
         }
     }
 
-    private static ImageSource? DecodeCoverFile(string path)
+    internal static ImageSource? DecodeCoverFile(string path)
     {
         try
         {

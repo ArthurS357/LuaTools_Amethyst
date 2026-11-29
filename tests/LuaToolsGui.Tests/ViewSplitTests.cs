@@ -26,6 +26,8 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("BuildsDetailPane")]
     [InlineData("BuildsListView")]
     [InlineData("BuildsDepotPicker")]
+    [InlineData("FixesDetailFlyout")]
+    [InlineData("FixesListView")]
     [InlineData("ViewModeToggle")]
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
@@ -41,6 +43,10 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("ManageView.xaml")]
     [InlineData("BuildsView.xaml")]
     [InlineData("BuildsDetailPane.xaml")]
+    [InlineData("FixesView.xaml")]
+    [InlineData("FixesDetailFlyout.xaml")]
+    [InlineData("FixesListView.xaml")]
+    [InlineData("DownloadsView.xaml")]
     [InlineData("SettingsView.xaml")]
     public void No_page_file_creeps_back_to_800_lines(string file) =>
         File.ReadAllLines(Path.Combine(ViewsDir(), file)).Length.Should().BeLessThan(800);
@@ -69,6 +75,8 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.BuildsDetailPane().Should().NotBeNull();
             new LuaToolsGui.Views.BuildsListView().Should().NotBeNull();
             new LuaToolsGui.Views.BuildsDepotPicker().Should().NotBeNull();
+            new LuaToolsGui.Views.FixesDetailFlyout().Should().NotBeNull();
+            new LuaToolsGui.Views.FixesListView().Should().NotBeNull();
             new LuaToolsGui.Views.ViewModeToggle().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsBackupsSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsManifestBackupSection().Should().NotBeNull();

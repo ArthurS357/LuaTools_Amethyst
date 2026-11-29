@@ -1,8 +1,11 @@
+using System.Collections.Concurrent;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Services;
@@ -15,18 +18,31 @@ namespace LuaToolsGui.ViewModels;
 /// its own, so the queue stays the single source of truth for every entry point (Add, Depots, the store
 /// plugin and the HTTP bridge).
 /// </summary>
-public partial class DownloadsViewModel : ObservableObject
+public sealed partial class DownloadsViewModel : ObservableObject, IDisposable
 {
     private readonly DownloadQueue _queue;
     private readonly ToastService _toast;
+    private readonly CoverCache? _covers;
+    private readonly ConcurrentDictionary<string, byte> _cancellingIds = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, byte> _resolvingCoverIds = new(StringComparer.Ordinal);
+    private bool _hasItems;
+    private bool _hasHistory;
+    private bool _isEmpty;
+    private bool _isConfirmingClear;
+    private bool _disposed;
 
-    public DownloadsViewModel(DownloadQueue queue, ToastService toast)
+    public DownloadsViewModel(DownloadQueue queue, ToastService toast, CoverCache? covers = null)
     {
         _queue = queue;
         _toast = toast;
+        _covers = covers;
 
-        _queue.Items.CollectionChanged += (_, _) => RaiseCounts();
-        _queue.History.CollectionChanged += (_, _) => RaiseCounts();
+        _hasItems = _queue.Items.Count > 0;
+        _hasHistory = _queue.History.Count > 0;
+        _isEmpty = !_hasItems && !_hasHistory;
+
+        _queue.Items.CollectionChanged += OnQueueCollectionChanged;
+        _queue.History.CollectionChanged += OnQueueCollectionChanged;
         _queue.StateChanged += RaiseCounts;
     }
 
@@ -36,22 +52,91 @@ public partial class DownloadsViewModel : ObservableObject
     /// <summary>Set by App: jump to the page that owns an item's pending confirmation.</summary>
     public Action<DownloadItem>? RevealItem { get; set; }
 
-    public bool HasItems => _queue.Items.Count > 0;
-    public bool HasHistory => _queue.History.Count > 0;
-    public bool IsEmpty => !HasItems && !HasHistory;
+    /// <summary>Set by App (or a test) to show the app's dark confirmation dialog; null fails closed.</summary>
+    public Func<ConfirmRequest, bool>? Confirm { get; set; }
+
+    public bool HasItems => _hasItems;
+    public bool HasHistory => _hasHistory;
+    public bool IsEmpty => _isEmpty;
+
+    private bool Ask(ConfirmRequest request) => Confirm?.Invoke(request) == true;
+
+    private void OnQueueCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) =>
+        RaiseCounts();
 
     private void RaiseCounts()
     {
-        OnPropertyChanged(nameof(HasItems));
-        OnPropertyChanged(nameof(HasHistory));
-        OnPropertyChanged(nameof(IsEmpty));
+        bool hasItems = _queue.Items.Count > 0;
+        bool hasHistory = _queue.History.Count > 0;
+        bool isEmpty = !hasItems && !hasHistory;
+
+        if (hasItems != _hasItems)
+        {
+            _hasItems = hasItems;
+            OnPropertyChanged(nameof(HasItems));
+        }
+        if (hasHistory != _hasHistory)
+        {
+            _hasHistory = hasHistory;
+            OnPropertyChanged(nameof(HasHistory));
+        }
+        if (isEmpty != _isEmpty)
+        {
+            _isEmpty = isEmpty;
+            OnPropertyChanged(nameof(IsEmpty));
+        }
+    }
+
+    /// <summary>Resolve a queue row's cover bitmap off the UI thread, sharing <see cref="CoverCache"/>'s LRU.</summary>
+    public void ResolveCover(DownloadItem? item)
+    {
+        if (item is null || item.CoverImage is not null || string.IsNullOrWhiteSpace(item.CoverPath))
+            return;
+
+        if (_covers is not null && item.AppId > 0 && _covers.TryGetDecoded(item.AppId) is { } cached)
+        {
+            item.CoverImage = cached;
+            return;
+        }
+
+        if (!_resolvingCoverIds.TryAdd(item.Id, 0))
+            return;
+
+        _ = DecodeCoverAsync(item);
+    }
+
+    private async Task DecodeCoverAsync(DownloadItem item)
+    {
+        try
+        {
+            string? path = item.CoverPath;
+            if (string.IsNullOrWhiteSpace(path)) return;
+
+            ImageSource? decoded = _covers is not null && item.AppId > 0
+                ? _covers.TryGetDecoded(item.AppId) ?? await Task.Run(() => _covers.GetOrDecode(item.AppId, path))
+                : await Task.Run(() => CoverCache.DecodeCoverFile(path));
+
+            if (decoded is not null)
+                OnUi(() => item.CoverImage = decoded);
+        }
+        finally
+        {
+            _resolvingCoverIds.TryRemove(item.Id, out _);
+        }
+    }
+
+    private static void OnUi(Action action)
+    {
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is null || dispatcher.CheckAccess()) action();
+        else dispatcher.Invoke(action);
     }
 
     // ── Queue row actions ────────────────────────────────────────────
 
     /// <summary>
-    /// Cancel an item. A depot download that has already written to disk asks what to do with the files
-    /// first — cancelling leaves them behind otherwise, and they are not small.
+    /// Cancel an item. A depot download that has already written to disk settles immediately and then
+    /// asks via the dark confirm dialog whether to remove the created partial files.
     /// </summary>
     /// <remarks>
     /// Only depot downloads prompt: they are the only kind that writes a folder rather than a staged file
@@ -60,62 +145,101 @@ public partial class DownloadsViewModel : ObservableObject
     /// output directory is user-chosen and may hold unrelated files.
     /// </remarks>
     [RelayCommand(AllowConcurrentExecutions = true)]
-    private async Task CancelAsync(DownloadItem item)
+    private async Task CancelAsync(DownloadItem? item)
     {
-        string? outDir = item.Job.OutputPath;
-        if (item.Job.Kind is not DownloadKind.Depot
-            || !DepotDownloaderService.HasDownloadedContent(outDir))
-        {
-            _queue.Cancel(item);
+        if (item is null || !item.IsActive || !_cancellingIds.TryAdd(item.Id, 0))
             return;
+
+        try
+        {
+            string? outDir = item.Job.OutputPath;
+            if (item.Job.Kind is not DownloadKind.Depot
+                || !DepotDownloaderService.HasDownloadedContent(outDir))
+            {
+                _queue.Cancel(item);
+                return;
+            }
+
+            int createdBeforeCancel = item.CreatedFilesCount;
+            _queue.Cancel(item);
+
+            // Wait for the child process to release pre-allocated file handles before offering cleanup.
+            await item.Completion;
+
+            // The cancel can lose the race to a finish: a Completed (or Failed) depot is not a partial
+            // download, and offering to delete it would wipe a game the user just got.
+            if (item.Status != DownloadStatus.Cancelled || !DepotDownloaderService.HasDownloadedContent(outDir))
+                return;
+
+            var snapshot = item.CreatedFilesSnapshot();
+            int count = Math.Max(createdBeforeCancel, snapshot.Count);
+            var request = new ConfirmRequest(
+                Title: Resources.Strings.Builds_Depot_CleanUp_Title,
+                Body: string.Format(CultureInfo.CurrentCulture,
+                    Resources.Strings.Builds_Depot_CleanUp_Body, count, outDir),
+                ConfirmText: Resources.Strings.Cleanup_Action_Confirm,
+                IsDanger: true,
+                Heading: item.Title,
+                Caption: outDir);
+
+            if (Ask(request) && !DepotDownloaderService.TryDeleteCreatedFiles(outDir, snapshot))
+                _toast.Show(Resources.Strings.Builds_Depot_CleanUp_Title,
+                    Resources.Strings.Builds_Depot_CleanUp_Failed, error: true);
         }
-
-        // Yes = stop and delete, No = stop and keep, Cancel = keep downloading. Escape lands on Cancel, so
-        // the accidental keypress is the harmless one.
-        var choice = MessageBox.Show(
-            string.Format(CultureInfo.CurrentCulture, Resources.Strings.Builds_Depot_CleanUp_Body,
-                item.CreatedFilesCount, outDir),
-            Resources.Strings.Builds_Depot_CleanUp_Title,
-            MessageBoxButton.YesNoCancel,
-            MessageBoxImage.Warning,
-            MessageBoxResult.Cancel);
-
-        if (choice == MessageBoxResult.Cancel) return; // leave the download running
-
-        _queue.Cancel(item);
-        if (choice != MessageBoxResult.Yes) return;
-
-        // The kill is asynchronous and the downloader holds handles on everything it pre-allocated, so
-        // deleting before the item settles would just fail on a locked file.
-        await item.Completion;
-        if (!DepotDownloaderService.TryDeleteCreatedFiles(outDir, item.CreatedFilesSnapshot()))
-            _toast.Show(Resources.Strings.Builds_Depot_CleanUp_Title,
-                Resources.Strings.Builds_Depot_CleanUp_Failed, error: true);
+        finally
+        {
+            _cancellingIds.TryRemove(item.Id, out _);
+        }
     }
 
     [RelayCommand]
-    private void Retry(DownloadItem item) => _queue.Retry(item);
+    private void Retry(DownloadItem? item)
+    {
+        if (item is null || !item.CanRetry || !_queue.Items.Contains(item)) return;
+        _queue.Retry(item);
+    }
 
     /// <summary>Depot downloads only — see <see cref="DownloadItem.CanPause"/>.</summary>
     [RelayCommand]
-    private void Pause(DownloadItem item) => _queue.Pause(item);
+    private void Pause(DownloadItem? item)
+    {
+        if (item is null || !item.CanPause) return;
+        _queue.Pause(item);
+    }
 
     [RelayCommand]
-    private void Resume(DownloadItem item) => _queue.Resume(item);
+    private void Resume(DownloadItem? item)
+    {
+        if (item is null || !item.CanResume) return;
+        _queue.Resume(item);
+    }
 
     [RelayCommand]
-    private void Remove(DownloadItem item) => _queue.Remove(item);
+    private void Remove(DownloadItem? item)
+    {
+        if (item is null || !item.CanRemove || !_queue.Items.Contains(item)) return;
+        _queue.Remove(item);
+    }
 
     [RelayCommand]
-    private void MoveUp(DownloadItem item) => _queue.Move(item, -1);
+    private void MoveUp(DownloadItem? item)
+    {
+        if (item is null || !item.CanReorder) return;
+        _queue.Move(item, -1);
+    }
 
     [RelayCommand]
-    private void MoveDown(DownloadItem item) => _queue.Move(item, +1);
+    private void MoveDown(DownloadItem? item)
+    {
+        if (item is null || !item.CanReorder) return;
+        _queue.Move(item, +1);
+    }
 
     /// <summary>Jump to the page that can resolve this item (e.g. the pending overwrite confirmation).</summary>
     [RelayCommand]
-    private void Review(DownloadItem item)
+    private void Review(DownloadItem? item)
     {
+        if (item is null) return;
         item.Job.OnReveal?.Invoke();
         RevealItem?.Invoke(item);
     }
@@ -125,16 +249,28 @@ public partial class DownloadsViewModel : ObservableObject
     // different row types. Both funnel into the same pair of helpers so the behaviour cannot diverge.
 
     [RelayCommand]
-    private void CopyAppId(DownloadItem item) => CopyId(item.AppId);
+    private void CopyAppId(DownloadItem? item)
+    {
+        if (item is not null && item.CanCopyAppId) CopyId(item.AppId);
+    }
 
     [RelayCommand]
-    private void CopyHistoryAppId(DownloadHistoryEntry entry) => CopyId(entry.AppId);
+    private void CopyHistoryAppId(DownloadHistoryEntry? entry)
+    {
+        if (entry is not null && entry.CanCopyAppId) CopyId(entry.AppId);
+    }
 
     [RelayCommand]
-    private void ShowInFolder(DownloadItem item) => Show(item.RevealPath);
+    private void ShowInFolder(DownloadItem? item)
+    {
+        if (item is not null) Show(item.RevealPath);
+    }
 
     [RelayCommand]
-    private void ShowHistoryInFolder(DownloadHistoryEntry entry) => Show(entry.Record.RevealPath);
+    private void ShowHistoryInFolder(DownloadHistoryEntry? entry)
+    {
+        if (entry is not null) Show(entry.Record.RevealPath);
+    }
 
     private void CopyId(long appId)
     {
@@ -182,17 +318,24 @@ public partial class DownloadsViewModel : ObservableObject
     [RelayCommand]
     private void ClearHistory()
     {
-        // Deliberately NOT async: MessageBox.Show already blocks and returns a result, and an async command
-        // would become an AsyncRelayCommand, which disables itself while running.
-        var choice = MessageBox.Show(
-            string.Format(CultureInfo.CurrentCulture,
-                Resources.Strings.Downloads_ClearHistory_Confirm, _queue.History.Count),
-            Resources.Strings.Downloads_Action_ClearHistory,
-            MessageBoxButton.YesNo,
-            MessageBoxImage.Warning,
-            MessageBoxResult.No); // Enter must not wipe the list
+        if (_isConfirmingClear || _queue.History.Count == 0) return;
+        _isConfirmingClear = true;
+        try
+        {
+            var request = new ConfirmRequest(
+                Title: Resources.Strings.Downloads_Action_ClearHistory,
+                Body: string.Format(CultureInfo.CurrentCulture,
+                    Resources.Strings.Downloads_ClearHistory_Confirm, _queue.History.Count),
+                ConfirmText: Resources.Strings.Downloads_Action_ClearHistory,
+                IsDanger: true);
 
-        if (choice == MessageBoxResult.Yes) _queue.ClearHistory();
+            if (Ask(request))
+                _queue.ClearHistory();
+        }
+        finally
+        {
+            _isConfirmingClear = false;
+        }
     }
 
     /// <summary>
@@ -200,5 +343,18 @@ public partial class DownloadsViewModel : ObservableObject
     /// would be tedious. The bulk Clear above does confirm, because it cannot be undone.
     /// </summary>
     [RelayCommand]
-    private void RemoveHistoryEntry(DownloadHistoryEntry entry) => _queue.RemoveHistory(entry);
+    private void RemoveHistoryEntry(DownloadHistoryEntry? entry)
+    {
+        if (entry is null || !_queue.History.Contains(entry)) return;
+        _queue.RemoveHistory(entry);
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        _queue.Items.CollectionChanged -= OnQueueCollectionChanged;
+        _queue.History.CollectionChanged -= OnQueueCollectionChanged;
+        _queue.StateChanged -= RaiseCounts;
+    }
 }

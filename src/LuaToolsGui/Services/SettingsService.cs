@@ -63,6 +63,7 @@ public class AppSettings
     // back to Grid on read; a non-string JSON token fails the whole file like any other type mismatch.
     public string? ManageViewMode { get; set; }
     public string? DepotsViewMode { get; set; }
+    public string? FixesViewMode { get; set; }
 
     // UI language as a BCP-47 tag ("en", "zh-Hans"). Null = follow the Windows display language.
     public string? Language { get; set; }
@@ -373,6 +374,13 @@ public sealed class SettingsService
         set { _settings.DepotsViewMode = value == LibraryViewMode.Grid ? null : nameof(LibraryViewMode.List); Save(); }
     }
 
+    /// <summary>Fixes-page layout mode (default <see cref="LibraryViewMode.Grid"/>).</summary>
+    public LibraryViewMode FixesViewMode
+    {
+        get => LibraryViewModeParser.Parse(_settings.FixesViewMode);
+        set { _settings.FixesViewMode = value == LibraryViewMode.Grid ? null : nameof(LibraryViewMode.List); Save(); }
+    }
+
     /// <summary>UI language tag ("en" | "zh-Hans"), or null to follow the Windows display language.</summary>
     public string? Language
     {
@@ -681,6 +689,7 @@ public sealed class SettingsService
             && _settings.BuildsPageSize is null
             && _settings.ManageViewMode is null
             && _settings.DepotsViewMode is null
+            && _settings.FixesViewMode is null
             && _settings.Language is null
             && _settings.AccentColor is null
             && _settings.EnableGlassmorphism is null

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace LuaToolsGui.Services.Downloads;
@@ -98,6 +99,9 @@ public partial class DownloadItem : ObservableObject
     public string SubTitle => Job.SubTitle;
     public string? CoverPath => Job.CoverPath;
     public long AppId => Job.AppId;
+
+    /// <summary>DPI-aware frozen cover bitmap shared through <see cref="CoverCache"/> (decoded off the UI thread).</summary>
+    [ObservableProperty] private ImageSource? _coverImage;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsActive), nameof(IsRunning), nameof(StatusLabel),

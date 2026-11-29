@@ -334,17 +334,62 @@ public sealed class DownloadQueue : IHostedService
         try
         {
             // ── 1. Download ──────────────────────────────────────────
-            // Progress is time-throttled here rather than in the services: a report arrives per 80 KB chunk
-            // (~25,000 for a 2 GB zip) and posting each one would flood the UI thread.
-            long lastPostTicks = 0;
+            // Progress is time-throttled and coalesced here rather than in the services: a report arrives
+            // per 80 KB chunk (~25,000 for a 2 GB zip), so at most one background dispatcher callback is ever
+            // in flight per item and a slow UI frame never accumulates a backlog.
+            object progressLock = new();
+            long lastPostMs = Environment.TickCount64 - 100;
+            long pendingBytes = 0;
+            long? pendingTotal = null;
+            bool hasPending = false;
+            bool dispatchScheduled = false;
+
+            void ApplyPendingSample()
+            {
+                // Only a transferring item takes a sample. IsActive is not enough: a flush queued at Background
+                // priority can land after Pause (Normal) zeroed the rate, and would put a speed/ETA back on a
+                // paused row. The pre-AwaitingConfirmation/Installing flushes run while still Downloading.
+                if (Superseded() || item.Status is not (DownloadStatus.Downloading or DownloadStatus.Verifying)) return;
+
+                long bytes;
+                long? total;
+                lock (progressLock)
+                {
+                    if (!hasPending) return;
+                    bytes = pendingBytes;
+                    total = pendingTotal;
+                    hasPending = false;
+                    lastPostMs = Environment.TickCount64;
+                }
+
+                item.ApplySample(bytes, total);
+            }
+
+            void FlushOnDispatcher()
+            {
+                lock (progressLock) dispatchScheduled = false;
+                ApplyPendingSample();
+            }
+
             var sink = new ProgressRelay<DownloadProgress>(p =>
             {
-                long now = DateTime.UtcNow.Ticks;
-                bool done = p.TotalBytes is > 0 && p.BytesRead >= p.TotalBytes.Value;
-                if (!done && now - lastPostTicks < TimeSpan.TicksPerMillisecond * 100) return;
-                lastPostTicks = now;
-                _ = _dispatcher.InvokeAsync(() => item.ApplySample(p.BytesRead, p.TotalBytes),
-                    DispatcherPriority.Background);
+                bool shouldSchedule = false;
+                lock (progressLock)
+                {
+                    pendingBytes = p.BytesRead;
+                    pendingTotal = p.TotalBytes;
+                    hasPending = true;
+
+                    bool done = p.TotalBytes is > 0 && p.BytesRead >= p.TotalBytes.Value;
+                    if (!dispatchScheduled && (done || Environment.TickCount64 - lastPostMs >= 100))
+                    {
+                        dispatchScheduled = true;
+                        shouldSchedule = true;
+                    }
+                }
+
+                if (shouldSchedule)
+                    _ = _dispatcher.InvokeAsync(FlushOnDispatcher, DispatcherPriority.Background);
             });
 
             file = await Task.Run(() => item.Job.DownloadAsync(item, sink, ct), ct);
@@ -354,6 +399,7 @@ public sealed class DownloadQueue : IHostedService
             {
                 await _dispatcher.InvokeAsync(() =>
                 {
+                    ApplyPendingSample();
                     item.Status = DownloadStatus.AwaitingConfirmation;
                     StateChanged?.Invoke();
                 });
@@ -377,7 +423,11 @@ public sealed class DownloadQueue : IHostedService
             }
 
             // ── 3. Install (serialized inside LuaInstaller) ──────────
-            await _dispatcher.InvokeAsync(() => item.Status = DownloadStatus.Installing);
+            await _dispatcher.InvokeAsync(() =>
+            {
+                ApplyPendingSample();
+                item.Status = DownloadStatus.Installing;
+            });
 
             JobResult result = await Task.Run(() => item.Job.InstallAsync(file, item, ct), CancellationToken.None);
 

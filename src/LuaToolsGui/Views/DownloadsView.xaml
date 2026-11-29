@@ -6,25 +6,26 @@
     xmlns:downloads="clr-namespace:LuaToolsGui.Services.Downloads"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:themes="clr-namespace:LuaToolsGui.Themes"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
     d:DataContext="{d:DesignInstance Type=vm:DownloadsViewModel}"
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <!-- Layout, spacing and tokens deliberately mirror AboutView/PluginView so this page reads as part of
-         the same app. Every colour comes from Themes/Colors.xaml — no literals. -->
+    <!-- Every colour comes from Themes/Colors.xaml and every spacing/radius from Themes/Spacing.xaml. -->
     <UserControl.Resources>
 
-        <!--  One live queue row: cover, title/source, progress + metrics, action buttons.  -->
+        <!-- One live queue row: cover, title/source, progress + metrics, action buttons. -->
         <DataTemplate x:Key="QueueItemTemplate" DataType="{x:Type downloads:DownloadItem}">
-            <Border Margin="0,0,0,8" Style="{StaticResource CardStyle}">
-
-                <!--  The row's own DataContext is the item, so the commands are reached through the page.  -->
-                <Border.Tag>
-                    <Binding Path="DataContext" RelativeSource="{RelativeSource AncestorType=UserControl}" />
-                </Border.Tag>
-                <Border.ContextMenu>
+            <Grid
+                x:Name="RowRoot"
+                themes:Motion.EnableSmoothHover="True"
+                Background="Transparent"
+                DataContextChanged="QueueRow_DataContextChanged"
+                Loaded="QueueRow_Loaded"
+                Tag="{Binding DataContext, ElementName=Root}">
+                <Grid.ContextMenu>
                     <ContextMenu>
                         <MenuItem
                             Command="{Binding PlacementTarget.Tag.CopyAppIdCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
@@ -39,208 +40,275 @@
                             Icon="{ui:SymbolIcon FolderOpen24}"
                             Visibility="{Binding CanShowInFolder, Converter={StaticResource BoolToVis}}" />
                     </ContextMenu>
-                </Border.ContextMenu>
+                </Grid.ContextMenu>
 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
+                <Border Margin="{DynamicResource SpaceAll4}" Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
 
-                    <!--  Cover. The placeholder fill keeps the row height stable while the art loads.  -->
-                    <Border
-                        Width="92"
-                        Height="43"
-                        Margin="0,0,12,0"
-                        VerticalAlignment="Top"
-                        Background="{DynamicResource SurfaceInsetBrush}"
-                        CornerRadius="{DynamicResource RadiusMedium}">
-                        <Image
-                            Source="{Binding CoverPath, Converter={StaticResource ImagePathToSource}, ConverterParameter=184}"
-                            Stretch="UniformToFill" />
-                    </Border>
-
-                    <StackPanel Grid.Column="1">
-                        <TextBlock
-                            FontWeight="SemiBold"
-                            Text="{Binding Title}"
-                            TextTrimming="CharacterEllipsis" />
-
-                        <StackPanel Margin="{DynamicResource SpaceTop4}" Orientation="Horizontal">
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{DynamicResource TextSecondaryBrush}"
-                                Text="{Binding SubTitle}"
-                                TextTrimming="CharacterEllipsis" />
-                            <TextBlock
-                                Margin="4,0"
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{DynamicResource TextDimBrush}"
-                                Text="·" />
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{DynamicResource TextSecondaryBrush}"
-                                Text="{Binding StatusLabel}" />
-                        </StackPanel>
-
-                        <!--  "Action required": the download is done but waiting on a confirmation.  -->
+                        <!-- Cover. The placeholder fill + icon keeps the row height stable while art loads. -->
                         <Border
-                            Margin="{DynamicResource SpaceTop8}"
-                            Padding="8,3"
-                            HorizontalAlignment="Left"
-                            Background="{DynamicResource WarningTintBrush}"
-                            CornerRadius="{DynamicResource RadiusSmall}"
-                            Visibility="{Binding NeedsAction, Converter={StaticResource BoolToVis}}">
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                FontWeight="SemiBold"
-                                Foreground="{DynamicResource WarningBrush}"
-                                Text="{x:Static res:Strings.Downloads_ActionRequired}" />
+                            Width="92"
+                            Height="43"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource SurfaceInsetBrush}"
+                            ClipToBounds="True"
+                            CornerRadius="{DynamicResource RadiusMedium}">
+                            <Grid>
+                                <ui:SymbolIcon
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    Foreground="{DynamicResource TextDimBrush}"
+                                    Symbol="ArrowDownload24" />
+                                <Image
+                                    RenderOptions.BitmapScalingMode="Fant"
+                                    Source="{Binding CoverImage}"
+                                    Stretch="UniformToFill"
+                                    Visibility="{Binding CoverPath, Converter={StaticResource NullToCollapsed}}" />
+                            </Grid>
                         </Border>
 
-                        <!--  Multi-step detail, e.g. a depot job's "Depot 3 of 12 · Downloading".  -->
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop4}"
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            Foreground="{DynamicResource TextDimBrush}"
-                            Text="{Binding Detail}"
-                            Visibility="{Binding HasDetail, Converter={StaticResource BoolToVis}}" />
-
-                        <ProgressBar
-                            Height="4"
-                            Margin="{DynamicResource SpaceTop8}"
-                            AutomationProperties.Name="{Binding Title}"
-                            IsIndeterminate="{Binding IsIndeterminate}"
-                            Maximum="100"
-                            Value="{Binding Percent, Mode=OneWay}"
-                            Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVis}}" />
-
-                        <!--  Size · rate · ETA. Each hides itself when it has nothing to say.  -->
-                        <StackPanel
-                            Margin="{DynamicResource SpaceTop8}"
-                            Orientation="Horizontal"
-                            Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
                             <TextBlock
-                                FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{DynamicResource TextSecondaryBrush}"
-                                Text="{Binding SizeLabel}" />
+                                Style="{StaticResource TextBodyStrong}"
+                                Text="{Binding Title}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+
+                            <StackPanel Margin="{DynamicResource SpaceTop4}" Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    Text="{Binding SubTitle}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft4}"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{DynamicResource TextDimBrush}"
+                                    Text="·" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft4}"
+                                    AutomationProperties.LiveSetting="Polite"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    FontWeight="SemiBold"
+                                    Text="{Binding StatusLabel}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Downloading">
+                                                    <Setter Property="Foreground" Value="{DynamicResource AccentSoftBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Verifying">
+                                                    <Setter Property="Foreground" Value="{DynamicResource AccentSoftBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Installing">
+                                                    <Setter Property="Foreground" Value="{DynamicResource AccentSoftBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Paused">
+                                                    <Setter Property="Foreground" Value="{DynamicResource WarningSoftBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="AwaitingConfirmation">
+                                                    <Setter Property="Foreground" Value="{DynamicResource WarningSoftBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                    <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Failed">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <!-- "Action required": the download is done but waiting on a confirmation. -->
+                            <Border
+                                Margin="{DynamicResource SpaceTop8}"
+                                Padding="{DynamicResource SpaceAll4}"
+                                HorizontalAlignment="Left"
+                                Background="{DynamicResource WarningTintBrush}"
+                                BorderBrush="{DynamicResource WarningOutlineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusSmall}"
+                                Visibility="{Binding NeedsAction, Converter={StaticResource BoolToVis}}">
+                                <TextBlock
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource WarningBrush}"
+                                    Text="{x:Static res:Strings.Downloads_ActionRequired}" />
+                            </Border>
+
+                            <!-- Multi-step detail, e.g. a depot job's "Depot 3 of 12 · Downloading". -->
                             <TextBlock
-                                Margin="{DynamicResource SpaceLeft8}"
+                                Margin="{DynamicResource SpaceTop4}"
                                 FontSize="{DynamicResource FontSizeCaption}"
                                 Foreground="{DynamicResource TextDimBrush}"
-                                Text="{Binding RateLabel}" />
+                                Text="{Binding Detail}"
+                                Visibility="{Binding HasDetail, Converter={StaticResource BoolToVis}}" />
+
+                            <ProgressBar
+                                Height="4"
+                                Margin="{DynamicResource SpaceTop8}"
+                                AutomationProperties.Name="{Binding Title}"
+                                IsIndeterminate="{Binding IsIndeterminate}"
+                                Maximum="100"
+                                Value="{Binding Percent, Mode=OneWay}"
+                                Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVis}}" />
+
+                            <!-- Size · rate · ETA. Each hides itself when it has nothing to say. -->
+                            <StackPanel
+                                Margin="{DynamicResource SpaceTop8}"
+                                Orientation="Horizontal"
+                                Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVis}}">
+                                <TextBlock
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    Text="{Binding SizeLabel}" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{DynamicResource TextDimBrush}"
+                                    Text="{Binding RateLabel}" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{DynamicResource TextDimBrush}"
+                                    Text="{Binding EtaLabel}" />
+                            </StackPanel>
+
+                            <!-- Outcome line. Red only for a real failure; a cancel is not an error. -->
                             <TextBlock
-                                Margin="{DynamicResource SpaceLeft8}"
+                                Margin="{DynamicResource SpaceTop8}"
+                                AutomationProperties.LiveSetting="Polite"
                                 FontSize="{DynamicResource FontSizeCaption}"
-                                Foreground="{DynamicResource TextDimBrush}"
-                                Text="{Binding EtaLabel}" />
+                                Text="{Binding Message}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding HasMessage, Converter={StaticResource BoolToVis}}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Status}" Value="Failed">
+                                                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
 
-                        <!--  Outcome line. Red only for a real failure; a cancel is not an error.  -->
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop8}"
-                            FontSize="{DynamicResource FontSizeCaption}"
-                            Text="{Binding Message}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding HasMessage, Converter={StaticResource BoolToVis}}">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Status}" Value="Failed">
-                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                    </StackPanel>
+                        <!-- Actions. Each button shows only in the states where it means something. -->
+                        <StackPanel
+                            Grid.Column="2"
+                            Margin="{DynamicResource SpaceLeft12}"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                            <ui:Button
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Review}"
+                                Command="{Binding DataContext.ReviewCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Downloads_Action_Review}"
+                                Visibility="{Binding NeedsAction, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Pause}"
+                                Command="{Binding DataContext.PauseCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Icon="{ui:SymbolIcon Pause24}"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{x:Static res:Strings.Downloads_Action_Pause}"
+                                Visibility="{Binding CanPause, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                Appearance="Primary"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Resume}"
+                                Command="{Binding DataContext.ResumeCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Downloads_Action_Resume}"
+                                Icon="{ui:SymbolIcon Play24}"
+                                Visibility="{Binding CanResume, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_MoveUp}"
+                                Command="{Binding DataContext.MoveUpCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Icon="{ui:SymbolIcon ChevronUp24}"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{x:Static res:Strings.Downloads_Action_MoveUp}"
+                                Visibility="{Binding CanReorder, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_MoveDown}"
+                                Command="{Binding DataContext.MoveDownCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Icon="{ui:SymbolIcon ChevronDown24}"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{x:Static res:Strings.Downloads_Action_MoveDown}"
+                                Visibility="{Binding CanReorder, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_ShowInFolder}"
+                                Command="{Binding DataContext.ShowInFolderCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Icon="{ui:SymbolIcon FolderOpen24}"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{x:Static res:Strings.Downloads_Action_ShowInFolder}"
+                                Visibility="{Binding CanShowInFolder, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Cancel}"
+                                Command="{Binding DataContext.CancelCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Downloads_Action_Cancel}"
+                                Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Retry}"
+                                Command="{Binding DataContext.RetryCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Downloads_Action_Retry}"
+                                Visibility="{Binding CanRetry, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Remove}"
+                                Command="{Binding DataContext.RemoveCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Icon="{ui:SymbolIcon Dismiss24}"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{x:Static res:Strings.Downloads_Action_Remove}"
+                                Visibility="{Binding CanRemove, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
 
-                    <!--  Actions. Each button shows only in the states where it means something.  -->
-                    <StackPanel
-                        Grid.Column="2"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal">
-                        <ui:Button
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Review}"
-                            Command="{Binding DataContext.ReviewCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Content="{x:Static res:Strings.Downloads_Action_Review}"
-                            Visibility="{Binding NeedsAction, Converter={StaticResource BoolToVis}}" />
-                        <ui:Button
-                            Style="{StaticResource IconButtonStyle}"
-                            Margin="{DynamicResource SpaceLeft4}"
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Pause}"
-                            Command="{Binding DataContext.PauseCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon Pause24}"
-                            ToolTip="{x:Static res:Strings.Downloads_Action_Pause}"
-                            Visibility="{Binding CanPause, Converter={StaticResource BoolToVis}}" />
-                        <ui:Button
-                            Margin="{DynamicResource SpaceLeft4}"
-                            Appearance="Primary"
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Resume}"
-                            Command="{Binding DataContext.ResumeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Content="{x:Static res:Strings.Downloads_Action_Resume}"
-                            Icon="{ui:SymbolIcon Play24}"
-                            Visibility="{Binding CanResume, Converter={StaticResource BoolToVis}}" />
-                        <ui:Button
-                            Style="{StaticResource IconButtonStyle}"
-                            Margin="{DynamicResource SpaceLeft4}"
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_MoveUp}"
-                            Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon ChevronUp24}"
-                            ToolTip="{x:Static res:Strings.Downloads_Action_MoveUp}"
-                            Visibility="{Binding CanReorder, Converter={StaticResource BoolToVis}}" />
-                        <ui:Button
-                            Style="{StaticResource IconButtonStyle}"
-                            Margin="{DynamicResource SpaceLeft4}"
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_MoveDown}"
-                            Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon ChevronDown24}"
-                            ToolTip="{x:Static res:Strings.Downloads_Action_MoveDown}"
-                            Visibility="{Binding CanReorder, Converter={StaticResource BoolToVis}}" />
-                        <ui:Button
-                            Margin="{DynamicResource SpaceLeft4}"
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Cancel}"
-                            Command="{Binding DataContext.CancelCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Content="{x:Static res:Strings.Downloads_Action_Cancel}"
-                            Visibility="{Binding CanCancel, Converter={StaticResource BoolToVis}}" />
-                        <ui:Button
-                            Margin="{DynamicResource SpaceLeft4}"
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Retry}"
-                            Command="{Binding DataContext.RetryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Content="{x:Static res:Strings.Downloads_Action_Retry}"
-                            Visibility="{Binding CanRetry, Converter={StaticResource BoolToVis}}" />
-                        <ui:Button
-                            Style="{StaticResource IconButtonStyle}"
-                            Margin="{DynamicResource SpaceLeft4}"
-                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Remove}"
-                            Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                            CommandParameter="{Binding}"
-                            Icon="{ui:SymbolIcon Dismiss24}"
-                            ToolTip="{x:Static res:Strings.Downloads_Action_Remove}"
-                            Visibility="{Binding CanRemove, Converter={StaticResource BoolToVis}}" />
-                    </StackPanel>
-                </Grid>
-            </Border>
+                <!-- GPU-composited hover overlay inside the DataTemplate NameScope -->
+                <Border
+                    x:Name="HoverOverlay"
+                    Margin="{DynamicResource SpaceAll4}"
+                    Background="{DynamicResource SurfaceTintBrush}"
+                    BorderBrush="{DynamicResource BorderStrongBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusLarge}"
+                    IsHitTestVisible="False"
+                    Opacity="0" />
+            </Grid>
         </DataTemplate>
 
-        <!--  One history row: compact, no progress.  -->
+        <!-- One history row: compact, virtualized, full-row hit target. -->
         <DataTemplate x:Key="HistoryItemTemplate" DataType="{x:Type downloads:DownloadHistoryEntry}">
-            <!--  Transparent, not unset: a null Background is not hit-tested, so the right-click would only
-                  register over the text rather than anywhere on the row.  -->
-            <Border Padding="12,8" Background="Transparent">
-                <Border.Tag>
-                    <Binding Path="DataContext" RelativeSource="{RelativeSource AncestorType=UserControl}" />
-                </Border.Tag>
-                <Border.ContextMenu>
+            <Grid
+                x:Name="HistoryRowRoot"
+                themes:Motion.EnableSmoothHover="True"
+                Background="Transparent"
+                Tag="{Binding DataContext, ElementName=Root}">
+                <Grid.ContextMenu>
                     <ContextMenu>
                         <MenuItem
                             Command="{Binding PlacementTarget.Tag.CopyHistoryAppIdCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
@@ -255,32 +323,52 @@
                             Icon="{ui:SymbolIcon FolderOpen24}"
                             Visibility="{Binding CanShowInFolder, Converter={StaticResource BoolToVis}}" />
                     </ContextMenu>
-                </Border.ContextMenu>
-                <Grid>
+                </Grid.ContextMenu>
+
+                <!-- GPU-composited hover overlay -->
+                <Border
+                    x:Name="HoverOverlay"
+                    Background="{DynamicResource SurfaceTintBrush}"
+                    BorderBrush="{DynamicResource BorderStrongBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusMedium}"
+                    IsHitTestVisible="False"
+                    Opacity="0" />
+
+                <Grid Margin="{DynamicResource SpaceAll8}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel>
-                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
-                        <StackPanel Orientation="Horizontal">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock
+                            Style="{StaticResource TextBodyStrong}"
+                            Text="{Binding Title}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap" />
+                        <StackPanel Margin="{DynamicResource SpaceTop4}" Orientation="Horizontal">
                             <TextBlock
                                 FontSize="{DynamicResource FontSizeCaption}"
                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                 Text="{Binding SubTitle}" />
                             <TextBlock
-                                Margin="4,0"
+                                Margin="{DynamicResource SpaceLeft4}"
                                 FontSize="{DynamicResource FontSizeCaption}"
                                 Foreground="{DynamicResource TextDimBrush}"
                                 Text="·" />
                             <TextBlock
+                                Margin="{DynamicResource SpaceLeft4}"
                                 FontSize="{DynamicResource FontSizeCaption}"
+                                FontWeight="SemiBold"
                                 Text="{Binding StatusLabel}">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
                                         <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+                                            </DataTrigger>
                                             <DataTrigger Binding="{Binding Failed}" Value="True">
                                                 <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
                                             </DataTrigger>
@@ -294,74 +382,208 @@
                                 Foreground="{DynamicResource TextDimBrush}"
                                 Text="{Binding SizeLabel}" />
                         </StackPanel>
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            FontSize="{DynamicResource FontSizeCaption}"
+                            Text="{Binding Message}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HasMessage, Converter={StaticResource BoolToVis}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Failed}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                     </StackPanel>
                     <TextBlock
                         Grid.Column="1"
+                        Margin="{DynamicResource SpaceLeft12}"
                         VerticalAlignment="Center"
                         FontSize="{DynamicResource FontSizeCaption}"
                         Foreground="{DynamicResource TextDimBrush}"
                         Text="{Binding WhenLabel}" />
-                    <!--  Always visible, matching the queue rows above. Removing a history row deletes a
-                          record, never a file, so it acts immediately with no prompt.  -->
-                    <ui:Button
-                            Style="{StaticResource IconButtonStyle}"
+                    <StackPanel
                         Grid.Column="2"
                         Margin="{DynamicResource SpaceLeft12}"
                         VerticalAlignment="Center"
-                        AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Remove}"
-                        Command="{Binding DataContext.RemoveHistoryEntryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                        CommandParameter="{Binding}"
-                        Icon="{ui:SymbolIcon Dismiss24}"
-                        ToolTip="{x:Static res:Strings.Downloads_Action_Remove}" />
+                        Orientation="Horizontal">
+                        <ui:Button
+                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_ShowInFolder}"
+                            Command="{Binding DataContext.ShowHistoryInFolderCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon FolderOpen24}"
+                            Style="{StaticResource IconButtonStyle}"
+                            ToolTip="{x:Static res:Strings.Downloads_Action_ShowInFolder}"
+                            Visibility="{Binding CanShowInFolder, Converter={StaticResource BoolToVis}}" />
+                        <!-- Removing a history row deletes a record, never a file, so it acts immediately with no prompt. -->
+                        <ui:Button
+                            Margin="{DynamicResource SpaceLeft4}"
+                            AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Remove}"
+                            Command="{Binding DataContext.RemoveHistoryEntryCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon Dismiss24}"
+                            Style="{StaticResource IconButtonStyle}"
+                            ToolTip="{x:Static res:Strings.Downloads_Action_Remove}" />
+                    </StackPanel>
                 </Grid>
-            </Border>
+            </Grid>
         </DataTemplate>
     </UserControl.Resources>
 
-    <Grid>
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel MaxWidth="900" Margin="8,16,16,24">
+    <Grid x:Name="Root" Margin="8,16,16,8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-                <HeaderedContentControl
-                    Header="{x:Static res:Strings.Downloads_Title}"
-                    Style="{StaticResource PageHeaderStyle}"
-                    Tag="{x:Static res:Strings.Downloads_Subtitle}" />
+        <HeaderedContentControl
+            Grid.Row="0"
+            Header="{x:Static res:Strings.Downloads_Title}"
+            Style="{StaticResource PageHeaderStyle}"
+            Tag="{x:Static res:Strings.Downloads_Subtitle}" />
 
-                <!--  Empty state: nothing queued AND nothing in history.  -->
-                <HeaderedContentControl
-                    Header="{x:Static res:Strings.Downloads_Empty}"
-                    Style="{StaticResource EmptyStateStyle}"
-                    Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+        <!-- Empty state: nothing queued AND nothing in history. -->
+        <HeaderedContentControl
+            x:Name="EmptyStateHost"
+            Grid.Row="1"
+            Header="{x:Static res:Strings.Downloads_Empty}"
+            Style="{StaticResource EmptyStateStyle}"
+            Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
 
-                <!--  Queue  -->
+        <!-- Virtualized queue and history (full width, no outer ScrollViewer breaking UI virtualization) -->
+        <Grid
+            x:Name="ListsHost"
+            Grid.Row="1"
+            Visibility="{Binding IsEmpty, Converter={StaticResource InverseBoolToVis}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- Auto when history shares the page (QueueHost carries the cap, set in code-behind: a Grid
+                     measures an Auto row with infinite height and ignores RowDefinition.MaxHeight, which killed
+                     virtualization), * when the queue is alone, 0 when it is empty. -->
+                <RowDefinition>
+                    <RowDefinition.Style>
+                        <Style TargetType="RowDefinition">
+                            <Setter Property="Height" Value="Auto" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasItems}" Value="False">
+                                    <Setter Property="Height" Value="0" />
+                                </DataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding HasItems}" Value="True" />
+                                        <Condition Binding="{Binding HasHistory}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Height" Value="*" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </RowDefinition.Style>
+                </RowDefinition>
+                <RowDefinition Height="Auto" />
+                <RowDefinition>
+                    <RowDefinition.Style>
+                        <Style TargetType="RowDefinition">
+                            <Setter Property="Height" Value="*" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasHistory}" Value="False">
+                                    <Setter Property="Height" Value="0" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </RowDefinition.Style>
+                </RowDefinition>
+            </Grid.RowDefinitions>
+
+            <!-- Active queue header -->
+            <TextBlock
+                Grid.Row="0"
+                Margin="{DynamicResource SpaceTop8}"
+                FontSize="{DynamicResource FontSizeBody}"
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource TextMutedBrush}"
+                Text="{x:Static res:Strings.Downloads_Section_Active}"
+                Visibility="{Binding HasItems, Converter={StaticResource BoolToVis}}" />
+
+            <!-- Virtualized active queue list. QueueHost's MaxHeight (DownloadsView.UpdateQueueCap) gives the
+                 ListBox a finite measure constraint while history is shown, so it scrolls and virtualizes. -->
+            <Border
+                x:Name="QueueHost"
+                Grid.Row="1"
+                Margin="{DynamicResource SpaceTop8}"
+                Visibility="{Binding HasItems, Converter={StaticResource BoolToVis}}">
+                <ListBox
+                    x:Name="QueueList"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemContainerStyle="{StaticResource ListItemStyle}"
+                    ItemTemplate="{StaticResource QueueItemTemplate}"
+                    ItemsSource="{Binding Queue.Items}"
+                    PreviewKeyDown="QueueList_PreviewKeyDown"
+                    ScrollViewer.CanContentScroll="True"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    SelectionMode="Single"
+                    VirtualizingPanel.CacheLength="1,1"
+                    VirtualizingPanel.CacheLengthUnit="Page"
+                    VirtualizingPanel.IsVirtualizing="True"
+                    VirtualizingPanel.ScrollUnit="Pixel"
+                    VirtualizingPanel.VirtualizationMode="Recycling" />
+            </Border>
+
+            <!-- History header + Clear action -->
+            <Grid
+                Grid.Row="2"
+                Margin="{DynamicResource SpaceTop16}"
+                Visibility="{Binding HasHistory, Converter={StaticResource BoolToVis}}">
                 <TextBlock
-                    Style="{StaticResource SectionHeaderStyle}"
-                    Text="{x:Static res:Strings.Downloads_Section_Active}"
-                    Visibility="{Binding HasItems, Converter={StaticResource BoolToVis}}" />
-                <ItemsControl ItemTemplate="{StaticResource QueueItemTemplate}" ItemsSource="{Binding Queue.Items}" />
+                    VerticalAlignment="Center"
+                    FontSize="{DynamicResource FontSizeBody}"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource TextMutedBrush}"
+                    Text="{x:Static res:Strings.Downloads_Section_History}" />
+                <ui:Button
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Appearance="Danger"
+                    AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_ClearHistory}"
+                    Command="{Binding ClearHistoryCommand}"
+                    Content="{x:Static res:Strings.Downloads_Action_ClearHistory}" />
+            </Grid>
 
-                <!--  History. Both children sit on the bottom edge: the header's own 8 px bottom margin puts
-                      its text where the button's centre is.  -->
-                <Grid Visibility="{Binding HasHistory, Converter={StaticResource BoolToVis}}">
-                    <TextBlock
-                        VerticalAlignment="Bottom"
-                        Style="{StaticResource SectionHeaderStyle}"
-                        Text="{x:Static res:Strings.Downloads_Section_History}" />
-                    <ui:Button
-                        VerticalAlignment="Bottom"
-                        HorizontalAlignment="Right"
-                        Appearance="Danger"
-                        AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_ClearHistory}"
-                        Command="{Binding ClearHistoryCommand}"
-                        Content="{x:Static res:Strings.Downloads_Action_ClearHistory}" />
-                </Grid>
-                <Border
-                    Padding="0"
-                    Style="{StaticResource CardStyle}"
-                    Visibility="{Binding HasHistory, Converter={StaticResource BoolToVis}}">
-                    <ItemsControl ItemTemplate="{StaticResource HistoryItemTemplate}" ItemsSource="{Binding Queue.History}" />
-                </Border>
-            </StackPanel>
-        </ScrollViewer>
+            <!-- Virtualized history list -->
+            <Border
+                x:Name="HistorySection"
+                Grid.Row="3"
+                Margin="{DynamicResource SpaceTop8}"
+                Padding="{DynamicResource SpaceAll4}"
+                Background="{DynamicResource SurfaceCardBrush}"
+                BorderBrush="{DynamicResource BorderDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="{DynamicResource RadiusLarge}"
+                Visibility="{Binding HasHistory, Converter={StaticResource BoolToVis}}">
+                <ListBox
+                    x:Name="HistoryList"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemContainerStyle="{StaticResource ListItemStyle}"
+                    ItemTemplate="{StaticResource HistoryItemTemplate}"
+                    ItemsSource="{Binding Queue.History}"
+                    PreviewKeyDown="HistoryList_PreviewKeyDown"
+                    ScrollViewer.CanContentScroll="True"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    SelectionMode="Single"
+                    VirtualizingPanel.CacheLength="1,1"
+                    VirtualizingPanel.CacheLengthUnit="Page"
+                    VirtualizingPanel.IsVirtualizing="True"
+                    VirtualizingPanel.ScrollUnit="Pixel"
+                    VirtualizingPanel.VirtualizationMode="Recycling" />
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

@@ -22,6 +22,9 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
     [InlineData("FixesView")]
+    [InlineData("FixesDetailFlyout")]
+    [InlineData("FixesListView")]
+    [InlineData("DownloadsView")]
     [InlineData("ModeView")]
     [InlineData("PluginView")]
     [InlineData("OnboardingView")]
@@ -44,7 +47,7 @@ public class ViewLoadSmokeTests(ThemeHost host)
         xaml = Regex.Replace(xaml, @"\s+x:Class=""[^""]+""", "");
         xaml = Regex.Replace(xaml, @"\s+(?:Click|Checked|Loaded|DataContextChanged|KeyDown|MouseLeftButtonUp|PreviewKeyDown|PreviewMouseWheel|DragEnter|DragLeave|DragOver|Drop)=""[^""]+""", "");
         // A loose document has no "local assembly" to resolve clr-namespaces against.
-        xaml = Regex.Replace(xaml, @"clr-namespace:(LuaToolsGui\.\w+)""", "clr-namespace:$1;assembly=LuaTools\"");
+        xaml = Regex.Replace(xaml, @"clr-namespace:(LuaToolsGui\.[\w.]+)""", "clr-namespace:$1;assembly=LuaTools\"");
 
         host.On(_ =>
         {

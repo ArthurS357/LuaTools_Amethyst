@@ -1136,6 +1136,7 @@ public partial class App : Application
             new RemoveGameDialog(request) { Owner = window }.ShowDialog() == true);
         builds.Confirm = confirm;
         manage.Confirm = confirm;
+        _host.Services.GetRequiredService<DownloadsViewModel>().Confirm = confirm;
         builds.OpenCleanupDialog = (appId, name) => Dispatcher.Invoke(() =>
         {
             var dialog = new GameCleanupDialog(

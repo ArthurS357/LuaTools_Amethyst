@@ -1,9 +1,9 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Navigation;
 using LuaToolsGui.Services;
+using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 
 namespace LuaToolsGui.Views;
@@ -16,22 +16,62 @@ public partial class FixesView : UserControl
     {
         InitializeComponent();
         DataContext = _viewModel = viewModel;
-        // On a page change, jump the grid back to the top (the new page starts fresh).
+        // On a page change, jump the grid/list back to the top (the new page starts fresh).
         _viewModel.ScrollToTop = ScrollGridToTop;
-        Loaded += async (_, _) => await _viewModel.LoadAsync();
-        Unloaded += (_, _) => _viewModel.CancelLoad(); // switching tabs must not leave a load running
-
-        // Markdig.Wpf wires each link's Click to this command (parameter = the URL). Open it in the
-        // system browser. (It also sets NavigateUri; RequestNavigate is suppressed below so WPF doesn't
-        // try to navigate the in-app content to the URL.)
-        CommandBindings.Add(new CommandBinding(Markdig.Wpf.Commands.Hyperlink, OpenHyperlink));
-        AddHandler(Hyperlink.RequestNavigateEvent, new RequestNavigateEventHandler((_, e) => e.Handled = true));
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded; // switching tabs must not leave a load or stale PropertyChanged subscription running
+        PreviewKeyDown += OnViewPreviewKeyDown;
     }
 
-    private static void OpenHyperlink(object sender, ExecutedRoutedEventArgs e)
+    private async void OnLoaded(object sender, RoutedEventArgs e)
     {
-        Open(e.Parameter as string);
-        e.Handled = true;
+        _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        await _viewModel.LoadAsync();
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        _viewModel.CancelLoad();
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (!IsLoaded) return;
+
+        if (e.PropertyName == nameof(FixesViewModel.ViewMode))
+        {
+            FrameworkElement target = _viewModel.IsListMode ? GameListView : GameScroller;
+            Motion.AnimateEntrance(target, fromY: 8, duration: Motion.ModeSwitchDuration);
+        }
+        else if (e.PropertyName == nameof(FixesViewModel.IsDetailOpen) && _viewModel.IsDetailOpen)
+        {
+            Motion.AnimateEntrance(DetailFlyout.Panel, fromX: 24, duration: Motion.ViewTransitionDuration);
+        }
+        else if ((e.PropertyName == nameof(FixesViewModel.SelectedTagId)
+               || e.PropertyName == nameof(FixesViewModel.MyGamesOnly))
+              && _viewModel.ShowItems)
+        {
+            FrameworkElement target = _viewModel.IsListMode ? GameListView : GameScroller;
+            Motion.AnimateEntrance(target, fromY: 6, duration: Motion.ModeSwitchDuration);
+        }
+    }
+
+    private void OnViewPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Escape) return;
+
+        if (_viewModel.IsConfirmingRevert)
+        {
+            e.Handled = true;
+            _viewModel.CancelRevertConfirmCommand.Execute(null);
+        }
+        else if (_viewModel.IsDetailOpen)
+        {
+            e.Handled = true;
+            _viewModel.CloseDetailCommand.Execute(null);
+        }
     }
 
     /// <summary>
@@ -51,32 +91,37 @@ public partial class FixesView : UserControl
         return true;
     }
 
-    private static void Open(string? url)
+    internal static void OpenWebUrl(string? url)
     {
         if (!TryGetWebUrl(url, out string absolute)) return;
         try { SteamService.OpenUrl(absolute); } catch { /* bad/blocked URL — ignore */ }
     }
 
-    // MarkdownViewer hosts its own (non-scrolling) FlowDocumentScrollViewer that swallows the mouse
-    // wheel, so the flyout's outer ScrollViewer never sees it. Re-raise the wheel event up the tree
-    // so the parent scrolls when the pointer is over the markdown text.
-    private void Markdown_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    private void Tile_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
-        if (e.Handled || sender is not UIElement el) return;
-        e.Handled = true;
-        el.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
-        {
-            RoutedEvent = MouseWheelEvent,
-            Source = sender,
-        });
+        if (e.NewValue is FixGameCardVm game) _viewModel.ResolveCover(game);
     }
 
-    /// <summary>Scroll the game grid back to offset 0. Dispatched so it runs after the new page's items
-    /// have been laid out (the ScrollViewer exists once the control is templated).</summary>
-    private void ScrollGridToTop() => Dispatcher.BeginInvoke(() =>
+    private void Tile_Loaded(object sender, RoutedEventArgs e)
     {
-        if (FindDescendant<ScrollViewer>(GameScroller) is { } sv) sv.ScrollToTop();
-    }, System.Windows.Threading.DispatcherPriority.Background);
+        if (sender is FrameworkElement { DataContext: FixGameCardVm game }) _viewModel.ResolveCover(game);
+    }
+
+    /// <summary>Scroll the active game grid or list back to offset 0. Dispatched so it runs after the new
+    /// page's items have been laid out (the ScrollViewer exists once the control is templated).</summary>
+    private void ScrollGridToTop()
+    {
+        if (_viewModel.IsListMode)
+        {
+            GameListView.ScrollToTop();
+            return;
+        }
+
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (FindDescendant<ScrollViewer>(GameScroller) is { } sv) sv.ScrollToTop();
+        }, System.Windows.Threading.DispatcherPriority.Background);
+    }
 
     private static T? FindDescendant<T>(DependencyObject root) where T : DependencyObject
     {
@@ -89,10 +134,4 @@ public partial class FixesView : UserControl
         }
         return null;
     }
-
-    private void Scrim_Click(object sender, MouseButtonEventArgs e) =>
-        _viewModel.CloseDetailCommand.Execute(null);
-
-    private void Close_Click(object sender, System.Windows.RoutedEventArgs e) =>
-        _viewModel.CloseDetailCommand.Execute(null);
 }
