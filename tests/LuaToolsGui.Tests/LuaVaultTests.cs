@@ -638,7 +638,7 @@ public class LuaVaultTests : IDisposable
     }
 
     [Fact]
-    public void Save_BacksUpTheIndexItReplaces()
+    public void Save_MirrorsTheCommittedIndexIntoTheBak()
     {
         WriteLive(AutoUpdatingLua);
         _vault.SyncDefaultFromLive(AppId);
@@ -647,7 +647,27 @@ public class LuaVaultTests : IDisposable
         _vault.SetEditBase(AppId, hash);
 
         Assert.True(IsReadableIndexHolding(BakFile, hash));
-        Assert.DoesNotContain("EditBaseHash", File.ReadAllText(BakFile)); // the PREVIOUS index, not the new one
+        Assert.Equal(File.ReadAllText(IndexFile), File.ReadAllText(BakFile)); // the NEW index, not the one replaced
+        Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(IndexFile)!, "*.tmp"));
+    }
+
+    /// <summary>Regression (1.8.8 audit): the .bak was one save behind, so after a delete it still listed the
+    /// deleted variant, and a torn index.json "recovered" a build whose file was gone.</summary>
+    [Fact]
+    public void A_torn_index_falls_back_to_the_latest_state_not_a_deleted_variant()
+    {
+        WriteLive(AutoUpdatingLua);
+        _vault.SyncDefaultFromLive(AppId);
+        var preset = _vault.SaveText(AppId, PinnedBuildLua, "doomed")!;
+        Assert.Equal(2, _vault.GetVariants(AppId).Count);
+
+        Assert.True(_vault.Delete(AppId, preset.Hash));
+        File.WriteAllText(IndexFile, "{\"AppId\": 3869"); // torn after the delete
+
+        var recovered = _vault.GetVariants(AppId);
+        Assert.Single(recovered);
+        Assert.DoesNotContain(recovered, v => v.Hash == preset.Hash);
+        Assert.False(IsReadableIndexHolding(BakFile, preset.Hash));
     }
 
     /// <summary>Regression: a torn index.json threw inside the same catch that guarded the .bak read, so

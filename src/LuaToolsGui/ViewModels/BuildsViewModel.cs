@@ -165,6 +165,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     private readonly Services.Downloads.ManifestJobFactory _jobs;
     private readonly ToastService _toast;
     private readonly SettingsService _settings;
+    private readonly GameCleanupService _cleanup;
 
     private List<LuaTileViewModel> _allGames = [];
 
@@ -175,8 +176,10 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         SteamAppInfoCache appInfo, CoverCache covers, SteamDepotInfo depotInfo,
         DepotDownloaderService depotTool, ToastService toast,
         SettingsService settings,
-        Services.Downloads.DownloadQueue queue, Services.Downloads.ManifestJobFactory jobs)
+        Services.Downloads.DownloadQueue queue, Services.Downloads.ManifestJobFactory jobs,
+        GameCleanupService cleanup)
     {
+        _cleanup = cleanup;
         _queue = queue;
         _jobs = jobs;
         _depotTool = depotTool;
@@ -289,9 +292,6 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
 
     private bool Ask(ConfirmRequest request) => Confirm?.Invoke(request) == true;
 
-    /// <summary>Test seam replacing the restart-Steam offer (the dark confirm is already declined when unwired).</summary>
-    internal Action? OfferRestartSteamOverride { get; set; }
-
     partial void OnSelectedGameChanged(LuaTileViewModel? value)
     {
         if (value is null) return; // a page change, not a deselection — keep showing the current game
@@ -398,11 +398,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
             ApplyGameFilter(resetPage: false);
         }
 
-        if (result.AnyRemoved)
-        {
-            if (OfferRestartSteamOverride is not null) OfferRestartSteamOverride();
-            else OfferRestartSteam();
-        }
+        if (result.AnyRemoved) OfferRestartSteam();
     }
 
     /// <summary>In-flight load, so concurrent callers JOIN it instead of racing past an empty list.</summary>
@@ -538,6 +534,16 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     {
         // No confirm wired (tests that forget the seam) = no delete: the files are gone for good.
         if (tile is null || ConfirmRemoveGame?.Invoke(tile.Name, tile.AppId) != true) return;
+
+        // Same guard as every cleanup, probed after the confirm (an operation may have started while the modal
+        // was open): never delete a lua or vault folder a download, install or manifest backup is writing.
+        if (_cleanup.IsAppBusy(tile.AppId))
+        {
+            _toast.Show(Resources.Strings.Builds_Title,
+                GameCleanupMessages.DescribeBlock(tile.Name, GameCleanupBlockReason.OperationInProgress),
+                error: true);
+            return;
+        }
 
         // Dropped BEFORE the delete. ForgetGame raises VaultChanged, whose handler re-runs RefreshVariants
         // for the active game — and that path calls SyncDefaultFromLive/AdoptLooseBuildLuas, which is the

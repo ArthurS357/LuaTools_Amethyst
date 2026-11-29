@@ -167,6 +167,39 @@ public class CefInjectorPairingTests
         (await page.Eval("JSON.stringify(Object.keys(window.Millennium._pending))")).Should().Be("[]");
     }
 
+    /// <summary>The timeout answer carries its callId (and _timedOut) so a frontend can pair by call, not by
+    /// method name — as non-enumerable properties, so every check Front-end-Amethyst v1.6.0 makes still sees a
+    /// bare {success:true}.</summary>
+    [NodeFact]
+    public async Task A_timeout_answer_carries_its_callId_and_still_looks_bare_to_v1_6_0()
+    {
+        using var page = new NodePage();
+        await DrainWithBTimingOut(page, "GetLuaToolsAddStatus");
+
+        var b = JsonDocument.Parse(await page.Eval("""
+            (function (v) { return JSON.stringify({ callId: v.callId, timedOut: v._timedOut, success: v.success,
+              keys: Object.keys(v), json: JSON.stringify(v), bareGuard: Object.keys(v).length <= 1,
+              enabledGuard: typeof v.enabled !== 'boolean', luaInstalled: v.luaInstalled === true }); })(__res.B.v)
+            """)).RootElement;
+
+        b.GetProperty("callId").GetString().Should().Be("_ltr_2", "B is the second call on a fresh page");
+        b.GetProperty("timedOut").GetBoolean().Should().BeTrue();
+        b.GetProperty("success").GetBoolean().Should().BeTrue();
+        b.GetProperty("keys").EnumerateArray().Select(k => k.GetString()).Should().Equal("success");
+        b.GetProperty("json").GetString().Should().Be("""{"success":true}""");
+        b.GetProperty("bareGuard").GetBoolean().Should().BeTrue("luatools.js:1732 treats a bare object as a bridge timeout");
+        b.GetProperty("enabledGuard").GetBoolean().Should().BeTrue();
+        b.GetProperty("luaInstalled").GetBoolean().Should().BeFalse();
+
+        (await page.Eval("String(__res.A.v.callId) + '|' + String(__res.A.v._timedOut)"))
+            .Should().Be("undefined|undefined", "a real answer is passed through untouched");
+    }
+
+    [Fact]
+    public void The_timeout_answer_attaches_callId_without_changing_its_enumerable_shape() =>
+        CefInjectorService.BuildInlinePolyfill().Should().Contain(
+            "rv(Object.defineProperties({success:true},{callId:{value:i,writable:true,configurable:true},_timedOut:{value:true,writable:true,configurable:true}}))");
+
     [NodeFact]
     public async Task A_polyfill_timeout_is_logged_with_its_id_and_method()
     {

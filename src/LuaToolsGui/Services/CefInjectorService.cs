@@ -528,6 +528,12 @@ public class CefInjectorService : IHostedService
         // timeout: bare {success:true}"), and tolerates 5 in a row before showing "app not responding". A
         // success:false with an `error` field has two keys, skips that guard and lands on its `st.error`
         // branch instead. Revisit only with a pinned frontend version.
+        //
+        // callId and _timedOut ride on that object as NON-enumerable properties, so a frontend can tell THIS call
+        // timed out (res._timedOut === true, or pair res.callId with a window.Millennium._timedOut entry's id)
+        // instead of matching by method name — while Object.keys, JSON.stringify and every v1.6.0 check
+        // (`Object.keys(st).length <= 1`, `typeof enabled !== "boolean"`, `luaInstalled === true`) still see
+        // exactly {success:true}.
         return @"
 (function(){
 var real=window.Millennium;
@@ -540,7 +546,7 @@ function ltCall(p,m,a){
     function ck(){
       var r=ready[i];
       if(r!==undefined){delete ready[i];if(r.e){rj(new Error(r.e))}else{rv(r.v)}return}
-      if(--mx>0){setTimeout(ck,50)}else{delete pending[i];timedOut.push({id:i,m:m});rv({success:true})}
+      if(--mx>0){setTimeout(ck,50)}else{delete pending[i];timedOut.push({id:i,m:m});rv(Object.defineProperties({success:true},{callId:{value:i,writable:true,configurable:true},_timedOut:{value:true,writable:true,configurable:true}}))}
     }
     ck();
   });

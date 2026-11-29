@@ -798,21 +798,25 @@ public class LuaVault
     }
 
     /// <summary>
-    /// Atomic write (tmp → move) with a .bak of the last good file, same as
-    /// <see cref="SettingsService"/>. A torn index.json would orphan every stored build for that game,
-    /// so this is worth more than a plain WriteAllText.
+    /// Atomic write (<see cref="AtomicFile"/>) of index.json, then the SAME bytes into its .bak. A torn
+    /// index.json would orphan every stored build for that game, so this is worth more than a plain write.
+    ///
+    /// <para>
+    /// The .bak mirrors the index just committed, never the one it replaced: a one-generation-old .bak listed
+    /// variants already deleted (and missed the newest), so falling back to it after a tear resurrected stale
+    /// builds whose files were gone. It is written only after index.json is whole, and never copied from disk,
+    /// so a torn index.json can't overwrite a good .bak either. A failed .bak write leaves the previous one.
+    /// </para>
     /// </summary>
     private void SaveIndex(long appId, VaultIndex index)
     {
         index.AppId = appId;
         string path = IndexPath(appId);
-        string tmp = path + ".tmp";
+        string json = JsonSerializer.Serialize(index, JsonOpts);
 
         Directory.CreateDirectory(AppDir(appId));
-        File.WriteAllText(tmp, JsonSerializer.Serialize(index, JsonOpts));
-        // Only a readable index becomes the backup. When index.json is torn, the .bak is the last good copy
-        // (LoadIndex just recovered from it), and copying the torn file over it would destroy that.
-        try { if (TryReadIndex(path) is not null) File.Copy(path, path + ".bak", overwrite: true); } catch { /* best effort */ }
-        File.Move(tmp, path, overwrite: true);
+        AtomicFile.WriteAllText(path, json, inPlaceFallback: false);
+        try { AtomicFile.WriteAllText(path + ".bak", json, inPlaceFallback: false); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* best effort: index.json is already whole */ }
     }
 }

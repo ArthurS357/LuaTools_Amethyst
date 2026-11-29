@@ -612,9 +612,6 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     /// <summary>Set by App — opens the 4-scope consolidated cleanup dialog for a game.</summary>
     public Func<long, string, Task<GameCleanupResult?>>? OpenCleanupDialog { get; set; }
 
-    /// <summary>Test seam replacing the restart-Steam offer (the dark confirm is already declined when unwired).</summary>
-    internal Action? OfferRestartSteamOverride { get; set; }
-
     /// <summary>Set by App — dark confirmation (Steamless, bulk removal, restart Steam). Unset = declined (fail-closed).</summary>
     public Func<ConfirmRequest, bool>? Confirm { get; set; }
 
@@ -726,11 +723,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
             await RefreshInstallStatesAsync();
         }
 
-        if (result.AnyRemoved)
-        {
-            if (OfferRestartSteamOverride is not null) OfferRestartSteamOverride();
-            else OfferRestartSteam();
-        }
+        if (result.AnyRemoved) OfferRestartSteam();
     }
 
     private void RecountSelection() => SelectedCount = _all.Count(t => t.IsSelected);
@@ -758,7 +751,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
             return;
 
         IsRemoving = true;
-        int failed = 0;
+        var failures = new List<(string Name, GameCleanupResult Result)>();
         bool anyRemoved = false;
         try
         {
@@ -775,7 +768,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
                 }
                 else if (outcome.IsBlocked || outcome.HasErrors)
                 {
-                    failed++;
+                    failures.Add((t.Name, outcome));
                 }
             }
             // Rebuild the (filtered) grid in one pass — reliable refresh vs. per-item Tiles.Remove on the
@@ -788,15 +781,48 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
             IsRemoving = false;
         }
 
-        if (failed > 0)
-            _toast.Show(Resources.Strings.Manage_RemoveFailed_Title,
-                string.Format(Resources.Strings.Manage_RemoveFailed_Count, failed), error: true);
+        if (failures.Count > 0)
+            _toast.Show(Resources.Strings.Manage_RemoveFailed_Title, BuildDeleteManyFailureBody(failures), error: true);
 
-        if (anyRemoved)
-        {
-            if (OfferRestartSteamOverride is not null) OfferRestartSteamOverride();
-            else OfferRestartSteam();
-        }
+        if (anyRemoved) OfferRestartSteam();
+    }
+
+    private const int MaxBatchCauses = 3;
+    private const int MaxNamesPerCause = 3;
+
+    /// <summary>
+    /// The bulk-removal failure toast: the count, then why. Failures sharing a cause (same block reason, or
+    /// same error text) are grouped and named once with the games they hit; distinct causes go one per line,
+    /// at most <see cref="MaxBatchCauses"/>, then "(+N)". Pure, so the wording is testable without a batch.
+    /// </summary>
+    internal static string BuildDeleteManyFailureBody(
+        IReadOnlyList<(string Name, GameCleanupResult Result)> failures, CultureInfo? culture = null)
+    {
+        culture ??= CultureInfo.CurrentCulture;
+        var causes = failures
+            .GroupBy(static f => (f.Result.BlockReason, Error: f.Result.IsBlocked ? null : f.Result.Errors.FirstOrDefault()))
+            .Select(g => DescribeFailureGroup(g.ToList(), culture))
+            .ToList();
+
+        string head = string.Format(culture, Resources.Strings.Manage_RemoveFailed_Count, failures.Count);
+        if (causes.Count == 1) return $"{head} {causes[0]}";
+
+        string body = string.Join("\n", causes.Take(MaxBatchCauses));
+        if (causes.Count > MaxBatchCauses) body += $"\n(+{causes.Count - MaxBatchCauses})";
+        return $"{head}\n{body}";
+    }
+
+    private static string DescribeFailureGroup(List<(string Name, GameCleanupResult Result)> group, CultureInfo culture)
+    {
+        string names = string.Join(", ", group.Take(MaxNamesPerCause).Select(static f => f.Name))
+            + (group.Count > MaxNamesPerCause ? ", …" : "");
+        var first = group[0].Result;
+        if (!first.IsBlocked) return $"{names}: {first.Errors.FirstOrDefault() ?? Resources.Strings.Cleanup_Err_Generic}";
+
+        // Some reasons name the game themselves ("{0} is being downloaded…"); a reason whose text doesn't depend
+        // on the name gets it as a prefix. (Not a substring test: "B" is inside "Blocked", "Steam" inside most.)
+        string reason = GameCleanupMessages.DescribeBlock(names, first.BlockReason, culture);
+        return reason == GameCleanupMessages.DescribeBlock("", first.BlockReason, culture) ? $"{names}: {reason}" : reason;
     }
 
     private void OfferRestartSteam()

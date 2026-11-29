@@ -113,16 +113,10 @@ public sealed class LibraryViewModeAndPerformanceTests(ThemeHost host) : IDispos
             var launcher = new SteamGameLauncher(Steam, Library);
 
             ManageVm = new ManageViewModel(
-                Steam, appList, AppInfo, Covers, toast, Settings, steamless, launcher, Library, Vault, cleanup)
-            {
-                OfferRestartSteamOverride = () => { },
-            };
+                Steam, appList, AppInfo, Covers, toast, Settings, steamless, launcher, Library, Vault, cleanup);
 
             BuildsVm = new BuildsViewModel(
-                Steam, Vault, appList, AppInfo, Covers, depotInfo, depotTool, toast, Settings, queue, jobs)
-            {
-                OfferRestartSteamOverride = () => { },
-            };
+                Steam, Vault, appList, AppInfo, Covers, depotInfo, depotTool, toast, Settings, queue, jobs, cleanup);
         }
 
         public void WriteLua(long appId, string name) =>

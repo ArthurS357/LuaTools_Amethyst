@@ -633,8 +633,12 @@ public sealed class GameCleanupService
         return !Directory.Exists(rootDir);
     }
 
-    /// <summary>Fail-closed: if the busy probe itself fails (dispatcher shutting down), treat the app as busy.</summary>
-    private bool IsAppBusy(long appId)
+    /// <summary>
+    /// True while <paramref name="appId"/> is being downloaded or installed, or its manifest backup/restore runs.
+    /// The one probe shared by the flows that delete a game's files (cleanup here, Depots "Remove game"). Fail-closed: if the
+    /// probe itself fails (dispatcher shutting down), the app counts as busy.
+    /// </summary>
+    public bool IsAppBusy(long appId)
     {
         try { return _isAppBusy(appId); }
         catch (Exception ex) when (ex is InvalidOperationException or OperationCanceledException)

@@ -35,6 +35,14 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
             Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
     }
 
+    private sealed class RecordingToast : ToastService
+    {
+        public List<(string Title, string Message, bool Error)> Shown { get; } = [];
+
+        public override void Show(string title, string message, bool error = false, TimeSpan? duration = null) =>
+            Shown.Add((title, message, error));
+    }
+
     private sealed class Env : IDisposable
     {
         public string Dir { get; }
@@ -49,7 +57,7 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         public SteamService Steam { get; }
         public SteamLibraryService Library { get; }
         public LuaVault Vault { get; }
-        public ToastService Toast { get; }
+        public RecordingToast Toast { get; }
         public GameCleanupService Cleanup { get; }
         public ManageViewModel ManageVm { get; }
         public BuildsViewModel BuildsVm { get; }
@@ -77,7 +85,7 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
             Steam = new SteamService(Settings);
             Library = new SteamLibraryService(Steam);
             Vault = new LuaVault(() => Steam.StPlugInDir, Path.Combine(root, "vault"));
-            Toast = new ToastService();
+            Toast = new RecordingToast();
 
             Cleanup = new GameCleanupService(
                 () => Steam.StPlugInDir,
@@ -87,7 +95,8 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
                 Cache,
                 () => Settings.ManifestBackupFolder,
                 () => null,
-                () => false);
+                () => false,
+                isAppBusy: id => IsBusy(id));
 
             var handler = new StubOfflineHandler();
             var appList = new SteamAppListCache(Path.Combine(root, "applist.json"), handler);
@@ -108,17 +117,22 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
             var steamless = new SteamlessService(gh, Library, depotInfo);
             var launcher = new SteamGameLauncher(Steam, Library);
 
+            // No Confirm wired: the restart-Steam offer is declined, so Steam is never touched.
             ManageVm = new ManageViewModel(
-                Steam, appList, appInfo, covers, Toast, Settings, steamless, launcher, Library, Vault, Cleanup)
-            {
-                OfferRestartSteamOverride = () => { },
-            };
+                Steam, appList, appInfo, covers, Toast, Settings, steamless, launcher, Library, Vault, Cleanup);
             BuildsVm = new BuildsViewModel(
-                Steam, Vault, appList, appInfo, covers, depotInfo, depotTool, Toast, Settings, queue, jobs)
-            {
-                OfferRestartSteamOverride = () => { },
-            };
+                Steam, Vault, appList, appInfo, covers, depotInfo, depotTool, Toast, Settings, queue, jobs, Cleanup);
         }
+
+        /// <summary>The busy probe <see cref="Cleanup"/> asks (download/install/backup in flight); tests flip it.</summary>
+        public Func<long, bool> IsBusy { get; set; } = static _ => false;
+
+        /// <summary>Records every restart-Steam offer and declines it (Steam is never restarted).</summary>
+        public static Func<ConfirmRequest, bool> DeclineRestart(Action onRestartOffered) => r =>
+        {
+            if (r == BuildsViewModel.RestartSteamRequest) onRestartOffered();
+            return false;
+        };
 
         public void WriteLua(long appId, string text) =>
             File.WriteAllText(Path.Combine(PlugDir, $"{appId}.lua"), text);
@@ -237,7 +251,7 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         tile.IsInstalled = true;
 
         bool restarted = false;
-        env.ManageVm.OfferRestartSteamOverride = () => restarted = true;
+        env.ManageVm.Confirm = Env.DeclineRestart(() => restarted = true);
 
         // While IsRemoving is true, CloseDetailCommand cannot close the flyout.
         await env.ManageVm.OpenDetailCommand.ExecuteAsync(tile);
@@ -337,7 +351,7 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         luaResult.LuaDeleted.Should().BeTrue();
 
         bool buildsRestartOffered = false;
-        env.BuildsVm.OfferRestartSteamOverride = () => buildsRestartOffered = true;
+        env.BuildsVm.Confirm = Env.DeclineRestart(() => buildsRestartOffered = true);
         await env.BuildsVm.ApplyCleanupResultAsync(env.BuildsVm.ActiveGame!, luaResult);
         buildsRestartOffered.Should().BeTrue();
         File.Exists(Path.Combine(env.PlugDir, "400.lua")).Should().BeFalse(
@@ -489,7 +503,6 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         await env.ManageVm.LoadAsync();
         env.ManageVm.CancelBackgroundPrefetch();
         await env.ManageVm.PrefetchTask;
-        env.ManageVm.OfferRestartSteamOverride = null; // exercise the real prompt
         foreach (var t in env.ManageVm.Items) t.IsSelected = true;
 
         env.ManageVm.Confirm = null;
@@ -587,5 +600,137 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
 
         host.On(_ => item.Status = DownloadStatus.Completed);
         queue.HasActiveFor(400).Should().BeFalse("a finished download no longer blocks cleanup");
+    }
+
+    // ── Depots "Remove game" shares the cleanup busy guard; Manage bulk toast names the cause ──
+
+    [Theory]
+    [InlineData(false)] // a download / install / manifest backup is running for the game
+    [InlineData(true)]  // the probe itself failed (dispatcher shutting down): counts as busy
+    public async Task Depots_remove_game_is_refused_fail_closed_while_the_game_is_busy(bool probeThrows)
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        string loose = Path.Combine(env.PlugDir, "400_777.lua");
+        File.WriteAllText(loose, "addappid(400)\n-- build 777");
+        env.Vault.SaveText(400, "addappid(400)\n-- saved", "Saved");
+        string backupZip = Path.Combine(env.BackupDir, "400", "400.zip");
+        Directory.CreateDirectory(Path.GetDirectoryName(backupZip)!);
+        File.WriteAllBytes(backupZip, [1, 2, 3, 4]);
+        string vaultAppDir = Path.Combine(env.Dir, "vault", "400");
+
+        await env.BuildsVm.LoadAsync();
+        var tile = env.BuildsVm.Items.Single(g => g.AppId == 400);
+        long? probed = null;
+        env.IsBusy = id => { probed = id; return probeThrows ? throw new InvalidOperationException("dispatcher gone") : true; };
+        env.BuildsVm.ConfirmRemoveGame = (_, _) => true;
+
+        env.BuildsVm.RemoveGameCommand.Execute(tile);
+
+        probed.Should().Be(400);
+        File.Exists(Path.Combine(env.PlugDir, "400.lua")).Should().BeTrue("a busy game keeps its live lua");
+        File.Exists(loose).Should().BeTrue();
+        Directory.Exists(vaultAppDir).Should().BeTrue("the LuaVault folder is not touched either");
+        File.ReadAllBytes(backupZip).Should().Equal([1, 2, 3, 4]);
+        env.BuildsVm.Items.Should().Contain(g => g.AppId == 400);
+        env.Toast.Shown.Should().ContainSingle(t => t.Error).Which.Should().Be((
+            Resources.Strings.Builds_Title,
+            GameCleanupMessages.DescribeBlock(tile.Name, GameCleanupBlockReason.OperationInProgress),
+            true));
+
+        env.IsBusy = static _ => false; // once it finishes, the same click removes the game
+        env.BuildsVm.RemoveGameCommand.Execute(tile);
+        File.Exists(Path.Combine(env.PlugDir, "400.lua")).Should().BeFalse();
+        Directory.Exists(vaultAppDir).Should().BeFalse();
+        File.ReadAllBytes(backupZip).Should().Equal([1, 2, 3, 4]);
+    }
+
+    [Fact]
+    public void The_wired_busy_probe_sees_an_active_download_for_that_game_only()
+    {
+        using var env = NewEnv();
+        var installer = new LuaInstaller(env.Steam, env.Settings, env.Cache, env.Vault);
+        var appList = new SteamAppListCache(Path.Combine(_root, "applist3.json"), new StubOfflineHandler());
+        var backups = new Services.Backups.ManifestBackupService(env.Settings, env.Steam, installer, appList, env.Toast);
+        var queue = host.On(_ => new DownloadQueue(env.Cache));
+        var cleanup = new GameCleanupService(env.Steam, env.Library, env.Vault, env.Cache, env.Settings, queue, backups, installer);
+        var job = new DownloadJob(
+            DownloadKind.Manifest, "manifest:400", 400, "Portal", "", null,
+            (_, _, _) => throw new InvalidOperationException("never run"),
+            (_, _, _) => throw new InvalidOperationException("never run"));
+
+        cleanup.IsAppBusy(400).Should().BeFalse();
+        host.On(_ => { queue.Items.Add(new DownloadItem(job)); return 0; });
+        cleanup.IsAppBusy(400).Should().BeTrue();
+        cleanup.IsAppBusy(620).Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task Manage_bulk_removal_toast_says_why_each_game_was_not_removed()
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        env.WriteLua(620, "addappid(620)");
+        env.WriteLua(730, "addappid(730)");
+        await env.ManageVm.LoadAsync();
+        env.ManageVm.CancelBackgroundPrefetch();
+        await env.ManageVm.PrefetchTask;
+        foreach (var t in env.ManageVm.Items) t.IsSelected = true;
+        string busyName = env.ManageVm.Items.Single(t => t.AppId == 400).Name;
+        string lockedName = env.ManageVm.Items.Single(t => t.AppId == 620).Name;
+
+        env.IsBusy = static id => id == 400;
+        env.ManageVm.Confirm = r => r != BuildsViewModel.RestartSteamRequest; // remove: yes; restart Steam: never
+        using (new FileStream(Path.Combine(env.PlugDir, "620.lua"), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            await env.ManageVm.DeleteSelectedCommand.ExecuteAsync(null);
+
+        File.Exists(Path.Combine(env.PlugDir, "400.lua")).Should().BeTrue();
+        File.Exists(Path.Combine(env.PlugDir, "620.lua")).Should().BeTrue();
+        File.Exists(Path.Combine(env.PlugDir, "730.lua")).Should().BeFalse();
+
+        var toast = env.Toast.Shown.Should().ContainSingle(t => t.Error).Which;
+        toast.Title.Should().Be(Resources.Strings.Manage_RemoveFailed_Title);
+        toast.Message.Should()
+            .StartWith(string.Format(Resources.Strings.Manage_RemoveFailed_Count, 2) + "\n", "two distinct causes, one per line")
+            .And.Contain(GameCleanupMessages.DescribeBlock(busyName, GameCleanupBlockReason.OperationInProgress))
+            .And.Contain(lockedName + ": ", "the real delete error is shown, not just a count");
+    }
+
+    private static GameCleanupResult Blocked(GameCleanupBlockReason reason) =>
+        new(GameCleanupScope.LuaOnly, false, 0, 0, false, false, 0, reason, []);
+
+    private static GameCleanupResult Errored(string error) =>
+        new(GameCleanupScope.LuaOnly, false, 0, 0, false, false, 0, GameCleanupBlockReason.None, [error]);
+
+    [Fact]
+    public void Bulk_failure_body_names_one_shared_cause_once_and_lists_distinct_ones()
+    {
+        string Head(int n) => string.Format(Resources.Strings.Manage_RemoveFailed_Count, n);
+        string Busy(string names) => GameCleanupMessages.DescribeBlock(names, GameCleanupBlockReason.OperationInProgress);
+        var busy = Blocked(GameCleanupBlockReason.OperationInProgress);
+
+        ManageViewModel.BuildDeleteManyFailureBody([("Portal", busy), ("Portal 2", busy)])
+            .Should().Be($"{Head(2)} {Busy("Portal, Portal 2")}");
+
+        ManageViewModel.BuildDeleteManyFailureBody([("A", busy), ("B", busy), ("C", busy), ("D", busy)])
+            .Should().Be($"{Head(4)} {Busy("A, B, C, …")}", "a long run of names is cut, not the cause");
+
+        ManageViewModel.BuildDeleteManyFailureBody(
+            [("A", busy), ("B", Blocked(GameCleanupBlockReason.UnreadableSiblingLua)), ("C", Errored("in use")), ("D", busy)])
+            .Should().Be($"{Head(4)}\n{Busy("A, D")}\nB: {Resources.Strings.Cleanup_Err_UnreadableSibling}\nC: in use",
+                "a reason that doesn't name its game gets the name as a prefix");
+
+        ManageViewModel.BuildDeleteManyFailureBody(
+            [("A", busy), ("B", Blocked(GameCleanupBlockReason.SteamNotFound)), ("C", Errored("x")), ("D", Errored("y"))])
+            .Should().EndWith("\nC: x\n(+1)", "at most three causes, then how many more");
+    }
+
+    [Fact]
+    public void The_restart_steam_offer_has_one_seam_the_dark_confirm()
+    {
+        const System.Reflection.BindingFlags All = System.Reflection.BindingFlags.Instance
+            | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+        typeof(BuildsViewModel).GetProperty("OfferRestartSteamOverride", All).Should().BeNull();
+        typeof(ManageViewModel).GetProperty("OfferRestartSteamOverride", All).Should().BeNull();
     }
 }
