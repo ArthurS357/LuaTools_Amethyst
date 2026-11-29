@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.8.10 — 2026-11-29 (build interna, sem tag nem release)
+
+Todas as paginas no mesmo layout moderno (Correcoes, Downloads, Inicio, Adicionar, Plugin, Sobre, Modo e Configuracoes), capas que nao se corrompem entre paginas, toggles `[shadow]` do AmethystTool preservados em atualizacao e um helper unico de arvore visual. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.
+
+### AmethystTool, Depots, cofre e CEF
+
+- **`[shadow]` preservado:** `record` e `auto_migrate` escolhidos pelo usuario sobrevivem a atualizacao do motor (v1.6.0); o card do AmethystTool no Modo expoe os dois toggles (com dica de `record`) ao lado de `denuvo_aliases`.
+- **Depots "Remover jogo":** trava de ocupado contra clique duplo; lote informa o motivo de cada falha.
+- **`LuaVault`:** o `.bak` fica em sincronia com o arquivo do cofre.
+- **`CefInjectorService`:** chamada que expira e casada pelo `callId`, com `_timedOut` nao enumeravel no objeto de resposta.
+
+### Modernizacao das paginas
+
+- **Correcoes e Downloads:** modo lista virtualizado, `CoverCache` e `Motion`.
+- **Inicio:** downloads ativos, cartao de backup que segue o gate real (`ManifestBackupService.IsConfigured`: pasta recusada pela politica aparece desligada), 6 recentes, acoes rapidas e instalacao do plugin via `ConfirmRequest` fail-closed.
+- **Adicionar:** busca, faixas de destaque e lista de DLC virtualizadas; `AddDlcSection` e `AddOverwriteOverlay` extraidos. Arte de busca (`capsule_sm_120`) e de destaque (`large_capsule`) nunca e gravada em `covers\<appid>.jpg` nem marca o appid como sem capa (so o header dos detalhes persiste); resposta atrasada nunca pinta a capa do jogo anterior; a roda do mouse volta para a pagina na borda da faixa; selecao so quando o clique comeca e termina na mesma linha; capa resolvida uma vez por realizacao (`Loaded` + `DataContextChanged`).
+- **Plugin, Sobre e Modo:** `MessageBox` nativo trocado por `ConfirmRequest`; `Motion` na entrada; nomes de automacao e `LiveSetting`.
+- **Configuracoes:** coluna de 960 px (Adicionar, Plugin, Sobre e Modo tambem; Inicio 1120 px; Correcoes e Downloads em largura total) com `Motion` na entrada, avatar em `Ellipse`, tokens `SpaceBottom8`/`SpaceBottom12`/`SpaceNone` (grade de 4), `LiveSetting` nos status e erros, lista de backups virtualizada, e "Excluir backups"/"Limpar AppInfo" pelo dialogo escuro `ConfirmRequest` (hook ausente = recusado). Backup de manifests (fazer todos, verificar, cancelar) e Limpar AppInfo intactos.
+
+### Higiene
+
+- `VisualTreeHelpers.FindDescendant<T>`/`FindAncestor<T>` substituem 7 + 4 copias privadas; a do Gerenciar subia so pela arvore visual e lancava excecao num `Run` (agora sobe pela arvore logica a partir de `ContentElement`).
+- Tetos de literais em `DesignFoundationTests`: `1 / 126 / 6` (1.8.9) → `1 / 59 / 2`.
+- **Leitor de tela de verdade:** no WPF, `AutomationProperties.LiveSetting` e so metadado; nada era anunciado. `Themes/LiveRegion` dispara `LiveRegionChanged` quando o texto de qualquer `TextBlock` com `LiveSetting` muda (25 linhas de status/erro em todas as paginas), ligado so enquanto o elemento esta carregado.
+
 ## 1.8.9 — 2026-11-28 (build interna, sem tag nem release)
 
 Bibliotecas em Blocos/Lista estilo Steam no Gerenciar e no Depots, modais escuros no lugar de todo `MessageBox` restante dessas paginas, limpeza que avisa antes e recusa durante download/backup, e anti-downgrade por `creation_time`. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.

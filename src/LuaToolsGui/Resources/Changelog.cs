@@ -29,6 +29,15 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.8.10", "2026-11-29",
+            "Internal build: every page on one modern layout, covers that stay correct, and AmethystTool [shadow] settings that survive updates.",
+            [
+                "AmethystTool keeps your [shadow] record and auto_migrate choices across engine updates, and its card on the Mode page exposes both toggles.",
+                "Depots' Remove game… ignores a second click while one runs, batch removals report each failure's reason, the lua vault's .bak stays in sync, and a timed-out CEF call is matched by its callId.",
+                "Add, Plugin, About, Mode and Settings now share one 960 px column (Home 1120 px, Fixes and Downloads full width), all built from design tokens, with GPU-only motion that honours Windows' animation setting, virtualized lists, and status lines screen readers actually announce.",
+                "Search and featured art on Add no longer overwrite a game's cached cover, Home's backup card follows the backup service's own folder check, and Settings' delete-backups and clear-appinfo prompts use the dark confirmation (declined unless you say yes).",
+            ]),
+
         new("1.8.9", "2026-11-28",
             "Internal build: Steam-style Grid/List libraries, dark confirmations everywhere, and safer backup and cleanup.",
             [
