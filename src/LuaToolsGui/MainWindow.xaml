@@ -75,21 +75,32 @@
                 OpenPaneLength="212"
                 PaneDisplayMode="Left">
                 <ui:NavigationView.PaneHeader>
-                    <Grid Margin="{DynamicResource SpaceAll4}">
+                    <Grid>
                         <Button
                             x:Name="SidebarToggleButton"
-                            Margin="{DynamicResource SpaceLeft8}"
                             AutomationProperties.Name="{Binding SidebarToggleLabel}"
                             Command="{Binding ToggleSidebarCommand}"
                             Style="{StaticResource SidebarToggleButtonStyle}"
                             ToolTip="{Binding SidebarToggleLabel}">
-                            <ui:SymbolIcon FontSize="{DynamicResource FontSizeSubtitle}" Symbol="Navigation24" />
+                            <ui:SymbolIcon x:Name="SidebarToggleIcon" FontSize="{DynamicResource FontSizeSubtitle}">
+                                <ui:SymbolIcon.Style>
+                                    <Style TargetType="ui:SymbolIcon">
+                                        <Setter Property="Symbol" Value="PanelLeftContract24" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
+                                                <Setter Property="Symbol" Value="PanelLeftExpand24" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ui:SymbolIcon.Style>
+                            </ui:SymbolIcon>
                         </Button>
                     </Grid>
                 </ui:NavigationView.PaneHeader>
 
                 <ui:NavigationView.MenuItems>
                     <ui:NavigationViewItem
+                        x:Name="HomeNavItem"
                         AutomationProperties.Name="{x:Static res:Strings.Nav_Home}"
                         Content="{x:Static res:Strings.Nav_Home}"
                         TargetPageType="{x:Type views:HomeView}"

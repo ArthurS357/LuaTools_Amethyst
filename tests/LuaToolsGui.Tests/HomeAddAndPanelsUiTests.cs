@@ -587,6 +587,200 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
     }
 
     [Fact]
+    public async Task DropZone_IsCompact_DefaultsFalse_AndDownloadViewUsesCompactInlineDropZone()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                new DropZone().IsCompact.Should().BeFalse();
+
+                var view = new DownloadView(vm);
+                foreach (double height in new[] { 560.0, 760.0 })
+                {
+                    if (window is null)
+                    {
+                        window = MakeOffscreenWindow(view, width: 900, height: height);
+                        window.Show();
+                    }
+                    else
+                    {
+                        window.Height = height;
+                    }
+
+                    window.UpdateLayout();
+                    Flush();
+
+                    view.AddDropZone.IsCompact.Should().BeTrue();
+                    view.AddDropZone.IsVisible.Should().BeTrue();
+                    view.AddDropZone.ActualHeight.Should().BeGreaterThan(0).And.BeLessThan(120);
+                    view.ContentHost.Opacity.Should().Be(1);
+                }
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task DropZone_EachMode_ShowsExactlyOneBox_WithBrowseButton_AndDragHighlight(bool compact)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        try
+        {
+            host.On(app =>
+            {
+                LiveRegion.Register(); // before the zone loads: the hook attaches when LiveSetting is applied
+                var zone = new DropZone { DataContext = vm.Drop, IsCompact = compact };
+                window = MakeOffscreenWindow(zone, width: 760, height: 400);
+                window.Show();
+                window.UpdateLayout();
+
+                var shown = Named<Border>(zone, compact ? "CompactBox" : "StandardBox");
+                var hidden = Named<Border>(zone, compact ? "StandardBox" : "CompactBox");
+                shown.IsVisible.Should().BeTrue();
+                hidden.Visibility.Should().Be(Visibility.Collapsed, "the other mode's box must not take space or focus");
+
+                var browse = Descendant<Wpf.Ui.Controls.Button>(shown);
+                browse.IsVisible.Should().BeTrue();
+                browse.Focusable.Should().BeTrue("Browse files is the keyboard path when dragging is impossible");
+                System.Windows.Automation.AutomationProperties.GetName(shown).Should().NotBeNullOrWhiteSpace();
+
+                var accent = ((SolidColorBrush)app.FindResource("AccentBrush")).Color;
+                vm.Drop.IsDragOver = true;
+                window.UpdateLayout();
+                ((SolidColorBrush)shown.BorderBrush).Color.Should().Be(accent, "a drag over the zone must light up the visible box");
+                vm.Drop.IsDragOver = false;
+                window.UpdateLayout();
+                ((SolidColorBrush)shown.BorderBrush).Color.Should().NotBe(accent);
+
+                // The hidden box still loads (Collapsed elements get Loaded), so its result line must not be a
+                // live region too, or a screen reader hears every drop result twice.
+                var announced = new List<TextBlock>();
+                var originalAnnounce = LiveRegion.Announce;
+                LiveRegion.Announce = announced.Add;
+                try
+                {
+                    vm.Drop.ResultText = "Installed 1 file";
+                    window.UpdateLayout();
+                    announced.Should().ContainSingle("one drop result is one announcement");
+                    announced[0].IsDescendantOf(shown).Should().BeTrue("the visible box is the one that speaks");
+                }
+                finally
+                {
+                    LiveRegion.Announce = originalAnnounce;
+                }
+            });
+        }
+        finally
+        {
+            host.On(_ => window?.Close());
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task DownloadView_EveryCover_IsPaintedByARoundedImageBrush_SoNoSquareCornerOverrunsTheCard()
+    {
+        // WPF never clips a child to its parent Border's CornerRadius: an <Image> inside a rounded Border keeps
+        // square corners that poke past the rounded stroke. Covers must be the ImageBrush background of a Border
+        // whose own CornerRadius nests inside the card (card radius minus its 1 px stroke).
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        try
+        {
+            host.On(app =>
+            {
+                var view = new DownloadView(vm);
+                var featured = (FrameworkElement)((DataTemplate)view.FindResource("FeaturedCardTemplate")).LoadContent();
+                double large = ((CornerRadius)app.FindResource("RadiusLarge")).TopLeft;
+                double medium = ((CornerRadius)app.FindResource("RadiusMedium")).TopLeft;
+                double small = ((CornerRadius)app.FindResource("RadiusSmall")).TopLeft;
+                var searchRow = (FrameworkElement)view.SearchResultsList.ItemTemplate.LoadContent();
+
+                foreach (var (root, expectedTopRadius) in new[]
+                         {
+                             (featured, large - 1), ((FrameworkElement)view.DetailsCard, medium), (searchRow, small),
+                         })
+                {
+                    AllDescendants<Image>(root).Should().BeEmpty("a raw Image is never clipped to the rounded corners");
+                    var art = Descendant<Border>(root, b => b.Background is ImageBrush);
+                    art.CornerRadius.TopLeft.Should().Be(expectedTopRadius);
+                    art.CornerRadius.TopRight.Should().Be(expectedTopRadius);
+                    ((ImageBrush)art.Background).Stretch.Should().Be(Stretch.UniformToFill, "capsule art fills the slot without distortion");
+                }
+            });
+        }
+        finally
+        {
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Theory]
+    [InlineData(548, 500)]  // 760 px MinWidth minus the 212 px expanded pane: the dialog must shrink, not clip
+    [InlineData(1000, 520)] // wide window: capped at its design width
+    public async Task OverwriteConfirm_FitsTheNarrowestContentWidth_AndDiffRowsReachTheSteamDbCommand(double hostWidth, double expectedDialogWidth)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                vm.ConfirmTitle = "Overwrite the existing lua for a game with a deliberately long name?";
+                vm.DiffAdded = [new DiffRow("Depot 1", "1 · 1 MB", IsDlc: true, IsShared: false, "https://steamdb.info/depot/1/")];
+                vm.IsConfirmingOverwrite = true;
+
+                var view = new DownloadView(vm);
+                window = MakeOffscreenWindow(new Grid { Width = hostWidth, Children = { view } }, width: 1100, height: 700);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                var dialog = Named<Border>(view.OverwriteOverlayHost, "ConfirmDialog");
+                dialog.ActualWidth.Should().BeApproximately(expectedDialogWidth, 0.5,
+                    "the dialog keeps its 24 px margins inside the view instead of being clipped");
+
+                var row = Descendant<Button>(dialog, b => b.CommandParameter is DiffRow);
+                row.Command.Should().BeSameAs(vm.OpenSteamDbCommand, "ElementName=Root must resolve from inside the DataTemplate");
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
     public async Task AddVm_DetailsCover_KnownMissingHeader_StillShowsInMemoryWithoutTouchingDisk()
     {
         Directory.CreateDirectory(_root);
@@ -1242,6 +1436,20 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
                 queue.Enqueue(VisualTreeHelper.GetChild(node, i));
         }
         throw new InvalidOperationException($"no {typeof(T).Name} under {root}");
+    }
+
+    private static List<T> AllDescendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        var hits = new List<T>();
+        var queue = new Queue<DependencyObject>([root]);
+        while (queue.Count > 0)
+        {
+            var node = queue.Dequeue();
+            if (node is T hit) hits.Add(hit);
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+                queue.Enqueue(VisualTreeHelper.GetChild(node, i));
+        }
+        return hits;
     }
 
     private static void RaiseKey(UIElement source, Key key)

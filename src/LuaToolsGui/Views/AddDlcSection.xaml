@@ -12,188 +12,221 @@
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
-    <!-- DLC depot breakdown + virtualized depot list + generate CTA -->
-    <StackPanel
+    <!-- Elevated DLC depot breakdown + virtualized depot list + generate CTA -->
+    <Border
         x:Name="Root"
-        Margin="{DynamicResource SpaceTop12}"
+        Margin="{DynamicResource SpaceTop16}"
+        Style="{StaticResource CardStyle}"
         Visibility="{Binding HasDlcInfo, Converter={StaticResource BoolToVis}}">
+        <StackPanel>
 
-        <!-- Stat tiles with grid gutter spacers (no literal margins) -->
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="8" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="8" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Border
-                Grid.Column="0"
-                Padding="{DynamicResource SpaceAll12}"
-                Background="{StaticResource SurfaceGhostBrush}"
-                BorderBrush="{StaticResource BorderSubtleBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource RadiusMedium}">
-                <StackPanel HorizontalAlignment="Center">
-                    <TextBlock
+            <!-- Card header with icon tile -->
+            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                <Border
+                    Width="36"
+                    Height="36"
+                    VerticalAlignment="Center"
+                    Background="{StaticResource AccentTintBrush}"
+                    CornerRadius="{DynamicResource RadiusMedium}">
+                    <ui:SymbolIcon
                         HorizontalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeTitle}"
-                        FontWeight="Bold"
+                        VerticalAlignment="Center"
+                        FontSize="{DynamicResource FontSizeSubtitle}"
                         Foreground="{StaticResource AccentBrush}"
-                        Text="{Binding DlcInfo.DepotCount}" />
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeCaption}"
-                        Foreground="{StaticResource TextDimBrush}"
-                        Text="{x:Static res:Strings.Add_Depots}" />
-                </StackPanel>
-            </Border>
+                        Symbol="Box24" />
+                </Border>
+                <TextBlock
+                    Margin="{DynamicResource SpaceLeft12}"
+                    VerticalAlignment="Center"
+                    Foreground="{StaticResource TextPrimaryBrush}"
+                    Style="{StaticResource TextSubtitle}"
+                    Text="{x:Static res:Strings.Add_Depots}" />
+            </StackPanel>
+
+            <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource RowDividerStyle}" />
+
+            <!-- Stat tiles with grid gutter spacers (no literal margins) -->
+            <Grid Margin="{DynamicResource SpaceTop12}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Padding="{DynamicResource SpaceAll12}"
+                    Background="{StaticResource SurfaceGhostBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusMedium}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="{DynamicResource FontSizeTitle}"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource AccentBrush}"
+                            Text="{Binding DlcInfo.DepotCount}" />
+                        <TextBlock
+                            FontSize="{DynamicResource FontSizeCaption}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Text="{x:Static res:Strings.Add_Depots}" />
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Grid.Column="2"
+                    Padding="{DynamicResource SpaceAll12}"
+                    Background="{StaticResource SurfaceGhostBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusMedium}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="{DynamicResource FontSizeTitle}"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource SuccessBrush}"
+                            Text="{Binding DlcInfo.HaveCount}" />
+                        <TextBlock
+                            FontSize="{DynamicResource FontSizeCaption}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Text="{x:Static res:Strings.Add_Available}" />
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Grid.Column="4"
+                    Padding="{DynamicResource SpaceAll12}"
+                    Background="{StaticResource SurfaceGhostBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusMedium}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="{DynamicResource FontSizeTitle}"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource AlertBrush}"
+                            Text="{Binding DlcInfo.MissingCount}" />
+                        <TextBlock
+                            FontSize="{DynamicResource FontSizeCaption}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Text="{x:Static res:Strings.Add_Missing}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Virtualized depot list -->
+            <ListBox
+                x:Name="DlcDepotList"
+                MaxHeight="240"
+                Margin="{DynamicResource SpaceTop12}"
+                AutomationProperties.Name="{x:Static res:Strings.Add_Depots}"
+                Background="Transparent"
+                BorderThickness="0"
+                ItemContainerStyle="{StaticResource ListItemStyle}"
+                ItemsSource="{Binding DlcDepots}"
+                ScrollViewer.CanContentScroll="True"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                SelectionMode="Single"
+                VirtualizingPanel.CacheLength="1,1"
+                VirtualizingPanel.CacheLengthUnit="Page"
+                VirtualizingPanel.IsVirtualizing="True"
+                VirtualizingPanel.ScrollUnit="Pixel"
+                VirtualizingPanel.VirtualizationMode="Recycling">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid
+                            x:Name="DepotRowHost"
+                            themes:Motion.EnableSmoothHover="True"
+                            Background="Transparent">
+                            <Border
+                                Padding="{DynamicResource SpaceAll8}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusMedium}">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="{StaticResource AlertTintBrush}" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource AlertTintStrongBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Included}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource SuccessTintStrongBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        FontFamily="Consolas"
+                                        FontSize="{DynamicResource FontSizeBody}"
+                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                        Text="{Binding DepotId}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        FontSize="{DynamicResource FontSizeCaption}"
+                                        Foreground="{StaticResource TextDimBrush}"
+                                        Text="{Binding Meta}" />
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        FontSize="{DynamicResource FontSizeCaption}"
+                                        FontWeight="Bold"
+                                        Foreground="{StaticResource AlertBrush}"
+                                        Text="{x:Static res:Strings.Add_NoKey}"
+                                        Visibility="{Binding Included, Converter={StaticResource InverseBoolToVis}}" />
+                                </Grid>
+                            </Border>
+                            <Border
+                                x:Name="HoverOverlay"
+                                Background="{StaticResource SurfaceTintBrush}"
+                                CornerRadius="{DynamicResource RadiusMedium}"
+                                IsHitTestVisible="False"
+                                Opacity="0" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
 
             <Border
-                Grid.Column="2"
-                Padding="{DynamicResource SpaceAll12}"
-                Background="{StaticResource SurfaceGhostBrush}"
-                BorderBrush="{StaticResource BorderSubtleBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource RadiusMedium}">
-                <StackPanel HorizontalAlignment="Center">
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeTitle}"
-                        FontWeight="Bold"
-                        Foreground="{StaticResource SuccessBrush}"
-                        Text="{Binding DlcInfo.HaveCount}" />
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeCaption}"
-                        Foreground="{StaticResource TextDimBrush}"
-                        Text="{x:Static res:Strings.Add_Available}" />
-                </StackPanel>
-            </Border>
+                Margin="{DynamicResource SpaceTop12}"
+                Style="{StaticResource RowDividerStyle}"
+                Visibility="{Binding CanGenerateDlc, Converter={StaticResource BoolToVis}}" />
 
-            <Border
-                Grid.Column="4"
-                Padding="{DynamicResource SpaceAll12}"
-                Background="{StaticResource SurfaceGhostBrush}"
-                BorderBrush="{StaticResource BorderSubtleBrush}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource RadiusMedium}">
-                <StackPanel HorizontalAlignment="Center">
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeTitle}"
-                        FontWeight="Bold"
-                        Foreground="{StaticResource AlertBrush}"
-                        Text="{Binding DlcInfo.MissingCount}" />
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeCaption}"
-                        Foreground="{StaticResource TextDimBrush}"
-                        Text="{x:Static res:Strings.Add_Missing}" />
-                </StackPanel>
-            </Border>
-        </Grid>
-
-        <!-- Virtualized depot list -->
-        <ListBox
-            x:Name="DlcDepotList"
-            MaxHeight="240"
-            Margin="{DynamicResource SpaceTop8}"
-            AutomationProperties.Name="{x:Static res:Strings.Add_Depots}"
-            Background="Transparent"
-            BorderThickness="0"
-            ItemContainerStyle="{StaticResource ListItemStyle}"
-            ItemsSource="{Binding DlcDepots}"
-            ScrollViewer.CanContentScroll="True"
-            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-            ScrollViewer.VerticalScrollBarVisibility="Auto"
-            SelectionMode="Single"
-            VirtualizingPanel.CacheLength="1,1"
-            VirtualizingPanel.CacheLengthUnit="Page"
-            VirtualizingPanel.IsVirtualizing="True"
-            VirtualizingPanel.ScrollUnit="Pixel"
-            VirtualizingPanel.VirtualizationMode="Recycling">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Grid
-                        x:Name="DepotRowHost"
-                        themes:Motion.EnableSmoothHover="True"
-                        Background="Transparent">
-                        <Border
-                            Padding="{DynamicResource SpaceAll8}"
-                            BorderThickness="1"
-                            CornerRadius="{DynamicResource RadiusMedium}">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background" Value="{StaticResource AlertTintBrush}" />
-                                    <Setter Property="BorderBrush" Value="{StaticResource AlertTintStrongBrush}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Included}" Value="True">
-                                            <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
-                                            <Setter Property="BorderBrush" Value="{StaticResource SuccessTintStrongBrush}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock
-                                    FontFamily="Consolas"
-                                    FontSize="{DynamicResource FontSizeBody}"
-                                    Foreground="{StaticResource TextPrimaryBrush}"
-                                    Text="{Binding DepotId}" />
-                                <TextBlock
-                                    Grid.Column="1"
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    FontSize="{DynamicResource FontSizeCaption}"
-                                    Foreground="{StaticResource TextDimBrush}"
-                                    Text="{Binding Meta}" />
-                                <TextBlock
-                                    Grid.Column="2"
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    FontSize="{DynamicResource FontSizeCaption}"
-                                    FontWeight="Bold"
-                                    Foreground="{StaticResource AlertBrush}"
-                                    Text="{x:Static res:Strings.Add_NoKey}"
-                                    Visibility="{Binding Included, Converter={StaticResource InverseBoolToVis}}" />
-                            </Grid>
-                        </Border>
-                        <Border
-                            x:Name="HoverOverlay"
-                            Background="{StaticResource SurfaceTintBrush}"
-                            CornerRadius="{DynamicResource RadiusMedium}"
-                            IsHitTestVisible="False"
-                            Opacity="0" />
+            <!-- Generate CTA -->
+            <ui:Button
+                Margin="{DynamicResource SpaceTop12}"
+                HorizontalAlignment="Stretch"
+                Appearance="Primary"
+                AutomationProperties.Name="{x:Static res:Strings.Add_DownloadLua}"
+                Command="{Binding GenerateDlcCommand}"
+                Icon="{ui:SymbolIcon ArrowDownload24}"
+                Visibility="{Binding CanGenerateDlc, Converter={StaticResource BoolToVis}}">
+                <ui:Button.Content>
+                    <Grid>
+                        <TextBlock Text="{x:Static res:Strings.Add_DownloadLua}" Visibility="{Binding IsGenerating, Converter={StaticResource InverseBoolToVis}}" />
+                        <TextBlock Text="{x:Static res:Strings.Add_Generating}" Visibility="{Binding IsGenerating, Converter={StaticResource BoolToVis}}" />
                     </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-
-        <!-- Generate CTA -->
-        <ui:Button
-            Margin="{DynamicResource SpaceTop8}"
-            HorizontalAlignment="Stretch"
-            Appearance="Primary"
-            AutomationProperties.Name="{x:Static res:Strings.Add_DownloadLua}"
-            Command="{Binding GenerateDlcCommand}"
-            Icon="{ui:SymbolIcon ArrowDownload24}"
-            Visibility="{Binding CanGenerateDlc, Converter={StaticResource BoolToVis}}">
-            <ui:Button.Content>
-                <Grid>
-                    <TextBlock Text="{x:Static res:Strings.Add_DownloadLua}" Visibility="{Binding IsGenerating, Converter={StaticResource InverseBoolToVis}}" />
-                    <TextBlock Text="{x:Static res:Strings.Add_Generating}" Visibility="{Binding IsGenerating, Converter={StaticResource BoolToVis}}" />
-                </Grid>
-            </ui:Button.Content>
-        </ui:Button>
-        <TextBlock
-            Margin="{DynamicResource SpaceTop8}"
-            HorizontalAlignment="Center"
-            FontSize="{DynamicResource FontSizeCaption}"
-            Foreground="{StaticResource TextDimBrush}"
-            Text="{x:Static res:Strings.Add_DlcHint}"
-            TextAlignment="Center"
-            TextWrapping="Wrap" />
-    </StackPanel>
+                </ui:Button.Content>
+            </ui:Button>
+            <TextBlock
+                Margin="{DynamicResource SpaceTop8}"
+                HorizontalAlignment="Center"
+                FontSize="{DynamicResource FontSizeCaption}"
+                Foreground="{StaticResource TextDimBrush}"
+                Text="{x:Static res:Strings.Add_DlcHint}"
+                TextAlignment="Center"
+                TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
 </UserControl>

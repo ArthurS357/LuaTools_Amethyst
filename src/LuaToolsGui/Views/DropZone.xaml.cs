@@ -13,6 +13,22 @@ namespace LuaToolsGui.Views;
 /// </summary>
 public partial class DropZone : UserControl
 {
+    public static readonly DependencyProperty IsCompactProperty = DependencyProperty.Register(
+        nameof(IsCompact),
+        typeof(bool),
+        typeof(DropZone),
+        new PropertyMetadata(false));
+
+    /// <summary>
+    /// Renders a single-row inline drop banner (used on the Add page above the fold)
+    /// instead of the larger vertical drop card (used on Home).
+    /// </summary>
+    public bool IsCompact
+    {
+        get => (bool)GetValue(IsCompactProperty);
+        set => SetValue(IsCompactProperty, value);
+    }
+
     public DropZone() => InitializeComponent();
 
     private DropInstallViewModel? Vm => DataContext as DropInstallViewModel;

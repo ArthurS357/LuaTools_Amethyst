@@ -204,10 +204,13 @@
 
     <!-- ── Sidebar toggle ─────────────────────────────────────────────────────────── -->
 
-    <!-- Borderless, transparent rail toggle aligned to the 64 px compact icon column. -->
+    <!-- Borderless, transparent rail toggle aligned to the 64 px compact icon column. The 1 px left margin puts
+         the icon centre on WPF-UI's NavigationViewItem icon centre (25 DIP) at both 64 and 212 px; the pane header
+         never moves between widths, so the alignment holds without code (pinned by SidebarCollapseTests, dx <= 1). -->
     <Style x:Key="SidebarToggleButtonStyle" TargetType="Button">
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="36" />
+        <Setter Property="Margin" Value="1,4,0,4" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
@@ -316,6 +319,22 @@
                 <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!-- ── Card media ─────────────────────────────────────────────────────────────── -->
+
+    <!-- Edge-to-edge top cover surface inside a RadiusLarge card with a 1 px stroke: 11 = RadiusLarge (12) - 1,
+         so the cover nests exactly inside the stroke (pinned by HomeAddAndPanelsUiTests). WPF never clips a child
+         Image to CornerRadius (ClipToBounds is rectangular), so the art is CardTopCoverArtStyle's ImageBrush. -->
+    <Style x:Key="CardTopCoverStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SurfaceInsetBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="CornerRadius" Value="11,11,0,0" />
+    </Style>
+
+    <Style x:Key="CardTopCoverArtStyle" TargetType="Border">
+        <Setter Property="CornerRadius" Value="11,11,0,0" />
     </Style>
 
 </ResourceDictionary>

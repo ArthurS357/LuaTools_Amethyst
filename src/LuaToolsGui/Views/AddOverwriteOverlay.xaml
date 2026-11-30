@@ -90,6 +90,14 @@
                 </Button.Template>
             </Button>
         </DataTemplate>
+        <!-- Inset group around the no-changes note and the Adding / Removing lists. -->
+        <Style x:Key="DiffGroupStyle" TargetType="Border">
+            <Setter Property="Padding" Value="{DynamicResource SpaceAll12}" />
+            <Setter Property="Background" Value="{StaticResource SurfaceGhostBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusMedium}" />
+        </Style>
     </UserControl.Resources>
 
     <!-- Overwrite confirm: dim scrim + centered before/after diff -->
@@ -98,11 +106,12 @@
         Background="{StaticResource ScrimBrush}"
         Visibility="{Binding IsConfirmingOverwrite, Converter={StaticResource BoolToVis}}">
         <Border
-            Width="480"
-            MaxHeight="540"
+            x:Name="ConfirmDialog"
+            MaxWidth="520"
+            MaxHeight="560"
             Margin="{DynamicResource SpaceAll24}"
-            Padding="{DynamicResource SpaceAll16}"
-            HorizontalAlignment="Center"
+            Padding="{DynamicResource SpaceAll24}"
+            HorizontalAlignment="Stretch"
             VerticalAlignment="Center"
             Background="{StaticResource SurfaceOverlayBrush}"
             BorderBrush="{StaticResource BorderProminentBrush}"
@@ -114,20 +123,47 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <TextBlock
-                    AutomationProperties.LiveSetting="Polite"
-                    FontSize="{DynamicResource FontSizeSubtitle}"
-                    FontWeight="Bold"
-                    Text="{Binding ConfirmTitle}"
-                    TextWrapping="Wrap" />
-                <TextBlock
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="40"
+                        Height="40"
+                        VerticalAlignment="Center"
+                        Background="{StaticResource AccentTintBrush}"
+                        CornerRadius="{DynamicResource RadiusMedium}">
+                        <ui:SymbolIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="{DynamicResource FontSizeTitle}"
+                            Foreground="{StaticResource AccentBrush}"
+                            Symbol="ArrowSync24" />
+                    </Border>
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Center">
+                        <TextBlock
+                            AutomationProperties.LiveSetting="Polite"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            Style="{StaticResource TextSubtitle}"
+                            Text="{Binding ConfirmTitle}" />
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Confirm_ReviewChanges}" />
+                    </StackPanel>
+                </Grid>
+
+                <Border
                     Grid.Row="1"
-                    Margin="{DynamicResource SpaceTop4}"
-                    FontSize="{DynamicResource FontSizeCaption}"
-                    Foreground="{StaticResource TextMutedBrush}"
-                    Text="{x:Static res:Strings.Confirm_ReviewChanges}" />
+                    Margin="{DynamicResource SpaceTop16}"
+                    Style="{StaticResource RowDividerStyle}" />
 
                 <ScrollViewer
                     Grid.Row="2"
@@ -135,45 +171,78 @@
                     VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <!-- No changes note -->
-                        <TextBlock
-                            AutomationProperties.LiveSetting="Polite"
-                            FontSize="{DynamicResource FontSizeBody}"
-                            Foreground="{StaticResource TextDimBrush}"
-                            Text="{Binding ConfirmNoChanges}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding ConfirmNoChanges, Converter={StaticResource NullToCollapsed}}" />
+                        <Border
+                            Style="{StaticResource DiffGroupStyle}"
+                            Visibility="{Binding ConfirmNoChanges, Converter={StaticResource NullToCollapsed}}">
+                            <TextBlock
+                                AutomationProperties.LiveSetting="Polite"
+                                FontSize="{DynamicResource FontSizeBody}"
+                                Foreground="{StaticResource TextDimBrush}"
+                                Text="{Binding ConfirmNoChanges}"
+                                TextWrapping="Wrap" />
+                        </Border>
 
                         <!-- Adding -->
-                        <StackPanel Visibility="{Binding HasDiffAdded, Converter={StaticResource BoolToVis}}">
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeBody}"
-                                FontWeight="SemiBold"
-                                Foreground="{StaticResource SuccessTextBrush}"
-                                Text="{Binding DiffAdded.Count, StringFormat={x:Static res:Strings.Confirm_Adding}}" />
-                            <ItemsControl
-                                Margin="{DynamicResource SpaceTop8}"
-                                ItemTemplate="{StaticResource DiffRowTemplate}"
-                                ItemsSource="{Binding DiffAdded}" />
-                        </StackPanel>
+                        <Border
+                            Style="{StaticResource DiffGroupStyle}"
+                            Visibility="{Binding HasDiffAdded, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <ui:SymbolIcon
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource SuccessTextBrush}"
+                                        Symbol="CheckmarkCircle24" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        VerticalAlignment="Center"
+                                        FontSize="{DynamicResource FontSizeBody}"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource SuccessTextBrush}"
+                                        Text="{Binding DiffAdded.Count, StringFormat={x:Static res:Strings.Confirm_Adding}}" />
+                                </StackPanel>
+                                <ItemsControl
+                                    Margin="{DynamicResource SpaceTop8}"
+                                    ItemTemplate="{StaticResource DiffRowTemplate}"
+                                    ItemsSource="{Binding DiffAdded}" />
+                            </StackPanel>
+                        </Border>
 
                         <!-- Removing -->
-                        <StackPanel Margin="{DynamicResource SpaceTop8}" Visibility="{Binding HasDiffRemoved, Converter={StaticResource BoolToVis}}">
-                            <TextBlock
-                                FontSize="{DynamicResource FontSizeBody}"
-                                FontWeight="SemiBold"
-                                Foreground="{StaticResource WarningSoftBrush}"
-                                Text="{Binding DiffRemoved.Count, StringFormat={x:Static res:Strings.Confirm_Removing}}" />
-                            <ItemsControl
-                                Margin="{DynamicResource SpaceTop8}"
-                                ItemTemplate="{StaticResource DiffRowTemplate}"
-                                ItemsSource="{Binding DiffRemoved}" />
-                        </StackPanel>
+                        <Border
+                            Margin="{DynamicResource SpaceTop12}"
+                            Style="{StaticResource DiffGroupStyle}"
+                            Visibility="{Binding HasDiffRemoved, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <ui:SymbolIcon
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource WarningSoftBrush}"
+                                        Symbol="Warning24" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        VerticalAlignment="Center"
+                                        FontSize="{DynamicResource FontSizeBody}"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource WarningSoftBrush}"
+                                        Text="{Binding DiffRemoved.Count, StringFormat={x:Static res:Strings.Confirm_Removing}}" />
+                                </StackPanel>
+                                <ItemsControl
+                                    Margin="{DynamicResource SpaceTop8}"
+                                    ItemTemplate="{StaticResource DiffRowTemplate}"
+                                    ItemsSource="{Binding DiffRemoved}" />
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
 
+                <Border
+                    Grid.Row="3"
+                    Margin="{DynamicResource SpaceTop16}"
+                    Style="{StaticResource RowDividerStyle}" />
+
                 <!-- Actions -->
                 <StackPanel
-                    Grid.Row="3"
+                    Grid.Row="4"
                     Margin="{DynamicResource SpaceTop16}"
                     HorizontalAlignment="Right"
                     Orientation="Horizontal">

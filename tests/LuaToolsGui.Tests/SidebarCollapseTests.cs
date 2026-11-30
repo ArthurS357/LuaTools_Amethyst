@@ -76,6 +76,9 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
         paneHeader.Should().NotContain("icon.ico", "title bar already displays the app icon");
         paneHeader.Should().NotContain("App_DisplayName", "title bar already displays the app name");
         paneHeader.Should().Contain("SidebarToggleButtonStyle");
+        paneHeader.Should().Contain("PanelLeftContract24");
+        paneHeader.Should().Contain("PanelLeftExpand24");
+        paneHeader.Should().NotContain("Navigation24");
 
         int footerStart = xaml.IndexOf("<ui:NavigationView.PaneFooter>", StringComparison.Ordinal);
         int footerEnd = xaml.IndexOf("</ui:NavigationView.PaneFooter>", StringComparison.Ordinal);
@@ -130,6 +133,16 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 AssertFooterButtonVisible(mainWindow, mainWindow.RestartSteamNavItem);
                 AssertFooterButtonVisible(mainWindow, mainWindow.SettingsNavItem);
                 AssertToggleInsidePane(mainWindow, paneWidth: 64);
+                mainWindow.SidebarToggleIcon.Symbol.Should().Be(Wpf.Ui.Controls.SymbolRegular.PanelLeftExpand24);
+
+                var homeIcon = VisualTreeHelpers.FindDescendant<Wpf.Ui.Controls.SymbolIcon>(mainWindow.HomeNavItem);
+                homeIcon.Should().NotBeNull();
+                homeIcon!.ActualWidth.Should().BeGreaterThan(0);
+                double collapsedToggleX = GetCenterXInNavigation(mainWindow, mainWindow.SidebarToggleIcon);
+                double collapsedHomeX = GetCenterXInNavigation(mainWindow, homeIcon);
+                Math.Abs(collapsedToggleX - collapsedHomeX).Should().BeLessThanOrEqualTo(
+                    1.0,
+                    $"collapsed toggle X ({collapsedToggleX:F2}) should align with Home icon X ({collapsedHomeX:F2})");
 
                 // Toggle back to expanded via command and verify persistence.
                 mainVm.ToggleSidebarCommand.Execute(null);
@@ -140,6 +153,16 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 mainWindow.RootNavigation.IsPaneOpen.Should().BeTrue();
                 settings.SidebarCollapsed.Should().BeFalse();
                 AssertToggleInsidePane(mainWindow, paneWidth: 212);
+                mainWindow.SidebarToggleIcon.Symbol.Should().Be(Wpf.Ui.Controls.SymbolRegular.PanelLeftContract24);
+
+                double expandedToggleX = GetCenterXInNavigation(mainWindow, mainWindow.SidebarToggleIcon);
+                double expandedHomeX = GetCenterXInNavigation(mainWindow, homeIcon);
+                Math.Abs(expandedToggleX - expandedHomeX).Should().BeLessThanOrEqualTo(
+                    1.0,
+                    $"expanded toggle X ({expandedToggleX:F2}) should align with Home icon X ({expandedHomeX:F2})");
+                Math.Abs(expandedToggleX - collapsedToggleX).Should().BeLessThanOrEqualTo(
+                    1.0,
+                    $"toggle X should not jump between collapsed ({collapsedToggleX:F2}) and expanded ({expandedToggleX:F2})");
 
                 // Collapse again and re-verify footer buttons remain visible inside viewport.
                 mainVm.ToggleSidebarCommand.Execute(null);
@@ -190,6 +213,9 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
             });
         }
     }
+
+    private static double GetCenterXInNavigation(MainWindow window, FrameworkElement element) =>
+        element.TranslatePoint(new Point(element.ActualWidth / 2.0, 0), window.RootNavigation).X;
 
     private static void AssertFooterButtonVisible(MainWindow window, UIElement item)
     {
