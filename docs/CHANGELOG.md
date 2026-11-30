@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.8.13 — 2026-11-29 (build interna, sem tag nem release)
+
+Toggle da sidebar com icone de painel alinhado ao trilho e painel Adicionar modernizado: `DropZone` compacta inline, capas de ponta a ponta com cantos realmente arredondados e cards elevados. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.
+
+### Sidebar recolhivel
+
+- `SidebarToggleIcon` troca `Navigation24` por `PanelLeftContract24` (expandida) / `PanelLeftExpand24` (recolhida) via `DataTrigger` em `IsSidebarCollapsed`.
+- `SidebarToggleButtonStyle` ganha `Margin="1,4,0,4"` e o `PaneHeader` perde margens proprias: centro do icone em 25 DIP, o mesmo do icone do `NavigationViewItem`, em 64 px e 212 px (medido dx = 0,00; teste exige dx <= 1 px e nenhum salto entre larguras). Sem borda, hover `SurfaceTintBrush`, press `SurfaceActiveBrush`, anel `DefaultControlFocusVisualStyle`.
+
+### Adicionar
+
+- **`DropZone.IsCompact`** (`DependencyProperty`, padrao `false`): barra horizontal inline (icone, titulo, dica de link, `Procurar arquivos...`) logo abaixo da busca, dentro do mesmo card; a Home segue com a caixa vertical. Os gatilhos usam `AncestorType={x:Type local:DropZone}` em vez de `UserControl`, e so a linha de resultado da caixa visivel e live region (`StandardResultTextStyle` / `CompactResultTextStyle`): a caixa recolhida tambem recebe `Loaded`, e o leitor de tela ouviria cada resultado duas vezes. Arrastar e soltar, realce de arraste, botao de procurar e `AutomationProperties.Name` cobertos nos dois modos.
+- **Capas de ponta a ponta** em *Mais vendidos* e *Lancamentos*: `CardTopCoverStyle` / `CardTopCoverArtStyle` desenham a arte como `ImageBrush` (`UniformToFill`) num `Border` com cantos superiores de 11 px (= `RadiusLarge` 12 - traco de 1 px). `Border.CornerRadius` nao recorta um `<Image>` filho no WPF e `ClipToBounds` e retangular, por isso o `ClipToBounds` inocuo saiu.
+- **Capa de Detalhes e miniaturas da busca:** a arte tambem e `ImageBrush` num `Border` arredondado (`RadiusMedium` / `RadiusSmall`); na capa de Detalhes o traco de 1 px e desenhado por cima com o mesmo raio.
+- Detalhes + `FastFetch` + botao Buscar num unico card; fontes de manifesto, `AddDlcSection` (cabecalho com icone, divisores) e erro (banner com icone) elevados. Virtualizacao (`SearchResultsList`, `TopSellersList`, `NewReleasesList`, `DlcDepotList` com `MaxHeight="240"`), hover suave, guarda `press + release`, `Escape` e `CoverCache` intactos.
+- **`AddOverwriteOverlay`:** o dialogo passa de 480 para ate 520 px com `MaxWidth="520"` + `Stretch` (nao `Width` fixo); na largura minima com a sidebar aberta (760 - 212 = 548 px) ele encolhe para 500 px e continua cabendo com as margens de 24 px. `OpenSteamDbCommand` via `ElementName=Root` resolve dentro do `DataTemplate` (coberto por teste).
+
+### Testes
+
+- Novos: alinhamento do toggle com dx <= 1 px, `DropZone` nos dois modos (uma caixa visivel, botao focavel, realce de arraste, um unico anuncio de resultado), capas e miniaturas sem `<Image>` cru e com raio aninhado, dialogo de sobrescrita a 548 px e 1000 px.
+- `DesignFoundationTests` segue em `1 / 59 / 2`.
+
 ## 1.8.12 — 2026-11-29 (build interna, sem tag nem release)
 
 Inicio enxuto com recentes em destaque, sidebar recolhivel limpa, barra de abas compartilhada de alto contraste em Configuracoes e painel unificado `Extensoes` reunindo Modo e Plugin repaginados. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.

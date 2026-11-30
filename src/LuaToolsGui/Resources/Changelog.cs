@@ -29,6 +29,14 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.8.13", "2026-11-29",
+            "Internal build: the sidebar toggle shows a panel icon lined up with the rail, and the Add page gets an inline drop bar, edge-to-edge covers and elevated cards.",
+            [
+                "The sidebar toggle shows PanelLeftContract when the rail is open and PanelLeftExpand when it is collapsed, centred on the icon column at both widths.",
+                "Add puts a compact inline drop bar right under the search box, so dropping files or a Steam link no longer needs a scroll to the bottom.",
+                "Top sellers and new releases use edge-to-edge covers with truly rounded top corners; the game details and search thumbnails are rounded the same way.",
+                "Game details, Fast fetch and the Fetch button share one card; the DLC depots and the overwrite confirmation are elevated too, and the wider confirmation still fits the narrowest window. Screen readers hear a drop result once.",
+            ]),
         new("1.8.12", "2026-11-29",
             "Internal build: a leaner Home, a cleaner collapsible sidebar, a shared high-contrast tab bar and one Extensions page for Mode and Plugin.",
             [
