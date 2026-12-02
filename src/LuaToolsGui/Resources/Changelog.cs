@@ -29,6 +29,14 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.9.2", "2026-12-02",
+            "Internal build: sort, clear and a filter counter in Fixes, Copy App ID and Open game folder quick actions in Manage and Depots, F5 / Ctrl+R to refresh the current page, and an F1 keyboard shortcuts guide.",
+            [
+                "Fixes sorts by installed first, name (A-Z or Z-A) or App ID with a stable App ID tie-break, gains a clear-search button, and shows a filtered / total counter while a search or filter is active.",
+                "Manage and Depots gain Copy App ID (one click, with an inline confirmation) and Open game folder, which only ever opens an existing folder inside steamapps\\common in Explorer and is disabled with a tooltip when the game is not on disk.",
+                "F5 or Ctrl+R refreshes Home, Downloads, Manage, Depots and Fixes when that page can refresh, and never while a confirmation or guide is open.",
+                "F1 or the keyboard button in the title bar opens a Keyboard shortcuts guide; Esc, F1, a click outside it or Close returns focus to where it was. No new network request.",
+            ]),
         new("1.9.1", "2026-12-02",
             "Internal build: palette swatches in Appearance with readable on-accent text everywhere, Ctrl+1..8 and Ctrl+, navigation, sort and search clearing in Manage and Depots, and a Make your fix guide in Fixes.",
             [

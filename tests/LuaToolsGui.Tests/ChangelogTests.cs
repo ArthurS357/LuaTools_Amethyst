@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.9.1");
+        AppVersion.Current.Should().Be("1.9.2");
     }
 
     [Fact]
@@ -53,6 +53,21 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_9_2_entry_names_what_that_release_was_about()
+    {
+        string text = string.Join(" ", Changelog.Entries.Single(e => e.Version == "1.9.2").Highlights);
+
+        text.Should().ContainEquivalentOf("Fixes");                         // sort/clear/counter parity
+        text.Should().ContainEquivalentOf("Copy App ID");                   // quick action
+        text.Should().ContainEquivalentOf("Open game folder");              // quick action
+        text.Should().ContainEquivalentOf(@"steamapps\common");            // fail-closed folder policy
+        text.Should().ContainEquivalentOf("F5");                            // refresh shortcut
+        text.Should().ContainEquivalentOf("Ctrl+R");                        // refresh shortcut
+        text.Should().ContainEquivalentOf("F1");                            // shortcuts guide
+        text.Should().ContainEquivalentOf("No new network request");        // fork policy
     }
 
     [Fact]

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.9.2 — 2026-12-02 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.9.0` publica (que segue como `Latest`). Nenhuma request de rede nova, nenhum pacote NuGet novo.
+
+### Correcoes: ordenacao, limpar busca e contador
+
+- Seletor de ordenacao na barra de busca (Instalados primeiro, Nome A-Z/Z-A, App ID), mesmas opcoes de `ManageViewModel`. `FixesViewModel.SortGames` e puro: so campos em memoria do card, desempate `ParsedAppId` + `AppId`, zero I/O.
+- Botao `x` (`Common_ClearSearch`) ao lado da busca, visivel so com texto; contador `filtrados / total` (`FilterCountBadge`, `LiveSetting=Polite`) visivel so com busca, tag ou "meus jogos" ativos, atualizado ao filtrar, ao concluir um fix (`OnFixJobFinished`) e ao reverter.
+
+### Gerenciar e Depots: Copiar App ID e Abrir pasta do jogo
+
+- Copiar App ID em 1 clique com confirmacao inline (`QuickActionFeedback`, `LiveSetting=Polite`); area de transferencia ocupada (`ExternalException`) vira aviso, nunca crash.
+- Abrir pasta do jogo: `GameFolderPolicy` fail-closed aceita so pasta existente dentro de `steamapps\common\<InstallDir>` (nunca a propria `common`, nem `common2`), rejeita relativo, `..`/`.`, UNC/`\\?\`, URL, ADS (`:`), aspas, curingas, `<>`, ponto/espaco final e nomes reservados (`CON`, `NUL`, `COM1`, `LPT9`...). Revalida antes de abrir e chama `explorer.exe` com `UseShellExecute=false` + `ArgumentList`. Botao desabilitado com tooltip (`ShowOnDisabled`) quando a pasta nao existe; resolucao assincrona com token contra troca rapida de jogo em Depots.
+
+### Atalhos: F5 / Ctrl+R e guia F1
+
+- `F5` / `Ctrl+R` (modificador exato, sem repeticao) atualizam a aba ativa via `IRefreshableView` (Inicio, Downloads, Gerenciar, Depots, Correcoes) so quando o `RefreshCommand` pode executar; bloqueados sob modal, onboarding ou overlay.
+- `F1` ou o botao de teclado na barra de titulo abre `KeyboardShortcutsOverlay` (modal escuro, `TabNavigation=Cycle`); fecha por `Esc`, `F1`, clique no fundo ou Fechar e devolve o foco. Teste com `WM_NCHITTEST` real: o botao em `TitleBar.TrailingContent` responde `HTCLIENT` (o WPF-UI 4.3 ja o exclui do `HTCAPTION`), o resto da barra segue arrastando a janela.
+
+### Testes
+
+- Novos/ampliados: `GameFolderPolicyTests`, `ShellShortcutsAndUpdateBadgesTests`, `FixesAndDownloadsUiTests`, `GameCleanupAndDepotsUiTests`, `ViewSplitTests`, `ViewLoadSmokeTests`, `ChangelogTests`.
+
 ## 1.9.1 — 2026-12-02 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.9.0` publica (que segue como `Latest`). Nenhuma request de rede nova, nenhum pacote NuGet novo.
