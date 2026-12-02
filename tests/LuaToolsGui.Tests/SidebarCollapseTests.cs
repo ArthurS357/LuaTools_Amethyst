@@ -265,7 +265,7 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
             badge.IsVisible.Should().BeTrue();
             badge.ActualWidth.Should().BeInRange(4, 10);
             badge.ActualHeight.Should().BeInRange(4, 10, "a dot, not a bar");
-            VisualTreeHelpers.FindDescendant<Border>(badge)!.Background
+            VisualTreeHelpers.FindDescendant<System.Windows.Shapes.Ellipse>(badge)!.Fill
                 .Should().BeOfType<System.Windows.Media.SolidColorBrush>()
                 .Which.Color.Should().Be(accent);
 

@@ -52,18 +52,27 @@
                 <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
             </Style>
 
-            <!-- Sidebar "update available" dot (Extensions, About): WPF-UI's dot InfoBadge in the accent colour,
-                 hosted in NavigationViewItem.InfoBadge so the icon column never moves. Colour only: the nav item's
-                 ToolTip and AutomationProperties.Name carry the words. -->
+            <!-- Sidebar "update available" dot (Extensions, About), hosted in NavigationViewItem.InfoBadge so the icon
+                 column never moves (the position comes from that slot and the trigger below). BasedOn WPF-UI's dot style
+                 for Focusable/IsTabStop False: InfoBadge is a Control, and without it the dot is an invisible tab stop.
+                 Colour only: the nav item's ToolTip and AutomationProperties.Name carry the words.
+                 Own template, painted from Background ({DynamicResource AccentBrush}: the live brush the accent switch
+                 repaints). WPF-UI's template paints with a severity brush instead, and every way of aliasing that brush
+                 with a <StaticResource> element broke in COMPILED BAML only: in Style.Resources it became the property
+                 value (InvalidCastException, the 1.9.0 startup crash) and at the top level it shifted the key table.
+                 CompiledAppResourcesTests loads app.baml to keep it that way. -->
             <Style x:Key="NavUpdateBadgeStyle" BasedOn="{StaticResource DotInfoBadgeStyle}" TargetType="ui:InfoBadge">
-                <Style.Resources>
-                    <!-- The template paints the dot with the severity brush, not Background: point that at the accent
-                         (the same live brush object, so the accent switch still repaints it). -->
-                    <StaticResource x:Key="InfoBadgeAttentionSeverityBackgroundBrush" ResourceKey="AccentBrush" />
-                </Style.Resources>
-                <Setter Property="Severity" Value="Attention" />
+                <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                <Setter Property="Width" Value="6" />
                 <Setter Property="Height" Value="6" />
                 <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ui:InfoBadge">
+                            <Ellipse x:Name="Dot" Fill="{TemplateBinding Background}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
                 <Style.Triggers>
                     <!-- Expanded rail: WPF-UI puts the badge at the row's right edge, full height. Centre it and keep it
                          clear of the edge. Collapsed keeps WPF-UI's top-right-of-icon spot. -->

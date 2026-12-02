@@ -1,9 +1,7 @@
 using System.IO;
 using System.Net;
 using System.Net.Http;
-using System.Text.RegularExpressions;
 using System.Windows;
-using System.Windows.Markup;
 using AwesomeAssertions;
 using LuaToolsGui.Services;
 using LuaToolsGui.Services.Downloads;
@@ -441,20 +439,9 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
     [InlineData("RemoveGameDialog")]
     public void Redesigned_Depots_and_cleanup_XAML_parse_measure_and_arrange_against_app_resources(string name)
     {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "LuaToolsGui.sln")))
-            dir = dir.Parent;
-        string xaml = File.ReadAllText(Path.Combine(dir!.FullName, "src", "LuaToolsGui", "Views", name + ".xaml"));
-        xaml = Regex.Replace(xaml, @"\s+x:Class=""[^""]+""", "");
-        xaml = Regex.Replace(
-            xaml,
-            @"\s+(?:Click|Loaded|DataContextChanged|MouseLeftButtonUp|PreviewMouseWheel|DragEnter|DragLeave|DragOver|Drop)=""[^""]+""",
-            "");
-        xaml = Regex.Replace(xaml, @"clr-namespace:(LuaToolsGui\.\w+)""", "clr-namespace:$1;assembly=LuaTools\"");
-
         host.On(_ =>
         {
-            var element = (FrameworkElement)XamlReader.Parse(xaml);
+            var element = CompiledBaml.LoadView($"Views/{name}.xaml"); // the compiled BAML the exe loads
             element.Measure(new Size(1100, 900));
             element.Arrange(new Rect(0, 0, 1100, 900));
             if (element is not Window)

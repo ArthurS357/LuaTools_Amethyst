@@ -10,7 +10,7 @@ namespace LuaToolsGui.Tests;
 
 /// <summary>
 /// A real <see cref="Application"/> on a private STA thread, whose resources are App.xaml's own resource
-/// dictionary, parsed from the source (see <see cref="LoadAppResources"/>).
+/// dictionary, loaded from the compiled BAML the exe ships (see <see cref="LoadCompiledAppXaml"/>).
 ///
 /// <para>
 /// This is what the older theme tests were missing, and the reason a whole feature shipped inert. They
@@ -45,7 +45,7 @@ public sealed class ThemeHost : IDisposable
             };
             // App.xaml's resources verbatim: the merge order, the top-level components BasedOn WPF-UI styles
             // (which only resolve from there) and the converters. A hand-built copy drifted once already.
-            app.Resources = LoadAppResources();
+            LoadCompiledAppXaml(app);
 
             captured = Dispatcher.CurrentDispatcher;
             ready.Set();
@@ -75,33 +75,41 @@ public sealed class ThemeHost : IDisposable
     public void Dispose() => _dispatcher.InvokeShutdown();
 
     /// <summary>
-    /// App.xaml's &lt;Application.Resources&gt; dictionary, parsed from the source file. Two rewrites make it
-    /// loadable outside the app: <c>local:</c> gains the assembly name, and the <c>pack://application</c>
-    /// theme URIs name the LuaTools assembly (the test host is not the application assembly).
+    /// Loads the COMPILED App.xaml (app.baml embedded in LuaTools.dll) into the host Application, the bytes the
+    /// exe's App.InitializeComponent loads.
+    ///
+    /// <para>
+    /// This used to parse App.xaml's source with <c>XamlReader.Parse</c>. The text parser and the BAML loader do
+    /// not agree on everything: 1.9.0 shipped a <c>&lt;Style.Resources&gt;</c> holding a single
+    /// <c>&lt;StaticResource&gt;</c>, which the text parser reads as an implicit dictionary entry and the BAML
+    /// loader assigns as the property value — an InvalidCastException that crashed every startup while all
+    /// 3,415 tests passed. Loading the same bytes the exe loads is the only way the suite sees what users see.
+    /// </para>
     /// </summary>
-    private static ResourceDictionary LoadAppResources()
+    /// <remarks>
+    /// <c>Application.LoadComponent</c> would need a <c>LuaToolsGui.App</c> instance, whose constructor hooks the
+    /// global crash handlers and builds the DI host; so only the &lt;Application.Resources&gt; subtree of app.baml
+    /// is read, by WPF's own <see cref="System.Windows.Baml2006.Baml2006Reader"/> and loader — the same schema
+    /// context and BAML property setters the exe goes through.
+    /// </remarks>
+    private static void LoadCompiledAppXaml(Application app)
     {
-        var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null && !System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "LuaToolsGui.sln")))
-            dir = dir.Parent;
-        string appXaml = System.IO.Path.Combine(
-            dir?.FullName ?? throw new System.IO.DirectoryNotFoundException("LuaToolsGui.sln not found above the test output."),
-            "src", "LuaToolsGui", "App.xaml");
-
-        string source = System.IO.File.ReadAllText(appXaml)
-            .Replace("\"clr-namespace:LuaToolsGui\"", "\"clr-namespace:LuaToolsGui;assembly=LuaTools\"", StringComparison.Ordinal)
-            .Replace("pack://application:,,,/Themes/", "pack://application:,,,/LuaTools;component/Themes/", StringComparison.Ordinal);
-
-        System.Xml.Linq.XNamespace wpf = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
-        var root = System.Xml.Linq.XDocument.Parse(source).Root!;
-        var dictionary = root.Element(wpf + "Application.Resources")?.Element(wpf + "ResourceDictionary")
-            ?? throw new InvalidOperationException(
-                "App.xaml no longer wraps its resources in <Application.Resources><ResourceDictionary>; update ThemeHost.LoadAppResources.");
-        // Prefixes used only inside attribute values ({x:Type ui:Button}, TargetType="ui:Button") are not
-        // carried over by ToString(), so restate every declaration of the Application root on the subtree.
-        foreach (var ns in root.Attributes().Where(a => a.IsNamespaceDeclaration))
-            dictionary.SetAttributeValue(ns.Name, ns.Value);
-        return (ResourceDictionary)System.Windows.Markup.XamlReader.Parse(dictionary.ToString());
+        using var baml = CompiledBaml.Open("app.xaml");
+        // The root's xmlns (ui:, local:, x:) must come along: deferred resources resolve prefixes in text values
+        // such as AncestorType=ui:NavigationView at load time, as they do under the exe's full app.baml.
+        var namespaces = new List<System.Xaml.NamespaceDeclaration>();
+        while (baml.Read())
+        {
+            if (baml.NodeType == System.Xaml.XamlNodeType.NamespaceDeclaration)
+                namespaces.Add(baml.Namespace);
+            if (baml.NodeType != System.Xaml.XamlNodeType.StartMember || baml.Member.Name != nameof(Application.Resources))
+                continue;
+            baml.Read(); // the <ResourceDictionary> inside <Application.Resources>
+            using var subtree = baml.ReadSubtree();
+            app.Resources = (ResourceDictionary)CompiledBaml.Load(subtree, namespaces, asLooseElement: false);
+            return;
+        }
+        throw new InvalidOperationException("app.baml has no Application.Resources; update ThemeHost.");
     }
 }
 
