@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.9.0 — 2026-12-01 (pre-release local / candidato a 1.9.0, sem tag nem release publicada)
+## 1.9.0 — 2026-12-02
 
-Candidato a 1.9.0 empacotado so localmente para uma semana de testes. Consolida o ciclo 1.8.10-1.8.13 (todos os paineis modernizados, `Extensoes` unificado, Configuracoes em 4 abas, sidebar recolhivel) e fecha o polimento do shell: botao de recolher expandido, atalhos `Ctrl+B`/`Ctrl+K` e pontos de atualizacao disponivel.
+Release publica que consolida as builds internas 1.8.3-1.8.13 (ultima publica: 1.8.2), com destaque para o ciclo 1.8.10-1.8.13 (todos os paineis modernizados, `Extensoes` unificado, Configuracoes em 4 abas, sidebar recolhivel) e fecha o polimento do shell: botao de recolher expandido, atalhos `Ctrl+B`/`Ctrl+K` e pontos de atualizacao disponivel.
 
 ### Sidebar: botao de recolher expandido
 

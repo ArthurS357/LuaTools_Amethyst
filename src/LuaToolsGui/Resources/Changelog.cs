@@ -29,8 +29,8 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
-        new("1.9.0", "2026-12-01",
-            "Local pre-release candidate for 1.9.0: every page on the modern layout, one Extensions page, Settings in four tabs, a collapsible sidebar with keyboard shortcuts and update dots, and a fourth Charcoal palette.",
+        new("1.9.0", "2026-12-02",
+            "Every page on the modern layout, one Extensions page, Settings in four tabs, a collapsible sidebar with keyboard shortcuts and update dots, and a fourth Charcoal palette.",
             [
                 "Every page uses the modern layout; Mode and Plugin are two tabs of one Extensions page, and Settings is split into four tabs.",
                 "The collapsible sidebar's expanded collapse button spans the row with its label and a Ctrl+B hint, while the collapsed expand button stays exactly where it was.",

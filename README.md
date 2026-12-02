@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.8.2](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.8.2)** · The `main` branch is **1.9.0**, a local pre-release candidate with no release or tag yet (one week of testing before it is published) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.9.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.9.0)** · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -559,16 +559,16 @@ no raw-string fallback. See `SteamLaunchPolicy` (the decision, pure and tested) 
 
 ## Recent features
 
-Public through 1.8.2 unless marked *(main, unreleased)*:
+Public through 1.9.0:
 
 - **Independent Fixes catalog** with an offline copy and checked orphan fixes (see above) — 1.8.2.
 - **DNS fallback** with a Settings → Network selector — 1.8.0 / 1.8.1.
 - **Hardening round after the catalog** — 1.8.2: the Steamless download pinned to `atom0s/Steamless` and screened, the CEF
   bridge restricted to `https://store.steampowered.com`, fixed staging file names, redirects checked hop by hop, cookies off
   for the DoH client, log lines and toasts that hide your profile folder.
-- **Hubcap key kept safe** *(main, unreleased)*: stored with Windows DPAPI; if DPAPI cannot encrypt it, it is kept in memory for
+- **Hubcap key kept safe** — 1.9.0: stored with Windows DPAPI; if DPAPI cannot encrypt it, it is kept in memory for
   the session only and never written to `settings.json`, and Settings tells you to enter it again after a restart.
-- **Redesigned UI** *(main, unreleased)*: one set of type, spacing and corner tokens across every page and dialog, names and
+- **Redesigned UI** — 1.9.0: one set of type, spacing and corner tokens across every page and dialog, names and
   tooltips on icon-only buttons, a keyboard focus ring, empty/loading/error states, and a closable banner for installed games
   with no fix. The accent still switches live.
 - **Install status.** The Manage tab shows which games are already installed on disk.
@@ -737,7 +737,7 @@ vpk pack --packId LuaToolsAmethyst --packVersion <x.y.z> --runtime win-x64 `
 
 > **The `packId` never changes**: it keys every existing install and renaming it orphans them. The pack version is
 > the app version. Packages are published manually, not by a workflow; `Releases/` is git-ignored. A build on `main`
-> with no tag (1.9.0 today) is only ever packed locally.
+> with no tag is only ever packed locally.
 
 ### Code signing (optional)
 
