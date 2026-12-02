@@ -968,4 +968,20 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build probada</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Archivos incluidos</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Pasos de prueba</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} copiado</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Abrir carpeta del juego</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>No se encontró la carpeta de instalación del juego en el disco.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>No se pudo abrir la carpeta del juego en el Explorador.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Atajos de teclado (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navega y controla LuaTools Amethyst rápidamente desde el teclado.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navegación y ventana</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Pestaña actual y acciones</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Cambiar entre las 8 pestañas principales de la barra lateral</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Abrir Configuración</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Expandir o contraer la barra lateral</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Abrir o cerrar esta referencia de atajos</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Enfocar la búsqueda en la pestaña actual (o ir a Añadir)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Actualizar la pestaña activa</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Cerrar el modal/panel abierto o limpiar la búsqueda enfocada</value></data>
 </root>

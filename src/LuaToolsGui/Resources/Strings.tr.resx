@@ -968,4 +968,20 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Test edilen derleme</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Eklenen dosyalar</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Test adımları</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} kopyalandı</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Oyun klasörünü aç</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Oyun kurulum klasörü diskte bulunamadı.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Oyun klasörü Gezgin'de açılamadı.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Klavye kısayolları (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>LuaTools Amethyst'i klavyeden hızlıca gezin ve kontrol edin.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Gezinme ve pencere</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Geçerli sekme ve eylemler</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Kenar çubuğundaki 8 ana sekme arasında geçiş yapın</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Ayarları açın</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Kenar çubuğunu genişletin veya daraltın</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Bu kısayol başvurusunu açın veya kapatın</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Geçerli sekmedeki aramaya odaklanın (veya Ekle'ye gidin)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Etkin sekmeyi yenileyin</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Açık pencereyi/paneli kapatın veya odaklanmış aramayı temizleyin</value></data>
 </root>

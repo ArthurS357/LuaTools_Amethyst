@@ -46,6 +46,17 @@
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/LuaTools;component/icon.ico" />
             </ui:TitleBar.Icon>
+            <ui:TitleBar.TrailingContent>
+                <ui:Button
+                    x:Name="ShortcutsHelpButton"
+                    Margin="{DynamicResource SpaceLeft8}"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{x:Static res:Strings.Shortcuts_OpenTooltip}"
+                    Command="{Binding ToggleKeyboardShortcutsCommand}"
+                    Icon="{ui:SymbolIcon Keyboard24}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="{x:Static res:Strings.Shortcuts_OpenTooltip}" />
+            </ui:TitleBar.TrailingContent>
         </ui:TitleBar>
 
         <Grid Grid.Row="1">
@@ -318,6 +329,11 @@
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom" />
             </Grid>
+
+            <!-- Keyboard shortcuts reference overlay (F1 / TitleBar button). -->
+            <views:KeyboardShortcutsOverlay
+                x:Name="ShortcutsOverlay"
+                Visibility="{Binding IsKeyboardShortcutsOpen, Converter={StaticResource BoolToVis}}" />
 
             <!-- First-run welcome overlay (last child = top Z-order; covers the nav + page area). -->
             <views:OnboardingView

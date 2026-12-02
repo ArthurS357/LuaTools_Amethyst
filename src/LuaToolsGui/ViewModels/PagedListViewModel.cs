@@ -39,6 +39,11 @@ public abstract partial class PagedListViewModel<T> : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsEmpty))]
     private bool _isLoading;
 
+    partial void OnIsLoadingChanged(bool value) => OnIsLoadingStateChanged(value);
+
+    /// <summary>Hook for subclasses whose RefreshCommand CanExecute tracks <see cref="IsLoading"/>.</summary>
+    protected virtual void OnIsLoadingStateChanged(bool isLoading) { }
+
     [ObservableProperty] private string _emptyMessage = "";
 
     // Single source of truth: the grid shows iff there are items; "empty" only when a load finished

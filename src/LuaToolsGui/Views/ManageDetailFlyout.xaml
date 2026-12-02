@@ -31,13 +31,39 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <!-- Close -->
-                <ui:Button
-                    Grid.Row="0"
-                    HorizontalAlignment="Right"
-                    Appearance="Transparent"
-                    Command="{Binding DataContext.CloseDetailCommand, ElementName=Root}"
-                    Icon="{ui:SymbolIcon Dismiss24}" />
+                <!-- Feedback + Close -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        x:Name="QuickActionFeedbackText"
+                        VerticalAlignment="Center"
+                        AutomationProperties.LiveSetting="Polite"
+                        Text="{Binding DataContext.QuickActionFeedback, ElementName=Root}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding DataContext.HasQuickActionFeedback, ElementName=Root, Converter={StaticResource BoolToVis}}">
+                        <TextBlock.Style>
+                            <Style BasedOn="{StaticResource TextCaption}" TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.QuickActionFailed, ElementName=Root}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <ui:Button
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        Appearance="Transparent"
+                        AutomationProperties.Name="{x:Static res:Strings.Saves_Close}"
+                        Command="{Binding DataContext.CloseDetailCommand, ElementName=Root}"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        ToolTip="{x:Static res:Strings.Saves_Close}" />
+                </Grid>
 
                 <!-- Scrollable body: cover, About/Overview and Actions all scroll together on shorter windows
                      so About never collapses to 0 and bottom Actions are never clipped. -->
@@ -80,8 +106,10 @@
                                     Text="{x:Static res:Strings.Manage_Badge_Installed}" />
                             </StackPanel>
                             <Button
+                                x:Name="HeaderCopyAppIdButton"
                                 Margin="{DynamicResource SpaceTop4}"
                                 HorizontalAlignment="Left"
+                                AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
                                 Background="Transparent"
                                 BorderThickness="0"
                                 Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
@@ -296,14 +324,28 @@
                                     Icon="{ui:SymbolIcon FolderOpen24}"
                                     ToolTip="{x:Static res:Strings.Manage_Action_Reveal}" />
                                 <ui:Button
+                                    x:Name="CopyAppIdButton"
                                     Margin="4,4,0,0"
                                     HorizontalAlignment="Stretch"
+                                    AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
                                     Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
                                     CommandParameter="{Binding}"
                                     Content="{x:Static res:Strings.Manage_Action_CopyAppId}"
                                     Icon="{ui:SymbolIcon Copy24}"
                                     ToolTip="{x:Static res:Strings.Manage_Action_CopyAppId}" />
                             </UniformGrid>
+                            <ui:Button
+                                x:Name="OpenGameFolderButton"
+                                Margin="{DynamicResource SpaceTop8}"
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.Name="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                                Command="{Binding DataContext.OpenGameFolderCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                                Icon="{ui:SymbolIcon FolderOpen24}"
+                                IsEnabled="{Binding DataContext.CanOpenSelectedGameFolder, ElementName=Root}"
+                                ToolTip="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                                ToolTipService.ShowOnDisabled="True" />
                             <ui:Button
                                 Margin="{DynamicResource SpaceTop8}"
                                 HorizontalAlignment="Stretch"

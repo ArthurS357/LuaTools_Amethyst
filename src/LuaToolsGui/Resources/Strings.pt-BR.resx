@@ -968,4 +968,20 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build testada</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Arquivos incluídos</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Passos de teste</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} copiado</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Abrir pasta do jogo</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Pasta de instalação do jogo não encontrada no disco.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Não foi possível abrir a pasta do jogo no Explorer.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Atalhos de teclado (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Atalhos de teclado</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navegue e controle o LuaTools Amethyst rapidamente pelo teclado.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navegação e janela</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Aba atual e ações</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Alternar entre as 8 abas principais da barra lateral</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Abrir Configurações</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Expandir ou recolher a barra lateral</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Abrir ou fechar este guia de atalhos</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Focar a busca na aba atual (ou ir para Adicionar)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Atualizar a aba ativa</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Fechar modal/painel aberto ou limpar busca focada</value></data>
 </root>

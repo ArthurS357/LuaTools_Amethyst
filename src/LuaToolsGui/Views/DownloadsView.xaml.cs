@@ -8,9 +8,11 @@ using LuaToolsGui.ViewModels;
 
 namespace LuaToolsGui.Views;
 
-public partial class DownloadsView : UserControl
+public partial class DownloadsView : UserControl, IRefreshableView
 {
     private readonly DownloadsViewModel _viewModel;
+
+    public bool TryRefresh() => IRefreshableView.TryExecute(_viewModel.RefreshCommand);
 
     public DownloadsView(DownloadsViewModel viewModel)
     {

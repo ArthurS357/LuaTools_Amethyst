@@ -1,7 +1,9 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using LuaToolsGui.Services;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
@@ -14,6 +16,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     private readonly SettingsService _settings;
     private readonly TrayService _tray;
     private readonly IServiceProvider _services;
+    private IInputElement? _shortcutsReturnFocus;
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings,
         SteamService steam)
@@ -55,6 +58,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 
         _services = services;
         RootNavigation.Navigated += (_, e) => CurrentPage = e.Page as DependencyObject;
+        viewModel.CanOpenKeyboardShortcuts = () => !HasBlockingModalOtherThanShortcuts(viewModel);
+        viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        Closed += (_, _) => viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         PreviewKeyDown += (_, e) =>
         {
             if (HandlePreviewKeyDown(e.Key, Keyboard.Modifiers, e.IsRepeat)) e.Handled = true;
@@ -114,6 +120,27 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
             AppLog.Log("glass: requested but not shown (Acrylic needs Windows 11 and no high contrast); solid window");
     }
 
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(MainViewModel.IsKeyboardShortcutsOpen) || DataContext is not MainViewModel vm)
+            return;
+
+        if (vm.IsKeyboardShortcutsOpen)
+        {
+            _shortcutsReturnFocus ??= Keyboard.FocusedElement ?? ShortcutsHelpButton;
+            Motion.AnimateEntrance(ShortcutsOverlay.Dialog, fromY: 12, duration: Motion.ViewTransitionDuration);
+            Dispatcher.BeginInvoke(() => ShortcutsOverlay.CloseShortcutsButton.Focus(), DispatcherPriority.Input);
+            return;
+        }
+
+        IInputElement? returnTarget = _shortcutsReturnFocus;
+        _shortcutsReturnFocus = null;
+        if (returnTarget is UIElement { IsVisible: true, Focusable: true, IsEnabled: true } target)
+            target.Focus();
+        else if (ShortcutsHelpButton.IsVisible)
+            ShortcutsHelpButton.Focus();
+    }
+
     // ── Keyboard shortcuts ──────────────────────────────────────────
 
     // A held key repeats: one action per press, not a flicker that rewrites settings.json or bounces tabs.
@@ -121,20 +148,47 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         !isRepeat && HandleShellShortcut(key, modifiers);
 
     /// <summary>
+    /// F1 toggles the keyboard shortcuts reference modal (Esc closes it);
+    /// F5 / Ctrl+R refreshes the active tab when its Refresh command can execute;
     /// Ctrl+B toggles the sidebar; Ctrl+K focuses the current page's search (or jumps to Add);
     /// Ctrl+1..Ctrl+8 (top row or NumPad) navigate to the 8 primary sidebar pages in menu order;
-    /// Ctrl+, opens Settings. Requires exact Control modifier (never Shift/Alt/AltGr), leaving Ctrl+C/V/A
+    /// Ctrl+, opens Settings. Requires exact modifier matching, leaving Ctrl+C/V/A
     /// and all editing keys untouched. Returns true only when the shortcut actually ran — the caller marks
     /// the key handled on that and nothing else. Blocked while a modal is up: a dialog window, the first-run
-    /// overlay, or a page confirmation overlay / detail flyout (see <see cref="HasOpenOverlay"/>).
+    /// overlay, the keyboard shortcuts overlay, or a page confirmation overlay / detail flyout (see <see cref="HasOpenOverlay"/>).
     /// </summary>
     internal bool HandleShellShortcut(Key key, ModifierKeys modifiers)
     {
+        if (DataContext is not MainViewModel vm) return false;
+
+        if (modifiers == ModifierKeys.None)
+        {
+            // Esc / F1 close the shortcuts guide first; a dialog window or onboarding above it keeps the key.
+            if ((key is Key.Escape or Key.F1) && vm.IsKeyboardShortcutsOpen)
+            {
+                if (System.Windows.Interop.ComponentDispatcher.IsThreadModal || vm.Onboarding is { IsOpen: true })
+                    return false;
+                vm.CloseKeyboardShortcutsCommand.Execute(null);
+                return true;
+            }
+
+            if (key == Key.F1)
+            {
+                if (ShortcutsBlocked(vm)) return false;
+                vm.OpenKeyboardShortcutsCommand.Execute(null); // OnViewModelPropertyChanged records the focus to restore
+                return true;
+            }
+
+            return key == Key.F5 && TryRefreshCurrentPage(vm);
+        }
+
         if (modifiers != ModifierKeys.Control) return false;
+
+        if (key == Key.R) return TryRefreshCurrentPage(vm);
 
         Type? navTarget = PageForNavigationShortcut(key);
         if (key is not (Key.B or Key.K) && navTarget is null) return false;
-        if (DataContext is not MainViewModel vm || ShortcutsBlocked(vm)) return false;
+        if (ShortcutsBlocked(vm)) return false;
 
         if (key == Key.B)
         {
@@ -177,10 +231,17 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     /// Navigated: WPF-UI keeps its content presenter internal.</summary>
     private DependencyObject? CurrentPage { get; set; }
 
-    private bool ShortcutsBlocked(MainViewModel vm) =>
+    private bool HasBlockingModalOtherThanShortcuts(MainViewModel vm) =>
         System.Windows.Interop.ComponentDispatcher.IsThreadModal
         || vm.Onboarding is { IsOpen: true }
         || HasOpenOverlay(CurrentPage, TryFindResource("ScrimBrush"), TryFindResource("ScrimSoftBrush"));
+
+    private bool ShortcutsBlocked(MainViewModel vm) =>
+        vm.IsKeyboardShortcutsOpen || HasBlockingModalOtherThanShortcuts(vm);
+
+    /// <summary>F5 / Ctrl+R: refresh the active page only when nothing modal is up and its command can run.</summary>
+    private bool TryRefreshCurrentPage(MainViewModel vm) =>
+        !ShortcutsBlocked(vm) && CurrentPage is IRefreshableView refreshable && refreshable.TryRefresh();
 
     /// <summary>
     /// True when a visible element under <paramref name="page"/> is painted with one of the

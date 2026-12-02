@@ -973,4 +973,22 @@ public static class Strings
     public static string Fixes_MakeFix_Tpl_Build => Get(nameof(Fixes_MakeFix_Tpl_Build));
     public static string Fixes_MakeFix_Tpl_Files => Get(nameof(Fixes_MakeFix_Tpl_Files));
     public static string Fixes_MakeFix_Tpl_Steps => Get(nameof(Fixes_MakeFix_Tpl_Steps));
+
+    // ── Quick actions & keyboard shortcuts reference (1.9.2) ──
+    public static string Common_AppIdCopied => Get(nameof(Common_AppIdCopied));
+    public static string Manage_Action_OpenGameFolder => Get(nameof(Manage_Action_OpenGameFolder));
+    public static string Game_FolderNotFound => Get(nameof(Game_FolderNotFound));
+    public static string Game_FolderOpenFailed => Get(nameof(Game_FolderOpenFailed));
+    public static string Shortcuts_OpenTooltip => Get(nameof(Shortcuts_OpenTooltip));
+    public static string Shortcuts_Title => Get(nameof(Shortcuts_Title));
+    public static string Shortcuts_Subtitle => Get(nameof(Shortcuts_Subtitle));
+    public static string Shortcuts_Section_Navigation => Get(nameof(Shortcuts_Section_Navigation));
+    public static string Shortcuts_Section_Page => Get(nameof(Shortcuts_Section_Page));
+    public static string Shortcuts_Desc_NavTabs => Get(nameof(Shortcuts_Desc_NavTabs));
+    public static string Shortcuts_Desc_Settings => Get(nameof(Shortcuts_Desc_Settings));
+    public static string Shortcuts_Desc_Sidebar => Get(nameof(Shortcuts_Desc_Sidebar));
+    public static string Shortcuts_Desc_Help => Get(nameof(Shortcuts_Desc_Help));
+    public static string Shortcuts_Desc_Search => Get(nameof(Shortcuts_Desc_Search));
+    public static string Shortcuts_Desc_Refresh => Get(nameof(Shortcuts_Desc_Refresh));
+    public static string Shortcuts_Desc_Escape => Get(nameof(Shortcuts_Desc_Escape));
 }

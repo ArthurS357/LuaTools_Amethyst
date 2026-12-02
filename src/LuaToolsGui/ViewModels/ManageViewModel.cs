@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Media;
@@ -255,6 +257,10 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     /// <summary>Set by App so "Manage Build" can open this game on the Builds page.</summary>
     public Action<long>? NavigateToBuilds { get; set; }
 
+    /// <summary>Test seams so unit tests verify clipboard and Explorer calls without OS side effects.</summary>
+    internal Action<string>? SetClipboardText { get; set; }
+    internal Action<string>? OpenFolderAction { get; set; }
+
     // Paging (Items/PageSize/CurrentPage/…), the filtered slice, refresh cooldown, IsLoading/EmptyMessage
     // and the empty-state gating all live in PagedListViewModel<LuaTileViewModel>.
 
@@ -371,6 +377,21 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
 
     public bool IsDetailOpen => SelectedTile is not null;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasQuickActionFeedback))]
+    private string? _quickActionFeedback;
+
+    [ObservableProperty] private bool _quickActionFailed;
+
+    public bool HasQuickActionFeedback => !string.IsNullOrEmpty(QuickActionFeedback);
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanOpenSelectedGameFolder))]
+    [NotifyCanExecuteChangedFor(nameof(OpenGameFolderCommand))]
+    private string? _selectedGameInstallDir;
+
+    public bool CanOpenSelectedGameFolder => SelectedGameInstallDir is not null;
+
     // ── Multi-select ────────────────────────────────────────────────
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsSelecting))]
@@ -437,9 +458,20 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     {
         SelectedTile = tile;
         Overview = null;
+        QuickActionFeedback = null;
+        QuickActionFailed = false;
+        SelectedGameInstallDir = null;
+
+        var installTask = Task.Run(() => _library.GetInstallDir(tile.AppId));
         var overview = await _appInfo.GetOverviewAsync(tile.AppId);
         if (SelectedTile != tile) return; // superseded: don't spend a rate-limited fetch on a game left behind
         Overview = overview;
+
+        string? installDir = await installTask;
+        if (SelectedTile != tile) return;
+        SelectedGameInstallDir = GameFolderPolicy.TryValidateGameFolder(installDir, out string validDir)
+            ? validDir
+            : null;
 
         // The flyout binds its cover to SelectedTile.Cover. When opened from outside Manage
         // (Home → game detail) the tile was never rendered/scrolled into view, so its cover
@@ -463,6 +495,9 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         if (IsRemoving) return;
         SelectedTile = null;
         Overview = null;
+        QuickActionFeedback = null;
+        QuickActionFailed = false;
+        SelectedGameInstallDir = null;
     }
 
     private bool CanCloseDetail() => !IsRemoving;
@@ -606,8 +641,61 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         SteamService.RevealInExplorer(tile.FilePath);
 
     [RelayCommand]
-    private static void CopyAppId(LuaTileViewModel tile) =>
-        Clipboard.SetText(tile.AppId.ToString());
+    private void CopyAppId(LuaTileViewModel? tile)
+    {
+        if (tile is null) return;
+        try
+        {
+            (SetClipboardText ?? Clipboard.SetText)(tile.AppIdText);
+            QuickActionFailed = false;
+            QuickActionFeedback = string.Format(CultureInfo.CurrentCulture, Resources.Strings.Common_AppIdCopied, tile.AppIdText);
+        }
+        catch (ExternalException)
+        {
+            QuickActionFailed = true;
+            QuickActionFeedback = Resources.Strings.Downloads_Err_ClipboardBusy;
+            if (!IsDetailOpen)
+                _toast.Show(Resources.Strings.Manage_Action_CopyAppId, Resources.Strings.Downloads_Err_ClipboardBusy, error: true);
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenGameFolderAsync(LuaTileViewModel? tile)
+    {
+        if (tile is null) return;
+        // The open game's folder was resolved off the UI thread by OpenDetail; only a context-menu target
+        // (another tile) needs the libraryfolders.vdf + ACF reads, and those stay off the UI thread too.
+        string? candidate = ReferenceEquals(tile, SelectedTile)
+            ? SelectedGameInstallDir
+            : await Task.Run(() => _library.GetInstallDir(tile.AppId));
+
+        if (!GameFolderPolicy.TryValidateGameFolder(candidate, out string canonical))
+        {
+            if (ReferenceEquals(tile, SelectedTile)) SelectedGameInstallDir = null;
+            QuickActionFailed = true;
+            QuickActionFeedback = Resources.Strings.Game_FolderNotFound;
+            if (!IsDetailOpen)
+                _toast.Show(Resources.Strings.Manage_Action_OpenGameFolder, Resources.Strings.Game_FolderNotFound, error: true);
+            return;
+        }
+
+        try
+        {
+            (OpenFolderAction ?? GameFolderPolicy.OpenInExplorer)(canonical);
+            if (QuickActionFailed)
+            {
+                QuickActionFailed = false;
+                QuickActionFeedback = null;
+            }
+        }
+        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or IOException or ArgumentException)
+        {
+            QuickActionFailed = true;
+            QuickActionFeedback = Resources.Strings.Game_FolderOpenFailed;
+            if (!IsDetailOpen)
+                _toast.Show(Resources.Strings.Manage_Action_OpenGameFolder, Resources.Strings.Game_FolderOpenFailed, error: true);
+        }
+    }
 
     [RelayCommand]
     private void Update(LuaTileViewModel tile) => NavigateToAdd?.Invoke(tile.AppId);
@@ -617,6 +705,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     [NotifyPropertyChangedFor(nameof(NotBusy))]
     [NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
     [NotifyCanExecuteChangedFor(nameof(DeleteSelectedCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     private bool _isBusy;
 
     [ObservableProperty]
@@ -624,6 +713,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     [NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
     [NotifyCanExecuteChangedFor(nameof(DeleteSelectedCommand))]
     [NotifyCanExecuteChangedFor(nameof(CloseDetailCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     private bool _isRemoving;
 
     public bool NotBusy => !IsBusy && !IsRemoving;
@@ -738,6 +828,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         {
             tile.IsInstalled = false;
             tile.InstallState = SteamGameInstallState.NotInstalled;
+            if (SelectedTile == tile) SelectedGameInstallDir = null;
             ApplyFilter(resetPage: false);
             await RefreshInstallStatesAsync();
         }
@@ -859,6 +950,9 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         {
             SelectedTile = null;
             Overview = null;
+            QuickActionFeedback = null;
+            QuickActionFailed = false;
+            SelectedGameInstallDir = null;
         }
         ApplyFilter(); // rebuild the (filtered) grid in one pass — reliable virtualized refresh
     }
@@ -974,7 +1068,12 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         else dispatcher.Invoke(action);
     }
 
-    [RelayCommand]
+    protected override void OnIsLoadingStateChanged(bool isLoading) =>
+        RefreshCommand.NotifyCanExecuteChanged();
+
+    private bool CanRefresh() => !IsLoading && NotBusy;
+
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
     private Task Refresh() => RefreshWithCooldownAsync(async () =>
     {
         if (!string.IsNullOrEmpty(SearchText)) SearchText = ""; // reset filter → full library visible

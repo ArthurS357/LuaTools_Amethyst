@@ -1,5 +1,8 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -166,20 +169,23 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     private readonly ToastService _toast;
     private readonly SettingsService _settings;
     private readonly GameCleanupService _cleanup;
+    private readonly SteamLibraryService _library;
 
     private List<LuaTileViewModel> _allGames = [];
 
     /// <summary>Guards against a slow depot fetch for a game the user has since navigated away from.</summary>
     private long _depotLoadToken;
+    private long _installDirToken;
 
     public BuildsViewModel(SteamService steam, LuaVault vault, SteamAppListCache appList,
         SteamAppInfoCache appInfo, CoverCache covers, SteamDepotInfo depotInfo,
         DepotDownloaderService depotTool, ToastService toast,
         SettingsService settings,
         Services.Downloads.DownloadQueue queue, Services.Downloads.ManifestJobFactory jobs,
-        GameCleanupService cleanup)
+        GameCleanupService cleanup, SteamLibraryService? library = null)
     {
         _cleanup = cleanup;
+        _library = library ?? new SteamLibraryService(steam);
         _queue = queue;
         _jobs = jobs;
         _depotTool = depotTool;
@@ -302,9 +308,29 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     [NotifyPropertyChangedFor(nameof(NotRemoving))]
     [NotifyCanExecuteChangedFor(nameof(OpenRemoveFilesCommand))]
     [NotifyCanExecuteChangedFor(nameof(BackToGridCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     private bool _isRemoving;
 
     public bool NotRemoving => !IsRemoving;
+
+    /// <summary>Test seams so unit tests verify clipboard and Explorer calls without OS side effects.</summary>
+    internal Action<string>? SetClipboardText { get; set; }
+    internal Action<string>? OpenFolderAction { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasQuickActionFeedback))]
+    private string? _quickActionFeedback;
+
+    [ObservableProperty] private bool _quickActionFailed;
+
+    public bool HasQuickActionFeedback => !string.IsNullOrEmpty(QuickActionFeedback);
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanOpenActiveGameFolder))]
+    [NotifyCanExecuteChangedFor(nameof(OpenGameFolderCommand))]
+    private string? _activeGameInstallDir;
+
+    public bool CanOpenActiveGameFolder => ActiveGameInstallDir is not null;
 
     /// <summary>Set by App — opens the 3-scope removal dialog for the open game.</summary>
     public Func<long, string, Task<GameCleanupResult?>>? OpenCleanupDialog { get; set; }
@@ -330,11 +356,33 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         IsDepotPickerOpen = false;
         DepotDownloadError = null;
         DepotDownloadDone = null;
+        QuickActionFeedback = null;
+        QuickActionFailed = false;
+        ActiveGameInstallDir = null;
         // A filter carried over from the previous game would show the new one's table as empty or
         // half-missing, which reads as a data bug rather than a leftover search.
         DepotSearchText = "";
         RefreshVariants();
         _ = LoadDepotsAsync();
+        _ = ResolveActiveGameInstallDirAsync(value);
+    }
+
+    private async Task ResolveActiveGameInstallDirAsync(LuaTileViewModel? game)
+    {
+        long token = Interlocked.Increment(ref _installDirToken);
+        if (game is null)
+        {
+            ActiveGameInstallDir = null;
+            return;
+        }
+
+        string? installDir = await Task.Run(() => _library.GetInstallDir(game.AppId));
+        if (token != Interlocked.Read(ref _installDirToken) || !ReferenceEquals(ActiveGame, game))
+            return;
+
+        ActiveGameInstallDir = GameFolderPolicy.TryValidateGameFolder(installDir, out string validDir)
+            ? validDir
+            : null;
     }
 
     /// <summary>Open a game card in full-width Detail view.</summary>
@@ -355,6 +403,9 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         IsDepotPickerOpen = false;
         DepotDownloadError = null;
         DepotDownloadDone = null;
+        QuickActionFeedback = null;
+        QuickActionFailed = false;
+        ActiveGameInstallDir = null;
         CancelEdit();
         IsRenaming = false;
         ActiveGame = null;
@@ -417,6 +468,8 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         {
             if (ActiveGame?.AppId == game.AppId)
             {
+                if (result.GameFilesDeleted || result.AcfDeleted)
+                    ActiveGameInstallDir = null;
                 RefreshVariants();
                 await LoadDepotsAsync(quiet: true);
             }
@@ -738,13 +791,78 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         if (ActiveGame is { } game) NavigateToManage?.Invoke(game.AppId);
     }
 
+    [RelayCommand]
+    private void CopyAppId(LuaTileViewModel? tile = null)
+    {
+        tile ??= ActiveGame;
+        if (tile is null) return;
+        try
+        {
+            (SetClipboardText ?? Clipboard.SetText)(tile.AppIdText);
+            QuickActionFailed = false;
+            QuickActionFeedback = string.Format(CultureInfo.CurrentCulture, Resources.Strings.Common_AppIdCopied, tile.AppIdText);
+        }
+        catch (ExternalException)
+        {
+            QuickActionFailed = true;
+            QuickActionFeedback = Resources.Strings.Downloads_Err_ClipboardBusy;
+            if (!IsShowingDetail || !ReferenceEquals(tile, ActiveGame))
+                _toast.Show(Resources.Strings.Manage_Action_CopyAppId, Resources.Strings.Downloads_Err_ClipboardBusy, error: true);
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenGameFolderAsync(LuaTileViewModel? tile = null)
+    {
+        tile ??= ActiveGame;
+        if (tile is null) return;
+
+        // The open game's folder was resolved off the UI thread when it opened; only a context-menu target
+        // (another card) needs the libraryfolders.vdf + ACF reads, and those stay off the UI thread too.
+        string? candidate = ReferenceEquals(tile, ActiveGame)
+            ? ActiveGameInstallDir
+            : await Task.Run(() => _library.GetInstallDir(tile.AppId));
+
+        if (!GameFolderPolicy.TryValidateGameFolder(candidate, out string canonical))
+        {
+            if (ReferenceEquals(tile, ActiveGame)) ActiveGameInstallDir = null;
+            QuickActionFailed = true;
+            QuickActionFeedback = Resources.Strings.Game_FolderNotFound;
+            if (!IsShowingDetail || !ReferenceEquals(tile, ActiveGame))
+                _toast.Show(Resources.Strings.Manage_Action_OpenGameFolder, Resources.Strings.Game_FolderNotFound, error: true);
+            return;
+        }
+
+        try
+        {
+            (OpenFolderAction ?? GameFolderPolicy.OpenInExplorer)(canonical);
+            if (QuickActionFailed)
+            {
+                QuickActionFailed = false;
+                QuickActionFeedback = null;
+            }
+        }
+        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or IOException or ArgumentException)
+        {
+            QuickActionFailed = true;
+            QuickActionFeedback = Resources.Strings.Game_FolderOpenFailed;
+            if (!IsShowingDetail || !ReferenceEquals(tile, ActiveGame))
+                _toast.Show(Resources.Strings.Manage_Action_OpenGameFolder, Resources.Strings.Game_FolderOpenFailed, error: true);
+        }
+    }
+
+    protected override void OnIsLoadingStateChanged(bool isLoading) =>
+        RefreshCommand.NotifyCanExecuteChanged();
+
+    private bool CanRefresh() => !IsLoading && !IsLoadingDepots && NotRemoving;
+
     /// <summary>
     /// Reload the page. Drops the selected game's cached depot info first — that's a session-long memory
     /// cache, so without this Refresh rebuilt the list and re-read the vault but still showed the "latest
     /// build on Steam" figures fetched the first time the game was opened. Only the selected game's data
     /// is on screen, so there's nothing to gain from clearing the rest.
     /// </summary>
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
     private Task Refresh()
     {
         if (ActiveGame is { } game) _depotInfo.Invalidate(game.AppId);
@@ -1071,7 +1189,9 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
 
     // ── Depot / DLC breakdown (moved here from the Manage flyout) ───
 
-    [ObservableProperty] private bool _isLoadingDepots;
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
+    private bool _isLoadingDepots;
     [ObservableProperty] private string? _depotError;
 
     /// <summary>True while inspecting a build that ISN'T the one Steam is running. The switches still

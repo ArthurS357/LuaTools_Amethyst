@@ -968,4 +968,20 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build đã thử</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Tệp đi kèm</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Các bước kiểm tra</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>Đã sao chép App ID {0}</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Mở thư mục trò chơi</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Không tìm thấy thư mục cài đặt trò chơi trên đĩa.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Không thể mở thư mục trò chơi trong Explorer.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Phím tắt (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Điều hướng và điều khiển LuaTools Amethyst nhanh chóng bằng bàn phím.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Điều hướng &amp; cửa sổ</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Tab hiện tại &amp; thao tác</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Chuyển đổi giữa 8 tab chính ở thanh bên</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Mở Cài đặt</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Mở rộng hoặc thu gọn thanh bên</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Mở hoặc đóng bảng tham chiếu phím tắt này</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Đặt tiêu điểm tìm kiếm ở tab hiện tại (hoặc chuyển đến Thêm)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Làm mới tab đang hoạt động</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Đóng hộp thoại/bảng đang mở hoặc xóa ô tìm kiếm đang chọn</value></data>
 </root>

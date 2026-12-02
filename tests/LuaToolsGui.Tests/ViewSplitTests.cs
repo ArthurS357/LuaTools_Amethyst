@@ -29,6 +29,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("FixesDetailFlyout")]
     [InlineData("FixesMakeFixOverlay")]
     [InlineData("FixesListView")]
+    [InlineData("KeyboardShortcutsOverlay")]
     [InlineData("AddDlcSection")]
     [InlineData("AddOverwriteOverlay")]
     [InlineData("ViewModeToggle")]
@@ -55,6 +56,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("FixesDetailFlyout.xaml")]
     [InlineData("FixesMakeFixOverlay.xaml")]
     [InlineData("FixesListView.xaml")]
+    [InlineData("KeyboardShortcutsOverlay.xaml")]
     [InlineData("DownloadsView.xaml")]
     [InlineData("PluginView.xaml")]
     [InlineData("ExtensionsView.xaml")]
@@ -91,6 +93,7 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.FixesDetailFlyout().Should().NotBeNull();
             new LuaToolsGui.Views.FixesMakeFixOverlay().Should().NotBeNull();
             new LuaToolsGui.Views.FixesListView().Should().NotBeNull();
+            new LuaToolsGui.Views.KeyboardShortcutsOverlay().Should().NotBeNull();
             new LuaToolsGui.Views.AddDlcSection().Should().NotBeNull();
             new LuaToolsGui.Views.AddOverwriteOverlay().Should().NotBeNull();
             new LuaToolsGui.Views.ViewModeToggle().Should().NotBeNull();

@@ -285,11 +285,51 @@
                         Text="{Binding Name}"
                         TextTrimming="CharacterEllipsis"
                         TextWrapping="NoWrap" />
+                    <WrapPanel Margin="{DynamicResource SpaceTop4}" Orientation="Horizontal">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource TextMutedBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
+                        <ui:Button
+                            x:Name="CopyAppIdButton"
+                            Margin="{DynamicResource SpaceLeft8}"
+                            AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
+                            Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_CopyAppId}"
+                            Icon="{ui:SymbolIcon Copy24}"
+                            ToolTip="{x:Static res:Strings.Manage_Action_CopyAppId}" />
+                        <ui:Button
+                            x:Name="OpenGameFolderButton"
+                            Margin="{DynamicResource SpaceLeft8}"
+                            AutomationProperties.Name="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                            Command="{Binding DataContext.OpenGameFolderCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                            Icon="{ui:SymbolIcon FolderOpen24}"
+                            IsEnabled="{Binding DataContext.CanOpenActiveGameFolder, ElementName=Root}"
+                            ToolTip="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                            ToolTipService.ShowOnDisabled="True" />
+                    </WrapPanel>
                     <TextBlock
+                        x:Name="QuickActionFeedbackText"
                         Margin="{DynamicResource SpaceTop4}"
-                        Foreground="{StaticResource TextMutedBrush}"
-                        Style="{StaticResource TextCaption}"
-                        Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
+                        AutomationProperties.LiveSetting="Polite"
+                        Text="{Binding DataContext.QuickActionFeedback, ElementName=Root}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding DataContext.HasQuickActionFeedback, ElementName=Root, Converter={StaticResource BoolToVis}}">
+                        <TextBlock.Style>
+                            <Style BasedOn="{StaticResource TextCaption}" TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.QuickActionFailed, ElementName=Root}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                     <Border
                         Margin="{DynamicResource SpaceTop8}"
                         Padding="{DynamicResource SpaceAll4}"

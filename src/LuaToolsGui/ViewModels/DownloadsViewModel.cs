@@ -150,6 +150,7 @@ public sealed partial class DownloadsViewModel : ObservableObject, IDisposable
         if (item is null || !item.IsActive || !_cancellingIds.TryAdd(item.Id, 0))
             return;
 
+        RefreshCommand.NotifyCanExecuteChanged();
         try
         {
             string? outDir = item.Job.OutputPath;
@@ -189,6 +190,7 @@ public sealed partial class DownloadsViewModel : ObservableObject, IDisposable
         finally
         {
             _cancellingIds.TryRemove(item.Id, out _);
+            RefreshCommand.NotifyCanExecuteChanged();
         }
     }
 
@@ -313,6 +315,11 @@ public sealed partial class DownloadsViewModel : ObservableObject, IDisposable
                 path ?? ""), error: true);
     }
 
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
+    private void Refresh() => RaiseCounts();
+
+    private bool CanRefresh() => !_isConfirmingClear && _cancellingIds.IsEmpty;
+
     // ── History ──────────────────────────────────────────────────────
 
     [RelayCommand]
@@ -320,6 +327,7 @@ public sealed partial class DownloadsViewModel : ObservableObject, IDisposable
     {
         if (_isConfirmingClear || _queue.History.Count == 0) return;
         _isConfirmingClear = true;
+        RefreshCommand.NotifyCanExecuteChanged();
         try
         {
             var request = new ConfirmRequest(
@@ -335,6 +343,7 @@ public sealed partial class DownloadsViewModel : ObservableObject, IDisposable
         finally
         {
             _isConfirmingClear = false;
+            RefreshCommand.NotifyCanExecuteChanged();
         }
     }
 

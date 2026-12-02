@@ -96,6 +96,11 @@
                                     Header="{x:Static res:Strings.Manage_Action_Reveal}"
                                     Icon="{ui:SymbolIcon FolderOpen24}" />
                                 <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.OpenGameFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                                    Icon="{ui:SymbolIcon FolderOpen24}" />
+                                <MenuItem
                                     Command="{Binding PlacementTarget.Tag.CopyAppIdCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                     CommandParameter="{Binding}"
                                     Header="{x:Static res:Strings.Manage_Action_CopyAppId}"

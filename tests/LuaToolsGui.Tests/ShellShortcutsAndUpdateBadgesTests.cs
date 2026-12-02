@@ -135,6 +135,28 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
         }
     }
 
+    private sealed class RefreshablePage : UserControl, IRefreshableView
+    {
+        public bool CanRefresh { get; set; } = true;
+        public int RefreshCount { get; private set; }
+        public Grid Scrim { get; } = new() { Visibility = Visibility.Collapsed };
+
+        public RefreshablePage()
+        {
+            Scrim.Background = (Brush)Application.Current.FindResource("ScrimBrush");
+            var grid = new Grid();
+            grid.Children.Add(Scrim);
+            Content = grid;
+        }
+
+        public bool TryRefresh()
+        {
+            if (!CanRefresh) return false;
+            RefreshCount++;
+            return true;
+        }
+    }
+
     private sealed class Pages(Func<Type, object?>? resolveOverride = null) : IServiceProvider
     {
         public UserControl Home { get; } = new();
@@ -812,6 +834,305 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
             });
             await queue.StopAsync(CancellationToken.None);
         }
+    }
+
+    [Fact]
+    public async Task Refreshable_views_wire_F5_and_Ctrl_R_respect_CanExecute_and_block_under_modals()
+    {
+        foreach (var page in new[] { typeof(HomeView), typeof(ManageView), typeof(BuildsView), typeof(FixesView), typeof(DownloadsView) })
+            typeof(IRefreshableView).IsAssignableFrom(page).Should().BeTrue($"{page.Name} supports keyboard refresh");
+        foreach (var page in new[] { typeof(DownloadView), typeof(ExtensionsView), typeof(AboutView), typeof(SettingsView) })
+            typeof(IRefreshableView).IsAssignableFrom(page).Should().BeFalse($"{page.Name} has no page-level refresh");
+
+        Directory.CreateDirectory(_root);
+        var s = Build(new ReleaseHandler());
+        var appList = new SteamAppListCache(Path.Combine(_root, "applist.json"), new ReleaseHandler());
+        var appInfo = new SteamAppInfoCache(s.Cache, new ReleaseHandler(), Path.Combine(_root, "details"));
+        var covers = new CoverCache(new ReleaseHandler());
+        var toast = new ToastService();
+        var queue = host.On(_ => new DownloadQueue(s.Cache));
+        var depotInfo = new SteamDepotInfo(new ReleaseHandler());
+        var notice = new InsecureTransportNotice(s.Settings, toast);
+        var api = new LuaToolsApiClient(s.Auth, appInfo, covers, notice, s.Settings);
+        var hubcap = new HubcapService(new ReleaseHandler(), TimeSpan.FromSeconds(5));
+        var vault = new LuaVault(() => s.Steam.StPlugInDir, Path.Combine(_root, "vault"));
+        var installer = new LuaInstaller(s.Steam, s.Settings, s.Cache, vault);
+        var depotTool = new DepotDownloaderService(s.Gh, s.Steam, s.Auth, s.Cache, api, installer);
+        var library = new SteamLibraryService(s.Steam);
+        var cleanup = new GameCleanupService(() => s.Steam.StPlugInDir, () => s.Steam.DepotCacheDir, library, vault, s.Cache, () => s.Settings.ManifestBackupFolder, () => null, () => false);
+        using var backups = new LuaToolsGui.Services.Backups.ManifestBackupService(s.Settings, s.Steam, installer, appList, toast);
+        var jobs = new ManifestJobFactory(api, hubcap, s.Settings, installer, s.Cache, covers, depotTool, toast, backups);
+        var steamless = new SteamlessService(s.Gh, library, depotInfo);
+        var launcher = new SteamGameLauncher(s.Steam, library);
+        var amethyst = new AmethystToolService(s.Steam, s.Gh, new DownloadNotice(), s.Manifests, s.Removal, s.Unlocker);
+        var plugin = new UpdatablePlugin(s.Steam, s.Gh, s.Cache, s.Settings, new DownloadNotice());
+        var updates = new UpdateService(s.Settings);
+        var drop = new DropInstallViewModel(installer, appList, appInfo, depotInfo);
+
+        var homeVm = new HomeViewModel(s.Steam, s.Auth, appList, appInfo, covers, drop, s.Unlocker, plugin, amethyst, updates, toast, queue, backups);
+        var manageVm = new ManageViewModel(s.Steam, appList, appInfo, covers, toast, s.Settings, steamless, launcher, library, vault, cleanup);
+        var buildsVm = new BuildsViewModel(s.Steam, vault, appList, appInfo, covers, depotInfo, depotTool, toast, s.Settings, queue, jobs, cleanup, library);
+        var fixesVm = new FixesViewModel(api, s.Auth, installer, s.Steam, library, covers, toast, s.Settings, new DenuvoFixService(), queue);
+        var downloadsVm = new DownloadsViewModel(queue, toast, covers);
+
+        MainWindow? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+
+                // Real ViewModel CanExecute guards
+                manageVm.RefreshCommand.CanExecute(null).Should().BeTrue();
+                manageVm.IsBusy = true;
+                manageVm.RefreshCommand.CanExecute(null).Should().BeFalse();
+                manageVm.IsBusy = false;
+                manageVm.IsRemoving = true;
+                manageVm.RefreshCommand.CanExecute(null).Should().BeFalse();
+                manageVm.IsRemoving = false;
+
+                buildsVm.RefreshCommand.CanExecute(null).Should().BeTrue();
+                buildsVm.IsRemoving = true;
+                buildsVm.RefreshCommand.CanExecute(null).Should().BeFalse();
+                buildsVm.IsRemoving = false;
+
+                fixesVm.RefreshCommand.CanExecute(null).Should().BeTrue();
+                fixesVm.IsBusy = true;
+                fixesVm.RefreshCommand.CanExecute(null).Should().BeFalse();
+                fixesVm.IsBusy = false;
+                fixesVm.IsLoadingFixes = true;
+                fixesVm.RefreshCommand.CanExecute(null).Should().BeFalse();
+                fixesVm.IsLoadingFixes = false;
+
+                downloadsVm.RefreshCommand.CanExecute(null).Should().BeTrue();
+                homeVm.RefreshStatusCommand.CanExecute(null).Should().BeTrue();
+
+                // Real DownloadsView wired through IRefreshableView
+                var downloadsView = new DownloadsView(downloadsVm);
+                downloadsView.TryRefresh().Should().BeTrue();
+
+                // Shell F5 / Ctrl+R routing with CanExecute, repeat, extra modifier, and modal guards
+                var homeStub = new RefreshablePage();
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, toast);
+                var mainVm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                var pages = new Pages(t => t == typeof(HomeView) ? homeStub : null);
+                window = new MainWindow(mainVm, pages, s.Settings, s.Steam)
+                {
+                    Width = 1080,
+                    Height = 720,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                window.HandleShellShortcut(Key.F5, ModifierKeys.None).Should().BeTrue();
+                homeStub.RefreshCount.Should().Be(1);
+
+                window.HandleShellShortcut(Key.R, ModifierKeys.Control).Should().BeTrue();
+                homeStub.RefreshCount.Should().Be(2);
+
+                // Repeat and extra modifiers ignored
+                window.HandlePreviewKeyDown(Key.F5, ModifierKeys.None, isRepeat: true).Should().BeFalse();
+                window.HandlePreviewKeyDown(Key.R, ModifierKeys.Control, isRepeat: true).Should().BeFalse();
+                window.HandleShellShortcut(Key.F5, ModifierKeys.Shift).Should().BeFalse();
+                window.HandleShellShortcut(Key.R, ModifierKeys.Control | ModifierKeys.Shift).Should().BeFalse();
+                homeStub.RefreshCount.Should().Be(2);
+
+                // CanExecute == false skips refresh without marking handled
+                homeStub.CanRefresh = false;
+                window.HandleShellShortcut(Key.F5, ModifierKeys.None).Should().BeFalse();
+                window.HandleShellShortcut(Key.R, ModifierKeys.Control).Should().BeFalse();
+                homeStub.RefreshCount.Should().Be(2);
+                homeStub.CanRefresh = true;
+
+                // Blocked by page modal scrim, shortcuts modal, and onboarding
+                homeStub.Scrim.Visibility = Visibility.Visible;
+                Pump(window);
+                window.HandleShellShortcut(Key.F5, ModifierKeys.None).Should().BeFalse();
+                window.HandleShellShortcut(Key.R, ModifierKeys.Control).Should().BeFalse();
+                homeStub.Scrim.Visibility = Visibility.Collapsed;
+                Pump(window);
+
+                mainVm.OpenKeyboardShortcutsCommand.Execute(null);
+                window.HandleShellShortcut(Key.F5, ModifierKeys.None).Should().BeFalse();
+                window.HandleShellShortcut(Key.R, ModifierKeys.Control).Should().BeFalse();
+                mainVm.CloseKeyboardShortcutsCommand.Execute(null);
+
+                onboarding.IsOpen = true;
+                window.HandleShellShortcut(Key.F5, ModifierKeys.None).Should().BeFalse();
+                window.HandleShellShortcut(Key.R, ModifierKeys.Control).Should().BeFalse();
+                homeStub.RefreshCount.Should().Be(2);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = originalMotion;
+                homeVm.Dispose();
+                downloadsVm.Dispose();
+                manageVm.CancelBackgroundPrefetch();
+                fixesVm.CancelLoad();
+                CloseForReal(window);
+            });
+            await queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Theory]
+    [InlineData(760, 560, true)]
+    [InlineData(1080, 560, false)]
+    public void KeyboardShortcutsOverlay_F1_and_titlebar_button_open_cycle_tab_block_background_and_restore_focus(
+        int width, int height, bool startCollapsed)
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+
+                var compiledOverlay = CompiledBaml.LoadView("Views/KeyboardShortcutsOverlay.xaml");
+                compiledOverlay.Measure(new Size(width, height));
+                compiledOverlay.Arrange(new Rect(0, 0, width, height));
+                compiledOverlay.DesiredSize.Height.Should().BeGreaterThan(0);
+
+                var s = Build(new ReleaseHandler());
+                s.Settings.SidebarCollapsed = startCollapsed;
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, new ToastService());
+                var mainVm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                var pages = new Pages();
+                window = new MainWindow(mainVm, pages, s.Settings, s.Steam)
+                {
+                    Width = width,
+                    Height = height,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                // Discrete TitleBar button visible, accessible, and clickable at min height in both sidebar states.
+                window.ShortcutsHelpButton.IsVisible.Should().BeTrue();
+                window.ShortcutsHelpButton.IsEnabled.Should().BeTrue();
+                System.Windows.Automation.AutomationProperties.GetName(window.ShortcutsHelpButton)
+                    .Should().Be(LuaToolsGui.Resources.Strings.Shortcuts_OpenTooltip);
+
+                // Real DWM hit-test: the window's WM_NCHITTEST hooks (WPF-UI TitleBar + WindowChrome) must
+                // report the button as client area, or a real mouse click would start a window drag instead.
+                // The empty middle of the title bar is the control: it must still be the caption.
+                var button = window.ShortcutsHelpButton;
+                NcHitTest(window, button, new Point(button.ActualWidth / 2, button.ActualHeight / 2))
+                    .Should().Be(HtClient, "the TitleBar shortcuts button must receive real mouse clicks");
+                var titleBar = (Wpf.Ui.Controls.TitleBar)window.ShellRoot.Children[0];
+                NcHitTest(window, titleBar, new Point(titleBar.ActualWidth / 2, titleBar.ActualHeight / 2))
+                    .Should().Be(HtCaption, "the rest of the title bar must still drag the window");
+
+                // Navigate to Manage so we can verify search text & focus behavior behind the modal.
+                window.NavigateToManage();
+                Pump(window);
+                pages.Manage.Box.Focus();
+                Pump(window);
+
+                // F1 opens the modal, moves focus inside it, traps Tab with Cycle, and fits the viewport.
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeTrue();
+                Pump(window);
+                mainVm.IsKeyboardShortcutsOpen.Should().BeTrue();
+                window.ShortcutsOverlay.Visibility.Should().Be(Visibility.Visible);
+                window.ShortcutsOverlay.Dialog.ActualHeight.Should().BeLessThanOrEqualTo(height);
+                KeyboardNavigation.GetTabNavigation(window.ShortcutsOverlay.Dialog)
+                    .Should().Be(KeyboardNavigationMode.Cycle);
+                KeyboardNavigation.GetDirectionalNavigation(window.ShortcutsOverlay.Dialog)
+                    .Should().Be(KeyboardNavigationMode.Cycle, "arrow keys must not walk focus to the page behind the scrim");
+                window.ShortcutsOverlay.CloseShortcutsButton.IsKeyboardFocusWithin
+                    .Should().BeTrue("opening the modal must move focus onto its Close action");
+
+                // All background shortcuts are blocked while the modal is open.
+                window.HandleShellShortcut(Key.D1, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.F5, ModifierKeys.None).Should().BeFalse();
+                window.HandleShellShortcut(Key.R, ModifierKeys.Control).Should().BeFalse();
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
+
+                // Esc closes the modal and restores focus to the prior control without clearing search.
+                window.HandleShellShortcut(Key.Escape, ModifierKeys.None).Should().BeTrue();
+                Pump(window);
+                mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
+                window.ShortcutsOverlay.Visibility.Should().Be(Visibility.Collapsed);
+                pages.Manage.Box.IsKeyboardFocusWithin.Should().BeTrue("closing via Esc restores prior focus");
+                pages.Manage.Box.Text.Should().Be("last query");
+
+                // TitleBar button opens, second F1 closes and restores focus to the button.
+                window.ShortcutsHelpButton.Focus();
+                window.ShortcutsHelpButton.Command!.Execute(null);
+                Pump(window);
+                mainVm.IsKeyboardShortcutsOpen.Should().BeTrue();
+
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeTrue();
+                Pump(window);
+                mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
+                window.ShortcutsHelpButton.IsKeyboardFocusWithin.Should().BeTrue();
+
+                // Backdrop click closes cleanly.
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeTrue();
+                Pump(window);
+                window.ShortcutsOverlay.Backdrop.RaiseEvent(
+                    new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left)
+                    {
+                        RoutedEvent = UIElement.MouseLeftButtonUpEvent,
+                    });
+                Pump(window);
+                mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
+
+                // Blocked when another modal/flyout or onboarding is already open.
+                pages.Manage.Scrim.Visibility = Visibility.Visible;
+                Pump(window);
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeFalse();
+                mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
+                pages.Manage.Scrim.Visibility = Visibility.Collapsed;
+                Pump(window);
+
+                onboarding.IsOpen = true;
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeFalse();
+                mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = originalMotion;
+                CloseForReal(window);
+            });
+        }
+    }
+
+    private const int WmNcHitTest = 0x0084;
+    private const nint HtClient = 1;
+    private const nint HtCaption = 2;
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "SendMessageW")]
+    private static extern nint SendMessage(nint hWnd, int msg, nint wParam, nint lParam);
+
+    /// <summary>Send a real WM_NCHITTEST for <paramref name="local"/> inside <paramref name="element"/>.</summary>
+    private static nint NcHitTest(Window window, FrameworkElement element, Point local)
+    {
+        Point screen = element.PointToScreen(local);
+        int x = (int)Math.Round(screen.X), y = (int)Math.Round(screen.Y);
+        nint lParam = (nint)((y << 16) | (x & 0xFFFF));
+        return SendMessage(new System.Windows.Interop.WindowInteropHelper(window).Handle, WmNcHitTest, 0, lParam);
     }
 
     private static Window MakeWindow(UIElement content) => new()

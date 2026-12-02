@@ -968,4 +968,20 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Testattu build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Sisällytetyt tiedostot</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Testivaiheet</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} kopioitu</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Avaa pelin kansio</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Pelin asennuskansiota ei löytynyt levyltä.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Pelin kansiota ei voitu avata Resurssienhallinnassa.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Pikanäppäimet (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Pikanäppäimet</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navigoi ja hallitse LuaTools Amethystia nopeasti näppäimistöllä.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigointi ja ikkuna</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Nykyinen välilehti ja toiminnot</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Vaihda sivupalkin 8 päävälilehden välillä</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Avaa Asetukset</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Laajenna tai kutista sivupalkki</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Avaa tai sulje tämä pikanäppäinohje</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Kohdista haku nykyisellä välilehdellä (tai siirry Lisää-välilehteen)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Päivitä aktiivinen välilehti</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Sulje avoin valintaikkuna/paneeli tai tyhjennä kohdistettu haku</value></data>
 </root>

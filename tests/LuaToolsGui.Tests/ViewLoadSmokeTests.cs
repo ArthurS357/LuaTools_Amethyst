@@ -43,6 +43,7 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("ViewModeToggle")]
     [InlineData("ManageListView")]
     [InlineData("BuildsListView")]
+    [InlineData("KeyboardShortcutsOverlay")]
     public void The_page_parses_measures_and_arranges_against_the_app_resources(string name)
     {
         host.On(_ =>

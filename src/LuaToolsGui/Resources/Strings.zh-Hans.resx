@@ -988,4 +988,20 @@ SHA-256 {3}
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>测试版本</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>包含文件</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>测试步骤</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>已复制 App ID {0}</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>打开游戏文件夹</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>磁盘上未找到游戏安装文件夹。</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>无法在资源管理器中打开游戏文件夹。</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>键盘快捷键 (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>使用键盘快速导航和控制 LuaTools Amethyst。</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>导航与窗口</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>当前标签页与操作</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>在侧边栏的 8 个主标签页间切换</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>打开设置</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>展开或收起侧边栏</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>打开或关闭此快捷键参考</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>聚焦当前标签页搜索框（或跳转到添加）</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>刷新当前标签页</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>关闭打开的弹窗/面板或清空已聚焦的搜索</value></data>
 </root>

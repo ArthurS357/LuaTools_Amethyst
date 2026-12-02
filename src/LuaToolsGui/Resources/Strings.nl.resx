@@ -968,4 +968,20 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Geteste build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Inbegrepen bestanden</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Teststappen</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} gekopieerd</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Spelmap openen</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Installatiemap van het spel niet gevonden op schijf.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Kan de spelmap niet openen in Verkenner.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Sneltoetsen (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navigeer en bedien LuaTools Amethyst snel met het toetsenbord.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigatie en venster</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Huidig tabblad en acties</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Schakelen tussen de 8 hoofdtabbladen in de zijbalk</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Instellingen openen</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Zijbalk uitvouwen of samenvouwen</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Dit sneltoetsenoverzicht openen of sluiten</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Zoekvak op het huidige tabblad focussen (of naar Toevoegen gaan)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Actieve tabblad vernieuwen</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Geopend modaal venster/paneel sluiten of gefocuste zoekopdracht wissen</value></data>
 </root>

@@ -1,6 +1,7 @@
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Windows;
 using AwesomeAssertions;
 using LuaToolsGui.Services;
@@ -874,6 +875,181 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
                 window.UpdateLayout();
                 env.BuildsVm.SearchText.Should().BeEmpty();
                 buildsView.ClearSearchButton.Visibility.Should().Be(Visibility.Collapsed);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Themes.Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
+    [Fact]
+    public async Task Manage_and_Depots_quick_actions_copy_appid_handle_clipboard_errors_and_open_validated_game_folder()
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        env.WriteLua(620, "addappid(620)");
+        env.WriteAcf(400, "Portal", 2048, 401);
+        string expectedPortalDir = Path.GetFullPath(Path.Combine(env.CommonDir, "Portal"));
+
+        await env.ManageVm.LoadAsync();
+        env.ManageVm.CancelBackgroundPrefetch();
+        await env.ManageVm.PrefetchTask;
+        await env.BuildsVm.LoadAsync();
+
+        var manageInstalled = env.ManageVm.Items.Single(t => t.AppId == 400);
+        var manageMissing = env.ManageVm.Items.Single(t => t.AppId == 620);
+
+        string? copied = null;
+        string? openedFolder = null;
+        env.ManageVm.SetClipboardText = text => copied = text;
+        env.ManageVm.OpenFolderAction = path => openedFolder = path;
+
+        // Context menu on a game that is not open: the Steam library lookup (libraryfolders.vdf + ACF reads)
+        // runs off the UI thread, so the command is async and still opens the validated folder.
+        await ((CommunityToolkit.Mvvm.Input.IAsyncRelayCommand)env.ManageVm.OpenGameFolderCommand).ExecuteAsync(manageInstalled);
+        openedFolder.Should().Be(expectedPortalDir);
+        ((CommunityToolkit.Mvvm.Input.IAsyncRelayCommand)env.BuildsVm.OpenGameFolderCommand).Should().NotBeNull();
+        openedFolder = null;
+
+        await env.ManageVm.OpenDetailCommand.ExecuteAsync(manageInstalled);
+        env.ManageVm.CanOpenSelectedGameFolder.Should().BeTrue();
+        env.ManageVm.SelectedGameInstallDir.Should().Be(expectedPortalDir);
+
+        env.ManageVm.CopyAppIdCommand.Execute(manageInstalled);
+        copied.Should().Be("400");
+        env.ManageVm.QuickActionFailed.Should().BeFalse();
+        env.ManageVm.QuickActionFeedback.Should().Be(string.Format(Resources.Strings.Common_AppIdCopied, "400"));
+
+        env.ManageVm.OpenGameFolderCommand.Execute(manageInstalled);
+        openedFolder.Should().Be(expectedPortalDir);
+
+        // Clipboard busy (COMException) never crashes and shows polite inline error feedback.
+        env.ManageVm.SetClipboardText = _ => throw new COMException("Clipboard busy", unchecked((int)0x800401D0));
+        env.ManageVm.CopyAppIdCommand.Execute(manageInstalled);
+        env.ManageVm.QuickActionFailed.Should().BeTrue();
+        env.ManageVm.QuickActionFeedback.Should().Be(Resources.Strings.Downloads_Err_ClipboardBusy);
+
+        // Missing install dir disables button and shows safe error when invoked directly.
+        await env.ManageVm.OpenDetailCommand.ExecuteAsync(manageMissing);
+        env.ManageVm.CanOpenSelectedGameFolder.Should().BeFalse();
+        openedFolder = null;
+        env.ManageVm.OpenGameFolderCommand.Execute(manageMissing);
+        openedFolder.Should().BeNull();
+        env.ManageVm.QuickActionFailed.Should().BeTrue();
+        env.ManageVm.QuickActionFeedback.Should().Be(Resources.Strings.Game_FolderNotFound);
+
+        // Live UI check on ManageDetailFlyout and BuildsDetailPane.
+        Window? window = null;
+        var originalMotion = Themes.Motion.AnimationsEnabledProvider;
+        try
+        {
+            await env.ManageVm.OpenDetailCommand.ExecuteAsync(manageInstalled);
+            env.ManageVm.SetClipboardText = text => copied = text;
+
+            host.On(_ =>
+            {
+                Themes.Motion.AnimationsEnabledProvider = static () => false;
+
+                var flyout = new Views.ManageDetailFlyout { DataContext = env.ManageVm };
+                window = new Window
+                {
+                    Width = 960,
+                    Height = 720,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                    Content = flyout,
+                };
+                window.Show();
+                window.UpdateLayout();
+
+                System.Windows.Automation.AutomationProperties.GetName(flyout.CopyAppIdButton)
+                    .Should().Be(Resources.Strings.Manage_Action_CopyAppId);
+                System.Windows.Automation.AutomationProperties.GetName(flyout.OpenGameFolderButton)
+                    .Should().Be(Resources.Strings.Manage_Action_OpenGameFolder);
+                System.Windows.Automation.AutomationProperties.GetLiveSetting(flyout.QuickActionFeedbackText)
+                    .Should().Be(System.Windows.Automation.AutomationLiveSetting.Polite);
+
+                flyout.OpenGameFolderButton.IsEnabled.Should().BeTrue();
+                flyout.CopyAppIdButton.Command!.Execute(manageInstalled);
+                window.UpdateLayout();
+                flyout.QuickActionFeedbackText.Visibility.Should().Be(Visibility.Visible);
+                flyout.QuickActionFeedbackText.Text.Should().Be(string.Format(Resources.Strings.Common_AppIdCopied, "400"));
+
+                // Depots detail pane quick actions
+                var buildsPane = new Views.BuildsDetailPane { DataContext = env.BuildsVm };
+                window.Content = buildsPane;
+                window.UpdateLayout();
+
+                System.Windows.Automation.AutomationProperties.GetName(buildsPane.CopyAppIdButton)
+                    .Should().Be(Resources.Strings.Manage_Action_CopyAppId);
+                System.Windows.Automation.AutomationProperties.GetName(buildsPane.OpenGameFolderButton)
+                    .Should().Be(Resources.Strings.Manage_Action_OpenGameFolder);
+                System.Windows.Automation.AutomationProperties.GetLiveSetting(buildsPane.QuickActionFeedbackText)
+                    .Should().Be(System.Windows.Automation.AutomationLiveSetting.Polite);
+            });
+
+            string? buildsCopied = null;
+            string? buildsOpened = null;
+            env.BuildsVm.SetClipboardText = text => buildsCopied = text;
+            env.BuildsVm.OpenFolderAction = path => buildsOpened = path;
+
+            var buildsInstalled = env.BuildsVm.Items.Single(t => t.AppId == 400);
+            var buildsMissing = env.BuildsVm.Items.Single(t => t.AppId == 620);
+
+            host.On(_ => env.BuildsVm.OpenGameCommand.Execute(buildsInstalled));
+            var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(5);
+            while (!env.BuildsVm.CanOpenActiveGameFolder && DateTime.UtcNow < deadline)
+                await Task.Delay(15);
+
+            host.On(_ =>
+            {
+                env.BuildsVm.CanOpenActiveGameFolder.Should().BeTrue();
+                var buildsPane = (Views.BuildsDetailPane)window!.Content;
+                window.UpdateLayout();
+                buildsPane.OpenGameFolderButton.IsEnabled.Should().BeTrue();
+
+                buildsPane.CopyAppIdButton.Command!.Execute(buildsInstalled);
+                buildsCopied.Should().Be("400");
+                buildsPane.QuickActionFeedbackText.Visibility.Should().Be(Visibility.Visible);
+
+                buildsPane.OpenGameFolderButton.Command!.Execute(buildsInstalled);
+                buildsOpened.Should().Be(expectedPortalDir);
+
+                // Clipboard exception handled cleanly in Depots too
+                env.BuildsVm.SetClipboardText = _ => throw new COMException("Locked", unchecked((int)0x800401D0));
+                buildsPane.CopyAppIdButton.Command!.Execute(buildsInstalled);
+                env.BuildsVm.QuickActionFailed.Should().BeTrue();
+                env.BuildsVm.QuickActionFeedback.Should().Be(Resources.Strings.Downloads_Err_ClipboardBusy);
+
+                // Not-installed game disables OpenGameFolderButton and refuses open safely
+                env.BuildsVm.OpenGameCommand.Execute(buildsMissing);
+                window.UpdateLayout();
+                buildsPane.OpenGameFolderButton.IsEnabled.Should().BeFalse();
+                buildsOpened = null;
+                env.BuildsVm.OpenGameFolderCommand.Execute(buildsMissing);
+                buildsOpened.Should().BeNull();
+                env.BuildsVm.QuickActionFailed.Should().BeTrue();
+                env.BuildsVm.QuickActionFeedback.Should().Be(Resources.Strings.Game_FolderNotFound);
+            });
+
+            // Deleting the directory on disk after resolution must still fail-closed on re-validation.
+            Directory.Delete(expectedPortalDir, recursive: true);
+            host.On(_ =>
+            {
+                openedFolder = null;
+                env.ManageVm.OpenGameFolderCommand.Execute(manageInstalled);
+                openedFolder.Should().BeNull();
+                env.ManageVm.SelectedGameInstallDir.Should().BeNull();
+                env.ManageVm.QuickActionFailed.Should().BeTrue();
+                env.ManageVm.QuickActionFeedback.Should().Be(Resources.Strings.Game_FolderNotFound);
             });
         }
         finally

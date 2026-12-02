@@ -81,6 +81,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable
     /// <summary>Install in progress → disable the button (via <see cref="NotInstallingPlugin"/>).</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(NotInstallingPlugin))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshStatusCommand))]
     private bool _isInstallingPlugin;
     public bool NotInstallingPlugin => !IsInstallingPlugin;
 
@@ -180,7 +181,7 @@ public partial class HomeViewModel : ObservableObject, IDisposable
 
     /// <summary>Re-read every status the page shows. Steam can be opened or closed, and a Mode installed,
     /// entirely outside this app — without this the dashboard goes stale and quietly keeps asserting it.</summary>
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanRefreshStatus))]
     private async Task RefreshStatusAsync()
     {
         RefreshSteam();
@@ -191,6 +192,8 @@ public partial class HomeViewModel : ObservableObject, IDisposable
         RefreshBackup();
         await RefreshPluginStatusAsync();
     }
+
+    private bool CanRefreshStatus() => NotInstallingPlugin;
 
     private bool Ask(ConfirmRequest request)
     {

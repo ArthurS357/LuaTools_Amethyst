@@ -968,4 +968,20 @@ Es werden nur die aktiven .lua-Dateien aus Steam\config\stplug-in gelöscht. {1}
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Getesteter Build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Enthaltene Dateien</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Testschritte</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App-ID {0} kopiert</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Spieleordner öffnen</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Installationsordner des Spiels wurde nicht auf dem Datenträger gefunden.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Der Spieleordner konnte nicht im Explorer geöffnet werden.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Tastenkürzel (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Tastenkürzel</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>LuaTools Amethyst schnell per Tastatur bedienen und navigieren.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigation &amp; Fenster</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Aktueller Tab &amp; Aktionen</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Zwischen den 8 Haupttabs der Seitenleiste wechseln</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Einstellungen öffnen</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Seitenleiste ein- oder ausklappen</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Diese Tastenkürzel-Übersicht öffnen oder schließen</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Suche im aktuellen Tab fokussieren (oder zu Hinzufügen wechseln)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Aktiven Tab aktualisieren</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Offenes Modal/Flyout schließen oder fokussierte Suche leeren</value></data>
 </root>

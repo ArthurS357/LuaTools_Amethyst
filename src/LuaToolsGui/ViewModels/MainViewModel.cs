@@ -122,6 +122,30 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+    [ObservableProperty] private bool _isKeyboardShortcutsOpen;
+
+    /// <summary>Shell gate so opening the shortcuts modal via click or F1 respects active modals/flyouts.</summary>
+    internal Func<bool>? CanOpenKeyboardShortcuts { get; set; }
+
+    [RelayCommand]
+    private void OpenKeyboardShortcuts()
+    {
+        if (!IsKeyboardShortcutsOpen && (CanOpenKeyboardShortcuts?.Invoke() ?? true))
+            IsKeyboardShortcutsOpen = true;
+    }
+
+    [RelayCommand]
+    private void CloseKeyboardShortcuts() => IsKeyboardShortcutsOpen = false;
+
+    [RelayCommand]
+    private void ToggleKeyboardShortcuts()
+    {
+        if (IsKeyboardShortcutsOpen)
+            CloseKeyboardShortcuts();
+        else
+            OpenKeyboardShortcuts();
+    }
+
     /// <summary>Shown under a failed sign-in (timeout, provider down): the Discord /login code path.</summary>
     [RelayCommand]
     private void UseManualCode() => _auth.OpenManualCode?.Invoke();

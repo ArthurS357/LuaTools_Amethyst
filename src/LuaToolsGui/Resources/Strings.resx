@@ -1003,4 +1003,20 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Tested build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Included files</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Test steps</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} copied</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Open game folder</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Game install folder not found on disk.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Could not open the game folder in Explorer.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Keyboard shortcuts (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Quickly navigate and control LuaTools Amethyst from the keyboard.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigation &amp; window</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Current tab &amp; actions</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Switch between the 8 main sidebar tabs</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Expand or collapse the sidebar</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Open or close this shortcuts reference</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Focus search on the current tab (or jump to Add)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Refresh the active tab</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Close open modal/flyout or clear focused search</value></data>
 </root>

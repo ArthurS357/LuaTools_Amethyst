@@ -1,0 +1,314 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.KeyboardShortcutsOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <Style x:Key="ShortcutSectionStyle" TargetType="Border">
+            <Setter Property="Padding" Value="{DynamicResource SpaceAll12}" />
+            <Setter Property="Background" Value="{StaticResource SurfaceGhostBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusMedium}" />
+        </Style>
+
+        <Style x:Key="KbdTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Scrim + centered dark keyboard shortcuts modal (F1 / TitleBar button) -->
+    <Grid x:Name="Root" Background="{StaticResource ScrimBrush}">
+        <Border
+            x:Name="Backdrop"
+            Background="Transparent"
+            MouseLeftButtonUp="Scrim_Click" />
+        <Border
+            x:Name="DialogCard"
+            MaxWidth="640"
+            MaxHeight="620"
+            Margin="{DynamicResource SpaceAll24}"
+            Padding="{DynamicResource SpaceAll24}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
+            Background="{StaticResource SurfaceOverlayBrush}"
+            BorderBrush="{StaticResource BorderDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource RadiusLarge}"
+            KeyboardNavigation.ControlTabNavigation="Cycle"
+            KeyboardNavigation.DirectionalNavigation="Cycle"
+            KeyboardNavigation.TabNavigation="Cycle">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Header: Keyboard24 icon tile + title/subtitle + top-right close button -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="40"
+                        Height="40"
+                        VerticalAlignment="Center"
+                        Background="{StaticResource AccentTintBrush}"
+                        CornerRadius="{DynamicResource RadiusMedium}">
+                        <ui:SymbolIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="{DynamicResource FontSizeTitle}"
+                            Foreground="{StaticResource AccentBrush}"
+                            Symbol="Keyboard24" />
+                    </Border>
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Center">
+                        <TextBlock
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            Style="{StaticResource TextSubtitle}"
+                            Text="{x:Static res:Strings.Shortcuts_Title}" />
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Shortcuts_Subtitle}" />
+                    </StackPanel>
+                    <ui:Button
+                        x:Name="CloseIconButton"
+                        Grid.Column="2"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="{x:Static res:Strings.Saves_Close}"
+                        Command="{Binding CloseKeyboardShortcutsCommand}"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTip="{x:Static res:Strings.Saves_Close}" />
+                </Grid>
+
+                <Border
+                    Grid.Row="1"
+                    Margin="{DynamicResource SpaceTop16}"
+                    Style="{StaticResource RowDividerStyle}" />
+
+                <!-- Scrollable shortcut groups -->
+                <ScrollViewer
+                    Grid.Row="2"
+                    Margin="{DynamicResource SpaceTop12}"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- 1. Navigation & window -->
+                        <Border Style="{StaticResource ShortcutSectionStyle}">
+                            <StackPanel>
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <ui:SymbolIcon
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource AccentBrush}"
+                                        Symbol="Navigation24" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{x:Static res:Strings.Shortcuts_Section_Navigation}" />
+                                </StackPanel>
+
+                                <Grid Margin="{DynamicResource SpaceTop12}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_NavTabs}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+1..8" />
+                                    </Border>
+                                </Grid>
+
+                                <Grid Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_Settings}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+," />
+                                    </Border>
+                                </Grid>
+
+                                <Grid Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_Sidebar}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+B" />
+                                    </Border>
+                                </Grid>
+
+                                <Grid Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_Help}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="F1" />
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 2. Current tab & actions -->
+                        <Border
+                            Margin="{DynamicResource SpaceTop12}"
+                            Style="{StaticResource ShortcutSectionStyle}">
+                            <StackPanel>
+                                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                    <ui:SymbolIcon
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource AccentBrush}"
+                                        Symbol="Flash24" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{x:Static res:Strings.Shortcuts_Section_Page}" />
+                                </StackPanel>
+
+                                <Grid Margin="{DynamicResource SpaceTop12}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_Search}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+K" />
+                                    </Border>
+                                </Grid>
+
+                                <Grid Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_Refresh}" />
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Orientation="Horizontal">
+                                        <Border Style="{StaticResource ShortcutHintStyle}">
+                                            <TextBlock Style="{StaticResource KbdTextStyle}" Text="F5" />
+                                        </Border>
+                                        <TextBlock
+                                            Margin="{DynamicResource SpaceLeft4}"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="/" />
+                                        <Border
+                                            Margin="{DynamicResource SpaceLeft4}"
+                                            Style="{StaticResource ShortcutHintStyle}">
+                                            <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+R" />
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_Escape}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Esc" />
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border
+                    Grid.Row="3"
+                    Margin="{DynamicResource SpaceTop16}"
+                    Style="{StaticResource RowDividerStyle}" />
+
+                <!-- Footer: primary Close button -->
+                <Grid Grid.Row="4" Margin="{DynamicResource SpaceTop16}">
+                    <ui:Button
+                        x:Name="CloseShortcutsButton"
+                        HorizontalAlignment="Right"
+                        Appearance="Primary"
+                        AutomationProperties.Name="{x:Static res:Strings.Saves_Close}"
+                        Command="{Binding CloseKeyboardShortcutsCommand}"
+                        Content="{x:Static res:Strings.Saves_Close}" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

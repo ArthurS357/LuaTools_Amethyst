@@ -968,4 +968,20 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Testet build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Inkluderte filer</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Teststeg</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} kopiert</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Åpne spillmappe</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Fant ikke spillets installasjonsmappe på disken.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Kunne ikke åpne spillmappen i Utforsker.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Tastatursnarveier (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Tastatursnarveier</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Naviger og styr LuaTools Amethyst raskt fra tastaturet.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigasjon og vindu</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Gjeldende fane og handlinger</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Bytt mellom de 8 hovedfanene i sidepanelet</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Åpne Innstillinger</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Utvid eller skjul sidepanelet</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Åpne eller lukk denne snarveisoversikten</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Fokuser søk på gjeldende fane (eller gå til Legg til)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Oppdater den aktive fanen</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Lukk åpent modalt vindu/panel eller tøm fokusert søk</value></data>
 </root>

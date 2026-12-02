@@ -379,10 +379,33 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     /// <summary>Resolve a visible card/row's cover on container realization/recycling (idempotent).</summary>
     public void ResolveCover(FixGameCardVm game) => _ = game.EnsureCoverAsync(covers);
 
-    [ObservableProperty] private string _searchText = "";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSearchText))]
+    [NotifyPropertyChangedFor(nameof(IsFilterActive))]
+    [NotifyPropertyChangedFor(nameof(ShowFilterCount))]
+    private string _searchText = "";
     partial void OnSearchTextChanged(string value) => ApplyFilter();
 
-    [ObservableProperty] private string? _selectedTagId; // null = "All"
+    public bool HasSearchText => !string.IsNullOrEmpty(SearchText);
+
+    [RelayCommand]
+    private void ClearSearch() => SearchText = "";
+
+    public const string InstalledFirstOption = ManageViewModel.InstalledFirstOption;
+    public const string NameAscOption = ManageViewModel.NameAscOption;
+    public const string NameDescOption = ManageViewModel.NameDescOption;
+    public const string AppIdOption = ManageViewModel.AppIdOption;
+
+    public ObservableCollection<string> SortOptions { get; } =
+        [InstalledFirstOption, NameAscOption, NameDescOption, AppIdOption];
+
+    [ObservableProperty] private string _selectedSort = InstalledFirstOption;
+    partial void OnSelectedSortChanged(string value) => ApplyFilter();
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsFilterActive))]
+    [NotifyPropertyChangedFor(nameof(ShowFilterCount))]
+    private string? _selectedTagId; // null = "All"
 
     // Appids with a lua in Steam's config/stplug-in ("my games"), so the page can filter the fix
     // listing down to games the user actually added. Empty when Steam isn't set up / no luas installed.
@@ -399,7 +422,14 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     /// <summary>Only show fix games the user has added (a lua in stplug-in). Mirrors Manage's "my games".</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(MyGamesHint))]
+    [NotifyPropertyChangedFor(nameof(IsFilterActive))]
+    [NotifyPropertyChangedFor(nameof(ShowFilterCount))]
     private bool _myGamesOnly;
+
+    public int TotalCount => _allGames.Count;
+    public bool IsFilterActive => !string.IsNullOrWhiteSpace(SearchText) || SelectedTagId is not null || MyGamesOnly;
+    public bool ShowFilterCount => TotalCount > 0 && IsFilterActive;
+    public string FilterCountText => $"{FilteredCount} / {TotalCount}";
 
     /// <summary>
     /// How many of the user's added games actually appear in the fix listing.
@@ -431,7 +461,9 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
 
     public bool IsDetailOpen => SelectedGame is not null;
     public ObservableCollection<FixItemVm> Fixes { get; } = [];
-    [ObservableProperty] private bool _isLoadingFixes;
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
+    private bool _isLoadingFixes;
 
     // Per-game tag filter (only meaningful when this game's fixes span multiple tags).
     private List<FixItemVm> _allFixes = [];
@@ -449,6 +481,7 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     // ── Download state (one at a time) ───────────────────────────────
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(NotBusy))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     private bool _isBusy;
     public bool NotBusy => !IsBusy;
     [ObservableProperty] private double _progress;
@@ -572,17 +605,7 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         _allGames = InstalledFixes.JoinCatalogWithInstalled(games, installedIds)
             .Select(c => new FixGameCardVm(c.Listing) { IsInstalled = state.ShowBadges && c.IsInstalled }).ToList();
 
-        int myGamesCount = 0;
-        if (_installedAppIds.Count > 0)
-        {
-            for (int i = 0; i < _allGames.Count; i++)
-            {
-                long id = _allGames[i].ParsedAppId;
-                if (id > 0 && _installedAppIds.Contains(id))
-                    myGamesCount++;
-            }
-        }
-        _myGamesWithFixesCount = myGamesCount;
+        _myGamesWithFixesCount = CountMyGamesWithFixes();
 
         Tags.Clear();
         var used = _allGames.SelectMany(g => g.TagIds).ToHashSet();
@@ -606,7 +629,12 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         EmptyMessage = InstalledFixes.EmptyMessage(state.Empty);
     }
 
-    [RelayCommand]
+    protected override void OnIsLoadingStateChanged(bool isLoading) =>
+        RefreshCommand.NotifyCanExecuteChanged();
+
+    private bool CanRefresh() => !IsLoading && !IsLoadingFixes && NotBusy;
+
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
     private Task Refresh() => RefreshWithCooldownAsync(async () =>
     {
         if (SearchText.Length > 0) SearchText = ""; // reset filter → full list visible
@@ -626,7 +654,54 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         ApplyFilter();
     }
 
-    private void ApplyFilter()
+    private int CountMyGamesWithFixes()
+    {
+        if (_installedAppIds.Count == 0) return 0;
+        int count = 0;
+        for (int i = 0; i < _allGames.Count; i++)
+        {
+            long id = _allGames[i].ParsedAppId;
+            if (id > 0 && _installedAppIds.Contains(id))
+                count++;
+        }
+        return count;
+    }
+
+    private void NotifyFilterCountChanged()
+    {
+        OnPropertyChanged(nameof(TotalCount));
+        OnPropertyChanged(nameof(IsFilterActive));
+        OnPropertyChanged(nameof(ShowFilterCount));
+        OnPropertyChanged(nameof(FilterCountText));
+    }
+
+    /// <summary>Pure deterministic sorting using only in-memory card fields, always breaking ties by AppID.</summary>
+    internal static List<FixGameCardVm> SortGames(IEnumerable<FixGameCardVm> games, string sortOption)
+    {
+        static long NumericAppIdKey(FixGameCardVm g) => g.ParsedAppId > 0 ? g.ParsedAppId : long.MaxValue;
+
+        return sortOption switch
+        {
+            NameAscOption => games.OrderBy(static g => g.Name, StringComparer.OrdinalIgnoreCase)
+                                  .ThenBy(NumericAppIdKey)
+                                  .ThenBy(static g => g.AppId, StringComparer.Ordinal)
+                                  .ToList(),
+            NameDescOption => games.OrderByDescending(static g => g.Name, StringComparer.OrdinalIgnoreCase)
+                                   .ThenBy(NumericAppIdKey)
+                                   .ThenBy(static g => g.AppId, StringComparer.Ordinal)
+                                   .ToList(),
+            AppIdOption => games.OrderBy(NumericAppIdKey)
+                                .ThenBy(static g => g.AppId, StringComparer.Ordinal)
+                                .ToList(),
+            _ => games.OrderByDescending(static g => g.IsInstalled)
+                      .ThenBy(static g => g.Name, StringComparer.OrdinalIgnoreCase)
+                      .ThenBy(NumericAppIdKey)
+                      .ThenBy(static g => g.AppId, StringComparer.Ordinal)
+                      .ToList(),
+        };
+    }
+
+    private void ApplyFilter(bool resetPage = true)
     {
         string q = SearchText.Trim();
         string? tag = SelectedTagId;
@@ -643,9 +718,10 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
             matched.Add(g);
         }
 
-        // Hand the filtered list to the base — it slices the visible page and (via OnPageSliced) warms
+        // Hand the filtered+sorted list to the base — it slices the visible page and (via OnPageSliced) warms
         // that page's covers.
-        SetFiltered(matched);
+        SetFiltered(SortGames(matched, SelectedSort), resetPage);
+        NotifyFilterCountChanged();
     }
 
     // ── Detail flyout ───────────────────────────────────────────────
@@ -923,6 +999,7 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
 
     private void OnFixJobFinished(FixItemVm fix, string slot, DownloadItem item, JobResult? result)
     {
+        bool filterCountDirty = false;
         if (_installOutcomes.TryRemove(item.Id, out var outcome))
         {
             if (outcome.MarkApplied)
@@ -930,6 +1007,24 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
                 fix.IsApplied = true;
                 foreach (var f in _allFixes.Where(f => string.Equals(f.Id, fix.Id, StringComparison.Ordinal)))
                     f.IsApplied = true;
+                filterCountDirty = true;
+            }
+            if (item.Job.Kind == DownloadKind.FixManifest && outcome.JobResult.Ok && item.AppId > 0)
+            {
+                if (_installedAppIds.Add(item.AppId))
+                {
+                    _myGamesWithFixesCount = CountMyGamesWithFixes();
+                    OnPropertyChanged(nameof(MyGamesHint));
+                    if (MyGamesOnly)
+                    {
+                        ApplyFilter(resetPage: false);
+                        filterCountDirty = false;
+                    }
+                    else
+                    {
+                        filterCountDirty = true;
+                    }
+                }
             }
             toast.Show(outcome.ToastTitle, outcome.ToastBody, error: outcome.IsError);
         }
@@ -940,6 +1035,9 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
                 !string.IsNullOrWhiteSpace(item.Message) ? item.Message! : Resources.Strings.Fixes_Toast_DownloadFailed_Body,
                 error: true);
         }
+
+        if (filterCountDirty)
+            NotifyFilterCountChanged();
 
         if (_allFixes.Contains(fix))
             fix.GetSlot(slot).RefreshFromItem();
@@ -1184,6 +1282,7 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
                 toast.Show(Resources.Strings.Fixes_Revert_Done,
                     string.Format(Resources.Strings.Fixes_Revert_Done_Body, result.Restored, result.Deleted));
                 fix.IsApplied = false;
+                NotifyFilterCountChanged();
                 break;
 
             case FixRevertOutcome.Conflict:

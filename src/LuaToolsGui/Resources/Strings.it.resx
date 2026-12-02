@@ -968,4 +968,20 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build testata</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>File inclusi</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Passaggi di test</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} copiato</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Apri cartella del gioco</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Cartella di installazione del gioco non trovata sul disco.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Impossibile aprire la cartella del gioco in Esplora file.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Scorciatoie da tastiera (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Scorciatoie da tastiera</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Naviga e controlla rapidamente LuaTools Amethyst dalla tastiera.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigazione e finestra</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Scheda corrente e azioni</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Passa tra le 8 schede principali della barra laterale</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Apri Impostazioni</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Espandi o comprimi la barra laterale</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Apri o chiudi questo riferimento alle scorciatoie</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Metti a fuoco la ricerca nella scheda corrente (o vai ad Aggiungi)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Aggiorna la scheda attiva</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Chiudi il modale/pannello aperto o svuota la ricerca attiva</value></data>
 </root>

@@ -968,4 +968,20 @@ SHA-256 {3}
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Протестований білд</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Додані файли</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Кроки перевірки</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} скопійовано</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Відкрити теку гри</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Теку встановлення гри не знайдено на диску.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Не вдалося відкрити теку гри у Провіднику.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Комбінації клавіш (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Комбінації клавіш</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Швидка навігація та керування LuaTools Amethyst з клавіатури.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Навігація та вікно</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Поточна вкладка та дії</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Перемикання між 8 основними вкладками бічної панелі</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Відкрити Налаштування</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Розгорнути або згорнути бічну панель</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Відкрити або закрити цю довідку клавіш</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Сфокусувати пошук на поточній вкладці (або перейти до Додати)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Оновити активну вкладку</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Закрити відкрите модальне вікно/панель або очистити сфокусований пошук</value></data>
 </root>

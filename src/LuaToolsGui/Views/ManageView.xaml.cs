@@ -7,9 +7,10 @@ using static LuaToolsGui.Views.VisualTreeHelpers;
 
 namespace LuaToolsGui.Views;
 
-public partial class ManageView : UserControl, ISearchFocusable
+public partial class ManageView : UserControl, ISearchFocusable, IRefreshableView
 {
     public void FocusSearch() => ISearchFocusable.Focus(SearchBox);
+    public bool TryRefresh() => IRefreshableView.TryExecute(_viewModel.RefreshCommand);
 
     private readonly ManageViewModel _viewModel;
 

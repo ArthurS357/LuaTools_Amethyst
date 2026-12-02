@@ -968,4 +968,20 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build testat</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Fișiere incluse</value></data>
   <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Pași de testare</value></data>
+  <data name="Common_AppIdCopied" xml:space="preserve"><value>App ID {0} copiat</value></data>
+  <data name="Manage_Action_OpenGameFolder" xml:space="preserve"><value>Deschide folderul jocului</value></data>
+  <data name="Game_FolderNotFound" xml:space="preserve"><value>Folderul de instalare al jocului nu a fost găsit pe disc.</value></data>
+  <data name="Game_FolderOpenFailed" xml:space="preserve"><value>Nu s-a putut deschide folderul jocului în Explorer.</value></data>
+  <data name="Shortcuts_OpenTooltip" xml:space="preserve"><value>Comenzi rapide de la tastatură (F1)</value></data>
+  <data name="Shortcuts_Title" xml:space="preserve"><value>Comenzi rapide de la tastatură</value></data>
+  <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navigați și controlați rapid LuaTools Amethyst de la tastatură.</value></data>
+  <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigare și fereastră</value></data>
+  <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Fila curentă și acțiuni</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Comutați între cele 8 file principale ale barei laterale</value></data>
+  <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Deschideți Setările</value></data>
+  <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Extindeți sau restrângeți bara laterală</value></data>
+  <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Deschideți sau închideți acest ghid de comenzi rapide</value></data>
+  <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Focalizați căutarea în fila curentă (sau săriți la Adaugă)</value></data>
+  <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Reîmprospătați fila activă</value></data>
+  <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Închideți fereastra modală/panoul deschis sau ștergeți căutarea focalizată</value></data>
 </root>

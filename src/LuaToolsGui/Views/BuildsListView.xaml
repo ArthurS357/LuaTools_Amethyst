@@ -49,6 +49,17 @@
                                     Icon="{ui:SymbolIcon Info24}" />
                                 <Separator />
                                 <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.CopyAppIdCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_CopyAppId}"
+                                    Icon="{ui:SymbolIcon Copy24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.OpenGameFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                                    Icon="{ui:SymbolIcon FolderOpen24}" />
+                                <Separator />
+                                <MenuItem
                                     Command="{Binding PlacementTarget.Tag.RemoveGameCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                     CommandParameter="{Binding}"
                                     Foreground="{StaticResource DangerBrush}"

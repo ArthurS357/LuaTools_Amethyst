@@ -1037,6 +1037,122 @@ public sealed class FixesAndDownloadsUiTests(ThemeHost host) : IDisposable
         }
     }
 
+    // ── 10. Fixes sort, clear search & filter counter parity ─────────────────
+
+    [Fact]
+    public async Task FixesVm_and_FixesView_sort_clear_button_and_filter_counter_update_live()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new FixesEnv(_root, host);
+        env.WriteLua(400);
+        await env.Vm.LoadAsync();
+
+        // Deterministic sort parity (InstalledFirst, NameAsc, NameDesc, AppId) + numeric AppId tie-breaker.
+        var installedLater = new FixGameCardVm(new Models.DenuvoGameListing { AppId = "730", Name = "Beta" }) { IsInstalled = true };
+        var sameA = new FixGameCardVm(new Models.DenuvoGameListing { AppId = "500", Name = "Same" }) { IsInstalled = false };
+        var sameB = new FixGameCardVm(new Models.DenuvoGameListing { AppId = "100", Name = "Same" }) { IsInstalled = false };
+        var alpha = new FixGameCardVm(new Models.DenuvoGameListing { AppId = "200", Name = "Alpha" }) { IsInstalled = false };
+        FixGameCardVm[] sample = [sameA, installedLater, sameB, alpha];
+
+        FixesViewModel.SortGames(sample, FixesViewModel.InstalledFirstOption)
+            .Select(g => g.AppId).Should().Equal("730", "200", "100", "500");
+        FixesViewModel.SortGames(sample, FixesViewModel.NameAscOption)
+            .Select(g => g.AppId).Should().Equal("200", "730", "100", "500");
+        FixesViewModel.SortGames(sample, FixesViewModel.NameDescOption)
+            .Select(g => g.AppId).Should().Equal("100", "500", "730", "200");
+        FixesViewModel.SortGames(sample, FixesViewModel.AppIdOption)
+            .Select(g => g.AppId).Should().Equal("100", "200", "500", "730");
+
+        Window? window = null;
+        FixesView? view = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                view = new FixesView(env.Vm);
+                window = MakeOffscreenWindow(view, width: 960, height: 700);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+            });
+            await WaitUntilAsync(() => !env.Vm.IsLoading && env.Vm.Loaded);
+
+            host.On(_ =>
+            {
+                window!.UpdateLayout();
+
+                view!.ClearSearchButton.Visibility.Should().Be(Visibility.Collapsed);
+                view.FilterCountBadge.Visibility.Should().Be(Visibility.Collapsed);
+                view.SortPicker.Items.Count.Should().Be(env.Vm.SortOptions.Count);
+                env.Vm.SelectedSort.Should().Be(FixesViewModel.InstalledFirstOption);
+                System.Windows.Automation.AutomationProperties.GetName(view.ClearSearchButton)
+                    .Should().Be(LuaToolsGui.Resources.Strings.Common_ClearSearch);
+
+                // Sort switcher updates visible cards deterministically.
+                env.Vm.SelectedSort = FixesViewModel.NameDescOption;
+                window.UpdateLayout();
+                env.Vm.GridItems!.Select(g => g.AppId).Should().Equal("620", "400");
+
+                env.Vm.SelectedSort = FixesViewModel.AppIdOption;
+                window.UpdateLayout();
+                env.Vm.GridItems!.Select(g => g.AppId).Should().Equal("400", "620");
+
+                // Search reveals ClearSearchButton (x) and FilterCountBadge ("1 / 2").
+                env.Vm.SearchText = "620";
+                window.UpdateLayout();
+                view.ClearSearchButton.Visibility.Should().Be(Visibility.Visible);
+                view.FilterCountBadge.Visibility.Should().Be(Visibility.Visible);
+                env.Vm.FilterCountText.Should().Be("1 / 2");
+
+                // Clicking ClearSearchButton restores full list and hides badge when no other filter is active.
+                view.ClearSearchButton.Command!.Execute(null);
+                window.UpdateLayout();
+                env.Vm.SearchText.Should().BeEmpty();
+                view.ClearSearchButton.Visibility.Should().Be(Visibility.Collapsed);
+                view.FilterCountBadge.Visibility.Should().Be(Visibility.Collapsed);
+                env.Vm.GridItems!.Should().HaveCount(2);
+
+                // Tag filter and MyGamesOnly keep FilterCountBadge visible and synchronized.
+                env.Vm.SelectTagCommand.Execute("t-bypass");
+                window.UpdateLayout();
+                view.FilterCountBadge.Visibility.Should().Be(Visibility.Visible);
+                env.Vm.FilterCountText.Should().Be("1 / 2");
+
+                env.Vm.MyGamesOnly = true;
+                window.UpdateLayout();
+                view.FilterCountBadge.Visibility.Should().Be(Visibility.Visible);
+                env.Vm.FilterCountText.Should().Be("1 / 2");
+                env.Vm.GridItems!.Should().ContainSingle(g => g.AppId == "400");
+
+                // Preserves ISearchFocusable (Ctrl+K focus + Esc clear).
+                view.FocusSearch();
+                env.Vm.SearchText = "portal";
+                window.UpdateLayout();
+                RaiseKey(view.SearchBox, Key.Escape);
+                env.Vm.SearchText.Should().BeEmpty();
+                env.Vm.MyGamesOnly.Should().BeTrue("Esc clears search without clearing MyGamesOnly");
+
+                // Disable MyGamesOnly returns to full list and hides counter.
+                env.Vm.MyGamesOnly = false;
+                window.UpdateLayout();
+                view.FilterCountBadge.Visibility.Should().Be(Visibility.Collapsed);
+                env.Vm.GridItems!.Should().HaveCount(2);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                env.Vm.CancelLoad();
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
     // ── Helpers ──────────────────────────────────────────────────────────────
 
     private static string RepoRoot()
