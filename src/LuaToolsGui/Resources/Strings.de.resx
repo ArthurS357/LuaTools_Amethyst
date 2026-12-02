@@ -477,6 +477,7 @@ Dadurch werden die .lua-Dateien aus Steam\config\stplug-in gelöscht. Starte Ste
   <data name="Settings_Accent" xml:space="preserve"><value>Akzentfarbe</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Grün</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Rot</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Anthrazit</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Anwenden</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Spielen</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Installieren</value></data>

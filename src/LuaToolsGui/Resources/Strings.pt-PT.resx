@@ -477,6 +477,7 @@ Isto elimina os ficheiros .lua de Steam\config\stplug-in. Reinicie o Steam depoi
   <data name="Settings_Accent" xml:space="preserve"><value>Cor de destaque</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Verde</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Vermelho</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Preto acinzentado</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Aplicar</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Jogar</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instalar</value></data>

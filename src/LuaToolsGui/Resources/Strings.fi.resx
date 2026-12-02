@@ -477,6 +477,7 @@ Tämä poistaa .lua-tiedostot sijainnista Steam\config\stplug-in. Käynnistä St
   <data name="Settings_Accent" xml:space="preserve"><value>Korostusväri</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Vihreä</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Punainen</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Hiilenharmaa</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Ota käyttöön</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Pelaa</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Asenna</value></data>

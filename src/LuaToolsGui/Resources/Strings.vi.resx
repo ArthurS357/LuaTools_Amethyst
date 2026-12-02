@@ -477,6 +477,7 @@ Thao tác này sẽ xóa các tệp .lua khỏi Steam\config\stplug-in. Sau đó
   <data name="Settings_Accent" xml:space="preserve"><value>Màu nhấn</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Xanh lá</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Đỏ</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Xám than</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Áp dụng</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Chơi</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Cài đặt</value></data>

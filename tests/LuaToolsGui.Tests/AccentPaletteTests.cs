@@ -1,4 +1,6 @@
 using System.IO;
+using System.Xml;
+using System.Xml.Linq;
 using System.Windows;
 using System.Windows.Media;
 using AwesomeAssertions;
@@ -305,6 +307,7 @@ public class AccentPaletteTests
         [
             "AccentBrush", "AccentSoftBrush", "AccentTintBrush", "AccentTintHoverBrush",
             "AccentTintStrongBrush", "AccentTintActiveBrush", "AccentOutlineBrush", "AccentBadgeBrush",
+            "TextOnAccentBrush",
         ]);
     }
 
@@ -337,6 +340,94 @@ public class AccentPaletteTests
         colors["AccentTintActiveBrush"].Should().Be(Hex("#33A78BFA"));
         colors["AccentOutlineBrush"].Should().Be(Hex("#40A78BFA"));
         colors["AccentBadgeBrush"].Should().Be(Hex("#207C3AED"));
+        colors["TextOnAccentBrush"].Should().Be(Hex(White));
+    }
+
+    // ── Charcoal (Preto acinzentado) ─────────────────────────────────
+
+    [Fact]
+    public void The_saturated_palettes_keep_white_text_on_the_accent()
+    {
+        // Charcoal had to make the on-accent text repaintable; the three that shipped before it must not move.
+        foreach (var p in new[] { AccentPalette.Amethyst, AccentPalette.Green, AccentPalette.Red })
+            p.BrushColors(new DictionaryColors(Palette))["TextOnAccentBrush"].Should().Be(Hex(White), p.Id);
+    }
+
+    [Fact]
+    public void Charcoal_pairs_its_silver_accent_with_dark_text_that_clears_AA()
+    {
+        // The selected segment and the Fixes pills draw TextOnAccentBrush on AccentBrush. White on a silver 400
+        // is 2.1:1, which is why this palette names its own on-accent colour.
+        var colors = AccentPalette.Charcoal.BrushColors(new DictionaryColors(Palette));
+
+        Contrast(colors["TextOnAccentBrush"], colors["AccentBrush"]).Should().BeGreaterThanOrEqualTo(4.5);
+        Contrast(colors["AccentBrush"], Hex(White)).Should().BeLessThan(4.5, "otherwise white would have done");
+    }
+
+    [Fact]
+    public void Charcoal_carries_no_violet_green_or_red_hue()
+    {
+        // Blue the largest channel and red the smallest pins every step between cyan and blue: a cool neutral.
+        // Purple needs red above green, green needs green on top, red needs red on top.
+        var p = AccentPalette.Charcoal;
+        var n = p.Neutrals;
+        foreach (string key in new[]
+                 { p.SoftKey, p.PrimaryKey, p.BorderKey, p.FillKey, p.OnAccentKey,
+                   n.DeepKey, n.SurfaceBaseKey, n.SurfaceRaisedKey, n.SurfaceOverlayKey, n.SurfaceInsetKey,
+                   n.TextDisabledKey, n.TextDimKey, n.TextMutedKey, n.TextSecondaryKey, n.TextPrimaryKey,
+                   n.ElevationTintKey })
+        {
+            var c = Get(key);
+            c.B.Should().BeGreaterThanOrEqualTo(c.G, key);
+            c.G.Should().BeGreaterThanOrEqualTo(c.R, key);
+        }
+    }
+
+    [Fact]
+    public void No_trigger_repaints_the_fill_behind_on_accent_text_after_setting_it()
+    {
+        // A hover trigger declared AFTER the selected one wins while the pointer rests on a selected pill, and
+        // leaves TextOnAccentBrush on a dark tint: invisible under Charcoal, whose on-accent text is dark. The
+        // selected trigger must be the last word on the background, as in ViewModeToggle.
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(dir!.FullName, "LuaToolsGui.sln"))) dir = dir.Parent;
+        XNamespace wpf = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+        var offenders = new List<string>();
+
+        foreach (string file in new[] { "Views", "Themes" }
+                     .SelectMany(d => Directory.GetFiles(Path.Combine(dir.FullName, "src", "LuaToolsGui", d), "*.xaml"))
+                     .Append(Path.Combine(dir.FullName, "src", "LuaToolsGui", "App.xaml")))
+        {
+            foreach (var triggers in XDocument.Load(file, LoadOptions.SetLineInfo).Descendants()
+                         .Where(e => e.Name.Namespace == wpf && e.Name.LocalName.EndsWith(".Triggers", StringComparison.Ordinal)))
+            {
+                var list = triggers.Elements().ToList();
+                int onAccent = list.FindLastIndex(t => t.Descendants(wpf + "Setter")
+                    .Any(s => (string?)s.Attribute("Value") == "{StaticResource TextOnAccentBrush}"));
+                foreach (var later in list.Skip(onAccent + 1).Where(_ => onAccent >= 0))
+                    if (later.Descendants(wpf + "Setter").Any(s => (string?)s.Attribute("Property") == "Background"))
+                        offenders.Add($"{Path.GetFileName(file)}:{((IXmlLineInfo)later).LineNumber}");
+            }
+        }
+
+        offenders.Should().BeEmpty("the selected trigger must come last, or hover hides its on-accent text");
+    }
+
+    [Fact]
+    public void Charcoal_accent_weights_are_distinct_from_every_neutral_and_status_colour()
+    {
+        // Retint repaints WPF-UI brushes by RGB: an accent weight equal to a grey or a status hue would drag
+        // that brush along on every switch.
+        var p = AccentPalette.Charcoal;
+        var accents = new[] { p.SoftKey, p.PrimaryKey, p.BorderKey, p.FillKey }.Select(Get).ToList();
+        var others = Palette.Keys.Cast<object>().Select(k => k.ToString()!)
+            .Where(k => k.EndsWith("Color", StringComparison.Ordinal) && !k.StartsWith("Steel", StringComparison.Ordinal))
+            .Where(k => Palette[k] is Color)
+            .Select(k => Get(k)).Select(c => (c.R, c.G, c.B)).ToHashSet();
+
+        foreach (var c in accents)
+            others.Should().NotContain((c.R, c.G, c.B));
+        accents.Should().OnlyContain(c => !(c.R == c.G && c.G == c.B), "a pure grey would collide with WPF-UI's own");
     }
 
     [Theory]
@@ -364,6 +455,7 @@ public class AccentPaletteTests
     {
         AccentPalette.FromId("green").Should().Be(AccentPalette.Green);
         AccentPalette.FromId("RED").Should().Be(AccentPalette.Red);
+        AccentPalette.FromId("charcoal").Should().Be(AccentPalette.Charcoal);
     }
 
     // ── Persistence ──────────────────────────────────────────────────
@@ -378,6 +470,25 @@ public class AccentPaletteTests
             new SettingsService(dir).AccentColor = AccentPalette.Green.Id;
 
             new SettingsService(dir).AccentColor.Should().Be(AccentPalette.Green.Id);
+        }
+        finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
+    }
+
+    [Fact]
+    public void Charcoal_survives_a_restart_and_a_settings_file_from_before_it_still_opens_in_Amethyst()
+    {
+        string dir = Path.Combine(Path.GetTempPath(), "luatools-tests", Guid.NewGuid().ToString("N"));
+        string legacy = Path.Combine(dir, "legacy");
+        Directory.CreateDirectory(legacy);
+        try
+        {
+            new SettingsService(dir).AccentColor = AccentPalette.Charcoal.Id;
+            AccentPalette.FromId(new SettingsService(dir).AccentColor).Should().Be(AccentPalette.Charcoal);
+            File.ReadAllText(Path.Combine(dir, "settings.json")).Should().Contain("\"Charcoal\"");
+
+            // A 1.8.x file has no AccentColor at all; it must keep opening in the identity colour.
+            File.WriteAllText(Path.Combine(legacy, "settings.json"), "{ \"MinimizeToTray\": true }");
+            AccentPalette.FromId(new SettingsService(legacy).AccentColor).Should().Be(AccentPalette.Amethyst);
         }
         finally { try { Directory.Delete(dir, true); } catch (IOException) { } }
     }

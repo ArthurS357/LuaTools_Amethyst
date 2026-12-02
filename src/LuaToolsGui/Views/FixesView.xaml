@@ -139,14 +139,14 @@
                                     Text="{x:Static res:Strings.Fixes_MyGames}" />
                             </Border>
                             <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentTintStrongBrush}" />
+                                </Trigger>
                                 <!-- Active: filled accent, exactly like a selected tag pill. -->
                                 <Trigger Property="IsChecked" Value="True">
                                     <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentBrush}" />
                                     <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                                     <Setter TargetName="PillText" Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
-                                </Trigger>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentTintStrongBrush}" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -184,15 +184,15 @@
                                                 Text="{Binding Name}" />
                                         </Border>
                                         <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentTintStrongBrush}" />
+                                            </Trigger>
                                             <!-- Active: filled accent. -->
                                             <DataTrigger Binding="{Binding IsSelected}" Value="True">
                                                 <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentBrush}" />
                                                 <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                                                 <Setter TargetName="PillText" Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
                                             </DataTrigger>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentTintStrongBrush}" />
-                                            </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Button.Template>
@@ -289,14 +289,14 @@
                                                             <ui:SymbolIcon
                                                                 VerticalAlignment="Center"
                                                                 FontSize="{DynamicResource FontSizeCaption}"
-                                                                Foreground="{StaticResource TextOnAccentBrush}"
+                                                                Foreground="White"
                                                                 Symbol="CheckmarkCircle24" />
                                                             <TextBlock
                                                                 Margin="{DynamicResource SpaceLeft4}"
                                                                 VerticalAlignment="Center"
                                                                 FontSize="{DynamicResource FontSizeCaption}"
                                                                 FontWeight="SemiBold"
-                                                                Foreground="{StaticResource TextOnAccentBrush}"
+                                                                Foreground="White"
                                                                 Text="{x:Static res:Strings.Manage_Badge_Installed}" />
                                                         </StackPanel>
                                                     </Border>

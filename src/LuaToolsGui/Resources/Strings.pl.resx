@@ -477,6 +477,7 @@ Spowoduje to usunięcie plików .lua z Steam\config\stplug-in. Następnie urucho
   <data name="Settings_Accent" xml:space="preserve"><value>Kolor akcentu</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Zielony</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Czerwony</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Grafitowy</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Zastosuj</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Graj</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Zainstaluj</value></data>

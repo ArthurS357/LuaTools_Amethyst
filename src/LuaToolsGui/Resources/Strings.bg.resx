@@ -477,6 +477,7 @@
   <data name="Settings_Accent" xml:space="preserve"><value>Цвят на акцента</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Зелено</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Червено</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Сиво-черно</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Приложи</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Играй</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Инсталирай</value></data>

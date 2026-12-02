@@ -477,6 +477,7 @@ Detta tar bort .lua-filerna från Steam\config\stplug-in. Starta om Steam efter�
   <data name="Settings_Accent" xml:space="preserve"><value>Accentfärg</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Grön</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Röd</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Koksgrå</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Tillämpa</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Spela</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Installera</value></data>

@@ -47,4 +47,26 @@ public class WpfUiDerivedAccentTests(ThemeHost host)
         host.Apply(AccentPalette.Amethyst);
         host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back");
     }
+
+    [Theory]
+    [MemberData(nameof(DerivedKeys))]
+    public void A_derived_brush_lands_on_the_Charcoal_ramp_and_comes_back(string key)
+    {
+        host.Apply(AccentPalette.Amethyst);
+        var amethyst = host.BrushColor(key);
+
+        host.Apply(AccentPalette.Charcoal);
+        var charcoal = host.BrushColor(key);
+        host.On(app => new[]
+            {
+                AccentPalette.Charcoal.SoftKey, AccentPalette.Charcoal.PrimaryKey,
+                AccentPalette.Charcoal.BorderKey, AccentPalette.Charcoal.FillKey,
+            }
+            .Select(k => (Color)app.TryFindResource(k))
+            .Any(c => c.R == charcoal.R && c.G == charcoal.G && c.B == charcoal.B))
+            .Should().BeTrue($"'{key}' kept a violet weight under Charcoal");
+
+        host.Apply(AccentPalette.Amethyst);
+        host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back from Charcoal");
+    }
 }

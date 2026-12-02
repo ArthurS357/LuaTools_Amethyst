@@ -155,6 +155,9 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
                 page.Settings.SelectedCategory.Should().Be(SettingsCategory.Appearance);
                 page.View.AppearancePanel.IsVisible.Should().BeTrue();
                 HasButtonFor(page.View, page.Settings.ApplyAccentChangeCommand).Should().BeTrue();
+                page.View.AccentPicker.Items.Count.Should().Be(AccentPalette.All.Count, "every palette is offered");
+                System.Windows.Automation.AutomationProperties.GetName(page.View.AccentPicker)
+                    .Should().Be(LuaToolsGui.Resources.Strings.Settings_Accent);
             });
         }
         finally

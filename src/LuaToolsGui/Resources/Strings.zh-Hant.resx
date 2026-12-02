@@ -477,6 +477,7 @@
   <data name="Settings_Accent" xml:space="preserve"><value>強調色</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>綠色</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>紅色</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>炭灰色</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>套用</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>開始遊戲</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>安裝</value></data>

@@ -477,6 +477,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Settings_Accent" xml:space="preserve"><value>Vurgu rengi</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Yeşil</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Kırmızı</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antrasit</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Uygula</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Oyna</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Yükle</value></data>

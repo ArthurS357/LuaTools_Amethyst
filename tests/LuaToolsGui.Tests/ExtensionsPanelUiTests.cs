@@ -292,6 +292,13 @@ public sealed class ExtensionsPanelUiTests(ThemeHost host) : IDisposable
 
                     var primaryColor = ((SolidColorBrush)Application.Current.TryFindResource("TextPrimaryBrush")).Color;
                     var secondaryColor = ((SolidColorBrush)Application.Current.TryFindResource("TextSecondaryBrush")).Color;
+                    var baseBg = ((SolidColorBrush)Application.Current.TryFindResource("SurfaceBaseBrush")).Color;
+                    var accent = ((SolidColorBrush)Application.Current.TryFindResource("AccentBrush")).Color;
+
+                    // Same floors the Settings tab bar meets: text/glyphs AA, the active underline 3:1 (WCAG 1.4.11).
+                    Wcag.Contrast(primaryColor, baseBg).Should().BeGreaterThanOrEqualTo(4.5, $"active tab on {palette.Id}");
+                    Wcag.Contrast(secondaryColor, baseBg).Should().BeGreaterThanOrEqualTo(4.5, $"inactive tab on {palette.Id}");
+                    Wcag.Contrast(accent, baseBg).Should().BeGreaterThanOrEqualTo(3.0, $"tab underline on {palette.Id}");
 
                     foreach (var tab in tabs)
                     {
@@ -519,4 +526,5 @@ public sealed class ExtensionsPanelUiTests(ThemeHost host) : IDisposable
         ShowInTaskbar = false,
         Content = content,
     };
+
 }

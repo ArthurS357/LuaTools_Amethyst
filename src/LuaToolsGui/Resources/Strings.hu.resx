@@ -477,6 +477,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Settings_Accent" xml:space="preserve"><value>Kiemelő szín</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Zöld</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Piros</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antracit</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Alkalmazás</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Játék</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Telepítés</value></data>

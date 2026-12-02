@@ -134,6 +134,25 @@ public sealed class ThemeHostCollection : ICollectionFixture<ThemeHost>
     public const string Name = "theme host";
 }
 
+/// <summary>WCAG 2.1 contrast ratio, shared by the theme tests that measure live brushes.</summary>
+internal static class Wcag
+{
+    public static double Contrast(Color a, Color b)
+    {
+        static double Lum(Color c)
+        {
+            static double Ch(byte v)
+            {
+                double s = v / 255.0;
+                return s <= 0.03928 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4);
+            }
+            return 0.2126 * Ch(c.R) + 0.7152 * Ch(c.G) + 0.0722 * Ch(c.B);
+        }
+        double la = Lum(a), lb = Lum(b);
+        return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
+    }
+}
+
 [Collection(ThemeHostCollection.Name)]
 public class ThemeLiveSwitchTests(ThemeHost host)
 {
@@ -236,4 +255,69 @@ public class ThemeLiveSwitchTests(ThemeHost host)
         host.On(app => app.TryFindResource("SystemAccentColorPrimary"))
             .Should().Be(host.On(app => app.TryFindResource(AccentPalette.Amethyst.PrimaryKey)));
     }
+
+    // ── Charcoal (Preto acinzentado) ─────────────────────────────────
+
+    /// <summary>Every key the switch repaints by name, with the colour <paramref name="palette"/> gives it.</summary>
+    private Dictionary<string, Color> Painted(AccentPalette palette) => host.On(app =>
+    {
+        var resolve = new DictionaryColors(app.Resources);
+        var all = new Dictionary<string, Color>(StringComparer.Ordinal);
+        foreach (var map in new[]
+                 {
+                     palette.SurfaceColors(resolve), palette.ShellColors(resolve),
+                     palette.BrushColors(resolve), palette.WpfUiAccentColors(resolve),
+                 })
+            foreach (var (key, color) in map) all[key] = color;
+        return all;
+    });
+
+    private Color Resolved(string key) => host.On(app => app.TryFindResource(key) switch
+    {
+        SolidColorBrush b => b.Color,
+        Color c => c,
+        var other => throw new InvalidOperationException($"'{key}' resolved to {other}"),
+    });
+
+    [Fact]
+    public void Amethyst_to_Charcoal_and_back_leaves_no_brush_on_the_previous_palette()
+    {
+        host.Apply(AccentPalette.Amethyst);
+        var amethyst = Painted(AccentPalette.Amethyst);
+
+        host.Apply(AccentPalette.Charcoal);
+        foreach (var (key, expected) in Painted(AccentPalette.Charcoal))
+            Resolved(key).Should().Be(expected, $"'{key}' after Amethyst -> Charcoal");
+        host.IsFrozen("TextOnAccentBrush").Should().BeFalse("Charcoal repaints the on-accent text in place");
+
+        host.Apply(AccentPalette.Amethyst);
+        foreach (var (key, expected) in amethyst)
+            Resolved(key).Should().Be(expected, $"'{key}' after Amethyst -> Charcoal -> Amethyst");
+    }
+
+    public static TheoryData<string> EveryPalette() => new(AccentPalette.All.Select(p => p.Id));
+
+    [Theory]
+    [MemberData(nameof(EveryPalette))]
+    public void Primary_buttons_switches_and_the_accent_stay_readable(string id)
+    {
+        // Measured on the live WPF-UI brushes, not on the ramp: the Primary button pairs WPF-UI's own
+        // on-accent text with the 500 weight, and the switch puts its knob on the same weight.
+        host.Apply(AccentPalette.FromId(id));
+        try
+        {
+            var window = host.BrushColor("SurfaceBaseBrush");
+
+            Wcag.Contrast(host.BrushColor("AccentButtonForeground"), host.BrushColor("AccentButtonBackground"))
+                .Should().BeGreaterThanOrEqualTo(4.5, $"Primary button text ({id})");
+            Wcag.Contrast(host.BrushColor("ToggleSwitchKnobFillOn"), host.BrushColor("ToggleSwitchFillOn"))
+                .Should().BeGreaterThanOrEqualTo(3.0, $"switch knob on its track ({id})");
+            Wcag.Contrast(host.BrushColor("ToggleSwitchFillOn"), window)
+                .Should().BeGreaterThanOrEqualTo(3.0, $"a switched-on track against the window ({id})");
+            Wcag.Contrast(host.BrushColor("AccentBrush"), window)
+                .Should().BeGreaterThanOrEqualTo(4.5, $"accent text, tab underline and update dot ({id})");
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
+    }
+
 }

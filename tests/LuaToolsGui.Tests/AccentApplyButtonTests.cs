@@ -120,6 +120,22 @@ public class AccentApplyButtonTests : IDisposable
         reopened.HasPendingAccentChange.Should().BeFalse("what is saved is what is painted");
     }
 
+    [Fact]
+    public void The_picker_offers_all_four_palettes_in_order_and_Charcoal_applies_and_persists()
+    {
+        var (vm, painted, _) = Build();
+
+        vm.AccentOptions.Select(o => o.Id).Should().Equal(AccentPalette.All.Select(p => p.Id));
+        vm.AccentOptions.Select(o => o.Display).Should().OnlyContain(d => !string.IsNullOrWhiteSpace(d));
+
+        Pick(vm, AccentPalette.Charcoal);
+        vm.ApplyAccentChangeCommand.Execute(null);
+
+        painted.Should().ContainSingle().Which.Should().Be(AccentPalette.Charcoal);
+        Settings().AccentColor.Should().Be(AccentPalette.Charcoal.Id);
+        Build().Vm.SelectedAccent.Id.Should().Be(AccentPalette.Charcoal.Id, "a relaunch reopens on Charcoal");
+    }
+
     // ── Button state ──────────────────────────────────────────────────────────
 
     [Fact]

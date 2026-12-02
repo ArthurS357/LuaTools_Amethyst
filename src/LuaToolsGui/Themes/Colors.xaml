@@ -88,6 +88,22 @@
     <Color x:Key="Rose500Color">#F43F5E</Color>
     <Color x:Key="Rose600Color">#BE123C</Color>
 
+    <!-- Steel: the accent of the "Charcoal" palette (pt-BR "Preto acinzentado"). A cool silver-slate at hue 214,
+         HSL saturation 16-30%: no violet, green or red, and just enough blue that an accent still reads as an
+         accent next to the grey body text of the Graphite ramp below. Same floors as the other three:
+
+                        300/base  400/base  500/base  500/black  600/white  400/on-accent
+             Steel        12.5:1     9.2:1     5.2:1      5.6:1      5.7:1         9.5:1
+
+         The one difference is the on-accent text. A 400 this light (the weight AccentBrush paints: the tab
+         underline, the update dot, the selected segment) cannot carry WHITE text - 2.1:1 - and no 400 can
+         clear 4.5:1 against both the window and white at once, so this palette pairs it with Graphite975
+         instead (AccentPalette.OnAccentKey). The other three keep white. -->
+    <Color x:Key="Steel300Color">#C4D0DF</Color>
+    <Color x:Key="Steel400Color">#A3B3C7</Color>
+    <Color x:Key="Steel500Color">#74859B</Color>
+    <Color x:Key="Steel600Color">#566881</Color>
+
     <!-- Purple-tinted neutrals. Same lightness steps as the greys they replace, hue rotated
          onto the violet axis so surfaces and body text belong to one family. -->
     <Color x:Key="Plum950Color">#0E0B14</Color>  <!-- window background -->
@@ -99,7 +115,7 @@
     <Color x:Key="Plum300Color">#A395C4</Color>  <!-- muted text -->
     <Color x:Key="Plum100Color">#DED5F2</Color>  <!-- secondary text -->
     <Color x:Key="Plum50Color">#F3EFFB</Color>   <!-- primary text -->
-    <Color x:Key="PureWhiteColor">#FFFFFF</Color><!-- text on filled accent only -->
+    <Color x:Key="PureWhiteColor">#FFFFFF</Color><!-- text on filled accent (all but Charcoal) -->
     <Color x:Key="Plum975Color">#07050C</Color>  <!-- deepest shell fill (WPF-UI BaseAlt) -->
     <Color x:Key="PlumTintColor">#EDE9FE</Color>  <!-- elevation overlay tint -->
 
@@ -142,6 +158,21 @@
     <Color x:Key="Wine100Color">#EED3D7</Color>
     <Color x:Key="Wine50Color">#FAEEF0</Color>
     <Color x:Key="WineTintColor">#FCE6EA</Color>
+
+    <!-- Graphite: the neutral half of "Charcoal". Same luminance-matched derivation as Moss and Wine, at hue 220
+         and 8% saturation - a grey with the faintest cool cast, so window, card and elevated card separate
+         exactly as the Plum steps do and every contrast ratio in the table above transfers unchanged. -->
+    <Color x:Key="Graphite975Color">#060607</Color>
+    <Color x:Key="Graphite950Color">#0C0C0E</Color>
+    <Color x:Key="Graphite900Color">#141618</Color>
+    <Color x:Key="Graphite850Color">#1B1D20</Color>
+    <Color x:Key="Graphite800Color">#25272B</Color>
+    <Color x:Key="Graphite500Color">#5F646F</Color>
+    <Color x:Key="Graphite400Color">#8B919D</Color>
+    <Color x:Key="Graphite300Color">#979CA6</Color>
+    <Color x:Key="Graphite100Color">#D7D9DD</Color>
+    <Color x:Key="Graphite50Color">#F0F1F2</Color>
+    <Color x:Key="GraphiteTintColor">#EAECEE</Color>
 
     <!-- Seed colours for the translucent tokens.
 
@@ -233,7 +264,8 @@
     <SolidColorBrush x:Key="TextMutedBrush" Color="{DynamicResource Plum300Color}" />
     <SolidColorBrush x:Key="TextDimBrush" Color="{DynamicResource Plum400Color}" />
     <SolidColorBrush x:Key="TextDisabledBrush" Color="{DynamicResource Plum500Color}" />
-    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource PureWhiteColor}" />
+    <!-- Dynamic, not Static, so the brush stays unfrozen: Charcoal repaints it dark (AccentPalette.OnAccentKey). -->
+    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{DynamicResource PureWhiteColor}" />
 
     <!-- ── Accent ───────────────────────────────────────────────────────────────── -->
     <!-- Only the two weights the app's own markup actually paints with are declared as brushes. The

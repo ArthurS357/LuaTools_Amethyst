@@ -497,6 +497,7 @@
   <data name="Settings_Accent" xml:space="preserve"><value>强调色</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>绿色</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>红色</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>炭灰色</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>应用</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>开始游戏</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>安装</value></data>

@@ -252,6 +252,7 @@ public partial class SettingsViewModel : ObservableObject
         new(Resources.Strings.Settings_Accent_Amethyst, Themes.AccentPalette.Amethyst.Id),
         new(Resources.Strings.Settings_Accent_Green, Themes.AccentPalette.Green.Id),
         new(Resources.Strings.Settings_Accent_Red, Themes.AccentPalette.Red.Id),
+        new(Resources.Strings.Settings_Accent_Charcoal, Themes.AccentPalette.Charcoal.Id),
     ];
 
     /// <summary>

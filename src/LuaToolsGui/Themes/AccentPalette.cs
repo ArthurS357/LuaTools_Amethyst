@@ -32,7 +32,7 @@ namespace LuaToolsGui.Themes;
 /// <para>
 /// Every step of every ramp carries the same RELATIVE LUMINANCE as the Plum step it stands in for (see
 /// the derivation note in Colors.xaml), so contrast ratios are a property of the STEP, not of the
-/// palette. That is what lets the accessibility floors be asserted once and hold for all three.
+/// palette. That is what lets the accessibility floors be asserted once and hold for every palette.
 /// </para>
 /// </summary>
 /// <param name="DeepKey">Below the window background — WPF-UI's BaseAlt shell fill.</param>
@@ -73,8 +73,11 @@ public sealed record NeutralKeys(
 /// <param name="PrimaryKey">400 — accent icons/focus ring; WPF-UI PRIMARY slot.</param>
 /// <param name="BorderKey">500 — borders and other non-text UI; WPF-UI secondary slot.</param>
 /// <param name="FillKey">600 — filled buttons, which pair it with white text; WPF-UI system slot.</param>
+/// <param name="OnAccentKey">Text and glyphs drawn ON the 400 fill (TextOnAccentBrush: the selected segment
+/// and pills). White for the saturated ramps; a silver 400 cannot carry white text, so Charcoal names a dark.</param>
 public sealed record AccentPalette(
-    string Id, string SoftKey, string PrimaryKey, string BorderKey, string FillKey, NeutralKeys Neutrals)
+    string Id, string SoftKey, string PrimaryKey, string BorderKey, string FillKey, NeutralKeys Neutrals,
+    string OnAccentKey = "PureWhiteColor")
 {
     /// <summary>The app's identity colour and the default for anyone who never touches the setting.</summary>
     public static readonly AccentPalette Amethyst =
@@ -89,8 +92,14 @@ public sealed record AccentPalette(
         new("Red", "Rose300Color", "Rose400Color", "Rose500Color", "Rose600Color",
             NeutralKeys.Ramp("Wine"));
 
+    /// <summary>Monochrome: graphite surfaces, a steel-silver accent, dark text on the accent fill.
+    /// Shown as "Preto acinzentado" in pt-BR.</summary>
+    public static readonly AccentPalette Charcoal =
+        new("Charcoal", "Steel300Color", "Steel400Color", "Steel500Color", "Steel600Color",
+            NeutralKeys.Ramp("Graphite"), OnAccentKey: "Graphite975Color");
+
     /// <summary>Every selectable palette, in the order the settings picker shows them.</summary>
-    public static IReadOnlyList<AccentPalette> All { get; } = [Amethyst, Green, Red];
+    public static IReadOnlyList<AccentPalette> All { get; } = [Amethyst, Green, Red, Charcoal];
 
     /// <summary>Resolve a persisted id. Falls back to <see cref="Amethyst"/> for null, blank, or a value
     /// written by a newer build — a settings file from the future must not leave the app unthemed.</summary>
@@ -98,7 +107,7 @@ public sealed record AccentPalette(
         All.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.OrdinalIgnoreCase)) ?? Amethyst;
 
     /// <summary>
-    /// The eight app-authored accent brushes, mapped to the colour each should take under this palette.
+    /// The app-authored accent brushes (eight washes and weights, plus the text drawn on the fill), mapped to the colour each should take under this palette.
     ///
     /// <para>
     /// The washes are the 400 weight at fixed alphas and the badge is the 600 weight at its own, so a
@@ -121,6 +130,7 @@ public sealed record AccentPalette(
             ["AccentTintActiveBrush"] = At(primary, 0x33),
             ["AccentOutlineBrush"] = At(primary, 0x40),
             ["AccentBadgeBrush"] = At(fill, 0x20),
+            ["TextOnAccentBrush"] = resolve.Color(OnAccentKey),
         };
     }
 

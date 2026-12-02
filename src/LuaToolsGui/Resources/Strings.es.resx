@@ -477,6 +477,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Settings_Accent" xml:space="preserve"><value>Color de acento</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Verde</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Rojo</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Gris carbón</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Aplicar</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Jugar</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instalar</value></data>

@@ -477,6 +477,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Settings_Accent" xml:space="preserve"><value>Barva zvýraznění</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Zelená</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Červená</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Šedočerná</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Použít</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Hrát</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instalovat</value></data>

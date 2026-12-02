@@ -477,6 +477,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Settings_Accent" xml:space="preserve"><value>Culoare de accent</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Verde</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Roșu</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antracit</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Aplică</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Joacă</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instalează</value></data>

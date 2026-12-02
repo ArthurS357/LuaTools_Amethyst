@@ -477,6 +477,7 @@
   <data name="Settings_Accent" xml:space="preserve"><value>Акцентний колір</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Зелений</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Червоний</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Графітовий</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Застосувати</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Грати</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Встановити</value></data>

@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Media;
 using AwesomeAssertions;
 using Xunit;
 
@@ -59,6 +60,33 @@ public sealed class CompiledAppResourcesTests(ThemeHost host)
             badge.IsTabStop.Should().BeFalse();
         });
     }
+
+    public static TheoryData<string> EveryPalette() => new(Themes.AccentPalette.All.Select(p => p.Id));
+
+    [Theory]
+    [MemberData(nameof(EveryPalette))]
+    public void The_update_dot_stands_out_from_the_rail_in_every_palette(string id)
+    {
+        host.On(app =>
+        {
+            try
+            {
+                LuaToolsGui.App.ApplyAccentPalette(Themes.AccentPalette.FromId(id));
+                var badge = new Wpf.Ui.Controls.InfoBadge { Style = (Style)app.FindResource("NavUpdateBadgeStyle") };
+                badge.ApplyTemplate().Should().BeTrue();
+
+                var dot = ((SolidColorBrush)((System.Windows.Shapes.Ellipse)badge.Template.FindName("Dot", badge)).Fill).Color;
+                var rail = ((SolidColorBrush)app.FindResource("SurfaceBaseBrush")).Color;
+                var card = ((SolidColorBrush)app.FindResource("SurfaceRaisedBrush")).Color;
+
+                // WCAG 1.4.11: a graphical object that carries meaning needs 3:1 against what is around it.
+                Wcag.Contrast(dot, rail).Should().BeGreaterThanOrEqualTo(3.0, $"update dot on the rail ({id})");
+                Wcag.Contrast(dot, card).Should().BeGreaterThanOrEqualTo(3.0, $"update dot on a card ({id})");
+            }
+            finally { LuaToolsGui.App.ApplyAccentPalette(Themes.AccentPalette.Amethyst); }
+        });
+    }
+
 
     /// <summary>The value itself if it is a template, or every template a style's setters (and BasedOn chain) set.</summary>
     private static IEnumerable<FrameworkTemplate> Templates(object? value)

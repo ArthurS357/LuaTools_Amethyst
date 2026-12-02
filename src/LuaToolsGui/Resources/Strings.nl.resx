@@ -477,6 +477,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Settings_Accent" xml:space="preserve"><value>Accentkleur</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Groen</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Rood</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antraciet</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Toepassen</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Spelen</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Installeren</value></data>

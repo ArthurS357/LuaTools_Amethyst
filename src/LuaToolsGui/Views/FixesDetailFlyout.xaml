@@ -111,14 +111,14 @@
                                                             Text="{Binding Name}" />
                                                     </Border>
                                                     <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentTintStrongBrush}" />
+                                                        </Trigger>
                                                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
                                                             <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentBrush}" />
                                                             <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
                                                             <Setter TargetName="PillText" Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
                                                         </DataTrigger>
-                                                        <Trigger Property="IsMouseOver" Value="True">
-                                                            <Setter TargetName="Pill" Property="Background" Value="{StaticResource AccentTintStrongBrush}" />
-                                                        </Trigger>
                                                     </ControlTemplate.Triggers>
                                                 </ControlTemplate>
                                             </Button.Template>

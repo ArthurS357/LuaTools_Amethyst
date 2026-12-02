@@ -30,13 +30,14 @@ public static class Changelog
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
         new("1.9.0", "2026-12-01",
-            "Local pre-release candidate for 1.9.0: every page on the modern layout, one Extensions page, Settings in four tabs, a collapsible sidebar with keyboard shortcuts and update dots.",
+            "Local pre-release candidate for 1.9.0: every page on the modern layout, one Extensions page, Settings in four tabs, a collapsible sidebar with keyboard shortcuts and update dots, and a fourth Charcoal palette.",
             [
                 "Every page uses the modern layout; Mode and Plugin are two tabs of one Extensions page, and Settings is split into four tabs.",
                 "The collapsible sidebar's expanded collapse button spans the row with its label and a Ctrl+B hint, while the collapsed expand button stays exactly where it was.",
                 "Ctrl+B collapses or expands the sidebar from any page, and Ctrl+K jumps to the search box (or to Add's when the page has none); both stay off while a confirmation is open.",
                 "A discreet dot marks Extensions (and its Mode or Plugin tab) when AmethystTool or the active plugin has an update, and About when a downloaded app update is waiting; it clears once updated. The only new request: one AmethystTool release lookup at startup, and only when AmethystTool is installed.",
                 "AmethystTool exposes its [shadow] record and auto_migrate switches, the Depots page guards concurrent removals, batch actions report their reasons, screen readers hear live status lines, and Add's cover art stays in memory only.",
+                "Appearance gains a fourth palette, Charcoal (Preto acinzentado): graphite surfaces with a steel-silver accent and dark text on accent fills, readable at WCAG AA with or without glass and applied live like the other three.",
             ]),
         new("1.8.13", "2026-11-29",
             "Internal build: the sidebar toggle shows a panel icon lined up with the rail, and the Add page gets an inline drop bar, edge-to-edge covers and elevated cards.",

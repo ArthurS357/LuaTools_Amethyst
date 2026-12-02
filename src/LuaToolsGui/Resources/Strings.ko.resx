@@ -477,6 +477,7 @@
   <data name="Settings_Accent" xml:space="preserve"><value>강조 색상</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>초록</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>빨강</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>차콜</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>적용</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>플레이</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>설치</value></data>

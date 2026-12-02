@@ -477,6 +477,7 @@
   <data name="Settings_Accent" xml:space="preserve"><value>สีเน้น</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>เขียว</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>แดง</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>เทาถ่าน</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>นำไปใช้</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>เล่น</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>ติดตั้ง</value></data>

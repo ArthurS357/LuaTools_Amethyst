@@ -588,7 +588,9 @@
                             <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_Accent}" />
                             <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
                                 <ComboBox
+                                    x:Name="AccentPicker"
                                     MinWidth="220"
+                                    AutomationProperties.Name="{x:Static res:Strings.Settings_Accent}"
                                     DisplayMemberPath="Display"
                                     ItemsSource="{Binding AccentOptions}"
                                     SelectedItem="{Binding SelectedAccent}" />

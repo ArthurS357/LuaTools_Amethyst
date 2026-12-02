@@ -127,6 +127,7 @@
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Green</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Charcoal</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Startup</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Closing Steam so LuaTools can work on its files…</value></data>

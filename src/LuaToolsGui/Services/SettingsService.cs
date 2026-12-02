@@ -68,7 +68,7 @@ public class AppSettings
     // UI language as a BCP-47 tag ("en", "zh-Hans"). Null = follow the Windows display language.
     public string? Language { get; set; }
 
-    // Selected accent ramp id ("Amethyst" | "Green" | "Red"). Null = Amethyst, the app's identity colour.
+    // Selected accent ramp id ("Amethyst" | "Green" | "Red" | "Charcoal"). Null = Amethyst, the app's identity colour.
     // Stored as the id rather than a hex value so the palette itself stays defined in Themes/Colors.xaml
     // and a future tweak to a ramp reaches everyone who picked it.
     public string? AccentColor { get; set; }

@@ -477,6 +477,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Settings_Accent" xml:space="preserve"><value>Warna aksen</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Hijau</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Merah</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Hitam keabuan</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Terapkan</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Mainkan</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instal</value></data>

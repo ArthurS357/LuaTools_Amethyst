@@ -477,6 +477,7 @@
   <data name="Settings_Accent" xml:space="preserve"><value>Χρώμα έμφασης</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Πράσινο</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Κόκκινο</value></data>
+  <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Ανθρακί</value></data>
   <data name="Settings_Accent_Apply" xml:space="preserve"><value>Εφαρμογή</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Παίξε</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Εγκατάσταση</value></data>
