@@ -52,6 +52,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <ui:TextBox
+                        x:Name="SearchBox"
                         Icon="{ui:SymbolIcon Search24}"
                         PlaceholderText="{x:Static res:Strings.Common_SearchPlaceholder}"
                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />

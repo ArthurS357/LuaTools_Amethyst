@@ -76,24 +76,64 @@
                 PaneDisplayMode="Left">
                 <ui:NavigationView.PaneHeader>
                     <Grid>
+                        <!-- Collapsed: the 40 x 36 icon box, untouched. Expanded: a full row (icon, label, Ctrl+B hint);
+                             the icon keeps its 40 px cell, so it never moves between the two. -->
                         <Button
                             x:Name="SidebarToggleButton"
                             AutomationProperties.Name="{Binding SidebarToggleLabel}"
                             Command="{Binding ToggleSidebarCommand}"
-                            Style="{StaticResource SidebarToggleButtonStyle}"
                             ToolTip="{Binding SidebarToggleLabel}">
-                            <ui:SymbolIcon x:Name="SidebarToggleIcon" FontSize="{DynamicResource FontSizeSubtitle}">
-                                <ui:SymbolIcon.Style>
-                                    <Style TargetType="ui:SymbolIcon">
-                                        <Setter Property="Symbol" Value="PanelLeftContract24" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
-                                                <Setter Property="Symbol" Value="PanelLeftExpand24" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ui:SymbolIcon.Style>
-                            </ui:SymbolIcon>
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource SidebarToggleButtonStyle}" TargetType="Button">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsSidebarExpanded}" Value="True">
+                                            <Setter Property="Width" Value="Auto" />
+                                            <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                            <Setter Property="Margin" Value="{StaticResource SidebarToggleExpandedMargin}" />
+                                            <Setter Property="Padding" Value="{StaticResource SidebarToggleExpandedPadding}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon
+                                    x:Name="SidebarToggleIcon"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeSubtitle}">
+                                    <ui:SymbolIcon.Style>
+                                        <Style TargetType="ui:SymbolIcon">
+                                            <Setter Property="Symbol" Value="PanelLeftContract24" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
+                                                    <Setter Property="Symbol" Value="PanelLeftExpand24" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <TextBlock
+                                    x:Name="SidebarToggleText"
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource FontSizeBody}"
+                                    Text="{Binding SidebarToggleLabel}"
+                                    TextTrimming="CharacterEllipsis"
+                                    Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}" />
+                                <Border
+                                    x:Name="SidebarToggleShortcut"
+                                    Grid.Column="2"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Style="{StaticResource ShortcutHintStyle}"
+                                    Visibility="{Binding IsSidebarExpanded, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="Ctrl+B" />
+                                </Border>
+                            </Grid>
                         </Button>
                     </Grid>
                 </ui:NavigationView.PaneHeader>
@@ -154,24 +194,38 @@
                             <ui:SymbolIcon Symbol="ShieldTask24" />
                         </ui:NavigationViewItem.Icon>
                     </ui:NavigationViewItem>
+                    <!-- Update dots: WPF-UI's own InfoBadge slot, so the icon column never moves (64 and 212 px). -->
                     <ui:NavigationViewItem
                         x:Name="ExtensionsNavItem"
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Extensions}"
+                        AutomationProperties.Name="{Binding ExtensionsNavLabel}"
                         Content="{x:Static res:Strings.Nav_Extensions}"
                         TargetPageType="{x:Type views:ExtensionsView}"
-                        ToolTip="{x:Static res:Strings.Nav_Extensions}">
+                        ToolTip="{Binding ExtensionsNavLabel}">
                         <ui:NavigationViewItem.Icon>
                             <ui:SymbolIcon Symbol="PuzzlePiece24" />
                         </ui:NavigationViewItem.Icon>
+                        <ui:NavigationViewItem.InfoBadge>
+                            <ui:InfoBadge
+                                x:Name="ExtensionsUpdateBadge"
+                                Style="{StaticResource NavUpdateBadgeStyle}"
+                                Visibility="{Binding Extensions.HasAnyUpdate, Converter={StaticResource BoolToVis}}" />
+                        </ui:NavigationViewItem.InfoBadge>
                     </ui:NavigationViewItem>
                     <ui:NavigationViewItem
-                        AutomationProperties.Name="{x:Static res:Strings.About_Nav}"
+                        x:Name="AboutNavItem"
+                        AutomationProperties.Name="{Binding AboutNavLabel}"
                         Content="{x:Static res:Strings.About_Nav}"
                         TargetPageType="{x:Type views:AboutView}"
-                        ToolTip="{x:Static res:Strings.About_Nav}">
+                        ToolTip="{Binding AboutNavLabel}">
                         <ui:NavigationViewItem.Icon>
                             <ui:SymbolIcon Symbol="Info24" />
                         </ui:NavigationViewItem.Icon>
+                        <ui:NavigationViewItem.InfoBadge>
+                            <ui:InfoBadge
+                                x:Name="AboutUpdateBadge"
+                                Style="{StaticResource NavUpdateBadgeStyle}"
+                                Visibility="{Binding HasAppUpdate, Converter={StaticResource BoolToVis}}" />
+                        </ui:NavigationViewItem.InfoBadge>
                     </ui:NavigationViewItem>
                 </ui:NavigationView.MenuItems>
 

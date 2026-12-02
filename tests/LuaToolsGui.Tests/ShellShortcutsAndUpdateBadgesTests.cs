@@ -1,0 +1,488 @@
+using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
+using AwesomeAssertions;
+using LuaToolsGui.Services;
+using LuaToolsGui.Themes;
+using LuaToolsGui.ViewModels;
+using LuaToolsGui.Views;
+using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
+
+namespace LuaToolsGui.Tests;
+
+/// <summary>
+/// 1.9.0 shell polish: Ctrl+B / Ctrl+K from anywhere (blocked under a modal), and the "update available" dots on
+/// Extensions (Mode / Plugin tabs) and About, fed by the status checks the app already makes.
+/// </summary>
+[Collection(ThemeHostCollection.Name)]
+public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDisposable
+{
+    private static readonly string UpdateSuffix = $" · {LuaToolsGui.Resources.Strings.Plugin_Badge_UpdateAvailable}";
+
+    private readonly string _root = Path.Combine(
+        Path.GetTempPath(), "luatools-shell-shortcuts-tests", Guid.NewGuid().ToString("N"));
+
+    public void Dispose()
+    {
+        try { Directory.Delete(_root, recursive: true); } catch (IOException) { }
+    }
+
+    // ── Fakes ───────────────────────────────────────────────────────
+
+    /// <summary>GitHub stand-in: a release whose tag nothing ever installed, or 404 (offline).</summary>
+    private sealed class ReleaseHandler : HttpMessageHandler
+    {
+        public bool Online { get; set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) =>
+            Task.FromResult(Online
+                ? new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("{\"tag_name\":\"v-test-never-installed\",\"assets\":[]}", Encoding.UTF8, "application/json"),
+                }
+                : new HttpResponseMessage(HttpStatusCode.NotFound));
+    }
+
+    /// <summary>The real status check, with the files reported present.</summary>
+    private sealed class InstalledAmethyst(SteamService steam, GithubProxy gh, DownloadNotice notice,
+        InstallManifestService manifests, PluginRemovalService removal, UnlockerService unlocker)
+        : AmethystToolService(steam, gh, notice, manifests, removal, unlocker)
+    {
+        public override bool IsInstalledLocally() => true;
+    }
+
+    /// <summary>Out of date until installed; reports like the real check does.</summary>
+    private sealed class UpdatableAmethyst(SteamService steam, GithubProxy gh, DownloadNotice notice,
+        InstallManifestService manifests, PluginRemovalService removal, UnlockerService unlocker)
+        : AmethystToolService(steam, gh, notice, manifests, removal, unlocker)
+    {
+        private bool _updated;
+
+        public override bool IsInstalledLocally() => true;
+        public override bool IsActive => true;
+        public override bool CanUninstall => true;
+        public override string? LastBackupDirectory => null;
+        public override bool? ReadDenuvoAliases() => false;
+        public override (bool Record, bool AutoMigrate)? ReadShadowSettings() => (false, true);
+
+        public override Task<AmethystToolStatus> GetStatusAsync(bool force = false, CancellationToken ct = default)
+        {
+            var st = new AmethystToolStatus(true, _updated ? "v2" : "v1", "v2", UpdateAvailable: !_updated, Offline: false);
+            ReportUpdateAvailability(st.UpdateAvailable);
+            return Task.FromResult(st);
+        }
+
+        public override Task<(bool ok, string? error)> InstallAsync(IProgress<double?>? progress, CancellationToken ct = default)
+        {
+            _updated = true;
+            return Task.FromResult<(bool, string?)>((true, null));
+        }
+    }
+
+    /// <summary>Plugin out of date until installed; reports like the real check does.</summary>
+    private sealed class UpdatablePlugin(SteamService steam, GithubProxy gh, CacheService cache, SettingsService settings,
+        DownloadNotice notice)
+        : PluginInstallerService(steam, gh, null!, cache, settings, notice, null!, null!, NullLogger<PluginInstallerService>.Instance)
+    {
+        private bool _updated;
+
+        public override Task<PluginStatus> GetStatusAsync(bool force = false, CancellationToken ct = default)
+        {
+            var st = new PluginStatus(
+                FrontendInstalled: true, DllInstalled: true, DllMatches: _updated, InstalledTag: _updated ? "v2" : "v1",
+                LatestTag: "v2", UpdateAvailable: !_updated, MillenniumPresent: false, Offline: false,
+                Port8080Busy: false, ActiveSource: AppConfig.DefaultPluginSource.Slug, Sources: []);
+            ReportUpdateAvailability(st.UpdateAvailable);
+            return Task.FromResult(st);
+        }
+
+        public override Task<(bool ok, string? error)> InstallAsync(IProgress<double?>? progress, CancellationToken ct = default)
+        {
+            _updated = true;
+            return Task.FromResult<(bool, string?)>((true, null));
+        }
+    }
+
+    /// <summary>A page with a search box, standing in for Add / Manage under their real page types.</summary>
+    private sealed class SearchPage : UserControl, ISearchFocusable
+    {
+        public TextBox Box { get; } = new() { Text = "last query" };
+        public Grid Scrim { get; } = new() { Visibility = Visibility.Collapsed };
+        public int FocusCalls { get; private set; }
+
+        public SearchPage()
+        {
+            Scrim.Background = (Brush)Application.Current.FindResource("ScrimBrush");
+            var grid = new Grid();
+            grid.Children.Add(Box);
+            grid.Children.Add(Scrim);
+            Content = grid;
+        }
+
+        public void FocusSearch()
+        {
+            FocusCalls++;
+            ISearchFocusable.Focus(Box);
+        }
+    }
+
+    private sealed class Pages : IServiceProvider
+    {
+        public UserControl Home { get; } = new();
+        public SearchPage Add { get; } = new();
+        public SearchPage Manage { get; } = new();
+
+        public object? GetService(Type serviceType) =>
+            serviceType == typeof(HomeView) ? Home
+            : serviceType == typeof(DownloadView) ? Add
+            : serviceType == typeof(ManageView) ? Manage
+            : null;
+    }
+
+    private sealed record Services(
+        SettingsService Settings, SteamService Steam, CacheService Cache, GithubProxy Gh, DownloadNotice Notice,
+        InstallManifestService Manifests, PluginRemovalService Removal, UnlockerService Unlocker, AuthService Auth);
+
+    private Services Build(HttpMessageHandler handler)
+    {
+        string steamRoot = Path.Combine(_root, "Steam");
+        Directory.CreateDirectory(Path.Combine(steamRoot, "config", "stplug-in"));
+        var settings = new SettingsService(Path.Combine(_root, "settings")) { SteamPathOverride = steamRoot, MinimizeToTray = true };
+        var steam = new SteamService(settings);
+        var cache = new CacheService(Path.Combine(_root, "cache"));
+        var gh = new GithubProxy(handler);
+        var notice = new DownloadNotice();
+        var manifests = new InstallManifestService(Path.Combine(_root, "manifests"));
+        var unlocker = new UnlockerService(steam, settings, cache, gh, notice, manifests);
+        var removal = new PluginRemovalService(steam, manifests, unlocker);
+        var auth = new AuthService(handler, Path.Combine(_root, "auth.dat"));
+        return new Services(settings, steam, cache, gh, notice, manifests, removal, unlocker, auth);
+    }
+
+    // ── Update dots ─────────────────────────────────────────────────
+
+    [Fact]
+    public async Task AmethystTool_status_check_publishes_its_update_and_offline_never_claims_one()
+    {
+        Directory.CreateDirectory(_root);
+        var handler = new ReleaseHandler();
+        var s = Build(handler);
+        var amethyst = new InstalledAmethyst(s.Steam, s.Gh, s.Notice, s.Manifests, s.Removal, s.Unlocker);
+        var seen = new List<bool>();
+        amethyst.UpdateAvailabilityChanged += seen.Add;
+
+        handler.Online = true;
+        (await amethyst.GetStatusAsync(force: true)).UpdateAvailable.Should().BeTrue();
+
+        handler.Online = false;
+        var offline = await amethyst.GetStatusAsync(force: true);
+        offline.Offline.Should().BeTrue();
+        offline.UpdateAvailable.Should().BeFalse();
+
+        seen.Should().Equal([true, false], "offline is 'could not check', never 'update available'");
+    }
+
+    [Fact]
+    public async Task Dots_follow_the_services_from_any_thread_and_the_nav_labels_say_it()
+    {
+        Directory.CreateDirectory(_root);
+        var s = Build(new ReleaseHandler());
+        var amethyst = new UpdatableAmethyst(s.Steam, s.Gh, s.Notice, s.Manifests, s.Removal, s.Unlocker);
+        var plugin = new UpdatablePlugin(s.Steam, s.Gh, s.Cache, s.Settings, s.Notice);
+        var updates = new UpdateService(s.Settings); // no AppUpdateRepos: self-update off, no request
+        ExtensionsViewModel? ext = null;
+        MainViewModel? main = null;
+        var raised = new List<string?>();
+
+        host.On(_ =>
+        {
+            ext = new ExtensionsViewModel(amethyst, plugin);
+            main = new MainViewModel(s.Auth, s.Steam, null!, s.Settings, ext, updates);
+            main.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+            updates.Sources.IsDisabled.Should().BeTrue();
+            main.HasAppUpdate.Should().BeFalse("self-update off never shows the About dot");
+            ext.HasAnyUpdate.Should().BeFalse();
+            main.ExtensionsNavLabel.Should().Be(LuaToolsGui.Resources.Strings.Nav_Extensions);
+            ext.ModeTabLabel.Should().Be(LuaToolsGui.Resources.Strings.Nav_Mode);
+        });
+
+        // The Steam-open flow finishes its checks on the thread pool.
+        await Task.Run(() => amethyst.ReportUpdateAvailability(true));
+        host.On(_ =>
+        {
+            Flush();
+            ext!.HasModeUpdate.Should().BeTrue();
+            ext.HasAnyUpdate.Should().BeTrue();
+            ext.ModeTabLabel.Should().Be(LuaToolsGui.Resources.Strings.Nav_Mode + UpdateSuffix);
+            ext.PluginTabLabel.Should().Be(LuaToolsGui.Resources.Strings.Nav_Plugin);
+            main!.ExtensionsNavLabel.Should().Be(LuaToolsGui.Resources.Strings.Nav_Extensions + UpdateSuffix);
+            raised.Should().Contain(nameof(MainViewModel.ExtensionsNavLabel));
+
+            plugin.ReportUpdateAvailability(true);
+            amethyst.ReportUpdateAvailability(false);
+            Flush();
+            ext.HasPluginUpdate.Should().BeTrue();
+            ext.HasAnyUpdate.Should().BeTrue("the plugin still has one");
+            ext.PluginTabLabel.Should().Be(LuaToolsGui.Resources.Strings.Nav_Plugin + UpdateSuffix);
+
+            plugin.ReportUpdateAvailability(false);
+            Flush();
+            ext.HasAnyUpdate.Should().BeFalse();
+            main.ExtensionsNavLabel.Should().Be(LuaToolsGui.Resources.Strings.Nav_Extensions);
+
+            // UpdateService raises UpdateReady only once a GUI update is downloaded and staged.
+            var ready = (Action?)typeof(UpdateService)
+                .GetField(nameof(UpdateService.UpdateReady), BindingFlags.NonPublic | BindingFlags.Instance)!
+                .GetValue(updates);
+            ready.Should().NotBeNull("MainViewModel listens for the staged GUI update");
+            ready!();
+            Flush();
+            main.HasAppUpdate.Should().BeTrue();
+            main.AboutNavLabel.Should().Be(LuaToolsGui.Resources.Strings.About_Nav + UpdateSuffix);
+        });
+    }
+
+    [Fact]
+    public async Task A_successful_update_clears_the_Mode_and_Plugin_dots()
+    {
+        Directory.CreateDirectory(_root);
+        var s = Build(new ReleaseHandler());
+        var amethyst = new UpdatableAmethyst(s.Steam, s.Gh, s.Notice, s.Manifests, s.Removal, s.Unlocker);
+        var plugin = new UpdatablePlugin(s.Steam, s.Gh, s.Cache, s.Settings, s.Notice);
+        var toast = new ToastService();
+        ExtensionsViewModel? ext = null;
+        AmethystToolViewModel? amethystVm = null;
+        PluginViewModel? pluginVm = null;
+        host.On(_ =>
+        {
+            ext = new ExtensionsViewModel(amethyst, plugin);
+            amethystVm = new AmethystToolViewModel(amethyst, toast);
+            pluginVm = new PluginViewModel(plugin, toast) { Confirm = _ => true };
+        });
+
+        await host.On(_ => amethystVm!.LoadAsync());
+        await host.On(_ => pluginVm!.LoadAsync());
+        host.On(_ => { Flush(); ext!.HasModeUpdate.Should().BeTrue(); ext.HasPluginUpdate.Should().BeTrue(); });
+
+        await host.On(_ => amethystVm!.InstallConfirmedAsync());
+        await host.On(_ => pluginVm!.InstallCommand.ExecuteAsync(null));
+        host.On(_ =>
+        {
+            Flush();
+            ext!.HasModeUpdate.Should().BeFalse("the refresh after the AmethystTool update clears its dot");
+            ext.HasPluginUpdate.Should().BeFalse("the refresh after the plugin update clears its dot");
+            ext.HasAnyUpdate.Should().BeFalse();
+        });
+    }
+
+    [Fact]
+    public async Task An_unattended_plugin_auto_update_clears_the_dot_without_a_page_refresh()
+    {
+        // The Steam-open flow and /check-updates install through AutoUpdateAsync and never re-read status.
+        Directory.CreateDirectory(_root);
+        var s = Build(new ReleaseHandler());
+        s.Settings.PluginAutoUpdate = true;
+        var plugin = new UpdatablePlugin(s.Steam, s.Gh, s.Cache, s.Settings, s.Notice);
+        ExtensionsViewModel? ext = null;
+        host.On(_ => ext = new ExtensionsViewModel(null, plugin));
+
+        (await Task.Run(() => plugin.AutoUpdateAsync())).Should().BeTrue();
+
+        host.On(_ =>
+        {
+            Flush();
+            ext!.HasPluginUpdate.Should().BeFalse("a successful unattended update leaves nothing to update");
+        });
+    }
+
+    // ── Shortcuts ───────────────────────────────────────────────────
+
+    [Fact]
+    public void Every_page_with_a_search_box_exposes_it_to_Ctrl_K()
+    {
+        foreach (var page in new[] { typeof(DownloadView), typeof(ManageView), typeof(BuildsView), typeof(FixesView) })
+        {
+            typeof(ISearchFocusable).IsAssignableFrom(page).Should().BeTrue($"{page.Name} has a search box");
+            page.GetField("SearchBox", BindingFlags.NonPublic | BindingFlags.Instance)!.FieldType
+                .Should().BeAssignableTo<TextBox>();
+        }
+        foreach (var page in new[] { typeof(HomeView), typeof(DownloadsView), typeof(ExtensionsView), typeof(AboutView), typeof(SettingsView) })
+            typeof(ISearchFocusable).IsAssignableFrom(page).Should().BeFalse($"{page.Name} has no search: Ctrl+K goes to Add");
+    }
+
+    [Fact]
+    public void Ctrl_B_and_Ctrl_K_run_from_any_page_and_stop_under_a_modal()
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var s = Build(new ReleaseHandler());
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, new ToastService());
+                var vm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                var pages = new Pages();
+                window = new MainWindow(vm, pages, s.Settings, s.Steam)
+                {
+                    Width = 1080,
+                    Height = 720,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(HomeView));
+
+                // Anything but exactly Ctrl+B / Ctrl+K passes through, untouched and unhandled.
+                window.HandleShellShortcut(Key.B, ModifierKeys.Control | ModifierKeys.Shift).Should().BeFalse();
+                window.HandleShellShortcut(Key.K, ModifierKeys.None).Should().BeFalse();
+                foreach (var editing in new[] { Key.C, Key.V, Key.A, Key.X, Key.Z })
+                    window.HandleShellShortcut(editing, ModifierKeys.Control).Should().BeFalse($"Ctrl+{editing} is the text box's");
+                vm.IsSidebarCollapsed.Should().BeFalse();
+
+                // Ctrl+B toggles and persists, both ways.
+                window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeTrue();
+                vm.IsSidebarCollapsed.Should().BeTrue();
+                s.Settings.SidebarCollapsed.Should().BeTrue();
+                window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeTrue();
+                vm.IsSidebarCollapsed.Should().BeFalse();
+                s.Settings.SidebarCollapsed.Should().BeFalse();
+
+                // Ctrl+K on a page without search: go to Add, then focus its box once it has loaded.
+                window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeTrue();
+                Pump(window);
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(DownloadView));
+                pages.Add.FocusCalls.Should().Be(1);
+                pages.Add.Box.IsFocused.Should().BeTrue("Ctrl+K lands in Add's search box");
+                pages.Add.Box.SelectedText.Should().Be("last query", "typing replaces the last query");
+
+                // Ctrl+K on a page with search: focus it there, no navigation.
+                window.NavigateToManage();
+                Pump(window);
+                window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeTrue();
+                Pump(window);
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
+                pages.Manage.FocusCalls.Should().Be(1);
+                pages.Add.FocusCalls.Should().Be(1);
+                pages.Manage.Box.IsFocused.Should().BeTrue();
+
+                // A page confirmation overlay is up: both shortcuts stay off, nothing changes.
+                pages.Manage.Scrim.Visibility = Visibility.Visible;
+                Pump(window);
+                window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeFalse();
+                vm.IsSidebarCollapsed.Should().BeFalse();
+                pages.Manage.FocusCalls.Should().Be(1);
+
+                pages.Manage.Scrim.Visibility = Visibility.Collapsed;
+                Pump(window);
+                window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeTrue();
+                vm.IsSidebarCollapsed.Should().BeTrue();
+
+                // The first-run overlay covers the whole shell: blocked too.
+                onboarding.IsOpen = true;
+                window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeFalse();
+                vm.IsSidebarCollapsed.Should().BeTrue();
+                onboarding.IsOpen = false;
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = originalMotion;
+                CloseForReal(window);
+            });
+        }
+    }
+
+    [Fact]
+    public void An_overlay_counts_only_while_it_is_on_screen()
+    {
+        host.On(app =>
+        {
+            var scrim = app.FindResource("ScrimBrush");
+            var overlay = new Grid { Background = (Brush)scrim };
+            var page = new Border { Child = new Grid { Children = { overlay } } };
+            var window = new Window
+            {
+                Width = 300,
+                Height = 200,
+                Left = -20000,
+                Top = -20000,
+                ShowActivated = false,
+                ShowInTaskbar = false,
+                WindowStartupLocation = WindowStartupLocation.Manual,
+                Content = page,
+            };
+            try
+            {
+                window.Show();
+                Pump(window);
+                MainWindow.HasOpenOverlay(page, scrim).Should().BeTrue();
+
+                overlay.Visibility = Visibility.Collapsed;
+                Pump(window);
+                MainWindow.HasOpenOverlay(page, scrim).Should().BeFalse();
+
+                // The Manage / Fixes detail flyouts cover the page with the softer scrim.
+                var soft = app.FindResource("ScrimSoftBrush");
+                overlay.Visibility = Visibility.Visible;
+                overlay.Background = (Brush)soft;
+                Pump(window);
+                MainWindow.HasOpenOverlay(page, scrim, soft).Should().BeTrue();
+
+                overlay.Background = Brushes.Transparent; // a non-scrim layer is not a modal
+                Pump(window);
+                MainWindow.HasOpenOverlay(page, scrim, soft).Should().BeFalse();
+                MainWindow.HasOpenOverlay(null, scrim).Should().BeFalse();
+            }
+            finally { window.Close(); }
+        });
+    }
+
+    // ── Helpers ─────────────────────────────────────────────────────
+
+    private static void Pump(Window window)
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            window.UpdateLayout();
+            Dispatcher.CurrentDispatcher.Invoke(static () => { }, DispatcherPriority.ContextIdle);
+        }
+    }
+
+    private static void Flush() =>
+        Dispatcher.CurrentDispatcher.Invoke(static () => { }, DispatcherPriority.Background);
+
+    /// <summary>Same teardown as SidebarCollapseTests: the real close path ends in Application.Shutdown(), which
+    /// would take ThemeHost down for every later test.</summary>
+    private static void CloseForReal(MainWindow? window)
+    {
+        if (window is null) return;
+        if (typeof(MainWindow).GetField("_tray", BindingFlags.NonPublic | BindingFlags.Instance)
+                ?.GetValue(window) is IDisposable tray)
+            tray.Dispose();
+        if (Delegate.CreateDelegate(typeof(System.ComponentModel.CancelEventHandler), window,
+                "OnWindowClosing", ignoreCase: false, throwOnBindFailure: false)
+            is System.ComponentModel.CancelEventHandler closeToTray)
+            window.Closing -= closeToTray;
+        window.Close();
+    }
+}

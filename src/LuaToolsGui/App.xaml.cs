@@ -274,6 +274,23 @@ public partial class App : Application
                 string.Format(LuaToolsGui.Resources.Strings.Launch_ApplyFailed, result.Error), error: true);
     }
 
+    /// <summary>
+    /// One AmethystTool release lookup at startup, ONLY when it is installed (nothing to update otherwise, so
+    /// no request). It is the same lookup the Mode card makes on open, made earlier: the card then reuses the
+    /// cached release. The result reaches the Extensions dot through UpdateAvailabilityChanged; offline or
+    /// rate-limited reads as "no update", never as an error.
+    /// </summary>
+    private async Task WarmAmethystToolStatusAsync()
+    {
+        try
+        {
+            var amethyst = _host.Services.GetRequiredService<AmethystToolService>();
+            if (amethyst.IsInstalledLocally())
+                await amethyst.GetStatusAsync();
+        }
+        catch (Exception ex) { AppLog.Log($"startup: AmethystTool status warm-up failed: {ex.GetType().Name}: {ex.Message}"); }
+    }
+
     /// <summary>Set by OnStartup to <see cref="RunUpdateFlowAsync"/> so non-UI callers (e.g. the
     /// /check-updates HTTP handler) can run the exact same update flow instead of a divergent one.</summary>
     internal static Func<Task>? RunUpdateFlow;
@@ -1320,6 +1337,9 @@ public partial class App : Application
 
         // Warm the hardware-appid blacklist (refreshes from GitHub if the cache is stale). Fire-and-forget.
         _ = _host.Services.GetRequiredService<HardwareAppIdService>().EnsureFreshAsync();
+
+        // AmethystTool update dot on Extensions without opening the page. See WarmAmethystToolStatusAsync.
+        _ = WarmAmethystToolStatusAsync();
 
         // Rescue manifests this app used to write into config\depotcache, which Steam never reads. Silent,
         // idempotent, and costs nothing once the folder is gone. See DepotCacheMigrationService.

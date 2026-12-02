@@ -55,7 +55,26 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _isSigningIn;
     [ObservableProperty] private string? _signInError;
 
-    public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding, SettingsService? settings = null)
+    /// <summary>Owner of the Mode/Plugin update dots; the Extensions sidebar dot reads it.</summary>
+    public ExtensionsViewModel Extensions { get; }
+
+    /// <summary>
+    /// A newer build of THIS app is downloaded and waiting (About dot). Set by
+    /// <see cref="UpdateService.UpdateReady"/>, so it only ever shows what an existing check found: the
+    /// Steam-open flow, About's "Check for updates", or /check-updates. Self-update off (no
+    /// <c>AppUpdateRepos</c>) means no check, so the dot can never appear. Cleared by the restart that applies it.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AboutNavLabel))]
+    private bool _hasAppUpdate;
+
+    public string AboutNavLabel => ExtensionsViewModel.WithUpdate(Resources.Strings.About_Nav, HasAppUpdate);
+
+    public string ExtensionsNavLabel =>
+        ExtensionsViewModel.WithUpdate(Resources.Strings.Nav_Extensions, Extensions.HasAnyUpdate);
+
+    public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding,
+        SettingsService? settings = null, ExtensionsViewModel? extensions = null, UpdateService? updates = null)
     {
         _auth = auth;
         _steam = steam;
@@ -63,6 +82,18 @@ public partial class MainViewModel : ObservableObject
         _isSidebarCollapsed = settings?.SidebarCollapsed ?? false;
         Onboarding = onboarding;
         _auth.AuthStateChanged += () => IsGuest = _auth.IsGuest;
+
+        Extensions = extensions ?? new ExtensionsViewModel();
+        Extensions.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ExtensionsViewModel.HasAnyUpdate))
+                OnPropertyChanged(nameof(ExtensionsNavLabel));
+        };
+
+        // Raised only once an update is downloaded and staged (an integrity refusal never raises it). This VM is
+        // built before any check runs, so there is nothing staged to read up front.
+        if (updates is not null)
+            updates.UpdateReady += () => ExtensionsViewModel.OnUi(() => HasAppUpdate = true);
     }
 
     public async Task InitializeAsync()

@@ -35,24 +35,34 @@
                     <WrapPanel>
                         <RadioButton
                             x:Name="TabMode"
-                            AutomationProperties.Name="{x:Static res:Strings.Nav_Mode}"
+                            AutomationProperties.Name="{Binding ModeTabLabel}"
                             GroupName="ExtensionsTabs"
                             IsChecked="{Binding IsModeTab, Mode=TwoWay}"
-                            Style="{StaticResource TabBarItemStyle}">
+                            Style="{StaticResource TabBarItemStyle}"
+                            ToolTip="{Binding ModeTabLabel}">
                             <StackPanel Orientation="Horizontal">
                                 <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Options24" />
                                 <TextBlock Margin="{DynamicResource SpaceLeft8}" Text="{x:Static res:Strings.Nav_Mode}" />
+                                <Ellipse
+                                    x:Name="ModeUpdateDot"
+                                    Style="{StaticResource UpdateDotStyle}"
+                                    Visibility="{Binding HasModeUpdate, Converter={StaticResource BoolToVis}}" />
                             </StackPanel>
                         </RadioButton>
                         <RadioButton
                             x:Name="TabPlugin"
-                            AutomationProperties.Name="{x:Static res:Strings.Nav_Plugin}"
+                            AutomationProperties.Name="{Binding PluginTabLabel}"
                             GroupName="ExtensionsTabs"
                             IsChecked="{Binding IsPluginTab, Mode=TwoWay}"
-                            Style="{StaticResource TabBarItemStyle}">
+                            Style="{StaticResource TabBarItemStyle}"
+                            ToolTip="{Binding PluginTabLabel}">
                             <StackPanel Orientation="Horizontal">
                                 <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="PuzzlePiece24" />
                                 <TextBlock Margin="{DynamicResource SpaceLeft8}" Text="{x:Static res:Strings.Nav_Plugin}" />
+                                <Ellipse
+                                    x:Name="PluginUpdateDot"
+                                    Style="{StaticResource UpdateDotStyle}"
+                                    Visibility="{Binding HasPluginUpdate, Converter={StaticResource BoolToVis}}" />
                             </StackPanel>
                         </RadioButton>
                     </WrapPanel>

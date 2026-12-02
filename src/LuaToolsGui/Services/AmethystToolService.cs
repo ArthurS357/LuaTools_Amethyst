@@ -381,21 +381,31 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         }
     }
 
+    /// <summary>
+    /// Raised with <see cref="AmethystToolStatus.UpdateAvailable"/> after every status check, whoever asked
+    /// (the Mode card, the startup warm-up). Feeds the sidebar/tab update dot without a second request.
+    /// Offline reports false: "could not check" never reads as "update available".
+    /// </summary>
+    public event Action<bool>? UpdateAvailabilityChanged;
+
+    internal void ReportUpdateAvailability(bool available) => UpdateAvailabilityChanged?.Invoke(available);
+
     public virtual async Task<AmethystToolStatus> GetStatusAsync(bool force = false, CancellationToken ct = default)
     {
         bool installed = IsInstalledLocally();
         var manifest = ReadManifest();
         var latest = await FetchLatestAsync(force, ct);
 
-        if (latest is null)
-            return new AmethystToolStatus(installed, manifest?.Tag, null, UpdateAvailable: false, Offline: true);
-
         // A present install whose recorded tag is unknown (installed by hand, or state lost) counts as
         // updatable: re-running the install is the cheap way back to a known-good state, and it is safe
         // because it backs up whatever it replaces.
-        bool updateAvailable = installed && manifest?.Tag != latest.TagName;
+        var status = latest is null
+            ? new AmethystToolStatus(installed, manifest?.Tag, null, UpdateAvailable: false, Offline: true)
+            : new AmethystToolStatus(installed, manifest?.Tag, latest.TagName,
+                UpdateAvailable: installed && manifest?.Tag != latest.TagName, Offline: false);
 
-        return new AmethystToolStatus(installed, manifest?.Tag, latest.TagName, updateAvailable, Offline: false);
+        ReportUpdateAvailability(status.UpdateAvailable);
+        return status;
     }
 
     /// <summary>

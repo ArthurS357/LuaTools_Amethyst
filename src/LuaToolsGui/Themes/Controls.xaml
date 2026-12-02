@@ -206,7 +206,10 @@
 
     <!-- Borderless, transparent rail toggle aligned to the 64 px compact icon column. The 1 px left margin puts
          the icon centre on WPF-UI's NavigationViewItem icon centre (25 DIP) at both 64 and 212 px; the pane header
-         never moves between widths, so the alignment holds without code (pinned by SidebarCollapseTests, dx <= 1). -->
+         never moves between widths, so the alignment holds without code (pinned by SidebarCollapseTests, dx <= 1).
+         Collapsed it is exactly the 40 x 36 icon box. Expanded (MainWindow's trigger: Width Auto, Stretch,
+         SidebarToggleExpandedMargin) it spans the row like a NavigationViewItem: the content's first 40 px column
+         keeps the icon where it was. -->
     <Style x:Key="SidebarToggleButtonStyle" TargetType="Button">
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="36" />
@@ -217,8 +220,9 @@
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -227,8 +231,9 @@
                         Background="{TemplateBinding Background}"
                         CornerRadius="{DynamicResource RadiusMedium}">
                         <ContentPresenter
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             TextElement.Foreground="{TemplateBinding Foreground}" />
                     </Border>
                 </ControlTemplate>
@@ -244,6 +249,32 @@
                 <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
             </Trigger>
         </Style.Triggers>
+    </Style>
+
+    <!-- Expanded toggle: same 1 px left edge (icon stays at 25 DIP), right edge on the nav items' highlight. -->
+    <Thickness x:Key="SidebarToggleExpandedMargin">1,4,4,4</Thickness>
+    <Thickness x:Key="SidebarToggleExpandedPadding">0,0,8,0</Thickness>
+
+    <!-- Keyboard shortcut hint ("Ctrl+B"): a quiet pill, muted text, never focusable. -->
+    <Style x:Key="ShortcutHintStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SurfaceGhostBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusSmall}" />
+        <Setter Property="Padding" Value="6,1" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextMutedBrush}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource FontSizeCaption}" />
+    </Style>
+
+    <!-- "Update available" dot (Extensions sub-tabs). Colour only, so its host also says it in its name. -->
+    <Style x:Key="UpdateDotStyle" TargetType="Ellipse">
+        <Setter Property="Width" Value="8" />
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="{DynamicResource SpaceLeft8}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
     <!-- ── Segmented tab bar (Settings & Extensions) ──────────────────────────────── -->

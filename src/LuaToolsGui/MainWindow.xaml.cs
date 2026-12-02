@@ -1,5 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 using LuaToolsGui.Services;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
@@ -11,6 +13,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 {
     private readonly SettingsService _settings;
     private readonly TrayService _tray;
+    private readonly IServiceProvider _services;
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings,
         SteamService steam)
@@ -49,6 +52,14 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
             });
 
         Closing += OnWindowClosing;
+
+        _services = services;
+        RootNavigation.Navigated += (_, e) => CurrentPage = e.Page as DependencyObject;
+        PreviewKeyDown += (_, e) =>
+        {
+            // A held key repeats: one toggle per press, not a flicker that rewrites settings.json each time.
+            if (!e.IsRepeat && HandleShellShortcut(e.Key, Keyboard.Modifiers)) e.Handled = true;
+        };
 
         // Before the window has a handle: WPF-UI applies the backdrop in OnSourceInitialized, so the first
         // frame is already the right one. Re-run when Windows toggles high contrast, which turns glass off.
@@ -102,6 +113,69 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 
         if (enabled && !active)
             AppLog.Log("glass: requested but not shown (Acrylic needs Windows 11 and no high contrast); solid window");
+    }
+
+    // ── Keyboard shortcuts ──────────────────────────────────────────
+
+    /// <summary>
+    /// Ctrl+B toggles the sidebar; Ctrl+K focuses the current page's search, or goes to Add and focuses its
+    /// search from a page without one. Exactly Ctrl (no Shift/Alt) and only B/K, so Ctrl+C/V/A and every other
+    /// editing key pass through untouched. Returns true only when the shortcut actually ran — the caller marks
+    /// the key handled on that and nothing else. Blocked while a modal is up: a dialog window, the first-run
+    /// overlay, or a page confirmation overlay (see <see cref="HasOpenOverlay"/>).
+    /// </summary>
+    internal bool HandleShellShortcut(Key key, ModifierKeys modifiers)
+    {
+        if (modifiers != ModifierKeys.Control || key is not (Key.B or Key.K)) return false;
+        if (DataContext is not MainViewModel vm || ShortcutsBlocked(vm)) return false;
+
+        if (key == Key.B)
+        {
+            vm.ToggleSidebarCommand.Execute(null);
+            return true;
+        }
+
+        if (CurrentPage is ISearchFocusable here)
+        {
+            here.FocusSearch();
+            return true;
+        }
+
+        NavigateToAdd();
+        (_services.GetService(typeof(DownloadView)) as ISearchFocusable)?.FocusSearch();
+        return true;
+    }
+
+    /// <summary>The page the navigation view is showing (null before the first navigation). Tracked from
+    /// Navigated: WPF-UI keeps its content presenter internal.</summary>
+    private DependencyObject? CurrentPage { get; set; }
+
+    private bool ShortcutsBlocked(MainViewModel vm) =>
+        System.Windows.Interop.ComponentDispatcher.IsThreadModal
+        || vm.Onboarding is { IsOpen: true }
+        || HasOpenOverlay(CurrentPage, TryFindResource("ScrimBrush"), TryFindResource("ScrimSoftBrush"));
+
+    /// <summary>
+    /// True when a visible element under <paramref name="page"/> is painted with one of the
+    /// <paramref name="scrims"/>. Every in-page modal is a full-cover scrim layer: ScrimBrush for the
+    /// confirmations (ConfirmOverlay, AddOverwriteOverlay, the Mode page's Steam prompt, the Fixes revert prompt),
+    /// ScrimSoftBrush for the Manage and Fixes detail flyouts. Nothing else uses either brush (the onboarding's
+    /// ScrimLightBrush is checked on its own), so this reads "a modal is open" without the shell knowing any
+    /// page's view model.
+    /// </summary>
+    internal static bool HasOpenOverlay(DependencyObject? page, params object?[] scrims)
+    {
+        if (page is null) return false;
+        if (page is UIElement { IsVisible: false }) return false; // nothing under a hidden element is on screen
+        object? background = page switch { Panel p => p.Background, Border b => b.Background, _ => null };
+        if (background is not null && scrims.Any(s => ReferenceEquals(s, background))) return true;
+
+        int count = VisualTreeHelper.GetChildrenCount(page);
+        for (int i = 0; i < count; i++)
+        {
+            if (HasOpenOverlay(VisualTreeHelper.GetChild(page, i), scrims)) return true;
+        }
+        return false;
     }
 
     // ── System tray ─────────────────────────────────────────────────

@@ -9,8 +9,10 @@ using static LuaToolsGui.Views.VisualTreeHelpers;
 
 namespace LuaToolsGui.Views;
 
-public partial class FixesView : UserControl
+public partial class FixesView : UserControl, ISearchFocusable
 {
+    public void FocusSearch() => ISearchFocusable.Focus(SearchBox);
+
     private readonly FixesViewModel _viewModel;
 
     public FixesView(FixesViewModel viewModel)

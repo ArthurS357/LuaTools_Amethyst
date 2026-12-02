@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using AwesomeAssertions;
@@ -110,6 +111,9 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 var cache = new CacheService(Path.Combine(_root, "cache"));
                 var onboarding = new OnboardingViewModel(auth, cache, settings, null!, steam, null!, new ToastService());
                 var mainVm = new MainViewModel(auth, steam, onboarding, settings);
+                // Both update dots on: they must sit beside the icons, never push them.
+                mainVm.HasAppUpdate = true;
+                mainVm.Extensions.HasModeUpdate = true;
 
                 mainWindow = new MainWindow(mainVm, new StubServices(), settings, steam)
                 {
@@ -143,6 +147,12 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 Math.Abs(collapsedToggleX - collapsedHomeX).Should().BeLessThanOrEqualTo(
                     1.0,
                     $"collapsed toggle X ({collapsedToggleX:F2}) should align with Home icon X ({collapsedHomeX:F2})");
+                // Collapsed expand button is exactly the old 40 x 36 icon box: no label, no shortcut hint.
+                mainWindow.SidebarToggleButton.ActualWidth.Should().Be(40);
+                mainWindow.SidebarToggleButton.ActualHeight.Should().Be(36);
+                mainWindow.SidebarToggleText.IsVisible.Should().BeFalse();
+                mainWindow.SidebarToggleShortcut.IsVisible.Should().BeFalse();
+                AssertUpdateBadges(mainWindow, collapsedHomeX);
 
                 // Toggle back to expanded via command and verify persistence.
                 mainVm.ToggleSidebarCommand.Execute(null);
@@ -163,6 +173,24 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 Math.Abs(expandedToggleX - collapsedToggleX).Should().BeLessThanOrEqualTo(
                     1.0,
                     $"toggle X should not jump between collapsed ({collapsedToggleX:F2}) and expanded ({expandedToggleX:F2})");
+
+                // Expanded collapse button spans the row like a nav item: label in the nav text column, Ctrl+B hint
+                // at the right, everything inside the pane.
+                var toggle = mainWindow.SidebarToggleButton;
+                PumpUntil(() => toggle.ActualWidth > 150, TimeSpan.FromSeconds(3)); // WPF-UI animates the pane open
+                toggle.ActualWidth.Should().BeGreaterThan(150, "the expanded collapse button spans the row");
+                mainWindow.SidebarToggleText.IsVisible.Should().BeTrue();
+                mainWindow.SidebarToggleText.Text.Should().Be(LuaToolsGui.Resources.Strings.Nav_Sidebar_Collapse);
+                mainWindow.SidebarToggleShortcut.IsVisible.Should().BeTrue();
+                double labelX = mainWindow.SidebarToggleText.TranslatePoint(new Point(0, 0), mainWindow.RootNavigation).X;
+                double homeLabelX = NavLabelX(mainWindow);
+                Math.Abs(labelX - homeLabelX).Should().BeLessThanOrEqualTo(1.0,
+                    $"toggle label X ({labelX:F2}) should share the nav items' text column ({homeLabelX:F2})");
+                double hintRight = mainWindow.SidebarToggleShortcut
+                    .TranslatePoint(new Point(mainWindow.SidebarToggleShortcut.ActualWidth, 0), mainWindow.RootNavigation).X;
+                hintRight.Should().BeLessThanOrEqualTo(
+                    toggle.TranslatePoint(new Point(toggle.ActualWidth, 0), mainWindow.RootNavigation).X);
+                AssertUpdateBadges(mainWindow, expandedHomeX);
 
                 // Collapse again and re-verify footer buttons remain visible inside viewport.
                 mainVm.ToggleSidebarCommand.Execute(null);
@@ -211,6 +239,47 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                     mainWindow.Closing -= closeToTray;
                 mainWindow.Close(); // settings.MinimizeToTray = true: worst case it only hides, never Shutdown()
             });
+        }
+    }
+
+    /// <summary>Left edge of the Home item's label (WPF-UI's ElementContentPresenter).</summary>
+    private static double NavLabelX(MainWindow window)
+    {
+        var label = (FrameworkElement)window.HomeNavItem.Template.FindName("ElementContentPresenter", window.HomeNavItem);
+        return label.TranslatePoint(new Point(0, 0), window.RootNavigation).X;
+    }
+
+    /// <summary>
+    /// The About and Extensions dots: visible, in the accent colour, inside their item, and the item's icon still
+    /// on the shared icon column (the dot must never push it).
+    /// </summary>
+    private static void AssertUpdateBadges(MainWindow window, double iconColumnX)
+    {
+        var accent = ((System.Windows.Media.SolidColorBrush)Application.Current.FindResource("AccentBrush")).Color;
+        foreach (var (item, badge) in new[]
+                 {
+                     (window.AboutNavItem, window.AboutUpdateBadge),
+                     (window.ExtensionsNavItem, window.ExtensionsUpdateBadge),
+                 })
+        {
+            badge.IsVisible.Should().BeTrue();
+            badge.ActualWidth.Should().BeInRange(4, 10);
+            badge.ActualHeight.Should().BeInRange(4, 10, "a dot, not a bar");
+            VisualTreeHelpers.FindDescendant<Border>(badge)!.Background
+                .Should().BeOfType<System.Windows.Media.SolidColorBrush>()
+                .Which.Color.Should().Be(accent);
+
+            var icon = VisualTreeHelpers.FindDescendant<Wpf.Ui.Controls.SymbolIcon>(item)!;
+            Math.Abs(GetCenterXInNavigation(window, icon) - iconColumnX).Should().BeLessThanOrEqualTo(1.0,
+                $"{item.Name} icon must stay on the icon column with its update dot shown");
+
+            var badgeTopLeft = badge.TranslatePoint(new Point(0, 0), item);
+            badgeTopLeft.X.Should().BeGreaterThanOrEqualTo(0);
+            badgeTopLeft.Y.Should().BeGreaterThanOrEqualTo(0);
+            (badgeTopLeft.X + badge.ActualWidth).Should().BeLessThanOrEqualTo(item.ActualWidth + 1);
+            (badgeTopLeft.Y + badge.ActualHeight).Should().BeLessThanOrEqualTo(item.ActualHeight + 1);
+            item.ToolTip.Should().Be(AutomationProperties.GetName(item));
+            AutomationProperties.GetName(item).Should().EndWith(LuaToolsGui.Resources.Strings.Plugin_Badge_UpdateAvailable);
         }
     }
 

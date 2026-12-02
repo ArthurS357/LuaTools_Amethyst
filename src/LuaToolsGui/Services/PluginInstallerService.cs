@@ -391,7 +391,23 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
         File.Exists(LuatoolsJsPath)
         && (Slots.Any(s => SlotPath(s) is { } p && File.Exists(p)) || LegacyDllPaths.Any(File.Exists));
 
+    /// <summary>
+    /// Raised with <see cref="PluginStatus.UpdateAvailable"/> after every status check, whoever asked (Home
+    /// tile, Plugin page, Steam-open auto-update). Feeds the sidebar/tab update dot without a second request.
+    /// Offline and a broken active source report false: nothing is claimed that was not checked.
+    /// </summary>
+    public event Action<bool>? UpdateAvailabilityChanged;
+
+    internal void ReportUpdateAvailability(bool available) => UpdateAvailabilityChanged?.Invoke(available);
+
     public virtual async Task<PluginStatus> GetStatusAsync(bool force = false, CancellationToken ct = default)
+    {
+        var status = await ResolveStatusAsync(force, ct);
+        ReportUpdateAvailability(status.UpdateAvailable);
+        return status;
+    }
+
+    private async Task<PluginStatus> ResolveStatusAsync(bool force, CancellationToken ct)
     {
         bool frontend = File.Exists(LuatoolsJsPath);
         if (frontend) NeutralizeAndLogOnce(FrontendDir);
@@ -838,6 +854,9 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
             // install the user starts meanwhile.
             Unattended.Value = true;
             var (ok, _) = await InstallAsync(progress: null, ct);
+            // Nothing re-reads status after an unattended install, so clear the update dot here. A deferred
+            // install returns false and correctly leaves it on.
+            if (ok) ReportUpdateAvailability(false);
             return ok;
         }
         catch { return false; }

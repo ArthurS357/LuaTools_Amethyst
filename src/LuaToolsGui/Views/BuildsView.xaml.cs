@@ -8,8 +8,10 @@ using static LuaToolsGui.Views.VisualTreeHelpers;
 
 namespace LuaToolsGui.Views;
 
-public partial class BuildsView : UserControl
+public partial class BuildsView : UserControl, ISearchFocusable
 {
+    public void FocusSearch() => ISearchFocusable.Focus(SearchBox);
+
     private readonly BuildsViewModel _viewModel;
 
     public BuildsView(BuildsViewModel viewModel)

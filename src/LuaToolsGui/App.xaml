@@ -52,6 +52,28 @@
                 <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
             </Style>
 
+            <!-- Sidebar "update available" dot (Extensions, About): WPF-UI's dot InfoBadge in the accent colour,
+                 hosted in NavigationViewItem.InfoBadge so the icon column never moves. Colour only: the nav item's
+                 ToolTip and AutomationProperties.Name carry the words. -->
+            <Style x:Key="NavUpdateBadgeStyle" BasedOn="{StaticResource DotInfoBadgeStyle}" TargetType="ui:InfoBadge">
+                <Style.Resources>
+                    <!-- The template paints the dot with the severity brush, not Background: point that at the accent
+                         (the same live brush object, so the accent switch still repaints it). -->
+                    <StaticResource x:Key="InfoBadgeAttentionSeverityBackgroundBrush" ResourceKey="AccentBrush" />
+                </Style.Resources>
+                <Setter Property="Severity" Value="Attention" />
+                <Setter Property="Height" Value="6" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Style.Triggers>
+                    <!-- Expanded rail: WPF-UI puts the badge at the row's right edge, full height. Centre it and keep it
+                         clear of the edge. Collapsed keeps WPF-UI's top-right-of-icon spot. -->
+                    <DataTrigger Binding="{Binding IsPaneOpen, RelativeSource={RelativeSource AncestorType=ui:NavigationView}}" Value="True">
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="Margin" Value="0,0,16,0" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
             <!-- List row container. Replaces the four hand-copied ItemContainerStyles (Builds,
                  LaunchOptions, LaunchOverrides, SaveBackup); selection visuals stay WPF-UI's. WPF-UI's own
                  ListBoxItem does NOT carry its keyboard focus ring (measured, DesignFoundationTests), so a
