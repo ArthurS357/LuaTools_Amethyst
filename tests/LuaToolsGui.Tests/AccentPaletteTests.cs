@@ -59,6 +59,13 @@ public class AccentPaletteTests
 
     private static Color Hex(string hex) => (Color)ColorConverter.ConvertFromString(hex)!;
 
+    private static Color CompositeOver(Color fg, Color bg)
+    {
+        double a = fg.A / 255.0;
+        byte Mix(byte f, byte b) => (byte)Math.Round(f * a + b * (1.0 - a));
+        return Color.FromRgb(Mix(fg.R, bg.R), Mix(fg.G, bg.G), Mix(fg.B, bg.B));
+    }
+
     public static TheoryData<string> EveryPalette() =>
         new(AccentPalette.All.Select(p => p.Id));
 
@@ -340,28 +347,65 @@ public class AccentPaletteTests
         colors["AccentTintActiveBrush"].Should().Be(Hex("#33A78BFA"));
         colors["AccentOutlineBrush"].Should().Be(Hex("#40A78BFA"));
         colors["AccentBadgeBrush"].Should().Be(Hex("#207C3AED"));
-        colors["TextOnAccentBrush"].Should().Be(Hex(White));
+        colors["TextOnAccentBrush"].Should().Be(Get(AccentPalette.Amethyst.Neutrals.DeepKey));
     }
 
-    // ── Charcoal (Preto acinzentado) ─────────────────────────────────
+    // ── On-accent text & semantic badges (WCAG AA across all 4 palettes) ────
 
-    [Fact]
-    public void The_saturated_palettes_keep_white_text_on_the_accent()
+    [Theory]
+    [MemberData(nameof(EveryPalette))]
+    public void Every_palette_pairs_its_accent_with_dark_text_that_clears_AA(string id)
     {
-        // Charcoal had to make the on-accent text repaintable; the three that shipped before it must not move.
-        foreach (var p in new[] { AccentPalette.Amethyst, AccentPalette.Green, AccentPalette.Red })
-            p.BrushColors(new DictionaryColors(Palette))["TextOnAccentBrush"].Should().Be(Hex(White), p.Id);
-    }
+        // The selected segment and the Fixes pills draw TextOnAccentBrush on AccentBrush (400 weight).
+        // White fails AA on every palette's 400 weight (1.9:1 to 2.7:1), so each pairs with its own DeepKey.
+        var p = AccentPalette.FromId(id);
+        var colors = p.BrushColors(new DictionaryColors(Palette));
 
-    [Fact]
-    public void Charcoal_pairs_its_silver_accent_with_dark_text_that_clears_AA()
-    {
-        // The selected segment and the Fixes pills draw TextOnAccentBrush on AccentBrush. White on a silver 400
-        // is 2.1:1, which is why this palette names its own on-accent colour.
-        var colors = AccentPalette.Charcoal.BrushColors(new DictionaryColors(Palette));
-
-        Contrast(colors["TextOnAccentBrush"], colors["AccentBrush"]).Should().BeGreaterThanOrEqualTo(4.5);
+        colors["TextOnAccentBrush"].Should().Be(Get(p.Neutrals.DeepKey), id);
         Contrast(colors["AccentBrush"], Hex(White)).Should().BeLessThan(4.5, "otherwise white would have done");
+        Contrast(colors["TextOnAccentBrush"], colors["AccentBrush"]).Should().BeGreaterThanOrEqualTo(4.5, id);
+    }
+
+    [Theory]
+    [MemberData(nameof(EveryPalette))]
+    public void Installed_and_semantic_badges_clear_AA_on_every_palette(string id)
+    {
+        var p = AccentPalette.FromId(id);
+        var n = p.Neutrals;
+        var baseBg = Get(n.SurfaceBaseKey);
+        var raised = Get(n.SurfaceRaisedKey);
+        var inset = Get(n.SurfaceInsetKey);
+
+        // Installed badge: white text over SuccessScrimBrush must clear AA even over worst-case white cover art.
+        var scrim = ((SolidColorBrush)Palette["SuccessScrimBrush"]).Color;
+        var solidScrim = Color.FromRgb(scrim.R, scrim.G, scrim.B);
+        Contrast(Hex(White), solidScrim).Should().BeGreaterThanOrEqualTo(4.5, $"solid SuccessScrim ({id})");
+        Contrast(Hex(White), CompositeOver(scrim, baseBg)).Should().BeGreaterThanOrEqualTo(4.5, $"SuccessScrim over base ({id})");
+        Contrast(Hex(White), CompositeOver(scrim, Hex(White))).Should().BeGreaterThanOrEqualTo(4.5, $"SuccessScrim over white cover ({id})");
+        Contrast(Get(n.TextPrimaryKey), CompositeOver(scrim, Hex(White))).Should().BeGreaterThanOrEqualTo(4.5, $"TextPrimary on SuccessScrim ({id})");
+
+        // Other semantic badges (SuccessInset, SuccessTint, WarningInset, WarningTint, InfoTint, AccentBadge, SurfaceInset)
+        var successText = Get("Success400Color");
+        var successInset = ((SolidColorBrush)Palette["SuccessInsetBrush"]).Color;
+        var successTint = ((SolidColorBrush)Palette["SuccessTintBrush"]).Color;
+        Contrast(successText, successInset).Should().BeGreaterThanOrEqualTo(4.5, $"SuccessInset ({id})");
+        Contrast(successText, CompositeOver(successTint, raised)).Should().BeGreaterThanOrEqualTo(4.5, $"SuccessTint ({id})");
+
+        var warningSoft = Get("Warning300Color");
+        var warningInset = ((SolidColorBrush)Palette["WarningInsetBrush"]).Color;
+        var warningBrush = Get("Warning400Color");
+        var warningTint = ((SolidColorBrush)Palette["WarningTintBrush"]).Color;
+        Contrast(warningSoft, warningInset).Should().BeGreaterThanOrEqualTo(4.5, $"WarningInset ({id})");
+        Contrast(warningBrush, CompositeOver(warningTint, raised)).Should().BeGreaterThanOrEqualTo(4.5, $"WarningTint ({id})");
+
+        var info = Get("Info300Color");
+        var infoTint = ((SolidColorBrush)Palette["InfoTintBrush"]).Color;
+        Contrast(info, CompositeOver(infoTint, raised)).Should().BeGreaterThanOrEqualTo(4.5, $"InfoTint ({id})");
+
+        var accentSoft = Get(p.SoftKey);
+        var accentBadge = p.BrushColors(new DictionaryColors(Palette))["AccentBadgeBrush"];
+        Contrast(accentSoft, CompositeOver(accentBadge, raised)).Should().BeGreaterThanOrEqualTo(4.5, $"AccentBadge ({id})");
+        Contrast(accentSoft, inset).Should().BeGreaterThanOrEqualTo(4.5, $"SurfaceInset chip ({id})");
     }
 
     [Fact]

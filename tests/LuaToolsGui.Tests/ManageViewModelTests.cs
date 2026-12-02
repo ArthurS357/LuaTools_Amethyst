@@ -77,6 +77,26 @@ public class ManageViewModelTests
         ManageViewModel.InstalledFirstOption.Should().Be("Installed first");
     }
 
+    [Fact]
+    public void SortTiles_supports_name_asc_desc_app_id_and_recently_added_with_deterministic_tie_break()
+    {
+        var older = new LuaTileViewModel(300, "300.lua", new DateTime(2025, 1, 1), "Same", false) { IsInstalled = false };
+        var newer = new LuaTileViewModel(100, "100.lua", new DateTime(2026, 1, 1), "Same", false) { IsInstalled = false };
+        var alpha = new LuaTileViewModel(200, "200.lua", new DateTime(2025, 6, 1), "Alpha", false) { IsInstalled = true };
+        LuaTileViewModel[] tiles = [older, newer, alpha];
+
+        ManageViewModel.SortTiles(tiles, ManageViewModel.InstalledFirstOption)
+            .Select(t => t.AppId).Should().Equal(200, 100, 300);
+        ManageViewModel.SortTiles(tiles, ManageViewModel.NameAscOption)
+            .Select(t => t.AppId).Should().Equal(200, 100, 300);
+        ManageViewModel.SortTiles(tiles, ManageViewModel.NameDescOption)
+            .Select(t => t.AppId).Should().Equal(100, 300, 200);
+        ManageViewModel.SortTiles(tiles, ManageViewModel.AppIdOption)
+            .Select(t => t.AppId).Should().Equal(100, 200, 300);
+        ManageViewModel.SortTiles(tiles, ManageViewModel.RecentlyAddedOption)
+            .Select(t => t.AppId).Should().Equal(100, 200, 300);
+    }
+
     // ── Manage × Depots delete confirmation (#35) ────────────────────────────
 
     [Fact]

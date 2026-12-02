@@ -44,20 +44,63 @@
                     Icon="{ui:SymbolIcon ArrowSync24}" />
             </HeaderedContentControl>
 
-            <!-- Search + View mode + instant local filter pills (zero network calls) -->
+            <!-- Search + Quick clear + Filter counter + Sort + View mode + instant local filter pills (zero network calls) -->
             <StackPanel Grid.Row="1">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <ui:TextBox
                         x:Name="SearchBox"
+                        ClearButtonEnabled="False"
                         Icon="{ui:SymbolIcon Search24}"
                         PlaceholderText="{x:Static res:Strings.Common_SearchPlaceholder}"
                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-                    <views:ViewModeToggle
+                    <ui:Button
+                        x:Name="ClearSearchButton"
                         Grid.Column="1"
+                        Margin="{DynamicResource SpaceLeft4}"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="{x:Static res:Strings.Common_ClearSearch}"
+                        Command="{Binding ClearSearchCommand}"
+                        Content="×"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTip="{x:Static res:Strings.Common_ClearSearch}"
+                        Visibility="{Binding HasSearchText, Converter={StaticResource BoolToVis}}" />
+                    <Border
+                        x:Name="FilterCountBadge"
+                        Grid.Column="2"
+                        Margin="{DynamicResource SpaceLeft8}"
+                        Padding="{DynamicResource SpaceAll8}"
+                        VerticalAlignment="Center"
+                        Background="{StaticResource SurfaceGhostBrush}"
+                        BorderBrush="{StaticResource BorderSubtleBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource RadiusSmall}"
+                        Visibility="{Binding ShowFilterCount, Converter={StaticResource BoolToVis}}">
+                        <TextBlock
+                            AutomationProperties.LiveSetting="Polite"
+                            FontSize="{DynamicResource FontSizeCaption}"
+                            Foreground="{StaticResource TextMutedBrush}"
+                            Text="{Binding FilterCountText}" />
+                    </Border>
+                    <ComboBox
+                        x:Name="SortPicker"
+                        Grid.Column="3"
+                        MinWidth="150"
+                        Margin="{DynamicResource SpaceLeft8}"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_SortBy}"
+                        ItemTemplate="{StaticResource FilterOptionTemplate}"
+                        ItemsSource="{Binding SortOptions}"
+                        SelectedItem="{Binding SelectedSort}"
+                        ToolTip="{x:Static res:Strings.Manage_Filter_SortBy}" />
+                    <views:ViewModeToggle
+                        Grid.Column="4"
                         Margin="{DynamicResource SpaceLeft8}"
                         ViewMode="{Binding ViewMode, Mode=TwoWay}" />
                 </Grid>

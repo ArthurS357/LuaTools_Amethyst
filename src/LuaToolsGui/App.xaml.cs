@@ -954,8 +954,8 @@ public partial class App : Application
         var main = _host.Services.GetRequiredService<MainViewModel>();
         var settingsVm = _host.Services.GetRequiredService<SettingsViewModel>();
 
-        // The accent, unlike the language, repaints live — no relaunch prompt. Fired by the Settings
-        // page's Apply button, not by the picker: selecting a colour stages it, applying paints it.
+        // The accent, unlike the language, repaints live — no relaunch prompt. Fired by clicking a
+        // palette swatch card in Settings → Appearance.
         settingsVm.ApplyAccentPalette = ApplyAccentPalette;
 
         // Changing the language needs a relaunch (x:Static resources resolve at parse time).

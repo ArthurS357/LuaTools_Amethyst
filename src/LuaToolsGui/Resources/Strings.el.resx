@@ -478,7 +478,6 @@
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Πράσινο</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Κόκκινο</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Ανθρακί</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Εφαρμογή</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Παίξε</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Εγκατάσταση</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Γίνεται εγκατάσταση</value></data>
@@ -574,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} δευτερόλεπτα</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} λεπτά</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} ώρες</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Αλλάζει το χρώμα ολόκληρης της εφαρμογής — παράθυρο, κάρτες και κείμενο, όχι μόνο τα σημεία έμφασης. Διάλεξε χρώμα και μετά πάτησε Εφαρμογή.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Αλλάζει το χρώμα ολόκληρης της εφαρμογής — παράθυρο, κάρτες και κείμενο, όχι μόνο τα σημεία έμφασης.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Εκκίνηση</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Κλείσιμο του Steam ώστε το LuaTools να δουλέψει στα αρχεία του…</value></data>
@@ -947,4 +946,26 @@ SHA-256 {3}
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Ανάπτυξη πλευρικής γραμμής</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Επεκτάσεις</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Διαχειριστείτε τη μηχανή ξεκλειδώματος του Steam και το πρόσθετο της σελίδας του καταστήματος.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Όνομα (Ω–Α)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Εκκαθάριση αναζήτησης</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Φτιάξε το δικό σου fix</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Φτιάξε το δικό σου online fix</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Οδηγός βήμα προς βήμα για πακετάρισμα, τοπικό έλεγχο και υποβολή fixes στο ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Πώς λειτουργεί και πότε χρειάζεται αντίστροφη μηχανική</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Τα περισσότερα online fixes απλώς ανακατευθύνουν κλήσεις API ή lobby με αρχεία wrapper/overlay στον φάκελο του παιχνιδιού (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) χωρίς δυαδικές αλλαγές. Έλεγχος imports, strings ή πρωτοκόλλου απαιτείται μόνο σε ιδιόκτητη ταυτοποίηση, ελέγχους ακεραιότητας ή κρυπτογραφημένα πακέτα.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Δομή του .zip &amp; hash SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Η ρίζα του .zip πρέπει να αντικατοπτρίζει απευθείας τον φάκελο εγκατάστασης του παιχνιδιού (χωρίς επιπλέον υποφάκελο). Συμπεριλάβετε μόνο ελαφριά αρχεία — ποτέ saves, logs ή .exe εγκαταστάτες. Ονομάστε το &lt;AppID&gt;_&lt;Παιχνίδι&gt;_Fix.zip και υπολογίστε SHA-256 στο PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Τοπική επαλήθευση πριν την υποβολή</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Κρατήστε αντίγραφο των αρχικών αρχείων, αποσυμπιέστε το .zip και επιβεβαιώστε την εκκίνηση και πραγματική σύνδεση σε lobby. Ελέγξτε επίσης την καθαρή επαναφορά στα αρχικά αρχεία.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Προειδοποίηση: μην δοκιμάζετε ποτέ στον κύριο λογαριασμό σας σε παιχνίδια με επίσημο anti-cheat.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Δημοσίευση στο ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Ανοίξτε Issue ή Pull Request στο ArthurS357/LuaTools-Catalog επισυνάπτοντας το .zip, το SHA-256 hash, το δοκιμασμένο build και βήματα ελέγχου πριν προστεθεί στο fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Αντιγραφή προτύπου υποβολής</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Το πρότυπο υποβολής αντιγράφηκε στο πρόχειρο.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Αδύνατη η πρόσβαση στο πρόχειρο — κλείστε την εφαρμογή που το κλειδώνει και δοκιμάστε ξανά.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Παιχνίδι</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Δοκιμασμένο build</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Συμπεριλαμβανόμενα αρχεία</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Βήματα δοκιμής</value></data>
 </root>

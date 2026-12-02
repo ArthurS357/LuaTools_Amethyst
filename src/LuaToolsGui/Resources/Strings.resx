@@ -123,12 +123,11 @@
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minutes</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} hours</value></data>
   <data name="Settings_Accent" xml:space="preserve"><value>Accent colour</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Retints the whole app — window, cards and text, not just the highlights. Pick a colour, then choose Apply.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Retints the whole app — window, cards and text, not just the highlights.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Green</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Red</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Charcoal</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Startup</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Closing Steam so LuaTools can work on its files…</value></data>
   <data name="Startup_Steam_Closed" xml:space="preserve"><value>Steam is closed.</value></data>
@@ -982,4 +981,26 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expand sidebar</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensions</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Manage the Steam unlock backend and the Store-page plugin.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Name (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Make your fix</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Make your online fix</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Step-by-step guide to build, verify locally, and submit fixes for ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. How it works &amp; when reverse engineering is needed</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Most online fixes only redirect API or lobby calls using wrapper/overlay files in the game folder (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) — no binary patching needed. Inspect imports, strings, or protocols only when a title enforces custom auth, integrity checks, or encrypted packets.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Packaging the .zip &amp; SHA-256 hash</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Keep the .zip root matching the game's install root directly (no extra wrapper folder). Include only lightweight patch files — never saves, logs, or .exe installers. Name it &lt;AppID&gt;_&lt;Game&gt;_Fix.zip and compute its SHA-256 in PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Local validation before submitting</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Back up original game files, extract the .zip, and verify both launch and real lobby/multiplayer sessions. Confirm clean removal back to untouched originals before submitting.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Warning: never test on a main account in games protected by official or kernel anti-cheat.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Publishing to ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Open an Issue or Pull Request on ArthurS357/LuaTools-Catalog with the &lt;AppID&gt;_&lt;Game&gt;_Fix.zip package, SHA-256 hash, tested build, and validation notes for curation review before entering fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Copy submission template</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Submission template copied to clipboard.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Could not access clipboard — close any app holding it and try again.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Tested build</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Included files</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Test steps</value></data>
 </root>

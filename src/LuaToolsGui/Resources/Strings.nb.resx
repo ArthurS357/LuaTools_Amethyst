@@ -478,7 +478,6 @@ Dette sletter .lua-filene fra Steam\config\stplug-in. Start Steam på nytt etter
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Grønn</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Rød</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Koksgrå</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Ta i bruk</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Spill</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Installer</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Installerer</value></data>
@@ -574,7 +573,7 @@ Dette sletter .lua-filene fra Steam\config\stplug-in. Start Steam på nytt etter
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} sekunder</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minutter</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} timer</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Gir hele appen nye farger — vindu, kort og tekst, ikke bare utheving. Velg en farge, og velg deretter Bruk.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Gir hele appen nye farger — vindu, kort og tekst, ikke bare utheving.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Oppstart</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Lukker Steam slik at LuaTools kan jobbe med filene…</value></data>
@@ -947,4 +946,26 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Utvid sidefelt</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Utvidelser</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Administrer Steam-opplåsingsmotoren og butikkside-programtillegget.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Navn (Å – A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Tøm søk</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Lag din egen fiks</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Lag din egen online-fiks</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Steg-for-steg-guide for å pakke, teste lokalt og sende inn fikser til ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Hvordan det fungerer og når omvendt utvikling trengs</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>De fleste online-fikser omdirigerer bare API- eller lobbykall via wrapper-/overlay-filer i spillmappen (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) uten binærpatching. Inspeksjon av imports, strenger eller protokoller trengs bare ved egen autentisering, integritetssjekker eller krypterte pakker.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Pakking av .zip og SHA-256-hash</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Roten i .zip-filen må speile spillets installasjonsmappe direkte (ingen ekstra omslagsmappe). Ta bare med lette patchfiler — aldri lagringer, logger eller .exe-installatører. Gi filen navnet &lt;AppID&gt;_&lt;Spill&gt;_Fix.zip og regn ut SHA-256 i PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Lokal validering før innsending</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Ta sikkerhetskopi av originalfilene, pakk ut .zip og bekreft både oppstart og ekte lobbytilkobling. Kontroller også at ren fjerning gjenoppretter urørte originalfiler.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Advarsel: test aldri på hovedkontoen din i spill med offisiell anti-cheat.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Publisering til ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Åpne en Issue eller Pull Request på ArthurS357/LuaTools-Catalog med &lt;AppID&gt;_&lt;Spill&gt;_Fix.zip, SHA-256-hash, testet build og testnotater for gjennomgang før oppføring i fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Kopier innsendingsmal</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Innsendingsmal kopiert til utklippstavlen.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Fikk ikke tilgang til utklippstavlen — lukk programmet som låser den og prøv igjen.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Spill</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Testet build</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Inkluderte filer</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Teststeg</value></data>
 </root>

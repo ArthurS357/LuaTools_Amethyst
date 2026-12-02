@@ -27,6 +27,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("BuildsListView")]
     [InlineData("BuildsDepotPicker")]
     [InlineData("FixesDetailFlyout")]
+    [InlineData("FixesMakeFixOverlay")]
     [InlineData("FixesListView")]
     [InlineData("AddDlcSection")]
     [InlineData("AddOverwriteOverlay")]
@@ -52,6 +53,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("BuildsDetailPane.xaml")]
     [InlineData("FixesView.xaml")]
     [InlineData("FixesDetailFlyout.xaml")]
+    [InlineData("FixesMakeFixOverlay.xaml")]
     [InlineData("FixesListView.xaml")]
     [InlineData("DownloadsView.xaml")]
     [InlineData("PluginView.xaml")]
@@ -87,6 +89,7 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.BuildsListView().Should().NotBeNull();
             new LuaToolsGui.Views.BuildsDepotPicker().Should().NotBeNull();
             new LuaToolsGui.Views.FixesDetailFlyout().Should().NotBeNull();
+            new LuaToolsGui.Views.FixesMakeFixOverlay().Should().NotBeNull();
             new LuaToolsGui.Views.FixesListView().Should().NotBeNull();
             new LuaToolsGui.Views.AddDlcSection().Should().NotBeNull();
             new LuaToolsGui.Views.AddOverwriteOverlay().Should().NotBeNull();

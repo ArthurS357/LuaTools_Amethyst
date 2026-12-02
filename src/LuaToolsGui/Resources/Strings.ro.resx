@@ -478,7 +478,6 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Verde</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Roșu</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antracit</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Aplică</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Joacă</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instalează</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Se instalează</value></data>
@@ -574,7 +573,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} secunde</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minute</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} ore</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Recolorează întreaga aplicație — fereastra, cardurile și textul, nu doar accentele. Alege o culoare, apoi apasă Aplică.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Recolorează întreaga aplicație — fereastra, cardurile și textul, nu doar accentele.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Pornire</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Se închide Steam pentru ca LuaTools să poată lucra pe fișierele lui…</value></data>
@@ -947,4 +946,26 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Extinde bara laterală</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensii</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Gestionează motorul de deblocare Steam și pluginul paginii magazinului.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nume (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Șterge căutarea</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Creează-ți propriul fix</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Creează propriul fix online</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Ghid practic pentru împachetare, verificare locală și trimitere către ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Cum funcționează și când e nevoie de reverse engineering</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Majoritatea fixurilor doar redirecționează apelurile API sau de lobby prin fișiere wrapper/overlay în folderul jocului (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt), fără modificarea executabilului. Inspectarea importurilor, șirurilor sau protocolului este necesară doar la autentificare proprie, verificări de integritate sau pachete criptate.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Structura arhivei .zip și hash SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Rădăcina .zip trebuie să corespundă direct rădăcinii instalării jocului (fără subdosar suplimentar). Include doar fișierele ușoare ale patch-ului — niciodată salvări, jurnale sau instalatoare .exe. Denumește-o &lt;AppID&gt;_&lt;Joc&gt;_Fix.zip și calculează SHA-256 în PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Validare locală înainte de trimitere</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Fă backup fișierelor originale, extrage .zip-ul și verifică atât pornirea, cât și conexiunea reală în lobby. Testează apoi ștergerea curată înapoi la originale.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Avertisment: nu testa pe contul principal în jocuri protejate de anti-cheat oficial.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Publicare în ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Deschide un Issue sau Pull Request pe ArthurS357/LuaTools-Catalog atașând arhiva .zip, hash-ul SHA-256, build-ul testat și pașii de validare pentru revizuire înainte de includerea în fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Copiază șablonul de trimitere</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Șablonul de trimitere a fost copiat în clipboard.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Nu s-a putut accesa clipboard-ul — închide aplicația care îl blochează și încearcă din nou.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Joc</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build testat</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Fișiere incluse</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Pași de testare</value></data>
 </root>

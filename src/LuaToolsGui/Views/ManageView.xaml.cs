@@ -24,11 +24,20 @@ public partial class ManageView : UserControl, ISearchFocusable
         Unloaded += OnUnloaded;
         PreviewKeyDown += (_, e) =>
         {
-            if (e.Key == System.Windows.Input.Key.Escape && _viewModel.IsDetailOpen && !_viewModel.IsRemoving)
+            if (e.Key != System.Windows.Input.Key.Escape)
+                return;
+
+            if (_viewModel.IsDetailOpen)
             {
-                e.Handled = true;
-                _viewModel.CloseDetailCommand.Execute(null);
+                if (!_viewModel.IsRemoving)
+                {
+                    e.Handled = true;
+                    _viewModel.CloseDetailCommand.Execute(null);
+                }
+                return;
             }
+
+            ISearchFocusable.TryClearFocusedSearch(SearchBox, e);
         };
     }
 

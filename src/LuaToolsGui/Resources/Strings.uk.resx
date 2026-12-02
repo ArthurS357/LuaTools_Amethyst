@@ -478,7 +478,6 @@
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Зелений</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Червоний</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Графітовий</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Застосувати</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Грати</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Встановити</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Встановлення</value></data>
@@ -574,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} с</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} хв</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} год</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Перефарбовує весь застосунок — вікно, картки й текст, а не лише акценти. Виберіть колір, потім натисніть «Застосувати».</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Перефарбовує весь застосунок — вікно, картки й текст, а не лише акценти.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Запуск</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Закриваємо Steam, щоб LuaTools міг працювати з його файлами…</value></data>
@@ -947,4 +946,26 @@ SHA-256 {3}
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Розгорнути бічну панель</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Розширення</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Керування рушієм розблокування Steam і плагіном сторінки крамниці.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Назва (Я–А)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Очистити пошук</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Створити свій фікс</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Створити власний онлайн-фікс</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Покроковий гайд зі збирання, локальної перевірки та подання фіксів до ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Як це працює та коли потрібен реверс-інжиніринг</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Більшість онлайн-фіксів лише перенаправляють виклики API або лобі через файли wrapper/overlay у теці гри (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) без патчів виконуваного коду. Перегляд імпортів, рядків чи протоколу потрібен лише за власної авторизації, перевірки цілісності або шифрованих пакетів.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Структура .zip та хеш SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Корінь .zip має точно збігатися з коренем теки гри (без зайвої вкладеної теки). Додавайте лише легкі файли патча — без збережень, логів чи .exe-інсталяторів. Назвіть архів &lt;AppID&gt;_&lt;Гра&gt;_Fix.zip та обчисліть SHA-256 у PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Локальна перевірка перед поданням</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Зробіть копію оригінальних файлів, розпакуйте .zip і перевірте запуск та реальне з'єднання в лобі. Також переконайтеся, що чисте видалення повертає початкові файли.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Попередження: ніколи не тестуйте на основному акаунті в іграх з офіційним античітом.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Публікація в ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Відкрийте Issue або Pull Request у ArthurS357/LuaTools-Catalog, додавши архів .zip, хеш SHA-256, протестований білд та кроки перевірки для кураторства перед потраплянням до fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Копіювати шаблон подання</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Шаблон подання скопійовано до буфера обміну.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Не вдалося отримати доступ до буфера обміну — закрийте програму, що його блокує, і спробуйте ще раз.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Гра</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Протестований білд</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Додані файли</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Кроки перевірки</value></data>
 </root>

@@ -236,8 +236,33 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
             _settings.DepotsViewMode = value;
     }
 
-    [ObservableProperty] private string _searchText = "";
+    public const string NameAscOption = ManageViewModel.NameAscOption;
+    public const string NameDescOption = ManageViewModel.NameDescOption;
+    public const string AppIdOption = ManageViewModel.AppIdOption;
+    public const string RecentlyAddedOption = ManageViewModel.RecentlyAddedOption;
+
+    public ObservableCollection<string> SortOptions { get; } =
+        [NameAscOption, NameDescOption, AppIdOption, RecentlyAddedOption];
+
+    [ObservableProperty] private string _selectedSort = NameAscOption;
+    partial void OnSelectedSortChanged(string value) => ApplyGameFilter();
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSearchText))]
+    [NotifyPropertyChangedFor(nameof(IsFilterActive))]
+    [NotifyPropertyChangedFor(nameof(ShowFilterCount))]
+    private string _searchText = "";
     partial void OnSearchTextChanged(string value) => ApplyGameFilter();
+
+    public bool HasSearchText => !string.IsNullOrEmpty(SearchText);
+
+    [RelayCommand]
+    private void ClearSearch() => SearchText = "";
+
+    public int TotalCount => _allGames.Count;
+    public bool IsFilterActive => !string.IsNullOrWhiteSpace(SearchText) || QuickFilter != BuildsQuickFilter.All;
+    public bool ShowFilterCount => TotalCount > 0 && IsFilterActive;
+    public string FilterCountText => $"{FilteredCount} / {TotalCount}";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsFilterAll))]
@@ -500,12 +525,25 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         return result;
     }
 
+    /// <summary>Pure deterministic sorting using only in-memory tile fields.</summary>
+    internal static List<LuaTileViewModel> SortGames(IEnumerable<LuaTileViewModel> games, string sortOption) =>
+        sortOption switch
+        {
+            NameDescOption => games.OrderByDescending(g => g.Name, StringComparer.OrdinalIgnoreCase)
+                                   .ThenBy(g => g.AppId).ToList(),
+            AppIdOption => games.OrderBy(g => g.AppId).ToList(),
+            RecentlyAddedOption => games.OrderByDescending(g => g.AddedAt)
+                                        .ThenBy(g => g.AppId).ToList(),
+            _ => games.OrderBy(g => g.Name, StringComparer.OrdinalIgnoreCase)
+                      .ThenBy(g => g.AppId).ToList(), // NameAscOption (default)
+        };
+
     /// <summary>Filtering only — badges are computed by <see cref="RefreshBadgesAsync"/>, not here. This
     /// runs on every search keystroke, and badging hashes files off disk. Search spans the WHOLE library,
     /// not just the visible page; the base re-slices and resets to page 1 unless <paramref name="resetPage"/> is false.</summary>
     private void ApplyGameFilter(bool resetPage = true)
     {
-        var list = FilterGames(_allGames, SearchText, QuickFilter);
+        var list = SortGames(FilterGames(_allGames, SearchText, QuickFilter), SelectedSort);
         if (_steam.StPlugInDir is not null)
         {
             EmptyMessage = _allGames.Count > 0
@@ -513,6 +551,10 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
                 : Resources.Strings.Manage_Empty_NoLuas;
         }
         SetFiltered(list, resetPage);
+        OnPropertyChanged(nameof(TotalCount));
+        OnPropertyChanged(nameof(IsFilterActive));
+        OnPropertyChanged(nameof(ShowFilterCount));
+        OnPropertyChanged(nameof(FilterCountText));
     }
 
     /// <summary>

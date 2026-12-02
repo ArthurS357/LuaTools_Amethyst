@@ -30,8 +30,9 @@ namespace LuaToolsGui.Tests;
 /// </para>
 /// </summary>
 [Collection(ThemeHostCollection.Name)]
-public class AccentBrushIdentityTests(ThemeHost host)
+public sealed class AccentBrushIdentityTests(ThemeHost host) : IDisposable
 {
+    public void Dispose() => host.Apply(AccentPalette.Amethyst);
     /// <summary>Every accent brush WPF-UI 4.3.0's accent manager rewrites. Kept in step with
     /// <c>App.WpfUiAccentBrushKeys</c>, which is the list the drop actually iterates.</summary>
     private static readonly string[] Keys =

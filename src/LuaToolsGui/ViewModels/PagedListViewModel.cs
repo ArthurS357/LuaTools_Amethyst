@@ -68,6 +68,9 @@ public abstract partial class PagedListViewModel<T> : ObservableObject
 
     public int TotalPages => PageSize == 0 ? 1 : Math.Max(1, (int)Math.Ceiling(_filteredCount / (double)PageSize));
 
+    /// <summary>Total count of filtered items before paging.</summary>
+    public int FilteredCount => _filteredCount;
+
     /// <summary>Page-number buttons for the pager. Windowed (1 … n-1 n n+1 … last) when there are many
     /// pages; 0 is a sentinel for an ellipsis gap.</summary>
     public ObservableCollection<int> PageNumbers { get; } = [];
@@ -137,6 +140,7 @@ public abstract partial class PagedListViewModel<T> : ObservableObject
         _filtered = filtered as List<T> ?? filtered.ToList();
         _filteredCount = _filtered.Count;
 
+        OnPropertyChanged(nameof(FilteredCount));
         OnPropertyChanged(nameof(TotalPages));
         OnPropertyChanged(nameof(ShowPager));
         if (CurrentPage > TotalPages) CurrentPage = TotalPages; // still suppressed → no slice here

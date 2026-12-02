@@ -258,7 +258,21 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     // Paging (Items/PageSize/CurrentPage/…), the filtered slice, refresh cooldown, IsLoading/EmptyMessage
     // and the empty-state gating all live in PagedListViewModel<LuaTileViewModel>.
 
-    [ObservableProperty] private string _searchText = "";
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSearchText))]
+    [NotifyPropertyChangedFor(nameof(IsFilterActive))]
+    [NotifyPropertyChangedFor(nameof(ShowFilterCount))]
+    private string _searchText = "";
+
+    public bool HasSearchText => !string.IsNullOrEmpty(SearchText);
+
+    [RelayCommand]
+    private void ClearSearch() => SearchText = "";
+
+    public int TotalCount => _all.Count;
+    public bool IsFilterActive => !string.IsNullOrWhiteSpace(SearchText) || HasActiveFilters;
+    public bool ShowFilterCount => TotalCount > 0 && IsFilterActive;
+    public string FilterCountText => $"{FilteredCount} / {TotalCount}";
 
     // ── View mode (Grid vs Steam-style compact List) ──────────────────
     [ObservableProperty]
@@ -300,9 +314,14 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     // Static like Price: stored VALUES stay English (localized for display via FilterOptionDisplayConverter).
     public ObservableCollection<string> ContentOptions { get; } = [AnyOption, "Hide adult", "Adult only"];
     public const string InstalledFirstOption = "Installed first";
+    public const string RecentlyAddedOption = "Recently added";
+    public const string NameAscOption = "Name (A–Z)";
+    public const string NameDescOption = "Name (Z–A)";
+    public const string AppIdOption = "App ID";
 
     public ObservableCollection<string> SortOptions { get; } =
-        [InstalledFirstOption, "Recently added", "Name (A–Z)", "Release date (newest)", "Metacritic", "Most reviewed"];
+        [InstalledFirstOption, RecentlyAddedOption, NameAscOption, NameDescOption, AppIdOption,
+         "Release date (newest)", "Metacritic", "Most reviewed"];
 
     [ObservableProperty][NotifyPropertyChangedFor(nameof(HasActiveFilters))] private string _selectedType = AnyOption;
     [ObservableProperty][NotifyPropertyChangedFor(nameof(HasActiveFilters))] private string _selectedGenre = AnyOption;
@@ -1009,6 +1028,10 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         // Hand the filtered+sorted list to the base, which re-slices the visible page (clamping the
         // current page into range for the resetPage:false backfill path).
         SetFiltered(list, resetPage);
+        OnPropertyChanged(nameof(TotalCount));
+        OnPropertyChanged(nameof(IsFilterActive));
+        OnPropertyChanged(nameof(ShowFilterCount));
+        OnPropertyChanged(nameof(FilterCountText));
     }
 
     private bool MatchesFilters(AppFilterData d)
@@ -1038,20 +1061,34 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     public static List<LuaTileViewModel> SortInstalledFirst(IEnumerable<LuaTileViewModel> tiles) =>
         tiles.OrderByDescending(t => t.IsInstalled)
              .ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
+             .ThenBy(t => t.AppId)
              .ToList();
 
-    private List<LuaTileViewModel> SortTiles(List<LuaTileViewModel> tiles) => SelectedSort switch
-    {
-        InstalledFirstOption => SortInstalledFirst(tiles),
-        "Name (A–Z)" => tiles.OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase).ToList(),
-        "Release date (newest)" => tiles
-            .OrderByDescending(t => _appInfo.GetFilterData(t.AppId)?.ReleaseDate ?? DateTime.MinValue).ToList(),
-        "Metacritic" => tiles
-            .OrderByDescending(t => _appInfo.GetFilterData(t.AppId)?.Metacritic ?? int.MinValue).ToList(),
-        "Most reviewed" => tiles
-            .OrderByDescending(t => _appInfo.GetFilterData(t.AppId)?.Reviews ?? long.MinValue).ToList(),
-        _ => tiles.OrderByDescending(t => t.AddedAt).ToList(), // "Recently added" (default)
-    };
+    internal static List<LuaTileViewModel> SortTiles(
+        IEnumerable<LuaTileViewModel> tiles, string sortOption, Func<long, AppFilterData?>? filterData = null) =>
+        sortOption switch
+        {
+            InstalledFirstOption => SortInstalledFirst(tiles),
+            NameAscOption => tiles.OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase)
+                                  .ThenBy(t => t.AppId).ToList(),
+            NameDescOption => tiles.OrderByDescending(t => t.Name, StringComparer.OrdinalIgnoreCase)
+                                   .ThenBy(t => t.AppId).ToList(),
+            AppIdOption => tiles.OrderBy(t => t.AppId).ToList(),
+            "Release date (newest)" => tiles
+                .OrderByDescending(t => filterData?.Invoke(t.AppId)?.ReleaseDate ?? DateTime.MinValue)
+                .ThenBy(t => t.AppId).ToList(),
+            "Metacritic" => tiles
+                .OrderByDescending(t => filterData?.Invoke(t.AppId)?.Metacritic ?? int.MinValue)
+                .ThenBy(t => t.AppId).ToList(),
+            "Most reviewed" => tiles
+                .OrderByDescending(t => filterData?.Invoke(t.AppId)?.Reviews ?? long.MinValue)
+                .ThenBy(t => t.AppId).ToList(),
+            _ => tiles.OrderByDescending(t => t.AddedAt)
+                      .ThenBy(t => t.AppId).ToList(), // "Recently added"
+        };
+
+    private List<LuaTileViewModel> SortTiles(List<LuaTileViewModel> tiles) =>
+        SortTiles(tiles, SelectedSort, _appInfo.GetFilterData);
 
     /// <summary>Reset every filter (keeps the search text and sort).</summary>
     [RelayCommand]

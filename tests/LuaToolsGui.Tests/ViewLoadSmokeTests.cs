@@ -25,6 +25,7 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("SettingsManifestBackupSection")]
     [InlineData("FixesView")]
     [InlineData("FixesDetailFlyout")]
+    [InlineData("FixesMakeFixOverlay")]
     [InlineData("FixesListView")]
     [InlineData("DownloadsView")]
     [InlineData("ModeView")]

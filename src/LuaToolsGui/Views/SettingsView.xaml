@@ -586,21 +586,87 @@
                     <StackPanel>
                         <StackPanel Margin="{DynamicResource SpaceAll16}">
                             <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_Accent}" />
-                            <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
-                                <ComboBox
-                                    x:Name="AccentPicker"
-                                    MinWidth="220"
-                                    AutomationProperties.Name="{x:Static res:Strings.Settings_Accent}"
-                                    DisplayMemberPath="Display"
-                                    ItemsSource="{Binding AccentOptions}"
-                                    SelectedItem="{Binding SelectedAccent}" />
-                                <ui:Button
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    Appearance="Primary"
-                                    Command="{Binding ApplyAccentChangeCommand}"
-                                    Content="{x:Static res:Strings.Settings_Accent_Apply}"
-                                    Icon="{ui:SymbolIcon Checkmark24}" />
-                            </StackPanel>
+                            <ItemsControl
+                                x:Name="AccentPicker"
+                                Margin="{DynamicResource SpaceTop8}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_Accent}"
+                                ItemsSource="{Binding AccentOptions}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <RadioButton
+                                            Width="140"
+                                            Margin="{DynamicResource SpaceAll4}"
+                                            AutomationProperties.Name="{Binding Display}"
+                                            Command="{Binding DataContext.SelectAccentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}"
+                                            GroupName="SettingsAccentPalette"
+                                            IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                            Style="{StaticResource AccentSwatchCardStyle}"
+                                            ToolTip="{Binding Display}">
+                                            <StackPanel>
+                                                <Border
+                                                    Height="44"
+                                                    Padding="{DynamicResource SpaceAll8}"
+                                                    Background="{Binding SurfaceKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="{DynamicResource RadiusSmall}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border
+                                                            Padding="{DynamicResource SpaceAll4}"
+                                                            VerticalAlignment="Stretch"
+                                                            Background="{Binding CardKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                                            CornerRadius="{DynamicResource RadiusSmall}">
+                                                            <Border
+                                                                Width="28"
+                                                                Height="6"
+                                                                HorizontalAlignment="Left"
+                                                                VerticalAlignment="Center"
+                                                                Background="{Binding FillKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                                                CornerRadius="{DynamicResource RadiusSmall}" />
+                                                        </Border>
+                                                        <Ellipse
+                                                            Grid.Column="1"
+                                                            Width="16"
+                                                            Height="16"
+                                                            Margin="{DynamicResource SpaceLeft8}"
+                                                            VerticalAlignment="Center"
+                                                            Fill="{Binding AccentKey, Converter={StaticResource ResourceKeyToBrush}}" />
+                                                    </Grid>
+                                                </Border>
+                                                <Grid Margin="{DynamicResource SpaceTop8}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock
+                                                        VerticalAlignment="Center"
+                                                        Style="{StaticResource TextBodyStrong}"
+                                                        Text="{Binding Display}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                    <ui:SymbolIcon
+                                                        Grid.Column="1"
+                                                        Margin="{DynamicResource SpaceLeft4}"
+                                                        VerticalAlignment="Center"
+                                                        FontSize="{DynamicResource FontSizeBody}"
+                                                        Foreground="{StaticResource AccentBrush}"
+                                                        Symbol="CheckmarkCircle24"
+                                                        Visibility="{Binding IsSelected, Converter={StaticResource BoolToVis}}" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </RadioButton>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                             <TextBlock
                                 Margin="{DynamicResource SpaceTop8}"
                                 Style="{StaticResource TextCaption}"

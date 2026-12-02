@@ -57,8 +57,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         RootNavigation.Navigated += (_, e) => CurrentPage = e.Page as DependencyObject;
         PreviewKeyDown += (_, e) =>
         {
-            // A held key repeats: one toggle per press, not a flicker that rewrites settings.json each time.
-            if (!e.IsRepeat && HandleShellShortcut(e.Key, Keyboard.Modifiers)) e.Handled = true;
+            if (HandlePreviewKeyDown(e.Key, Keyboard.Modifiers, e.IsRepeat)) e.Handled = true;
         };
 
         // Before the window has a handle: WPF-UI applies the backdrop in OnSourceInitialized, so the first
@@ -117,21 +116,35 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 
     // ── Keyboard shortcuts ──────────────────────────────────────────
 
+    // A held key repeats: one action per press, not a flicker that rewrites settings.json or bounces tabs.
+    internal bool HandlePreviewKeyDown(Key key, ModifierKeys modifiers, bool isRepeat) =>
+        !isRepeat && HandleShellShortcut(key, modifiers);
+
     /// <summary>
-    /// Ctrl+B toggles the sidebar; Ctrl+K focuses the current page's search, or goes to Add and focuses its
-    /// search from a page without one. Exactly Ctrl (no Shift/Alt) and only B/K, so Ctrl+C/V/A and every other
-    /// editing key pass through untouched. Returns true only when the shortcut actually ran — the caller marks
+    /// Ctrl+B toggles the sidebar; Ctrl+K focuses the current page's search (or jumps to Add);
+    /// Ctrl+1..Ctrl+8 (top row or NumPad) navigate to the 8 primary sidebar pages in menu order;
+    /// Ctrl+, opens Settings. Requires exact Control modifier (never Shift/Alt/AltGr), leaving Ctrl+C/V/A
+    /// and all editing keys untouched. Returns true only when the shortcut actually ran — the caller marks
     /// the key handled on that and nothing else. Blocked while a modal is up: a dialog window, the first-run
-    /// overlay, or a page confirmation overlay (see <see cref="HasOpenOverlay"/>).
+    /// overlay, or a page confirmation overlay / detail flyout (see <see cref="HasOpenOverlay"/>).
     /// </summary>
     internal bool HandleShellShortcut(Key key, ModifierKeys modifiers)
     {
-        if (modifiers != ModifierKeys.Control || key is not (Key.B or Key.K)) return false;
+        if (modifiers != ModifierKeys.Control) return false;
+
+        Type? navTarget = PageForNavigationShortcut(key);
+        if (key is not (Key.B or Key.K) && navTarget is null) return false;
         if (DataContext is not MainViewModel vm || ShortcutsBlocked(vm)) return false;
 
         if (key == Key.B)
         {
             vm.ToggleSidebarCommand.Execute(null);
+            return true;
+        }
+
+        if (navTarget is not null)
+        {
+            RootNavigation.Navigate(navTarget);
             return true;
         }
 
@@ -145,6 +158,20 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         (_services.GetService(typeof(DownloadView)) as ISearchFocusable)?.FocusSearch();
         return true;
     }
+
+    internal static Type? PageForNavigationShortcut(Key key) => key switch
+    {
+        Key.D1 or Key.NumPad1 => typeof(HomeView),
+        Key.D2 or Key.NumPad2 => typeof(DownloadView),
+        Key.D3 or Key.NumPad3 => typeof(DownloadsView),
+        Key.D4 or Key.NumPad4 => typeof(ManageView),
+        Key.D5 or Key.NumPad5 => typeof(BuildsView),
+        Key.D6 or Key.NumPad6 => typeof(FixesView),
+        Key.D7 or Key.NumPad7 => typeof(ExtensionsView),
+        Key.D8 or Key.NumPad8 => typeof(AboutView),
+        Key.OemComma => typeof(SettingsView),
+        _ => null,
+    };
 
     /// <summary>The page the navigation view is showing (null before the first navigation). Tracked from
     /// Navigated: WPF-UI keeps its content presenter internal.</summary>

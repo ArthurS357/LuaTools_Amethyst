@@ -25,48 +25,56 @@ public class WpfUiDerivedAccentTests(ThemeHost host)
     [MemberData(nameof(DerivedKeys))]
     public void A_derived_brush_follows_the_switch_once_it_has_been_used(string key)
     {
-        host.Apply(AccentPalette.Amethyst);
-        var amethyst = host.BrushColor(key); // resolving it instantiates it, which is what a template does
+        try
+        {
+            host.Apply(AccentPalette.Amethyst);
+            var amethyst = host.BrushColor(key); // resolving it instantiates it, which is what a template does
 
-        host.Apply(AccentPalette.Green);
-        var green = host.BrushColor(key);
+            host.Apply(AccentPalette.Green);
+            var green = host.BrushColor(key);
 
-        green.Should().NotBe(amethyst, $"'{key}' stayed on the previous accent");
-        host.On(app => new[]
-            {
-                AccentPalette.Green.SoftKey, AccentPalette.Green.PrimaryKey,
-                AccentPalette.Green.BorderKey, AccentPalette.Green.FillKey,
-            }
-            .Select(k => (Color)app.TryFindResource(k))
-            .Any(c => c.R == green.R && c.G == green.G && c.B == green.B))
-            .Should().BeTrue($"'{key}' left the green ramp");
+            green.Should().NotBe(amethyst, $"'{key}' stayed on the previous accent");
+            host.On(app => new[]
+                {
+                    AccentPalette.Green.SoftKey, AccentPalette.Green.PrimaryKey,
+                    AccentPalette.Green.BorderKey, AccentPalette.Green.FillKey,
+                }
+                .Select(k => (Color)app.TryFindResource(k))
+                .Any(c => c.R == green.R && c.G == green.G && c.B == green.B))
+                .Should().BeTrue($"'{key}' left the green ramp");
 
-        host.Apply(AccentPalette.Red);
-        host.BrushColor(key).Should().NotBe(green, $"'{key}' froze on the second switch");
+            host.Apply(AccentPalette.Red);
+            host.BrushColor(key).Should().NotBe(green, $"'{key}' froze on the second switch");
 
-        host.Apply(AccentPalette.Amethyst);
-        host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back");
+            host.Apply(AccentPalette.Amethyst);
+            host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back");
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
     }
 
     [Theory]
     [MemberData(nameof(DerivedKeys))]
     public void A_derived_brush_lands_on_the_Charcoal_ramp_and_comes_back(string key)
     {
-        host.Apply(AccentPalette.Amethyst);
-        var amethyst = host.BrushColor(key);
+        try
+        {
+            host.Apply(AccentPalette.Amethyst);
+            var amethyst = host.BrushColor(key);
 
-        host.Apply(AccentPalette.Charcoal);
-        var charcoal = host.BrushColor(key);
-        host.On(app => new[]
-            {
-                AccentPalette.Charcoal.SoftKey, AccentPalette.Charcoal.PrimaryKey,
-                AccentPalette.Charcoal.BorderKey, AccentPalette.Charcoal.FillKey,
-            }
-            .Select(k => (Color)app.TryFindResource(k))
-            .Any(c => c.R == charcoal.R && c.G == charcoal.G && c.B == charcoal.B))
-            .Should().BeTrue($"'{key}' kept a violet weight under Charcoal");
+            host.Apply(AccentPalette.Charcoal);
+            var charcoal = host.BrushColor(key);
+            host.On(app => new[]
+                {
+                    AccentPalette.Charcoal.SoftKey, AccentPalette.Charcoal.PrimaryKey,
+                    AccentPalette.Charcoal.BorderKey, AccentPalette.Charcoal.FillKey,
+                }
+                .Select(k => (Color)app.TryFindResource(k))
+                .Any(c => c.R == charcoal.R && c.G == charcoal.G && c.B == charcoal.B))
+                .Should().BeTrue($"'{key}' kept a violet weight under Charcoal");
 
-        host.Apply(AccentPalette.Amethyst);
-        host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back from Charcoal");
+            host.Apply(AccentPalette.Amethyst);
+            host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back from Charcoal");
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
     }
 }

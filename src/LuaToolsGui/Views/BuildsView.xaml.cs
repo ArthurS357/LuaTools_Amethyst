@@ -56,30 +56,39 @@ public partial class BuildsView : UserControl, ISearchFocusable
 
     private void OnViewPreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Escape || !_viewModel.IsShowingDetail || _viewModel.IsRemoving)
+        if (e.Key != Key.Escape)
             return;
 
-        if (_viewModel.IsDepotPickerOpen)
+        if (_viewModel.IsShowingDetail)
         {
+            if (_viewModel.IsRemoving)
+                return;
+
+            if (_viewModel.IsDepotPickerOpen)
+            {
+                e.Handled = true;
+                _viewModel.CancelDepotDownloadCommand.Execute(null);
+                return;
+            }
+            if (_viewModel.IsRenaming)
+            {
+                e.Handled = true;
+                _viewModel.CancelRenameCommand.Execute(null);
+                return;
+            }
+            if (_viewModel.IsEditing)
+            {
+                e.Handled = true;
+                _viewModel.CancelEditCommand.Execute(null);
+                return;
+            }
+
             e.Handled = true;
-            _viewModel.CancelDepotDownloadCommand.Execute(null);
-            return;
-        }
-        if (_viewModel.IsRenaming)
-        {
-            e.Handled = true;
-            _viewModel.CancelRenameCommand.Execute(null);
-            return;
-        }
-        if (_viewModel.IsEditing)
-        {
-            e.Handled = true;
-            _viewModel.CancelEditCommand.Execute(null);
+            _viewModel.BackToGridCommand.Execute(null);
             return;
         }
 
-        e.Handled = true;
-        _viewModel.BackToGridCommand.Execute(null);
+        ISearchFocusable.TryClearFocusedSearch(SearchBox, e);
     }
 
     /// <summary>Scroll the active grid or list back to offset 0 after page changes.</summary>

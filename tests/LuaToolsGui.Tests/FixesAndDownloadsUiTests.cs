@@ -3,6 +3,7 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -868,6 +869,171 @@ public sealed class FixesAndDownloadsUiTests(ThemeHost host) : IDisposable
                 Motion.AnimationsEnabledProvider = originalMotion;
             });
             await queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    // ── 9. "Make your fix" educational guide overlay ─────────────────────────
+
+    [Theory]
+    [InlineData(560)]
+    [InlineData(760)]
+    public void MakeFixOverlay_opens_copies_template_handles_clipboard_errors_and_fits_responsive_heights(int height)
+    {
+        Directory.CreateDirectory(_root);
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        FixesEnv? env = null;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var compiledOverlay = CompiledBaml.LoadView("Views/FixesMakeFixOverlay.xaml");
+                compiledOverlay.Measure(new Size(960, height));
+                compiledOverlay.Arrange(new Rect(0, 0, 960, height));
+                compiledOverlay.DesiredSize.Height.Should().BeGreaterThan(0);
+
+                env = new FixesEnv(_root, host);
+                string? copied = null;
+                env.Vm.SetClipboardText = text => copied = text;
+
+                var view = new FixesView(env.Vm);
+                window = MakeOffscreenWindow(view, width: 760, height: height);
+                window.Show();
+                Flush();
+                window.UpdateLayout();
+
+                view.MakeFixOverlay.Visibility.Should().Be(Visibility.Collapsed);
+                view.MakeFixButton.Command!.Execute(null);
+                Flush();
+                window.UpdateLayout();
+
+                env.Vm.IsMakeFixOpen.Should().BeTrue();
+                view.MakeFixOverlay.Visibility.Should().Be(Visibility.Visible);
+                view.MakeFixOverlay.Dialog.ActualHeight.Should().BeLessThanOrEqualTo(height);
+
+                // Modal scrim blocks shell shortcuts
+                var scrim = Application.Current.FindResource("ScrimBrush");
+                var soft = Application.Current.FindResource("ScrimSoftBrush");
+                MainWindow.HasOpenOverlay(view, scrim, soft).Should().BeTrue();
+
+                // Click Copy submission template -> copies clean Markdown (no URLs) + shows polite inline confirmation
+                view.MakeFixOverlay.CopyTemplateButton.Command!.Execute(null);
+                Flush();
+                window.UpdateLayout();
+
+                copied.Should().NotBeNull();
+                copied.Should().Contain("App ID");
+                copied.Should().Contain("SHA-256");
+                copied.Should().Contain("ArthurS357/LuaTools-Catalog");
+                copied.Should().NotContain("http://").And.NotContain("https://");
+                env.Vm.MakeFixCopyFailed.Should().BeFalse();
+                view.MakeFixOverlay.CopyFeedbackText.Visibility.Should().Be(Visibility.Visible);
+                view.MakeFixOverlay.CopyFeedbackText.Text.Should().Be(LuaToolsGui.Resources.Strings.Fixes_MakeFix_Copied);
+                System.Windows.Automation.AutomationProperties.GetLiveSetting(view.MakeFixOverlay.CopyFeedbackText)
+                    .Should().Be(System.Windows.Automation.AutomationLiveSetting.Polite);
+
+                // Clipboard COMException never crashes and surfaces inline warning feedback
+                env.Vm.SetClipboardText = _ => throw new COMException("Clipboard locked", unchecked((int)0x800401D0));
+                view.MakeFixOverlay.CopyTemplateButton.Command!.Execute(null);
+                Flush();
+                window.UpdateLayout();
+
+                env.Vm.MakeFixCopyFailed.Should().BeTrue();
+                view.MakeFixOverlay.CopyFeedbackText.Text.Should().Be(LuaToolsGui.Resources.Strings.Fixes_MakeFix_CopyFailed);
+                view.MakeFixOverlay.CopyFeedbackText.Visibility.Should().Be(Visibility.Visible);
+
+                // Close button closes overlay cleanly and reopens resetting prior feedback
+                view.MakeFixOverlay.CloseGuideButton.Command!.Execute(null);
+                Flush();
+                window.UpdateLayout();
+
+                env.Vm.IsMakeFixOpen.Should().BeFalse();
+                view.MakeFixOverlay.Visibility.Should().Be(Visibility.Collapsed);
+                MainWindow.HasOpenOverlay(view, scrim, soft).Should().BeFalse();
+
+                view.MakeFixButton.Command!.Execute(null);
+                Flush();
+                env.Vm.MakeFixCopyFailed.Should().BeFalse();
+                env.Vm.MakeFixCopyFeedback.Should().BeNull();
+
+                // Clicking dark backdrop closes guide
+                view.MakeFixOverlay.Backdrop.RaiseEvent(
+                    new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left)
+                    {
+                        RoutedEvent = UIElement.MouseLeftButtonUpEvent,
+                    });
+                Flush();
+                env.Vm.IsMakeFixOpen.Should().BeFalse();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                env?.Vm.CancelLoad();
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
+    [Fact]
+    public void Escape_closes_MakeFixOverlay_before_clearing_search_and_restores_button_focus()
+    {
+        Directory.CreateDirectory(_root);
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        FixesEnv? env = null;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                env = new FixesEnv(_root, host);
+                var view = new FixesView(env.Vm);
+                window = MakeOffscreenWindow(view, width: 960, height: 760);
+                window.Show();
+                Flush();
+                window.UpdateLayout();
+
+                env.Vm.SearchText = "portal";
+                view.SearchBox.Focus();
+                view.MakeFixButton.Command!.Execute(null);
+                Flush();
+                window.UpdateLayout();
+
+                env.Vm.IsMakeFixOpen.Should().BeTrue();
+                view.MakeFixOverlay.CloseGuideButton.IsKeyboardFocusWithin.Should()
+                    .BeTrue("opening the modal must move focus inside it, off the page behind the scrim");
+                KeyboardNavigation.GetTabNavigation(view.MakeFixOverlay.Dialog).Should()
+                    .Be(KeyboardNavigationMode.Cycle, "Tab must not walk out of the modal onto the page behind it");
+                RaiseKey(view, Key.Escape);
+                Flush();
+                window.UpdateLayout();
+
+                env.Vm.IsMakeFixOpen.Should().BeFalse("Escape must close the guide overlay");
+                env.Vm.SearchText.Should().Be("portal", "closing the overlay must not clear the background search");
+                view.MakeFixButton.IsKeyboardFocusWithin.Should().BeTrue("focus should return to MakeFixButton on close");
+
+                // Leaving the page (a sidebar click is not blocked by the scrim) must not strand the guide
+                // open with focus outside it when the page comes back.
+                view.MakeFixButton.Command!.Execute(null);
+                Flush();
+                env.Vm.IsMakeFixOpen.Should().BeTrue();
+                window.Content = null;
+                Flush();
+                env.Vm.IsMakeFixOpen.Should().BeFalse("navigating away closes the guide");
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                env?.Vm.CancelLoad();
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
         }
     }
 

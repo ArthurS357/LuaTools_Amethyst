@@ -37,11 +37,21 @@
                 Grid.Row="0"
                 Header="{x:Static res:Strings.Fixes_Title}"
                 Style="{StaticResource PageHeaderStyle}">
-                <ui:Button
-                    AutomationProperties.Name="{x:Static res:Strings.Manage_Refresh}"
-                    Command="{Binding RefreshCommand}"
-                    Content="{x:Static res:Strings.Manage_Refresh}"
-                    Icon="{ui:SymbolIcon ArrowSync24}" />
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button
+                        x:Name="MakeFixButton"
+                        AutomationProperties.Name="{x:Static res:Strings.Fixes_MakeFix_Button}"
+                        Command="{Binding OpenMakeFixGuideCommand}"
+                        Content="{x:Static res:Strings.Fixes_MakeFix_Button}"
+                        Icon="{ui:SymbolIcon Wrench24}"
+                        ToolTip="{x:Static res:Strings.Fixes_MakeFix_Button}" />
+                    <ui:Button
+                        Margin="{DynamicResource SpaceLeft8}"
+                        AutomationProperties.Name="{x:Static res:Strings.Manage_Refresh}"
+                        Command="{Binding RefreshCommand}"
+                        Content="{x:Static res:Strings.Manage_Refresh}"
+                        Icon="{ui:SymbolIcon ArrowSync24}" />
+                </StackPanel>
             </HeaderedContentControl>
 
             <!-- Search + View mode toggle, then offline/orphan/library banners (each only when shown) -->
@@ -457,5 +467,10 @@
         <views:FixesDetailFlyout
             x:Name="DetailFlyout"
             Visibility="{Binding IsDetailOpen, Converter={StaticResource BoolToVis}}" />
+
+        <!-- "Make your fix" educational overlay (top Z-order; ScrimBrush blocks shell shortcuts via HasOpenOverlay) -->
+        <views:FixesMakeFixOverlay
+            x:Name="MakeFixOverlay"
+            Visibility="{Binding IsMakeFixOpen, Converter={StaticResource BoolToVis}}" />
     </Grid>
 </UserControl>

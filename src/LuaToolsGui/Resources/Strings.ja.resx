@@ -478,7 +478,6 @@
   <data name="Settings_Accent_Green" xml:space="preserve"><value>緑</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>赤</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>チャコール</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>適用</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>プレイ</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>インストール</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>インストール中</value></data>
@@ -574,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} 秒</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} 分</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} 時間</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>アプリ全体 — ウィンドウ、カード、テキスト — の色を、ハイライトだけでなく変更します。色を選んで「適用」を選択してください。</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>アプリ全体 — ウィンドウ、カード、テキスト — の色を、ハイライトだけでなく変更します。</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>起動</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>LuaTools がファイルを操作できるように Steam を終了しています…</value></data>
@@ -947,4 +946,26 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>サイドバーを展開</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>拡張機能</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Steamのアンロックエンジンとストアページ用プラグインを管理します。</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>名前 (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>検索をクリア</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Fix を自作する</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>オンライン Fix を作成</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>ArthurS357/LuaTools-Catalog 向けに作成・ローカル検証・提出する手順ガイド</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. 仕組みとリバースエンジニアリングが必要な場合</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>多くの Fix はゲームフォルダ内の wrapper/overlay ファイル（steam_api64.dll、EOS、LAN/UDP、steam_appid.txt）で API やロビー呼び出しをリダイレクトするだけで動作し、実行ファイルの改変は不要です。独自認証・整合性チェック・暗号化パケットがある場合のみ、インポートや文字列、通信プロトコルの解析を行います。</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. .zip の構成と SHA-256 ハッシュ</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>.zip のルートはゲームのインストールルートと直接一致させてください（余分な親フォルダなし）。軽量なパッチファイルのみを含め、セーブデータ・ログ・.exe インストーラーは入れないでください。&lt;AppID&gt;_&lt;Game&gt;_Fix.zip の形式で命名し、PowerShell で SHA-256 を算出します:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. 提出前のローカル検証</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>元のゲームファイルをバックアップしてから .zip を展開し、起動と実際のロビー接続を確認します。削除時に元の状態へきれいに戻ることも確認してください。</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>注意: 公式またはカーネル型のアンチチートを備えたゲームでは、絶対にメインアカウントでテストしないでください。</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. ArthurS357/LuaTools-Catalog への公開</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>ArthurS357/LuaTools-Catalog で Issue または Pull Request を開き、&lt;AppID&gt;_&lt;Game&gt;_Fix.zip、SHA-256 ハッシュ、検証済みビルド、確認手順を添えて提出してください。審査後に fixes-v1 へ収録されます。</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>提出テンプレートをコピー</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>提出テンプレートをクリップボードにコピーしました。</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>クリップボードにアクセスできません — 占有しているアプリを閉じて再試行してください。</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>ゲーム名</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>検証ビルド</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>同梱ファイル</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>確認手順</value></data>
 </root>

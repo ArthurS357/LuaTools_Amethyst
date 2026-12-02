@@ -94,7 +94,6 @@ public static class Strings
     public static string Settings_Accent_Green => Get(nameof(Settings_Accent_Green));
     public static string Settings_Accent_Red => Get(nameof(Settings_Accent_Red));
     public static string Settings_Accent_Charcoal => Get(nameof(Settings_Accent_Charcoal));
-    public static string Settings_Accent_Apply => Get(nameof(Settings_Accent_Apply));
     public static string Startup_Title => Get(nameof(Startup_Title));
     public static string Startup_Steam_Closing => Get(nameof(Startup_Steam_Closing));
     public static string Startup_Steam_Closed => Get(nameof(Startup_Steam_Closed));
@@ -952,4 +951,26 @@ public static class Strings
     public static string Settings_Tab_Appearance => Get(nameof(Settings_Tab_Appearance));
     public static string Nav_Sidebar_Collapse => Get(nameof(Nav_Sidebar_Collapse));
     public static string Nav_Sidebar_Expand => Get(nameof(Nav_Sidebar_Expand));
+    public static string Manage_Sort_NameZA => Get(nameof(Manage_Sort_NameZA));
+    public static string Manage_Sort_AppId => Get(nameof(Manage_Sort_AppId));
+    public static string Common_ClearSearch => Get(nameof(Common_ClearSearch));
+    public static string Fixes_MakeFix_Button => Get(nameof(Fixes_MakeFix_Button));
+    public static string Fixes_MakeFix_Title => Get(nameof(Fixes_MakeFix_Title));
+    public static string Fixes_MakeFix_Subtitle => Get(nameof(Fixes_MakeFix_Subtitle));
+    public static string Fixes_MakeFix_Sec1_Title => Get(nameof(Fixes_MakeFix_Sec1_Title));
+    public static string Fixes_MakeFix_Sec1_Body => Get(nameof(Fixes_MakeFix_Sec1_Body));
+    public static string Fixes_MakeFix_Sec2_Title => Get(nameof(Fixes_MakeFix_Sec2_Title));
+    public static string Fixes_MakeFix_Sec2_Body => Get(nameof(Fixes_MakeFix_Sec2_Body));
+    public static string Fixes_MakeFix_Sec3_Title => Get(nameof(Fixes_MakeFix_Sec3_Title));
+    public static string Fixes_MakeFix_Sec3_Body => Get(nameof(Fixes_MakeFix_Sec3_Body));
+    public static string Fixes_MakeFix_Sec3_Warn => Get(nameof(Fixes_MakeFix_Sec3_Warn));
+    public static string Fixes_MakeFix_Sec4_Title => Get(nameof(Fixes_MakeFix_Sec4_Title));
+    public static string Fixes_MakeFix_Sec4_Body => Get(nameof(Fixes_MakeFix_Sec4_Body));
+    public static string Fixes_MakeFix_CopyTemplate => Get(nameof(Fixes_MakeFix_CopyTemplate));
+    public static string Fixes_MakeFix_Copied => Get(nameof(Fixes_MakeFix_Copied));
+    public static string Fixes_MakeFix_CopyFailed => Get(nameof(Fixes_MakeFix_CopyFailed));
+    public static string Fixes_MakeFix_Tpl_Game => Get(nameof(Fixes_MakeFix_Tpl_Game));
+    public static string Fixes_MakeFix_Tpl_Build => Get(nameof(Fixes_MakeFix_Tpl_Build));
+    public static string Fixes_MakeFix_Tpl_Files => Get(nameof(Fixes_MakeFix_Tpl_Files));
+    public static string Fixes_MakeFix_Tpl_Steps => Get(nameof(Fixes_MakeFix_Tpl_Steps));
 }

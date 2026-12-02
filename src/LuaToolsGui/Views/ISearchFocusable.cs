@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Threading;
 
 namespace LuaToolsGui.Views;
@@ -31,6 +32,22 @@ public interface ISearchFocusable
             box.Dispatcher.BeginInvoke(DispatcherPriority.Input, () => Apply(box));
         }
         box.Loaded += OnLoaded;
+    }
+
+    /// <summary>
+    /// Clear <paramref name="box"/> on plain Escape when it is visible, focused, and non-empty.
+    /// Callers must handle any open modal overlay, flyout, or results dropdown first.
+    /// </summary>
+    static bool TryClearFocusedSearch(TextBox box, KeyEventArgs e)
+    {
+        if (e.Handled || e.IsRepeat || e.Key != Key.Escape || Keyboard.Modifiers != ModifierKeys.None)
+            return false;
+        if (!box.IsVisible || (!box.IsFocused && !box.IsKeyboardFocusWithin) || string.IsNullOrEmpty(box.Text))
+            return false;
+
+        box.Clear();
+        e.Handled = true;
+        return true;
     }
 
     private static void Apply(TextBox box)

@@ -478,7 +478,6 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Zöld</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Piros</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antracit</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Alkalmazás</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Játék</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Telepítés</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Telepítés folyamatban</value></data>
@@ -574,7 +573,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} másodperc</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} perc</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} óra</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Újraszínezi az egész alkalmazást — az ablakot, a kártyákat és a szöveget, nem csak a kiemeléseket. Válassz színt, majd az Alkalmaz gombot.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Újraszínezi az egész alkalmazást — az ablakot, a kártyákat és a szöveget, nem csak a kiemeléseket.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Indítás</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>A Steam bezárása, hogy a LuaTools dolgozhasson a fájljain…</value></data>
@@ -947,4 +946,26 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Oldalsáv kibontása</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Bővítmények</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>A Steam feloldó motor és az áruházoldali bővítmény kezelése.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Név (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Keresés törlése</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Készíts saját fixet</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Saját online fix készítése</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Lépésről lépésre útmutató az ArthurS357/LuaTools-Catalog fixek csomagolásához, ellenőrzéséhez és beküldéséhez</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Működés és mikor kell visszafejtés</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>A legtöbb online fix csak az API- vagy lobbi-hívásokat irányítja át a játék mappájában lévő wrapper/overlay fájlokkal (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) bináris módosítás nélkül. Az importok, karakterláncok vagy protokollok vizsgálata csak egyedi hitelesítésnél, integritás-ellenőrzésnél vagy titkosított csomagoknál kell.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. A .zip felépítése és SHA-256 hash</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>A .zip gyökere közvetlenül a játék telepítési mappájának feleljen meg (plusz külső mappa nélkül). Csak könnyű patchfájlokat csomagolj — mentéseket, naplókat vagy .exe telepítőket ne. Neve legyen &lt;AppID&gt;_&lt;Játék&gt;_Fix.zip, és számíts SHA-256-ot PowerShellben:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Helyi ellenőrzés beküldés előtt</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Készíts biztonsági mentést az eredeti fájlokról, csomagold ki a .zip-et, majd ellenőrizd az indulást és a valós lobbi-kapcsolatot. Teszteld a tiszta eltávolítást is az érintetlen eredetikre.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Figyelem: hivatalos vagy kernel szintű csalás elleni védelemmel ellátott játékban sose tesztelj fő fiókon.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Beküldés az ArthurS357/LuaTools-Catalog tárolóba</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Nyiss egy Issue-t vagy Pull Requestet az ArthurS357/LuaTools-Catalog repóban a .zip csomaggal, az SHA-256 hash-sel, a tesztelt builddel és a lépésekkel ellenőrzésre, mielőtt a fixes-v1 listába kerülne.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Beküldési sablon másolása</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Beküldési sablon a vágólapra másolva.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>A vágólap nem érhető el — zárd be az azt használó appot, majd próbáld újra.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Játék</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Tesztelt build</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Csomagolt fájlok</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Teszt lépések</value></data>
 </root>

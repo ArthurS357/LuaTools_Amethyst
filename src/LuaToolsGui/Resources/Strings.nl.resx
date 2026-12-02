@@ -478,7 +478,6 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Groen</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Rood</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antraciet</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Toepassen</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Spelen</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Installeren</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Bezig met installeren</value></data>
@@ -574,7 +573,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} seconden</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minuten</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} uur</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Geeft de hele app een nieuwe kleur — venster, kaarten en tekst, niet alleen de accenten. Kies een kleur en kies dan Toepassen.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Geeft de hele app een nieuwe kleur — venster, kaarten en tekst, niet alleen de accenten.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Opstarten</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Steam wordt afgesloten zodat LuaTools aan de bestanden kan werken…</value></data>
@@ -947,4 +946,26 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Zijbalk uitvouwen</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensies</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Beheer de Steam-ontgrendelingsengine en de winkelpagina-plug-in.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Naam (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Zoekopdracht wissen</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Maak je eigen fix</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Maak je eigen online fix</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Stapsgewijze gids om fixes te verpakken, lokaal te testen en in te dienen bij ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Hoe het werkt &amp; wanneer reverse engineering nodig is</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>De meeste online fixes leiden API- of lobby-aanroepen alleen om via wrapper-/overlaybestanden in de gamemap (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) zonder binaire patches. Imports, strings of protocollen inspecteren is pas nodig bij eigen authenticatie, integriteitschecks of versleutelde pakketten.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. De .zip-structuur &amp; SHA-256-hash</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>De hoofdmap van de .zip moet direct overeenkomen met de installatiemap van het spel (geen extra tussenmap). Voeg alleen lichte patchbestanden toe — nooit saves, logs of .exe-installers. Noem het &lt;AppID&gt;_&lt;Game&gt;_Fix.zip en bereken SHA-256 in PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Lokaal testen voor inzending</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Maak een back-up van de originele bestanden, pak de .zip uit en test zowel het opstarten als een echte lobbyverbinding. Controleer daarna of schoon verwijderen alles herstelt naar de ongewijzigde originelen.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Waarschuwing: test nooit op een hoofdaccount bij games met officiële of kernel-anticheat.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Indienen bij ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Open een Issue of Pull Request op ArthurS357/LuaTools-Catalog met &lt;AppID&gt;_&lt;Game&gt;_Fix.zip, de SHA-256-hash, de geteste build en teststappen ter beoordeling voordat de fix in fixes-v1 komt.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Inzendsjabloon kopiëren</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Inzendsjabloon gekopieerd naar het klembord.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Geen toegang tot klembord — sluit de app die het vasthoudt en probeer opnieuw.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Geteste build</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Inbegrepen bestanden</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Teststappen</value></data>
 </root>

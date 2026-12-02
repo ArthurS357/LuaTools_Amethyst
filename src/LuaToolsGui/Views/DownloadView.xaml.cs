@@ -63,10 +63,19 @@ public partial class DownloadView : UserControl, ISearchFocusable
             _viewModel.CancelOverwriteCommand.Execute(null);
             e.Handled = true;
         }
+        else if (_viewModel.Drop.IsConfirming)
+        {
+            _viewModel.Drop.CancelOverwriteCommand.Execute(null);
+            e.Handled = true;
+        }
         else if (_viewModel.IsResultsOpen)
         {
             _viewModel.CloseResultsCommand.Execute(null);
             e.Handled = true;
+        }
+        else
+        {
+            ISearchFocusable.TryClearFocusedSearch(SearchBox, e);
         }
     }
 

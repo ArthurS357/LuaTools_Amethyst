@@ -720,4 +720,169 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         typeof(BuildsViewModel).GetProperty("OfferRestartSteamOverride", All).Should().BeNull();
         typeof(ManageViewModel).GetProperty("OfferRestartSteamOverride", All).Should().BeNull();
     }
+
+    // ── Front 3: Sort, Quick Clear Search (×) & Filter Count in Manage & Depots ──
+
+    [Fact]
+    public async Task Manage_and_Depots_support_deterministic_sort_clear_search_and_filter_counter_in_both_view_modes()
+    {
+        using var env = NewEnv();
+        env.WriteLua(620, "addappid(620)");
+        env.WriteLua(400, "addappid(400)");
+        env.WriteLua(730, "addappid(730)");
+        foreach (var (id, ts) in new (long Id, DateTime Ts)[]
+        {
+            (400, new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc)),
+            (620, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)),
+            (730, new DateTime(2025, 6, 1, 0, 0, 0, DateTimeKind.Utc)),
+        })
+        {
+            string p = Path.Combine(env.PlugDir, $"{id}.lua");
+            File.SetCreationTimeUtc(p, ts);
+            File.SetLastWriteTimeUtc(p, ts);
+        }
+
+        await env.ManageVm.LoadAsync();
+        env.ManageVm.CancelBackgroundPrefetch();
+        await env.ManageVm.PrefetchTask;
+
+        env.ManageVm.TotalCount.Should().Be(3);
+        env.ManageVm.ShowFilterCount.Should().BeFalse();
+        env.ManageVm.HasSearchText.Should().BeFalse();
+
+        env.ManageVm.SelectedSort = ManageViewModel.AppIdOption;
+        env.ManageVm.GridItems!.Select(t => t.AppId).Should().Equal(400, 620, 730);
+        env.ManageVm.ViewMode = LibraryViewMode.List;
+        env.ManageVm.ListItems!.Select(t => t.AppId).Should().Equal(400, 620, 730);
+
+        env.ManageVm.SelectedSort = ManageViewModel.RecentlyAddedOption;
+        env.ManageVm.ListItems!.Select(t => t.AppId).Should().Equal(620, 730, 400);
+
+        env.ManageVm.SearchText = "620";
+        env.ManageVm.HasSearchText.Should().BeTrue();
+        env.ManageVm.ShowFilterCount.Should().BeTrue();
+        env.ManageVm.FilterCountText.Should().Be("1 / 3");
+
+        env.ManageVm.ClearSearchCommand.Execute(null);
+        env.ManageVm.SearchText.Should().BeEmpty();
+        env.ManageVm.HasSearchText.Should().BeFalse();
+        env.ManageVm.ShowFilterCount.Should().BeFalse();
+        env.ManageVm.ListItems!.Should().HaveCount(3);
+
+        // Depots (BuildsViewModel)
+        await env.BuildsVm.LoadAsync();
+        env.BuildsVm.TotalCount.Should().Be(3);
+        env.BuildsVm.ShowFilterCount.Should().BeFalse();
+        env.BuildsVm.HasSearchText.Should().BeFalse();
+
+        env.BuildsVm.SelectedSort = BuildsViewModel.AppIdOption;
+        env.BuildsVm.GridItems!.Select(g => g.AppId).Should().Equal(400, 620, 730);
+
+        env.BuildsVm.SelectedSort = BuildsViewModel.RecentlyAddedOption;
+        env.BuildsVm.ViewMode = LibraryViewMode.List;
+        env.BuildsVm.ListItems!.Select(g => g.AppId).Should().Equal(620, 730, 400);
+
+        // Pure tie-breaker check for BuildsViewModel.SortGames
+        var sameA = new LuaTileViewModel(500, "500.lua", new DateTime(2025, 1, 1), "Same", false);
+        var sameB = new LuaTileViewModel(100, "100.lua", new DateTime(2025, 1, 1), "Same", false);
+        var alpha = new LuaTileViewModel(200, "200.lua", new DateTime(2026, 1, 1), "Alpha", false);
+        BuildsViewModel.SortGames([sameA, sameB, alpha], BuildsViewModel.NameAscOption)
+            .Select(g => g.AppId).Should().Equal(200, 100, 500);
+        BuildsViewModel.SortGames([sameA, sameB, alpha], BuildsViewModel.NameDescOption)
+            .Select(g => g.AppId).Should().Equal(100, 500, 200);
+
+        env.BuildsVm.SearchText = "730";
+        env.BuildsVm.HasSearchText.Should().BeTrue();
+        env.BuildsVm.ShowFilterCount.Should().BeTrue();
+        env.BuildsVm.FilterCountText.Should().Be("1 / 3");
+
+        env.BuildsVm.ClearSearchCommand.Execute(null);
+        env.BuildsVm.SearchText.Should().BeEmpty();
+        env.BuildsVm.HasSearchText.Should().BeFalse();
+        env.BuildsVm.ShowFilterCount.Should().BeFalse();
+        env.BuildsVm.ListItems!.Should().HaveCount(3);
+    }
+
+    [Fact]
+    public async Task ManageView_and_BuildsView_toolbar_sort_clear_and_counter_bind_and_update_live()
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        env.WriteLua(620, "addappid(620)");
+        await env.ManageVm.LoadAsync();
+        env.ManageVm.CancelBackgroundPrefetch();
+        await env.ManageVm.PrefetchTask;
+        await env.BuildsVm.LoadAsync();
+
+        Window? window = null;
+        var originalMotion = Themes.Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Themes.Motion.AnimationsEnabledProvider = static () => false;
+
+                var manageView = new Views.ManageView(env.ManageVm);
+                window = new Window
+                {
+                    Width = 960,
+                    Height = 700,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                    Content = manageView,
+                };
+                window.Show();
+                window.UpdateLayout();
+
+                manageView.ClearSearchButton.Visibility.Should().Be(Visibility.Collapsed);
+                manageView.FilterCountBadge.Visibility.Should().Be(Visibility.Collapsed);
+                manageView.SortPicker.Items.Count.Should().Be(env.ManageVm.SortOptions.Count);
+                System.Windows.Automation.AutomationProperties.GetName(manageView.ClearSearchButton)
+                    .Should().Be(Resources.Strings.Common_ClearSearch);
+
+                env.ManageVm.SearchText = "400";
+                window.UpdateLayout();
+                manageView.ClearSearchButton.Visibility.Should().Be(Visibility.Visible);
+                manageView.FilterCountBadge.Visibility.Should().Be(Visibility.Visible);
+                env.ManageVm.FilterCountText.Should().Be("1 / 2");
+
+                manageView.ClearSearchButton.Command!.Execute(null);
+                window.UpdateLayout();
+                env.ManageVm.SearchText.Should().BeEmpty();
+                manageView.ClearSearchButton.Visibility.Should().Be(Visibility.Collapsed);
+                manageView.FilterCountBadge.Visibility.Should().Be(Visibility.Collapsed);
+
+                var buildsView = new Views.BuildsView(env.BuildsVm);
+                window.Content = buildsView;
+                window.UpdateLayout();
+
+                buildsView.ClearSearchButton.Visibility.Should().Be(Visibility.Collapsed);
+                buildsView.FilterCountBadge.Visibility.Should().Be(Visibility.Collapsed);
+                buildsView.SortPicker.Items.Count.Should().Be(env.BuildsVm.SortOptions.Count);
+
+                env.BuildsVm.QuickFilter = BuildsQuickFilter.All;
+                env.BuildsVm.SearchText = "620";
+                window.UpdateLayout();
+                buildsView.ClearSearchButton.Visibility.Should().Be(Visibility.Visible);
+                buildsView.FilterCountBadge.Visibility.Should().Be(Visibility.Visible);
+                env.BuildsVm.FilterCountText.Should().Be("1 / 2");
+
+                buildsView.ClearSearchButton.Command!.Execute(null);
+                window.UpdateLayout();
+                env.BuildsVm.SearchText.Should().BeEmpty();
+                buildsView.ClearSearchButton.Visibility.Should().Be(Visibility.Collapsed);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Themes.Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
 }

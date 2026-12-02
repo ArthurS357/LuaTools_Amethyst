@@ -14,7 +14,29 @@ public record LanguageOption(string Display, string? Tag);
 
 /// <summary>A selectable accent ramp. <see cref="Id"/> matches <c>Themes.AccentPalette.Id</c> and is what
 /// settings.json persists; <see cref="Display"/> is localised and must never be stored.</summary>
-public record AccentOption(string Display, string Id);
+public sealed partial class AccentOption : ObservableObject
+{
+    public string Display { get; }
+    public string Id { get; }
+    public string SurfaceKey { get; }
+    public string CardKey { get; }
+    public string AccentKey { get; }
+    public string FillKey { get; }
+
+    [ObservableProperty] private bool _isSelected;
+
+    public AccentOption(
+        string display, string id,
+        string surfaceKey, string cardKey, string accentKey, string fillKey)
+    {
+        Display = display;
+        Id = id;
+        SurfaceKey = surfaceKey;
+        CardKey = cardKey;
+        AccentKey = accentKey;
+        FillKey = fillKey;
+    }
+}
 
 /// <summary>A selectable DNS-over-HTTPS fallback mode. <see cref="Mode"/> is what settings.json persists;
 /// <see cref="Display"/> is localised and must never be stored.</summary>
@@ -245,55 +267,56 @@ public partial class SettingsViewModel : ObservableObject
 
     // ── Accent colour ───────────────────────────────────────────────
 
+    private static AccentOption BuildAccentOption(string display, Themes.AccentPalette palette) =>
+        new(display, palette.Id, palette.Neutrals.SurfaceBaseKey, palette.Neutrals.SurfaceRaisedKey,
+            palette.PrimaryKey, palette.FillKey);
+
     /// <summary>Selectable accent ramps. <see cref="AccentOption.Id"/> is what settings.json stores;
     /// the display name is localised, the id never is.</summary>
     public ObservableCollection<AccentOption> AccentOptions { get; } =
     [
-        new(Resources.Strings.Settings_Accent_Amethyst, Themes.AccentPalette.Amethyst.Id),
-        new(Resources.Strings.Settings_Accent_Green, Themes.AccentPalette.Green.Id),
-        new(Resources.Strings.Settings_Accent_Red, Themes.AccentPalette.Red.Id),
-        new(Resources.Strings.Settings_Accent_Charcoal, Themes.AccentPalette.Charcoal.Id),
+        BuildAccentOption(Resources.Strings.Settings_Accent_Amethyst, Themes.AccentPalette.Amethyst),
+        BuildAccentOption(Resources.Strings.Settings_Accent_Green, Themes.AccentPalette.Green),
+        BuildAccentOption(Resources.Strings.Settings_Accent_Red, Themes.AccentPalette.Red),
+        BuildAccentOption(Resources.Strings.Settings_Accent_Charcoal, Themes.AccentPalette.Charcoal),
     ];
 
-    /// <summary>
-    /// What the picker is showing. Changing it repaints NOTHING on its own.
-    ///
-    /// <para>
-    /// Selecting used to apply and persist immediately, which made every accidental brush against the
-    /// dropdown a theme change with no way back except picking the old one again from memory. The choice
-    /// is now staged here and only takes effect through <see cref="ApplyAccentChangeCommand"/>, so a
-    /// selection the user does not confirm leaves the running theme — and settings.json — untouched, even
-    /// if they navigate away.
-    /// </para>
-    /// </summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPendingAccentChange))]
-    [NotifyCanExecuteChangedFor(nameof(ApplyAccentChangeCommand))]
-    private AccentOption _selectedAccent = null!;
+    /// <summary>The currently selected palette card. Updating it applies and persists immediately.</summary>
+    [ObservableProperty] private AccentOption _selectedAccent = null!;
 
-    /// <summary>The accent actually painted right now. Tracked separately from the picker because the gap
-    /// between the two IS the pending change, and the Apply button is driven by that gap.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPendingAccentChange))]
-    [NotifyCanExecuteChangedFor(nameof(ApplyAccentChangeCommand))]
-    private string _appliedAccentId = Themes.AccentPalette.Amethyst.Id;
+    /// <summary>The accent actually painted right now.</summary>
+    [ObservableProperty] private string _appliedAccentId = Themes.AccentPalette.Amethyst.Id;
 
-    /// <summary>True when the picker shows something other than what is painted — the Apply button is
-    /// enabled exactly here, so "nothing to apply" is visible rather than something the user discovers by
-    /// clicking and seeing no effect.</summary>
-    public bool HasPendingAccentChange =>
-        SelectedAccent is { } option &&
-        !string.Equals(option.Id, AppliedAccentId, StringComparison.OrdinalIgnoreCase);
+    // Startup assigns the backing field (LoadFromSettings), which never reaches this hook: only a real
+    // selection applies and persists.
+    partial void OnSelectedAccentChanged(AccentOption value)
+    {
+        if (value is not null)
+            ApplyAccentSelection(value);
+    }
 
-    /// <summary>Set by App to the real repaint. Left null in tests, which is what lets the staging and
+    /// <summary>Set by App to the real repaint. Left null in tests, which is what lets the selection and
     /// persistence logic below be exercised without a live Application.</summary>
     public Action<Themes.AccentPalette>? ApplyAccentPalette { get; set; }
 
-    /// <summary>Paint the staged accent and remember it. Disabled while there is nothing staged.</summary>
-    [RelayCommand(CanExecute = nameof(HasPendingAccentChange))]
-    private void ApplyAccentChange()
+    /// <summary>Select a palette swatch card and apply it immediately.</summary>
+    [RelayCommand]
+    private void SelectAccent(AccentOption? option)
     {
-        if (SelectedAccent is not { } option) return;
+        if (option is null) return;
+        if (!ReferenceEquals(SelectedAccent, option))
+            SelectedAccent = option;
+        else
+            ApplyAccentSelection(option);
+    }
+
+    private void ApplyAccentSelection(AccentOption option)
+    {
+        foreach (var item in AccentOptions)
+            item.IsSelected = ReferenceEquals(item, option);
+
+        if (string.Equals(option.Id, AppliedAccentId, StringComparison.OrdinalIgnoreCase))
+            return;
 
         var palette = Themes.AccentPalette.FromId(option.Id);
 
@@ -419,11 +442,9 @@ public partial class SettingsViewModel : ObservableObject
         _suppressLanguagePrompt = false;
 
         // Same shape: reflect the saved accent without writing it straight back out.
-        // The saved accent is both what is painted and what the picker starts on, so there is no pending
-        // change at startup and Apply comes up disabled. No suppression flag is needed any more: selecting
-        // has no side effect to suppress.
         string activeAccent = Themes.AccentPalette.FromId(settings.AccentColor).Id;
         _selectedAccent = AccentOptions.First(o => o.Id == activeAccent);
+        _selectedAccent.IsSelected = true;
         _appliedAccentId = activeAccent;
     }
 

@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using AwesomeAssertions;
 using LuaToolsGui.Services;
+using LuaToolsGui.Services.Downloads;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 using LuaToolsGui.Views;
@@ -134,17 +135,30 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
         }
     }
 
-    private sealed class Pages : IServiceProvider
+    private sealed class Pages(Func<Type, object?>? resolveOverride = null) : IServiceProvider
     {
         public UserControl Home { get; } = new();
         public SearchPage Add { get; } = new();
+        public UserControl Downloads { get; } = new();
         public SearchPage Manage { get; } = new();
+        public SearchPage Builds { get; } = new();
+        public SearchPage Fixes { get; } = new();
+        public UserControl Extensions { get; } = new();
+        public UserControl About { get; } = new();
+        public UserControl Settings { get; } = new();
 
         public object? GetService(Type serviceType) =>
+            resolveOverride?.Invoke(serviceType) ?? (
             serviceType == typeof(HomeView) ? Home
             : serviceType == typeof(DownloadView) ? Add
+            : serviceType == typeof(DownloadsView) ? Downloads
             : serviceType == typeof(ManageView) ? Manage
-            : null;
+            : serviceType == typeof(BuildsView) ? Builds
+            : serviceType == typeof(FixesView) ? Fixes
+            : serviceType == typeof(ExtensionsView) ? Extensions
+            : serviceType == typeof(AboutView) ? About
+            : serviceType == typeof(SettingsView) ? Settings
+            : null);
     }
 
     private sealed record Services(
@@ -455,6 +469,371 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
             }
             finally { window.Close(); }
         });
+    }
+
+    [Fact]
+    public void Ctrl_1_to_8_and_Ctrl_comma_navigate_all_pages_respect_guards_and_ignore_repeat_or_extra_modifiers()
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var s = Build(new ReleaseHandler());
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, new ToastService());
+                var vm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                var pages = new Pages();
+                window = new MainWindow(vm, pages, s.Settings, s.Steam)
+                {
+                    Width = 1080,
+                    Height = 720,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                Type[] expectedOrder =
+                [
+                    typeof(HomeView),
+                    typeof(DownloadView),
+                    typeof(DownloadsView),
+                    typeof(ManageView),
+                    typeof(BuildsView),
+                    typeof(FixesView),
+                    typeof(ExtensionsView),
+                    typeof(AboutView),
+                ];
+
+                // Top-row D1..D8 (starting from Settings so 1 -> HomeView actually switches page)
+                window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeTrue();
+                Pump(window);
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(SettingsView));
+
+                for (int i = 0; i < expectedOrder.Length; i++)
+                {
+                    Key dKey = Key.D1 + i;
+                    window.HandleShellShortcut(dKey, ModifierKeys.Control).Should().BeTrue($"Ctrl+{i + 1}");
+                    Pump(window);
+                    window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(expectedOrder[i]);
+                }
+
+                // NumPad1..NumPad8 + Ctrl+, from non-Home page
+                for (int i = expectedOrder.Length - 1; i >= 0; i--)
+                {
+                    Key numKey = Key.NumPad1 + i;
+                    window.HandleShellShortcut(numKey, ModifierKeys.Control).Should().BeTrue($"Ctrl+NumPad{i + 1}");
+                    Pump(window);
+                    window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(expectedOrder[i]);
+                }
+
+                window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeTrue();
+                Pump(window);
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(SettingsView));
+
+                // Modifier guards (AltGr, Ctrl+Shift, None, Alt) and repeat guard
+                foreach (var badMods in new[]
+                         {
+                             ModifierKeys.Control | ModifierKeys.Alt,
+                             ModifierKeys.Control | ModifierKeys.Shift,
+                             ModifierKeys.None,
+                             ModifierKeys.Alt,
+                         })
+                {
+                    window.HandleShellShortcut(Key.D4, badMods).Should().BeFalse();
+                    window.HandleShellShortcut(Key.NumPad4, badMods).Should().BeFalse();
+                    window.HandleShellShortcut(Key.OemComma, badMods).Should().BeFalse();
+                }
+
+                window.HandlePreviewKeyDown(Key.D4, ModifierKeys.Control, isRepeat: true).Should().BeFalse();
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(SettingsView));
+
+                // Blocked by page modal scrim
+                window.HandleShellShortcut(Key.D4, ModifierKeys.Control).Should().BeTrue();
+                Pump(window);
+                pages.Manage.Scrim.Visibility = Visibility.Visible;
+                Pump(window);
+                window.HandleShellShortcut(Key.D1, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeFalse();
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
+                pages.Manage.Scrim.Visibility = Visibility.Collapsed;
+                Pump(window);
+
+                // Blocked by onboarding overlay
+                onboarding.IsOpen = true;
+                window.HandleShellShortcut(Key.D1, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeFalse();
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = originalMotion;
+                CloseForReal(window);
+            });
+        }
+    }
+
+    [Fact]
+    public async Task Esc_clears_focused_nonempty_search_in_search_views_after_overlays_and_flyouts()
+    {
+        Directory.CreateDirectory(_root);
+        var s = Build(new ReleaseHandler());
+        var appList = new SteamAppListCache(Path.Combine(_root, "applist.json"), new ReleaseHandler());
+        var appInfo = new SteamAppInfoCache(s.Cache, new ReleaseHandler(), Path.Combine(_root, "details"));
+        var covers = new CoverCache(new ReleaseHandler());
+        var toast = new ToastService();
+        var queue = host.On(_ => new DownloadQueue(s.Cache));
+        var depotInfo = new SteamDepotInfo(new ReleaseHandler());
+        var notice = new InsecureTransportNotice(s.Settings, toast);
+        var api = new LuaToolsApiClient(s.Auth, appInfo, covers, notice, s.Settings);
+        var hubcap = new HubcapService(new ReleaseHandler(), TimeSpan.FromSeconds(5));
+        var vault = new LuaVault(() => s.Steam.StPlugInDir, Path.Combine(_root, "vault"));
+        var installer = new LuaInstaller(s.Steam, s.Settings, s.Cache, vault);
+        var depotTool = new DepotDownloaderService(s.Gh, s.Steam, s.Auth, s.Cache, api, installer);
+        var library = new SteamLibraryService(s.Steam);
+        var cleanup = new GameCleanupService(() => s.Steam.StPlugInDir, () => s.Steam.DepotCacheDir, library, vault, s.Cache, () => s.Settings.ManifestBackupFolder, () => null, () => false);
+        using var backups = new LuaToolsGui.Services.Backups.ManifestBackupService(s.Settings, s.Steam, installer, appList, toast);
+        var jobs = new ManifestJobFactory(api, hubcap, s.Settings, installer, s.Cache, covers, depotTool, toast, backups);
+        var hardware = new HardwareAppIdService(s.Gh, s.Cache);
+        var drop = new DropInstallViewModel(installer, appList, appInfo, depotInfo);
+        var steamless = new SteamlessService(s.Gh, library, depotInfo);
+        var launcher = new SteamGameLauncher(s.Steam, library);
+        var downloadVm = new DownloadViewModel(api, hubcap, s.Settings, s.Auth, toast, installer, appList, appInfo, covers, depotInfo, hardware, drop, s.Cache, queue, jobs);
+        var manageVm = new ManageViewModel(s.Steam, appList, appInfo, covers, toast, s.Settings, steamless, launcher, library, vault, cleanup);
+        var buildsVm = new BuildsViewModel(s.Steam, vault, appList, appInfo, covers, depotInfo, depotTool, toast, s.Settings, queue, jobs, cleanup);
+        var fixesVm = new FixesViewModel(api, s.Auth, installer, s.Steam, library, covers, toast, s.Settings, new DenuvoFixService(), queue);
+
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        Window? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+
+                // 1. DownloadView: overlay/results priority -> focused Escape clears -> unfocused/empty ignored
+                var addView = new DownloadView(downloadVm);
+                window = MakeWindow(addView);
+                window.Show();
+                Pump(window);
+
+                downloadVm.SearchText = "portal";
+                downloadVm.IsConfirmingOverwrite = true;
+                addView.SearchBox.Focus();
+                RaiseEscape(addView).Should().BeTrue();
+                downloadVm.IsConfirmingOverwrite.Should().BeFalse();
+                downloadVm.SearchText.Should().Be("portal");
+
+                // The drop-install ConfirmOverlay is a modal too: Esc cancels it, never the search behind it.
+                // Staged like DropInstallTests: batch open + overlay up (the real path needs SteamAppListCache).
+                var dropFlags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                var tallyField = typeof(DropInstallViewModel).GetField("_tally", dropFlags)!;
+                tallyField.SetValue(drop, Activator.CreateInstance(tallyField.FieldType));
+                typeof(DropInstallViewModel).GetField("_queue", dropFlags)!.SetValue(drop, new Queue<string>());
+                drop.IsConfirming = true;
+                RaiseEscape(addView).Should().BeTrue();
+                drop.IsConfirming.Should().BeFalse("Escape cancels the drop confirmation");
+                downloadVm.SearchText.Should().Be("portal", "the search behind the drop confirmation stays put");
+
+                downloadVm.IsResultsOpen = true;
+                RaiseEscape(addView).Should().BeTrue();
+                downloadVm.IsResultsOpen.Should().BeFalse();
+                downloadVm.SearchText.Should().Be("portal");
+
+                RaiseEscape(addView).Should().BeTrue();
+                downloadVm.SearchText.Should().BeEmpty();
+                RaiseEscape(addView).Should().BeFalse("empty search box leaves Escape unhandled");
+
+                downloadVm.SearchText = "portal";
+                var otherFocus = new Button { Content = "Other", Focusable = true };
+                ((Grid)addView.Content).Children.Add(otherFocus);
+                window.UpdateLayout();
+                otherFocus.Focus();
+                RaiseEscape(addView).Should().BeFalse("unfocused search box must not clear");
+                downloadVm.SearchText.Should().Be("portal");
+                window.Close();
+                window = null;
+
+                // 2. ManageView: IsDetailOpen priority -> IsRemoving guard -> focused Escape clears
+                var manageView = new ManageView(manageVm);
+                window = MakeWindow(manageView);
+                window.Show();
+                Pump(window);
+
+                manageVm.SearchText = "portal";
+                var tile = new LuaTileViewModel(400, "400.lua", DateTime.UtcNow, "Portal", false);
+                manageVm.SelectedTile = tile;
+                manageView.SearchBox.Focus();
+                manageVm.IsRemoving = true;
+                RaiseEscape(manageView).Should().BeFalse();
+                manageVm.IsDetailOpen.Should().BeTrue();
+                manageVm.SearchText.Should().Be("portal");
+
+                manageVm.IsRemoving = false;
+                RaiseEscape(manageView).Should().BeTrue();
+                manageVm.IsDetailOpen.Should().BeFalse();
+                manageVm.SearchText.Should().Be("portal");
+
+                RaiseEscape(manageView).Should().BeTrue();
+                manageVm.SearchText.Should().BeEmpty();
+                window.Close();
+                window = null;
+
+                // 3. BuildsView: IsShowingDetail priority -> focused Escape clears
+                var buildsView = new BuildsView(buildsVm);
+                window = MakeWindow(buildsView);
+                window.Show();
+                Pump(window);
+
+                buildsVm.SearchText = "portal";
+                buildsVm.ActiveGame = tile;
+                buildsView.SearchBox.Focus();
+                RaiseEscape(buildsView).Should().BeTrue();
+                buildsVm.IsShowingDetail.Should().BeFalse();
+                buildsVm.SearchText.Should().Be("portal");
+
+                buildsView.SearchBox.Focus();
+                RaiseEscape(buildsView).Should().BeTrue();
+                buildsVm.SearchText.Should().BeEmpty();
+                window.Close();
+                window = null;
+
+                // 4. FixesView: IsConfirmingRevert -> IsDetailOpen -> focused Escape clears
+                var fixesView = new FixesView(fixesVm);
+                window = MakeWindow(fixesView);
+                window.Show();
+                Pump(window);
+
+                fixesVm.SearchText = "portal";
+                fixesVm.IsConfirmingRevert = true;
+                fixesView.SearchBox.Focus();
+                RaiseEscape(fixesView).Should().BeTrue();
+                fixesVm.IsConfirmingRevert.Should().BeFalse();
+                fixesVm.SearchText.Should().Be("portal");
+
+                RaiseEscape(fixesView).Should().BeTrue();
+                fixesVm.SearchText.Should().BeEmpty();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+                manageVm.CancelBackgroundPrefetch();
+                fixesVm.CancelLoad();
+            });
+            await queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task MakeFixOverlay_blocks_Ctrl_K_and_Ctrl_1_in_MainWindow_and_Esc_closes_first()
+    {
+        Directory.CreateDirectory(_root);
+        var s = Build(new ReleaseHandler());
+        var appInfo = new SteamAppInfoCache(s.Cache, new ReleaseHandler(), Path.Combine(_root, "details"));
+        var covers = new CoverCache(new ReleaseHandler());
+        var toast = new ToastService();
+        var queue = host.On(_ => new DownloadQueue(s.Cache));
+        var notice = new InsecureTransportNotice(s.Settings, toast);
+        var api = new LuaToolsApiClient(s.Auth, appInfo, covers, notice, s.Settings);
+        var vault = new LuaVault(() => s.Steam.StPlugInDir, Path.Combine(_root, "vault"));
+        var installer = new LuaInstaller(s.Steam, s.Settings, s.Cache, vault);
+        var library = new SteamLibraryService(s.Steam);
+        var fixesVm = new FixesViewModel(api, s.Auth, installer, s.Steam, library, covers, toast, s.Settings, new DenuvoFixService(), queue);
+
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        MainWindow? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var fixesView = new FixesView(fixesVm);
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, toast);
+                var vm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                var pages = new Pages(t => t == typeof(FixesView) ? fixesView : null);
+                window = new MainWindow(vm, pages, s.Settings, s.Steam)
+                {
+                    Width = 1080,
+                    Height = 720,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                window.HandleShellShortcut(Key.D6, ModifierKeys.Control).Should().BeTrue();
+                Pump(window);
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(FixesView));
+
+                fixesVm.SearchText = "elden";
+                fixesView.SearchBox.Focus();
+                fixesVm.OpenMakeFixGuideCommand.Execute(null);
+                Pump(window);
+
+                fixesVm.IsMakeFixOpen.Should().BeTrue();
+                window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeFalse("MakeFixOverlay blocks Ctrl+K");
+                window.HandleShellShortcut(Key.D1, ModifierKeys.Control).Should().BeFalse("MakeFixOverlay blocks Ctrl+1");
+                window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeFalse("MakeFixOverlay blocks Ctrl+,");
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(FixesView));
+
+                RaiseEscape(fixesView).Should().BeTrue();
+                Pump(window);
+                fixesVm.IsMakeFixOpen.Should().BeFalse();
+                fixesVm.SearchText.Should().Be("elden", "closing MakeFixOverlay must not wipe the search box");
+
+                window.HandleShellShortcut(Key.D1, ModifierKeys.Control).Should().BeTrue("closing unblocks shell navigation");
+                Pump(window);
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(HomeView));
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = originalMotion;
+                fixesVm.CancelLoad();
+                CloseForReal(window);
+            });
+            await queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    private static Window MakeWindow(UIElement content) => new()
+    {
+        Width = 960,
+        Height = 700,
+        WindowStartupLocation = WindowStartupLocation.Manual,
+        Left = -20000,
+        Top = -20000,
+        ShowActivated = false,
+        ShowInTaskbar = false,
+        Content = content,
+    };
+
+    private static bool RaiseEscape(UIElement target)
+    {
+        var args = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(target), 0, Key.Escape)
+        {
+            RoutedEvent = Keyboard.PreviewKeyDownEvent,
+        };
+        target.RaiseEvent(args);
+        return args.Handled;
     }
 
     // ── Helpers ─────────────────────────────────────────────────────

@@ -478,7 +478,6 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Zelená</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Červená</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Šedočerná</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Použít</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Hrát</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instalovat</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Instaluje se</value></data>
@@ -574,7 +573,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} s</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} min</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} h</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Přebarví celou aplikaci — okno, karty i text, nejen zvýraznění. Vyberte barvu a pak zvolte Použít.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Přebarví celou aplikaci — okno, karty i text, nejen zvýraznění.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Spuštění</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Zavírám Steam, aby mohl LuaTools pracovat s jeho soubory…</value></data>
@@ -947,4 +946,26 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Rozbalit postranní panel</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Rozšíření</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Spravujte odemykací jádro Steamu a zásuvný modul stránky obchodu.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Název (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Vymazat hledání</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Vytvořit vlastní fix</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Vytvořit vlastní online fix</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Praktický průvodce přípravou, lokálním ověřením a odesláním fixů do ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Jak to funguje a kdy je potřeba reverzní inženýrství</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Většina online fixů pouze přesměruje volání API nebo lobby pomocí wrapper/overlay souborů ve složce hry (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) bez úprav binárek. Kontrola importů, řetězců či protokolů je nutná jen u vlastního ověřování, kontroly integrity nebo šifrovaných paketů.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Struktura .zip a otisk SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Kořen archivu .zip musí přímo odpovídat kořenové složce hry (žádná nadbytečná obalová složka). Přidejte jen lehké soubory patche — nikdy uložené pozice, logy ani .exe instalátory. Archiv pojmenujte &lt;AppID&gt;_&lt;Hra&gt;_Fix.zip a spočítejte SHA-256 v PowerShellu:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Lokální ověření před odesláním</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Zálohujte původní soubory hry, rozbalte .zip a ověřte spuštění i reálné připojení do lobby. Ověřte také čisté odebrání zpět na původní soubory.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Upozornění: nikdy netestujte na hlavním účtu u her s oficiálním anti-cheatem.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Odeslání do ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Založte Issue nebo Pull Request v ArthurS357/LuaTools-Catalog s archivem .zip, SHA-256 otiskem, testovaným buildem a postupem ověření ke kontrole před zařazením do fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Kopírovat šablonu odeslání</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Šablona odeslání zkopírována do schránky.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Nelze získat přístup ke schránce — zavřete aplikaci, která ji blokuje, a zkuste to znovu.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Hra</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Testovaný build</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Zahrnuté soubory</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Kroky testu</value></data>
 </root>

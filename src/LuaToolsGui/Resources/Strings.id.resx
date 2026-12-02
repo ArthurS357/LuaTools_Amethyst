@@ -478,7 +478,6 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Hijau</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Merah</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Hitam keabuan</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Terapkan</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Mainkan</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instal</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Menginstal</value></data>
@@ -574,7 +573,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} detik</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} menit</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} jam</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Mewarnai ulang seluruh aplikasi — jendela, kartu, dan teks, bukan hanya sorotannya. Pilih warna, lalu pilih Terapkan.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Mewarnai ulang seluruh aplikasi — jendela, kartu, dan teks, bukan hanya sorotannya.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Startup</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Menutup Steam agar LuaTools dapat mengerjakan filenya…</value></data>
@@ -947,4 +946,26 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Perluas bilah sisi</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Ekstensi</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Kelola mesin pembuka kunci Steam dan plugin halaman toko.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nama (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Hapus pencarian</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Buat fix sendiri</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Buat fix online sendiri</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Panduan langkah demi langkah untuk mengemas, menguji lokal, dan mengirim fix ke ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Cara kerja &amp; kapan reverse engineering diperlukan</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Sebagian besar fix online cukup mengalihkan panggilan API atau lobi memakai file wrapper/overlay di folder game (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) tanpa menambal biner. Inspeksi impor, string, atau protokol hanya perlu jika ada autentikasi khusus, pemeriksaan integritas, atau paket terenkripsi.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Struktur .zip &amp; hash SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Akar file .zip harus langsung mencerminkan folder instalasi game (tanpa folder pembungkus ekstra). Sertakan hanya file patch yang ringan — jangan pernah save, log, atau installer .exe. Namai &lt;AppID&gt;_&lt;Game&gt;_Fix.zip lalu hitung SHA-256 di PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Validasi lokal sebelum mengirim</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Cadangkan file asli game, ekstrak .zip, dan pastikan peluncuran serta koneksi lobi nyata berjalan lancar. Pastikan juga penghapusan bersih mengembalikan file asli.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Peringatan: jangan pernah menguji di akun utama pada game dengan anti-cheat resmi.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Publikasi ke ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Buka Issue atau Pull Request di ArthurS357/LuaTools-Catalog dengan melampirkan &lt;AppID&gt;_&lt;Game&gt;_Fix.zip, hash SHA-256, build yang diuji, dan langkah verifikasi sebelum masuk ke fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Salin templat pengiriman</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Templat pengiriman disalin ke clipboard.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Tidak dapat mengakses clipboard — tutup aplikasi yang menguncinya dan coba lagi.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build teruji</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>File disertakan</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Langkah pengujian</value></data>
 </root>

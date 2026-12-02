@@ -148,16 +148,17 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
                 HasButtonFor(page.View, page.Backups.ClearAppInfoCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Backups.DeleteSelectedCommand).Should().BeTrue();
 
-                // Tab 4: Appearance — Accent colour + Glassmorphism
+                // Tab 4: Appearance — Visual palette swatches + Glassmorphism
                 page.View.TabAppearance.IsChecked = true;
                 window.UpdateLayout();
                 Flush();
                 page.Settings.SelectedCategory.Should().Be(SettingsCategory.Appearance);
                 page.View.AppearancePanel.IsVisible.Should().BeTrue();
-                HasButtonFor(page.View, page.Settings.ApplyAccentChangeCommand).Should().BeTrue();
-                page.View.AccentPicker.Items.Count.Should().Be(AccentPalette.All.Count, "every palette is offered");
+                page.View.AccentPicker.Items.Count.Should().Be(AccentPalette.All.Count, "every palette swatch card is offered");
                 System.Windows.Automation.AutomationProperties.GetName(page.View.AccentPicker)
                     .Should().Be(LuaToolsGui.Resources.Strings.Settings_Accent);
+                LogicalAll(page.View.AppearancePanel).OfType<Wpf.Ui.Controls.Button>().Should().BeEmpty(
+                    "1-click swatch cards replace the redundant Apply button");
             });
         }
         finally
@@ -328,6 +329,73 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
         }
     }
 
+    [Theory]
+    [InlineData(560)]
+    [InlineData(960)]
+    public void Appearance_swatch_cards_render_from_BAML_select_live_and_fit_responsive_widths(int width)
+    {
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var compiled = CompiledBaml.LoadView("Views/SettingsView.xaml");
+                compiled.Measure(new Size(width, 700));
+                compiled.Arrange(new Rect(0, 0, width, 700));
+
+                var page = Build();
+                page.Settings.ApplyAccentPalette = p => LuaToolsGui.App.ApplyAccentPalette(p);
+                page.Settings.SelectedCategory = SettingsCategory.Appearance;
+                window = Offscreen(page.View, width, 700);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                var cards = VisualAll(page.View.AccentPicker).OfType<RadioButton>().ToList();
+                cards.Should().HaveCount(AccentPalette.All.Count);
+                var expectedFocusStyle = Application.Current.FindResource("DefaultControlFocusVisualStyle");
+
+                for (int i = 0; i < AccentPalette.All.Count; i++)
+                {
+                    var card = cards[i];
+                    var option = page.Settings.AccentOptions[i];
+
+                    System.Windows.Automation.AutomationProperties.GetName(card).Should().Be(option.Display);
+                    card.FocusVisualStyle.Should().BeSameAs(expectedFocusStyle);
+                    card.ActualWidth.Should().BeGreaterThan(0);
+                    card.ActualHeight.Should().BeGreaterThan(0);
+                    card.TranslatePoint(new Point(card.ActualWidth, 0), page.View.AccentPicker).X
+                        .Should().BeLessThanOrEqualTo(page.View.AccentPicker.ActualWidth + 1, $"no horizontal clipping at {width} px");
+
+                    var ellipse = VisualAll(card).OfType<System.Windows.Shapes.Ellipse>().Single();
+                    ((SolidColorBrush)ellipse.Fill).Color.Should().Be((Color)Application.Current.TryFindResource(option.AccentKey));
+                }
+
+                cards[0].IsChecked.Should().BeTrue();
+                cards[1].Command!.Execute(cards[1].CommandParameter);
+                window.UpdateLayout();
+                Flush();
+
+                page.Settings.AppliedAccentId.Should().Be(AccentPalette.Green.Id);
+                cards[1].IsChecked.Should().BeTrue();
+                cards[0].IsChecked.Should().BeFalse();
+                ((SolidColorBrush)Application.Current.TryFindResource("SurfaceBaseBrush")).Color
+                    .Should().Be((Color)Application.Current.TryFindResource(AccentPalette.Green.Neutrals.SurfaceBaseKey));
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Amethyst);
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
     private static Color CompositeOver(Color fg, Color bg)
     {
         double a = fg.A / 255.0;
@@ -386,4 +454,17 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
 
     private static T Descendant<T>(DependencyObject root) where T : DependencyObject =>
         VisualTreeHelpers.FindDescendant<T>(root) ?? throw new InvalidOperationException($"no {typeof(T).Name}");
+
+    private static IEnumerable<DependencyObject> VisualAll(DependencyObject root)
+    {
+        var queue = new Queue<DependencyObject>([root]);
+        while (queue.Count > 0)
+        {
+            var node = queue.Dequeue();
+            yield return node;
+            int count = VisualTreeHelper.GetChildrenCount(node);
+            for (int i = 0; i < count; i++)
+                queue.Enqueue(VisualTreeHelper.GetChild(node, i));
+        }
+    }
 }

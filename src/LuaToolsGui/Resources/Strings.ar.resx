@@ -504,7 +504,6 @@
   <data name="Settings_Accent_Green" xml:space="preserve"><value>أخضر</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>أحمر</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>أسود رمادي</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>تطبيق</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>تشغيل</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>تثبيت</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>جارٍ التثبيت</value></data>
@@ -600,7 +599,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} ثانية</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} دقيقة</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} ساعة</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>يعيد تلوين التطبيق بأكمله — النافذة والبطاقات والنص، لا التمييز فقط. اختر لوناً ثم اختر تطبيق.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>يعيد تلوين التطبيق بأكمله — النافذة والبطاقات والنص، لا التمييز فقط.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>بدء التشغيل</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>جارٍ إغلاق Steam ليتمكن LuaTools من العمل على ملفاته…</value></data>
@@ -973,4 +972,26 @@ SHA-256 {3}
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>توسيع الشريط الجانبي</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>الإضافات</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>إدارة محرك فتح Steam وإضافة صفحة المتجر.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>الاسم (ي–أ)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>اصنع الإصلاح الخاص بك</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>إنشاء إصلاح اللعب عبر الإنترنت</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>دليل خطوة بخطوة لتجهيز الإصلاحات والتحقق منها محليًا وإرسالها إلى ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. آلية العمل ومتى تلزم الهندسة العكسية</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>تعيد معظم الإصلاحات توجيه استدعاءات الواجهة أو الردهة فقط عبر ملفات wrapper/overlay داخل مجلد اللعبة (steam_api64.dll، EOS، LAN/UDP، steam_appid.txt) دون تعديل الملفات التنفيذية. يلزم فحص الاستيرادات أو النصوص أو البروتوكول فقط عند وجود مصادقة خاصة أو فحص سلامة أو حزم مشفرة.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. بنية ملف .zip وبصمة SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>يجب أن يطابق جذر ملف .zip جذر مجلد تثبيت اللعبة مباشرة دون مجلد إضافي. أرفق ملفات الإصلاح الخفيفة فقط — دون ملفات حفظ أو سجلات أو مثبتات .exe. سمِّ الملف &lt;AppID&gt;_&lt;Game&gt;_Fix.zip واحسب SHA-256 في PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. التحقق المحلي قبل الإرسال</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>انسخ الملفات الأصلية احتياطيًا ثم فك ضغط .zip وتحقق من تشغيل اللعبة ودخول ردهة حقيقية. تأكد أيضًا من أن الإزالة النظيفة تعيد الملفات الأصلية دون تغيير.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>تحذير: لا تختبر الإصلاحات أبدًا على حسابك الأساسي في الألعاب المحمية بمكافحة غش رسمية.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. النشر في ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>افتح Issue أو Pull Request في ArthurS357/LuaTools-Catalog مرفقًا به ملف .zip وبصمة SHA-256 ورقم الإصدار المختبر وخطوات التحقق لمراجعته قبل إضافته إلى fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>نسخ قالب الإرسال</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>تم نسخ قالب الإرسال إلى الحافظة.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>تعذر الوصول إلى الحافظة — أغلق التطبيق الذي يستخدمها وحاول مجددًا.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>اللعبة</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>البنية المختبرة</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>الملفات المرفقة</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>خطوات الاختبار</value></data>
 </root>

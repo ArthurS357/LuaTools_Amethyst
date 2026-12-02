@@ -478,7 +478,6 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Verde</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Rojo</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Gris carbón</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Aplicar</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Jugar</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Instalar</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Instalando</value></data>
@@ -574,7 +573,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} segundos</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minutos</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} horas</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Cambia el color de toda la aplicación — ventana, tarjetas y texto, no solo los acentos. Elige un color y luego presiona Aplicar.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Cambia el color de toda la aplicación — ventana, tarjetas y texto, no solo los acentos.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Inicio</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Cerrando Steam para que LuaTools pueda trabajar con sus archivos…</value></data>
@@ -947,4 +946,26 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandir barra lateral</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensiones</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Administra el motor de desbloqueo de Steam y el complemento de la página de la tienda.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nombre (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Limpiar búsqueda</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Crea tu fix</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Crea tu fix online</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Guía práctica para armar, validar localmente y enviar fixes a ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Cómo funciona y cuándo usar ingeniería inversa</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>En la mayoría de los juegos, el fix redirige llamadas de API o lobby con archivos wrapper/overlay en la carpeta del juego (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) sin parchar ejecutables. La ingeniería inversa (imports, strings o protocolo) solo se necesita si hay autenticación propia, chequeo de integridad o paquetes cifrados.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Estructura del .zip y hash SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>La raíz del .zip debe coincidir directo con la raíz donde está instalado el juego (sin subcarpeta extra). Incluye solo archivos livianos del parche — nunca partidas guardadas, logs ni instaladores .exe. Nómbralo &lt;AppID&gt;_&lt;Juego&gt;_Fix.zip y genera el SHA-256 en PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Validación local antes de enviar</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Haz respaldo de los archivos originales, extrae el .zip y verifica que el juego arranque y entre a un lobby real. Confirma también que al quitarlo todo vuelve limpio a los archivos originales.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Aviso: nunca pruebes fixes con tu cuenta principal en títulos que usen anti-cheat oficial.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Publicación en ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Abre un Issue o Pull Request en ArthurS357/LuaTools-Catalog con el .zip, el hash SHA-256, la build probada y las notas de prueba para curación antes de sumarse a fixes-v1.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Copiar plantilla de envío</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Plantilla de envío copiada al portapapeles.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>No se pudo acceder al portapapeles — cierra cualquier app que lo bloquee y vuelve a intentar.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Juego</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build probada</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Archivos incluidos</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Pasos de prueba</value></data>
 </root>

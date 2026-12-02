@@ -478,7 +478,6 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Yeşil</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Kırmızı</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Antrasit</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Uygula</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Oyna</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Yükle</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Yükleniyor</value></data>
@@ -574,7 +573,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} saniye</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} dakika</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} saat</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Tüm uygulamayı yeniden renklendirir — pencere, kartlar ve metin, yalnızca vurgular değil. Bir renk seç, ardından Uygula'yı seç.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Tüm uygulamayı yeniden renklendirir — pencere, kartlar ve metin, yalnızca vurgular değil.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Başlangıç</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>LuaTools dosyaları üzerinde çalışabilsin diye Steam kapatılıyor…</value></data>
@@ -947,4 +946,26 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Kenar çubuğunu genişlet</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Uzantılar</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Steam kilit açma motorunu ve mağaza sayfası eklentisini yönetin.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Ad (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Aramayı temizle</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Kendi fix'ini yap</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Kendi online fix'ini oluştur</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>ArthurS357/LuaTools-Catalog için fix paketleme, yerel doğrulama ve gönderim rehberi</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Nasıl çalışır ve ne zaman tersine mühendislik gerekir</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Çoğu online fix, ikili dosyalara dokunmadan oyun klasöründeki wrapper/overlay dosyalarıyla (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) API veya lobi çağrılarını yönlendirir. İçe aktarımları, dizeleri veya protokolü incelemek yalnızca özel kimlik doğrulama, bütünlük kontrolü veya şifreli paketler varsa gerekir.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. .zip yapısı ve SHA-256 özeti</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>.zip kök dizini doğrudan oyunun kurulum köküne karşılık gelmelidir (fazladan kapsayıcı klasör olmadan). Yalnızca hafif yama dosyalarını ekleyin — asla kayıt, günlük veya .exe yükleyici koymayın. Arşivi &lt;AppID&gt;_&lt;Oyun&gt;_Fix.zip olarak adlandırın ve PowerShell'de SHA-256 hesaplayın:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Göndermeden önce yerel doğrulama</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Orijinal dosyaları yedekleyin, .zip'i çıkarın ve hem başlatmayı hem gerçek lobi bağlantısını doğrulayın. Ayrıca temiz kaldırmanın orijinal dosyalara eksiksiz döndürdüğünü onaylayın.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Uyarı: resmi veya çekirdek düzeyli anti-cheat korumalı oyunlarda kesinlikle ana hesabınızda test etmeyin.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. ArthurS357/LuaTools-Catalog üzerinden yayınlama</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>ArthurS357/LuaTools-Catalog deposunda .zip paketini, SHA-256 özetini, test edilen derlemeyi ve doğrulama adımlarını ekleyerek fixes-v1 incelemesi için bir Issue veya Pull Request açın.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Gönderim şablonunu kopyala</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Gönderim şablonu panoya kopyalandı.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Panoya erişilemedi — panoyu tutan uygulamayı kapatıp tekrar deneyin.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Oyun</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Test edilen derleme</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Eklenen dosyalar</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Test adımları</value></data>
 </root>

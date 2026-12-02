@@ -478,7 +478,6 @@ Tämä poistaa .lua-tiedostot sijainnista Steam\config\stplug-in. Käynnistä St
   <data name="Settings_Accent_Green" xml:space="preserve"><value>Vihreä</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>Punainen</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>Hiilenharmaa</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Ota käyttöön</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>Pelaa</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>Asenna</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>Asennetaan</value></data>
@@ -574,7 +573,7 @@ Tämä poistaa .lua-tiedostot sijainnista Steam\config\stplug-in. Käynnistä St
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} sekuntia</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minuuttia</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} tuntia</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Värittää koko sovelluksen uudelleen — ikkunan, kortit ja tekstin, ei vain korostuksia. Valitse väri ja sitten Käytä.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Värittää koko sovelluksen uudelleen — ikkunan, kortit ja tekstin, ei vain korostuksia.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Käynnistys</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Suljetaan Steam, jotta LuaTools voi työskennellä sen tiedostojen kanssa…</value></data>
@@ -947,4 +946,26 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Laajenna sivupalkki</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Laajennukset</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Hallitse Steamin avausmoottoria ja kauppasivun laajennusta.</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nimi (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>Tyhjennä haku</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>Tee oma korjaus</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>Tee oma verkkokorjaus</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>Vaiheittainen opas korjausten paketointiin, paikalliseen testaukseen ja lähetykseen kohteeseen ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Toimintaperiaate ja takaisinmallinnuksen tarve</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Useimmat korjaukset vain ohjaavat API- tai aulakutsuja pelikansion wrapper-/overlay-tiedostoilla (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) ilman binäärimuutoksia. Importtien, merkkijonojen tai protokollien tutkinta tarvitaan vain mukautetussa todennuksessa, eheystarkistuksissa tai salatuissa paketeissa.</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. .zip-paketin rakenne ja SHA-256-tiiviste</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Paketin .zip-juuren on vastattava suoraan pelin asennuskansiota (ei ylimääräistä alikansiota). Lisää vain kevyet korjaustiedostot — ei koskaan tallennuksia, lokeja tai .exe-asentajia. Nimeä paketti muotoon &lt;AppID&gt;_&lt;Peli&gt;_Fix.zip ja laske SHA-256 PowerShellissä:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Paikallinen varmistus ennen lähetystä</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Varmuuskopioi pelin alkuperäiset tiedostot, pura .zip ja testaa sekä käynnistys että oikea aulayhteys. Varmista myös, että puhdas poisto palauttaa alkuperäiset tiedostot.</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Varoitus: älä koskaan testaa päätilillä peleissä, joissa on virallinen huijauksenesto.</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. Julkaisu luetteloon (ArthurS357/LuaTools-Catalog)</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Avaa Issue tai Pull Request osoitteessa ArthurS357/LuaTools-Catalog ja liitä mukaan &lt;AppID&gt;_&lt;Peli&gt;_Fix.zip, SHA-256-tiiviste, testattu build ja testausohjeet tarkistettavaksi ennen fixes-v1-julkaisua.</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Kopioi lähetysmalli</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Lähetysmalli kopioitu leikepöydälle.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Leikepöydän käyttö epäonnistui — sulje sitä varaava sovellus ja yritä uudelleen.</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Peli</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Testattu build</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Sisällytetyt tiedostot</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>Testivaiheet</value></data>
 </root>

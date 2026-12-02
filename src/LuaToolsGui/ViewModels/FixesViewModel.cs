@@ -4,6 +4,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -1268,4 +1269,65 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         if (RequestSignIn is not null) await RequestSignIn();
         return true;
     }
+
+    // ── Make your fix guide overlay ─────────────────────────────────
+
+    /// <summary>Test seam so clipboard tests can capture copied text or simulate COMException without racing the OS clipboard.</summary>
+    internal Action<string>? SetClipboardText { get; set; }
+
+    [ObservableProperty] private bool _isMakeFixOpen;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasMakeFixCopyFeedback))]
+    private string? _makeFixCopyFeedback;
+
+    [ObservableProperty] private bool _makeFixCopyFailed;
+
+    public bool HasMakeFixCopyFeedback => !string.IsNullOrEmpty(MakeFixCopyFeedback);
+
+    [RelayCommand]
+    private void OpenMakeFixGuide()
+    {
+        MakeFixCopyFeedback = null;
+        MakeFixCopyFailed = false;
+        IsMakeFixOpen = true;
+    }
+
+    [RelayCommand]
+    private void CloseMakeFixGuide()
+    {
+        IsMakeFixOpen = false;
+        MakeFixCopyFeedback = null;
+        MakeFixCopyFailed = false;
+    }
+
+    [RelayCommand]
+    private void CopyMakeFixTemplate()
+    {
+        string template = BuildMakeFixSubmissionTemplate();
+        try
+        {
+            (SetClipboardText ?? Clipboard.SetText)(template);
+            MakeFixCopyFailed = false;
+            MakeFixCopyFeedback = Resources.Strings.Fixes_MakeFix_Copied;
+        }
+        catch (ExternalException)
+        {
+            MakeFixCopyFailed = true;
+            MakeFixCopyFeedback = Resources.Strings.Fixes_MakeFix_CopyFailed;
+        }
+    }
+
+    internal static string BuildMakeFixSubmissionTemplate() => string.Join("\n",
+        "## Online Fix Submission — ArthurS357/LuaTools-Catalog",
+        "",
+        "- **App ID:** <AppID>",
+        $"- **{Resources.Strings.Fixes_MakeFix_Tpl_Game}:** <Game Name>",
+        $"- **{Resources.Strings.Fixes_MakeFix_Tpl_Build}:** <Steam BuildID / Version>",
+        $"- **{Resources.Strings.Fixes_MakeFix_Tpl_Files}:** <steam_api64.dll, OnlineFix.ini, ...>",
+        "- **SHA-256:** `<SHA-256 of the .zip>`",
+        "",
+        $"### {Resources.Strings.Fixes_MakeFix_Tpl_Steps}",
+        "1. ...",
+        "2. ...");
 }

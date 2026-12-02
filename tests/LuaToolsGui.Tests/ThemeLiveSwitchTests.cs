@@ -46,6 +46,9 @@ public sealed class ThemeHost : IDisposable
             // App.xaml's resources verbatim: the merge order, the top-level components BasedOn WPF-UI styles
             // (which only resolve from there) and the converters. A hand-built copy drifted once already.
             LoadCompiledAppXaml(app);
+            // Mirror App.StartupAsync(): apply the default palette before any view materializes WPF-UI's
+            // deferred derived brushes (which otherwise lock onto Windows' OS personalization color).
+            LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Amethyst);
 
             captured = Dispatcher.CurrentDispatcher;
             ready.Set();
@@ -192,16 +195,20 @@ public class ThemeLiveSwitchTests(ThemeHost host)
     [MemberData(nameof(RepaintedTokens))]
     public void Applying_a_palette_repaints_the_token(string key)
     {
-        host.Apply(AccentPalette.Amethyst);
-        var amethyst = host.BrushColor(key);
+        try
+        {
+            host.Apply(AccentPalette.Amethyst);
+            var amethyst = host.BrushColor(key);
 
-        host.Apply(AccentPalette.Green);
-        var green = host.BrushColor(key);
+            host.Apply(AccentPalette.Green);
+            var green = host.BrushColor(key);
 
-        green.Should().NotBe(amethyst, $"'{key}' did not follow the palette");
+            green.Should().NotBe(amethyst, $"'{key}' did not follow the palette");
 
-        host.Apply(AccentPalette.Amethyst);
-        host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back");
+            host.Apply(AccentPalette.Amethyst);
+            host.BrushColor(key).Should().Be(amethyst, $"'{key}' did not come back");
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
     }
 
     [Theory]
@@ -212,17 +219,21 @@ public class ThemeLiveSwitchTests(ThemeHost host)
         // Application.Resources, and assigning a Freezable there FREEZES it. The first switch worked, and
         // every switch after it silently did nothing to those surfaces. Two switches in a row is the
         // smallest test that catches it.
-        host.Apply(AccentPalette.Amethyst);
-        host.Apply(AccentPalette.Green);
-        var green = host.BrushColor(key);
+        try
+        {
+            host.Apply(AccentPalette.Amethyst);
+            host.Apply(AccentPalette.Green);
+            var green = host.BrushColor(key);
 
-        host.Apply(AccentPalette.Red);
-        var red = host.BrushColor(key);
+            host.Apply(AccentPalette.Red);
+            var red = host.BrushColor(key);
 
-        red.Should().NotBe(green, $"'{key}' froze after the first switch");
+            red.Should().NotBe(green, $"'{key}' froze after the first switch");
 
-        host.Apply(AccentPalette.Green);
-        host.BrushColor(key).Should().Be(green, $"'{key}' stopped tracking the palette");
+            host.Apply(AccentPalette.Green);
+            host.BrushColor(key).Should().Be(green, $"'{key}' stopped tracking the palette");
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
     }
 
     [Fact]
@@ -231,15 +242,17 @@ public class ThemeLiveSwitchTests(ThemeHost host)
         // MainWindow paints its root Grid with SurfaceBaseBrush, so this token IS the window colour. It is
         // called out separately because "the app still looks purple" is what the user reports, and this is
         // the single brush that claim is really about.
-        host.Apply(AccentPalette.Green);
-        host.BrushColor("SurfaceBaseBrush").Should().Be(
-            host.On(app => (Color)app.TryFindResource(AccentPalette.Green.Neutrals.SurfaceBaseKey)));
+        try
+        {
+            host.Apply(AccentPalette.Green);
+            host.BrushColor("SurfaceBaseBrush").Should().Be(
+                host.On(app => (Color)app.TryFindResource(AccentPalette.Green.Neutrals.SurfaceBaseKey)));
 
-        host.Apply(AccentPalette.Red);
-        host.BrushColor("SurfaceBaseBrush").Should().Be(
-            host.On(app => (Color)app.TryFindResource(AccentPalette.Red.Neutrals.SurfaceBaseKey)));
-
-        host.Apply(AccentPalette.Amethyst);
+            host.Apply(AccentPalette.Red);
+            host.BrushColor("SurfaceBaseBrush").Should().Be(
+                host.On(app => (Color)app.TryFindResource(AccentPalette.Red.Neutrals.SurfaceBaseKey)));
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
     }
 
     [Fact]
@@ -247,13 +260,17 @@ public class ThemeLiveSwitchTests(ThemeHost host)
     {
         // The templated half of the UI: nav pill, Primary buttons, toggles. It comes from WPF-UI's own
         // accent manager, not from our brushes, so it is a separate thing that can break on its own.
-        host.Apply(AccentPalette.Green);
-        host.On(app => app.TryFindResource("SystemAccentColorPrimary"))
-            .Should().Be(host.On(app => app.TryFindResource(AccentPalette.Green.PrimaryKey)));
+        try
+        {
+            host.Apply(AccentPalette.Green);
+            host.On(app => app.TryFindResource("SystemAccentColorPrimary"))
+                .Should().Be(host.On(app => app.TryFindResource(AccentPalette.Green.PrimaryKey)));
 
-        host.Apply(AccentPalette.Amethyst);
-        host.On(app => app.TryFindResource("SystemAccentColorPrimary"))
-            .Should().Be(host.On(app => app.TryFindResource(AccentPalette.Amethyst.PrimaryKey)));
+            host.Apply(AccentPalette.Amethyst);
+            host.On(app => app.TryFindResource("SystemAccentColorPrimary"))
+                .Should().Be(host.On(app => app.TryFindResource(AccentPalette.Amethyst.PrimaryKey)));
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
     }
 
     // ── Charcoal (Preto acinzentado) ─────────────────────────────────
@@ -282,17 +299,21 @@ public class ThemeLiveSwitchTests(ThemeHost host)
     [Fact]
     public void Amethyst_to_Charcoal_and_back_leaves_no_brush_on_the_previous_palette()
     {
-        host.Apply(AccentPalette.Amethyst);
-        var amethyst = Painted(AccentPalette.Amethyst);
+        try
+        {
+            host.Apply(AccentPalette.Amethyst);
+            var amethyst = Painted(AccentPalette.Amethyst);
 
-        host.Apply(AccentPalette.Charcoal);
-        foreach (var (key, expected) in Painted(AccentPalette.Charcoal))
-            Resolved(key).Should().Be(expected, $"'{key}' after Amethyst -> Charcoal");
-        host.IsFrozen("TextOnAccentBrush").Should().BeFalse("Charcoal repaints the on-accent text in place");
+            host.Apply(AccentPalette.Charcoal);
+            foreach (var (key, expected) in Painted(AccentPalette.Charcoal))
+                Resolved(key).Should().Be(expected, $"'{key}' after Amethyst -> Charcoal");
+            host.IsFrozen("TextOnAccentBrush").Should().BeFalse("Charcoal repaints the on-accent text in place");
 
-        host.Apply(AccentPalette.Amethyst);
-        foreach (var (key, expected) in amethyst)
-            Resolved(key).Should().Be(expected, $"'{key}' after Amethyst -> Charcoal -> Amethyst");
+            host.Apply(AccentPalette.Amethyst);
+            foreach (var (key, expected) in amethyst)
+                Resolved(key).Should().Be(expected, $"'{key}' after Amethyst -> Charcoal -> Amethyst");
+        }
+        finally { host.Apply(AccentPalette.Amethyst); }
     }
 
     public static TheoryData<string> EveryPalette() => new(AccentPalette.All.Select(p => p.Id));
@@ -316,6 +337,8 @@ public class ThemeLiveSwitchTests(ThemeHost host)
                 .Should().BeGreaterThanOrEqualTo(3.0, $"a switched-on track against the window ({id})");
             Wcag.Contrast(host.BrushColor("AccentBrush"), window)
                 .Should().BeGreaterThanOrEqualTo(4.5, $"accent text, tab underline and update dot ({id})");
+            Wcag.Contrast(host.BrushColor("TextOnAccentBrush"), host.BrushColor("AccentBrush"))
+                .Should().BeGreaterThanOrEqualTo(4.5, $"on-accent text on AccentBrush ({id})");
         }
         finally { host.Apply(AccentPalette.Amethyst); }
     }

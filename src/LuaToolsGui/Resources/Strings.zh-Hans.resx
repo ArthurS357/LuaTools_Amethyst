@@ -498,7 +498,6 @@
   <data name="Settings_Accent_Green" xml:space="preserve"><value>绿色</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>红色</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>炭灰色</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>应用</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>开始游戏</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>安装</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>正在安装</value></data>
@@ -594,7 +593,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} 秒</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} 分钟</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} 小时</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>为整个应用重新着色——窗口、卡片和文字，而不仅是强调色。选择一种颜色，然后选择“应用”。</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>为整个应用重新着色——窗口、卡片和文字，而不仅是强调色。</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>启动</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>正在关闭 Steam，以便 LuaTools 处理其文件…</value></data>
@@ -967,4 +966,26 @@ SHA-256 {3}
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>展开侧边栏</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>扩展</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>管理 Steam 解锁引擎和商店页面插件。</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>名称 (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>清除搜索</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>自制联机修复</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>制作你自己的联机修复</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>打包、本地验证并向 ArthurS357/LuaTools-Catalog 提交修复的分步指南</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. 工作原理与何时需要逆向工程</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>大多数联机修复只需在游戏目录放入包装/覆盖文件（steam_api64.dll、EOS、LAN/UDP、steam_appid.txt）来重定向 API 或大厅调用，无需修改二进制程序。仅当游戏使用自定义鉴权、完整性校验或加密数据包时，才需分析导入表、字符串或通信协议。</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. .zip 目录结构与 SHA-256 哈希</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>.zip 根目录必须直接对应游戏安装根目录（不要额外套一层文件夹）。仅包含轻量的修复文件，切勿放入存档、日志或 .exe 安装包。命名为 &lt;AppID&gt;_&lt;Game&gt;_Fix.zip，并在 PowerShell 中计算 SHA-256：</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. 提交前的本地验证</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>先备份游戏原文件，再解压 .zip 验证游戏启动及真实大厅联机；同时确认彻底移除后能无损还原为原始文件。</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>警告：切勿在带有官方或内核级反作弊的游戏中使用主账号进行测试。</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. 发布到 ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>在 ArthurS357/LuaTools-Catalog 提交 Issue 或 Pull Request，附上 .zip 文件、SHA-256 哈希、实测版本与验证步骤，经审核后收录至 fixes-v1。</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>复制提交模板</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>已将提交模板复制到剪贴板。</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>无法访问剪贴板 — 请关闭占用它的程序后重试。</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>游戏</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>测试版本</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>包含文件</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>测试步骤</value></data>
 </root>

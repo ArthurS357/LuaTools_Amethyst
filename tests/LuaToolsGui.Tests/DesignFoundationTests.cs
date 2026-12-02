@@ -198,6 +198,7 @@ public class DesignFoundationTests(ThemeHost host)
     [InlineData("ListItemStyle")]
     [InlineData("TabBarItemStyle")]
     [InlineData("SidebarToggleButtonStyle")]
+    [InlineData("AccentSwatchCardStyle")]
     public void Every_focusable_component_shows_a_keyboard_focus_ring(string key)
     {
         host.On(app =>
@@ -272,14 +273,15 @@ public class DesignFoundationTests(ThemeHost host)
     /// 1 / 126 / 6 after full-width Depots redesign and consolidated cleanup modal,
     /// 1 / 117 / 6 after Fixes &amp; Downloads modernization,
     /// 1 / 66 / 3 after Home, Add (DownloadView), Plugin, About &amp; Mode modernization,
-    /// 1 / 59 / 2 after Settings (avatar is an Ellipse; Bottom/None spacing tokens).
+    /// 1 / 59 / 2 after Settings (avatar is an Ellipse; Bottom/None spacing tokens),
+    /// 1 / 58 / 2 after moving Manage SortBy out of the collapsible filter panel onto the toolbar.
     /// What is left on purpose: FontSize 32 (ManageView empty icon);
     /// CornerRadius for a 3 px bar and one top-only header crop;
     /// Margin/Padding mostly in ManageView / ManageDetailFlyout / SettingsView plus root/dialog spacing.
     /// They never go up; lower them when one of those goes.
     /// </summary>
     private const int FontSizeCeiling = 1;
-    private const int MarginPaddingCeiling = 59;
+    private const int MarginPaddingCeiling = 58;
     private const int CornerRadiusCeiling = 2;
 
     private static readonly (string Name, Regex Pattern, int Ceiling)[] Literals =

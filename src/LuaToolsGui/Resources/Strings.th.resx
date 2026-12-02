@@ -478,7 +478,6 @@
   <data name="Settings_Accent_Green" xml:space="preserve"><value>เขียว</value></data>
   <data name="Settings_Accent_Red" xml:space="preserve"><value>แดง</value></data>
   <data name="Settings_Accent_Charcoal" xml:space="preserve"><value>เทาถ่าน</value></data>
-  <data name="Settings_Accent_Apply" xml:space="preserve"><value>นำไปใช้</value></data>
   <data name="Manage_Action_Play" xml:space="preserve"><value>เล่น</value></data>
   <data name="Manage_Action_Install" xml:space="preserve"><value>ติดตั้ง</value></data>
   <data name="Manage_Play_Installing_Title" xml:space="preserve"><value>กำลังติดตั้ง</value></data>
@@ -574,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} วินาที</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} นาที</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} ชั่วโมง</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>เปลี่ยนสีทั้งแอป — หน้าต่าง การ์ด และข้อความ ไม่ใช่แค่ส่วนที่เน้น เลือกสีแล้วเลือก นำไปใช้</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>เปลี่ยนสีทั้งแอป — หน้าต่าง การ์ด และข้อความ ไม่ใช่แค่ส่วนที่เน้น</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>เริ่มต้น</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>กำลังปิด Steam เพื่อให้ LuaTools ทำงานกับไฟล์ของมันได้…</value></data>
@@ -947,4 +946,26 @@ SHA-256 {3}
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>ขยายแถบด้านข้าง</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>ส่วนขยาย</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>จัดการเอนจินปลดล็อก Steam และปลั๊กอินหน้าร้านค้า</value></data>
+  <data name="Manage_Sort_NameZA" xml:space="preserve"><value>ชื่อ (Z–A)</value></data>
+  <data name="Manage_Sort_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Common_ClearSearch" xml:space="preserve"><value>ล้างการค้นหา</value></data>
+  <data name="Fixes_MakeFix_Button" xml:space="preserve"><value>สร้าง Fix ของคุณเอง</value></data>
+  <data name="Fixes_MakeFix_Title" xml:space="preserve"><value>สร้างออนไลน์ Fix ของคุณเอง</value></data>
+  <data name="Fixes_MakeFix_Subtitle" xml:space="preserve"><value>คู่มือทีละขั้นตอนสำหรับจัดแพ็กเกจ ทดสอบในเครื่อง และส่ง Fix ไปยัง ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. หลักการทำงานและเมื่อใดที่ต้องทำ Reverse Engineering</value></data>
+  <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Fix ส่วนใหญ่เพียงเปลี่ยนเส้นทางการเรียก API หรือล็อบบี้ด้วยไฟล์ wrapper/overlay ในโฟลเดอร์เกม (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) โดยไม่ต้องแก้ไขไฟล์ไบนารี จำเป็นต้องตรวจ imports สตริง หรือโปรโตคอลเฉพาะเกมที่มีระบบยืนยันตัวตน ตรวจความสมบูรณ์ หรือแพ็กเก็ตเข้ารหัส</value></data>
+  <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. โครงสร้าง .zip และค่าแฮช SHA-256</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>ระดับรูทของ .zip ต้องตรงกับโฟลเดอร์ติดตั้งเกมโดยตรง (ห้ามซ้อนโฟลเดอร์ครอบ) ใส่เฉพาะไฟล์แพตช์ขนาดเบาเท่านั้น — ห้ามใส่ไฟล์เซฟ ล็อก หรือไฟล์ติดตั้ง .exe ตั้งชื่อว่า &lt;AppID&gt;_&lt;Game&gt;_Fix.zip แล้วคำนวณ SHA-256 ใน PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. ตรวจสอบในเครื่องก่อนส่ง</value></data>
+  <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>สำรองไฟล์ต้นฉบับของเกม แตกไฟล์ .zip และทดสอบทั้งการเปิดเกมและการเชื่อมต่อล็อบบี้จริง พร้อมตรวจสอบว่าการลบออกคืนค่าไฟล์ต้นฉบับได้สะอาดหมดจด</value></data>
+  <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>คำเตือน: ห้ามทดสอบบนบัญชีหลักในเกมที่มีระบบป้องกันการโกงอย่างเป็นทางการเด็ดขาด</value></data>
+  <data name="Fixes_MakeFix_Sec4_Title" xml:space="preserve"><value>4. เผยแพร่สู่ ArthurS357/LuaTools-Catalog</value></data>
+  <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>เปิด Issue หรือ Pull Request บน ArthurS357/LuaTools-Catalog พร้อมแนบไฟล์ .zip ค่าแฮช SHA-256 บิลด์ที่ทดสอบ และขั้นตอนทดสอบเพื่อตรวจสอบก่อนเข้าสู่ fixes-v1</value></data>
+  <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>คัดลอกแม่แบบการส่ง</value></data>
+  <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>คัดลอกแม่แบบการส่งไปยังคลิปบอร์ดแล้ว</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>ไม่สามารถเข้าถึงคลิปบอร์ดได้ — ปิดแอปที่กำลังใช้งานอยู่แล้วลองอีกครั้ง</value></data>
+  <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>เกม</value></data>
+  <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>บิลด์ที่ทดสอบ</value></data>
+  <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>ไฟล์ที่แนบมา</value></data>
+  <data name="Fixes_MakeFix_Tpl_Steps" xml:space="preserve"><value>ขั้นตอนการทดสอบ</value></data>
 </root>

@@ -95,10 +95,10 @@
                         300/base  400/base  500/base  500/black  600/white  400/on-accent
              Steel        12.5:1     9.2:1     5.2:1      5.6:1      5.7:1         9.5:1
 
-         The one difference is the on-accent text. A 400 this light (the weight AccentBrush paints: the tab
-         underline, the update dot, the selected segment) cannot carry WHITE text - 2.1:1 - and no 400 can
-         clear 4.5:1 against both the window and white at once, so this palette pairs it with Graphite975
-         instead (AccentPalette.OnAccentKey). The other three keep white. -->
+         The one difference is the on-accent text. No 400 weight can clear 4.5:1 against both the dark
+         window and white at once (white on Steel400 is 2.1:1; on Violet400 it is 2.7:1; on Emerald400 it is
+         1.9:1; on Rose400 it is 2.7:1), so every palette pairs its 400 weight with its own 975Color
+         (Neutrals.DeepKey) via AccentPalette.OnAccentKey — clearing WCAG AAA (7.45:1 to 10.54:1). -->
     <Color x:Key="Steel300Color">#C4D0DF</Color>
     <Color x:Key="Steel400Color">#A3B3C7</Color>
     <Color x:Key="Steel500Color">#74859B</Color>
@@ -115,7 +115,7 @@
     <Color x:Key="Plum300Color">#A395C4</Color>  <!-- muted text -->
     <Color x:Key="Plum100Color">#DED5F2</Color>  <!-- secondary text -->
     <Color x:Key="Plum50Color">#F3EFFB</Color>   <!-- primary text -->
-    <Color x:Key="PureWhiteColor">#FFFFFF</Color><!-- text on filled accent (all but Charcoal) -->
+    <Color x:Key="PureWhiteColor">#FFFFFF</Color><!-- pure white primitive (kept for explicit white fills/highlights) -->
     <Color x:Key="Plum975Color">#07050C</Color>  <!-- deepest shell fill (WPF-UI BaseAlt) -->
     <Color x:Key="PlumTintColor">#EDE9FE</Color>  <!-- elevation overlay tint -->
 
@@ -264,8 +264,8 @@
     <SolidColorBrush x:Key="TextMutedBrush" Color="{DynamicResource Plum300Color}" />
     <SolidColorBrush x:Key="TextDimBrush" Color="{DynamicResource Plum400Color}" />
     <SolidColorBrush x:Key="TextDisabledBrush" Color="{DynamicResource Plum500Color}" />
-    <!-- Dynamic, not Static, so the brush stays unfrozen: Charcoal repaints it dark (AccentPalette.OnAccentKey). -->
-    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{DynamicResource PureWhiteColor}" />
+    <!-- Dynamic, not Static, so the brush stays unfrozen and tracks each palette's DeepKey (AccentPalette.OnAccentKey). -->
+    <SolidColorBrush x:Key="TextOnAccentBrush" Color="{DynamicResource Plum975Color}" />
 
     <!-- ── Accent ───────────────────────────────────────────────────────────────── -->
     <!-- Only the two weights the app's own markup actually paints with are declared as brushes. The
@@ -290,7 +290,7 @@
     <SolidColorBrush x:Key="SuccessTintBrush" Color="#1F22C55E" />
     <SolidColorBrush x:Key="SuccessTintStrongBrush" Color="#3322C55E" />
     <SolidColorBrush x:Key="SuccessInsetBrush" Color="#16351F" />
-    <SolidColorBrush x:Key="SuccessScrimBrush" Color="#CC16A34A" />  <!-- green-600 #16A34A @ 80% -->
+    <SolidColorBrush x:Key="SuccessScrimBrush" Color="#E6166534" />  <!-- green-800 #166534 @ 90%: white >= 5.6:1 even over white cover art -->
 
     <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource Warning400Color}" />
     <SolidColorBrush x:Key="WarningStrongBrush" Color="{StaticResource Warning500Color}" />

@@ -108,6 +108,8 @@ public class FilterOptionDisplayConverter : IValueConverter
             "Installed first" => Resources.Strings.Manage_Sort_InstalledFirst,
             "Recently added" => Resources.Strings.Manage_Sort_RecentlyAdded,
             "Name (A–Z)" => Resources.Strings.Manage_Sort_NameAZ,
+            "Name (Z–A)" => Resources.Strings.Manage_Sort_NameZA,
+            "App ID" => Resources.Strings.Manage_Sort_AppId,
             "Release date (newest)" => Resources.Strings.Manage_Sort_ReleaseNewest,
             "Metacritic" => Resources.Strings.Manage_Sort_Metacritic,
             "Most reviewed" => Resources.Strings.Manage_Sort_MostReviewed,
@@ -135,9 +137,18 @@ public class ResourceKeyToBrushConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (value is string key && !string.IsNullOrWhiteSpace(key)
-            && Application.Current?.TryFindResource(key) is Brush brush)
-            return brush;
+        if (value is string key && !string.IsNullOrWhiteSpace(key))
+        {
+            object? found = Application.Current?.TryFindResource(key);
+            if (found is Brush brush)
+                return brush;
+            if (found is Color color)
+            {
+                var solid = new SolidColorBrush(color);
+                solid.Freeze();
+                return solid;
+            }
+        }
 
         return Application.Current?.TryFindResource("TextMutedBrush") as Brush
                ?? (Brush)Brushes.Transparent;

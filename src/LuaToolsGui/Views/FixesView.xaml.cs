@@ -37,6 +37,8 @@ public partial class FixesView : UserControl, ISearchFocusable
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.CancelLoad();
+        // A sidebar click is not blocked by the scrim: close the guide so it never comes back open without focus.
+        _viewModel.CloseMakeFixGuideCommand.Execute(null);
     }
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -47,6 +49,18 @@ public partial class FixesView : UserControl, ISearchFocusable
         {
             FrameworkElement target = _viewModel.IsListMode ? GameListView : GameScroller;
             Motion.AnimateEntrance(target, fromY: 8, duration: Motion.ModeSwitchDuration);
+        }
+        else if (e.PropertyName == nameof(FixesViewModel.IsMakeFixOpen))
+        {
+            if (_viewModel.IsMakeFixOpen)
+            {
+                Motion.AnimateEntrance(MakeFixOverlay.Dialog, fromY: 12, duration: Motion.ViewTransitionDuration);
+                // After the Visibility binding has shown it: a collapsed button cannot take focus.
+                Dispatcher.BeginInvoke(() => MakeFixOverlay.CloseGuideButton.Focus(),
+                    System.Windows.Threading.DispatcherPriority.Input);
+            }
+            else if (MakeFixButton.IsVisible)
+                MakeFixButton.Focus();
         }
         else if (e.PropertyName == nameof(FixesViewModel.IsDetailOpen) && _viewModel.IsDetailOpen)
         {
@@ -65,7 +79,12 @@ public partial class FixesView : UserControl, ISearchFocusable
     {
         if (e.Key != Key.Escape) return;
 
-        if (_viewModel.IsConfirmingRevert)
+        if (_viewModel.IsMakeFixOpen)
+        {
+            e.Handled = true;
+            _viewModel.CloseMakeFixGuideCommand.Execute(null);
+        }
+        else if (_viewModel.IsConfirmingRevert)
         {
             e.Handled = true;
             _viewModel.CancelRevertConfirmCommand.Execute(null);
@@ -74,6 +93,10 @@ public partial class FixesView : UserControl, ISearchFocusable
         {
             e.Handled = true;
             _viewModel.CloseDetailCommand.Execute(null);
+        }
+        else
+        {
+            ISearchFocusable.TryClearFocusedSearch(SearchBox, e);
         }
     }
 
