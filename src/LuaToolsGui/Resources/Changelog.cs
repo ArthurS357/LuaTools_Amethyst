@@ -29,6 +29,14 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.9.3", "2026-12-02",
+            "Internal build: pairs with the AmethystTool v1.7.0 engine, pinned to its SHA-256, and makes engine upgrades keep your switches and its tools folder whole.",
+            [
+                "AmethystTool v1.7.0 installs only when the archive matches the compiled-in SHA-256 D6BCE991...7ADAA8B, whatever digest the release metadata claims and whether the tag reads v1.7.0 or 1.7.0; later releases require a valid digest served directly by GitHub (mirror-supplied digests outside the pin are refused before download).",
+                "The [shadow] record and auto_migrate switches survive an engine upgrade or reinstall, edited in place without touching the rest of amethysttool.toml.",
+                "The tools folder (version_pin.exe, pattern_migrate.exe) is extracted from the verified archive only, refusing symbolic links and paths outside it, and replaced as a whole on upgrade: a CLI still running keeps the previous set intact instead of a half-deleted mix.",
+                "Clear Content Cache (AppInfo) stays in Settings and now has a screen-reader name. No new network request.",
+            ]),
         new("1.9.2", "2026-12-02",
             "Internal build: sort, clear and a filter counter in Fixes, Copy App ID and Open game folder quick actions in Manage and Depots, F5 / Ctrl+R to refresh the current page, and an F1 keyboard shortcuts guide.",
             [

@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.9.3 — 2026-12-02 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.9.0` publica (que segue como `Latest`), pareada com o motor `AmethystTool v1.7.0`. Nenhuma request de rede nova, nenhum pacote NuGet novo.
+
+### AmethystTool v1.7.0: pin SHA-256 fail-closed
+
+- `AppConfig.AmethystToolPinnedTag = "v1.7.0"`, `AmethystToolPinnedAssetName = "AmethystTool-v1.7.0.zip"` e `AmethystToolPinnedSha256 = d6bce991...7adaa8b` (oficial `D6BCE9919682AA2AEFDFF2A64C9FC2AB7287DED607399093BD4AC899D7ADAA8B`).
+- `AmethystToolService.ResolveExpectedDigest`: para a tag `v1.7.0` (comparada sem o prefixo `v`, entao `1.7.0`/`V1.7.0` tambem) ou o asset `AmethystTool-v1.7.0.zip` (case-insensitive), o hash esperado e SEMPRE o pin compilado, mesmo com `digest` vazio ou adulterado no JSON. Releases futuras seguem exigindo `digest` publicado bem-formado (`AssetIntegrity.ParseDigest`, fail-closed).
+- `InstallAsync` verifica os bytes do stream fixado (`AssetIntegrity.OpenPinned` + `MatchesStream`, agora `[NotNullWhen(true)]`) e extrai DESSE stream; mismatch aborta antes de qualquer extracao e o temp e removido.
+- `GetStatusAsync` compara tags sem o prefixo `v`: um mirror que reporta `1.7.0` nao marca `v1.7.0` como desatualizada para sempre.
+- Protecao contra mirror de API: `GithubProxy.SendAsync` marca respostas vindas de mirror (`GithubProxy.CameFromMirror`) e `AmethystToolService` recusa antes do download qualquer release fora do pin `v1.7.0`/`1.7.0` cujo JSON tenha vindo de mirror (quem depende de mirror permanece na `v1.7.0` ate o pin subir).
+
+### Switches `[shadow] record` e `auto_migrate`
+
+- Escrita cirurgica e atomica no `amethysttool.toml` (comentarios, espacos e outras secoes preservados); `CarriedSettings` carrega `denuvo_aliases`, `record` e `auto_migrate` atraves de upgrade `v1.6.0` -> `v1.7.0` e reinstalacao.
+
+### Pasta `tools/` (`version_pin.exe`, `pattern_migrate.exe`)
+
+- Extracao so da allow-list, com `/` e `\` tratados igual, rejeicao de entradas symlink Unix (`S_IFLNK`), reparse points no staging e contencao via `FixAnalyzer.IsContained`.
+- Upgrade troca o conjunto inteiro: o novo e montado em `tools.new` e entra por rename, o antigo sai por rename para `tools.old`. Um CLI ainda em execucao faz o rename falhar por inteiro e o conjunto anterior fica intacto (antes, `Directory.Delete` parava no meio e deixava uma mistura das duas versoes). CLIs que a release nova nao traz somem com a pasta aposentada. Um crash entre os dois renames e recuperado na execucao seguinte (`tools.old` volta antes de qualquer limpeza) e `tools.old` nunca e apagada enquanto for a unica copia.
+
+### Limpar Cache
+
+- O botao "Limpar Cache de Conteudo (AppInfo)" de Configuracoes -> Backups segue presente e ganhou `AutomationProperties.Name`. O `ModeView` nao tem (e nunca teve) botao proprio de cache do motor.
+
+### Testes
+
+- Novo: `AmethystEngine170Tests` (pin `v1.7.0`/`1.7.0`, protecao `GithubProxy.CameFromMirror` e recusa pre-download fora do pin, mismatch com digest forjado, badge `HasModeUpdate`, botao AppInfo, switches `[shadow]` ao vivo + upgrade, extracao de `tools/` com `/` e `\`, zip-slip, symlink, upgrade com CLI bloqueado). Ampliado: `ChangelogTests`.
+
 ## 1.9.2 — 2026-12-02 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.9.0` publica (que segue como `Latest`). Nenhuma request de rede nova, nenhum pacote NuGet novo.
