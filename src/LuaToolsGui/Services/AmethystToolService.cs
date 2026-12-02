@@ -29,11 +29,13 @@ public sealed record AmethystToolStatus(
 ///
 /// <para>
 /// <b>Verification is fail-closed and that is the point.</b> Two of the four installed files are proxy
-/// DLLs loaded by steam.exe, and the bytes can arrive from a third-party mirror. A release with no
-/// published digest is therefore refused outright rather than installed unverified — there is nothing to
-/// compare against, and "couldn't check" must never read as "checked and fine". Unlike
-/// <see cref="SteamlessService"/> no pinned-hash fallback exists here, because this repository's releases
-/// do carry digests; adding one would only create a path around the check.
+/// DLLs loaded by steam.exe, and the bytes can arrive from a third-party mirror. For the pinned release
+/// (<see cref="AppConfig.AmethystToolPinnedTag"/>), the compiled-in SHA-256 is required regardless of the
+/// digest the release metadata reports; for any other release, a well-formed digest served directly by
+/// GitHub is mandatory rather than installing unverified bytes ("couldn't check" must never read as "checked
+/// and fine"). When the release JSON arrived through an API mirror (<see cref="GithubProxy.CameFromMirror"/>),
+/// any release outside the compiled-in pin is refused before downloading, so a mirror can never vouch for its
+/// own bytes (users relying on an API mirror stay on the pinned release until the pin is bumped).
 /// </para>
 ///
 /// <para>
@@ -57,12 +59,25 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     /// later use — beside the app's state, not in the Steam root.</summary>
     public static string ToolsDir => Path.Combine(StateDir, AmethystToolPlan.ToolsDirectory);
 
+    private string EffectiveStateDir => StateDirectoryOverride ?? StateDir;
+    private string EffectiveManifestPath => Path.Combine(EffectiveStateDir, "installed.json");
+    private string EffectiveToolsDir => Path.Combine(EffectiveStateDir, AmethystToolPlan.ToolsDirectory);
+
     private string? SteamDir => steam.EffectivePath;
 
     private GithubRelease? _cachedLatest;
 
+    /// <summary>Whether <see cref="_cachedLatest"/> came from an API mirror (see <see cref="GithubProxy.CameFromMirror"/>).
+    /// Kept here, not on the DTO, which stays immutable.</summary>
+    private bool _cachedLatestServedByMirror;
+
     /// <summary>How long the release lookup may take. Settable for tests only.</summary>
     internal TimeSpan StatusTimeout { get; init; } = TimeSpan.FromSeconds(8);
+
+    /// <summary>Test seams so install/update tests exercise real extraction and status without touching %AppData%, temp root, or real Steam.</summary>
+    internal string? StateDirectoryOverride { get; init; }
+    internal string? TempRootOverride { get; init; }
+    internal Func<bool> IsSteamRunningCheck { get; init; } = SteamService.IsSteamRunning;
 
     private sealed class Manifest
     {
@@ -76,7 +91,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         public string? BackupDirectory { get; set; }
     }
 
-    private static Manifest? ReadManifest() => ReadManifest(ManifestPath);
+    private Manifest? ReadManifest() => ReadManifest(EffectiveManifestPath);
 
     /// <summary>Release tag of the engine this app installed, from the on-disk record; null if none.</summary>
     public string? InstalledTag => ReadManifest()?.Tag;
@@ -95,7 +110,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         }
     }
 
-    private static void WriteManifest(Manifest m) => WriteManifest(ManifestPath, m);
+    private void WriteManifest(Manifest m) => WriteManifest(EffectiveManifestPath, m);
 
     private static void WriteManifest(string path, Manifest m)
     {
@@ -158,7 +173,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
 
     /// <summary>Where the last install put the files it displaced, or null if it displaced none or that
     /// folder is gone (see <see cref="LiveBackupDirectory"/>).</summary>
-    public virtual string? LastBackupDirectory => LiveBackupDirectory(ManifestPath);
+    public virtual string? LastBackupDirectory => LiveBackupDirectory(EffectiveManifestPath);
 
     /// <summary>
     /// The manifest's backup folder, if it still exists. Settings → Maintenance deletes exactly these folders
@@ -255,7 +270,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         string configPath, bool enabled, CancellationToken ct = default) =>
         SetBoolAsync(configPath, AmethystToolConfig.Section, AmethystToolConfig.Key, enabled, ct);
 
-    // ── [shadow] record / auto_migrate (engine v1.6.0) ───────────────────────────────────────────
+    // ── [shadow] record / auto_migrate (engine v1.6.0+, preserved through v1.7.0+) ────────────────
 
     /// <summary>
     /// <c>[shadow] record</c> and <c>auto_migrate</c> as the config file has them, each with the engine's
@@ -369,7 +384,11 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             if (res is null || !res.IsSuccessStatusCode) return null;
 
             var rel = JsonSerializer.Deserialize<GithubRelease>(await res.Content.ReadAsStringAsync(ct), JsonOpts);
-            if (rel is not null) _cachedLatest = rel;
+            if (rel is not null)
+            {
+                _cachedLatest = rel;
+                _cachedLatestServedByMirror = GithubProxy.CameFromMirror(res);
+            }
             return rel;
         }
         // Only the CALLER's cancellation propagates; our own timeout is "we don't know", same as a failure.
@@ -402,7 +421,9 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         var status = latest is null
             ? new AmethystToolStatus(installed, manifest?.Tag, null, UpdateAvailable: false, Offline: true)
             : new AmethystToolStatus(installed, manifest?.Tag, latest.TagName,
-                UpdateAvailable: installed && manifest?.Tag != latest.TagName, Offline: false);
+                UpdateAvailable: installed && !string.Equals(
+                    BareVersion(manifest?.Tag), BareVersion(latest.TagName), StringComparison.OrdinalIgnoreCase),
+                Offline: false);
 
         ReportUpdateAvailability(status.UpdateAvailable);
         return status;
@@ -424,7 +445,9 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             return (false, string.Format(
                 Resources.Strings.Amethyst_Err_MissingAsset, AppConfig.AmethystToolAssetPrefix + "*.zip"));
 
-        string tmp = Path.Combine(Path.GetTempPath(), "luatools-amethyst-" + Guid.NewGuid().ToString("N"));
+        string tmp = Path.Combine(
+            TempRootOverride ?? Path.GetTempPath(),
+            "luatools-amethyst-" + Guid.NewGuid().ToString("N"));
         string staged = Path.Combine(tmp, "extracted");
         Directory.CreateDirectory(staged);
         try
@@ -435,6 +458,20 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             // Local staging name is fixed: asset.Name is remote text (a mirror can make it "AmethystTool-..\..\x.zip")
             // and is only used for display below.
             string zipPath = Path.Combine(tmp, "amethysttool.zip");
+            bool servedByMirror = _cachedLatestServedByMirror; // set by the FetchLatestAsync above
+
+            // Fail-closed: for pinned v1.7.0, only the compiled SHA-256 passes; for other releases, a
+            // well-formed digest that GitHub itself served is mandatory. Decided before the download, so a
+            // refused release costs no bytes. See ResolveExpectedDigest and AssetIntegrity.
+            string? expectedDigest = ResolveExpectedDigest(latest.TagName, asset, servedByMirror);
+            if (expectedDigest is null)
+            {
+                if (servedByMirror)
+                    AppLog.Log($"amethysttool: {latest.TagName} came from an API mirror and is not the pinned " +
+                        $"{AppConfig.AmethystToolPinnedTag}; its mirror-supplied digest is not trusted");
+                return (false, string.Format(Resources.Strings.Plugin_Err_VerifyFailed, asset.Name));
+            }
+
             await gh.DownloadAssetAsync(asset.DownloadUrl, AppConfig.AmethystToolOwner,
                 AppConfig.AmethystToolRepo, zipPath, progress, ct);
 
@@ -442,11 +479,9 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             // are the bytes that get extracted. See AssetIntegrity.OpenPinned.
             using var pinned = AssetIntegrity.OpenPinned(zipPath);
 
-            // Fail-closed: an absent or malformed digest returns false here, so an unverifiable release
-            // stops the install instead of proceeding unchecked. See AssetIntegrity.
-            if (!AssetIntegrity.Matches(zipPath, asset.Digest))
+            if (!AssetIntegrity.MatchesStream(pinned, expectedDigest))
                 return (false, string.Format(Resources.Strings.Plugin_Err_VerifyFailed, asset.Name));
-            string zipSha = AssetIntegrity.Sha256OfFile(zipPath);
+            string zipSha = expectedDigest;
 
             // Zip-slip, absolute paths, duplicate destinations and zip bombs — refused before extraction.
             // ApplicationCode profile: this archive is a compiled plugin, not a Steam manifest.
@@ -454,7 +489,14 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
                 is { Blocked: true } analysis)
                 return (false, string.Format(Resources.Strings.Amethyst_Err_Archive, analysis.BlockReason));
 
-            ZipFile.ExtractToDirectory(zipPath, staged);
+            pinned.Position = 0;
+            using (var archive = new ZipArchive(pinned, ZipArchiveMode.Read, leaveOpen: true))
+            {
+                if (FindSymlinkEntry(archive) is { } symlink)
+                    return (false, string.Format(Resources.Strings.Amethyst_Err_Archive,
+                        $"entry '{symlink}' is a symbolic link"));
+                archive.ExtractToDirectory(staged);
+            }
             FlattenStagedLayout(staged);
 
             var plan = AmethystToolPlan.Create(
@@ -477,7 +519,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
                 return (false, Resources.Strings.Download_Notice_Cancelled);
 
             // The proxy DLLs are loaded by a running steam.exe and cannot be replaced under it.
-            bool wasRunning = SteamService.IsSteamRunning();
+            bool wasRunning = IsSteamRunningCheck();
             if (wasRunning)
             {
                 steam.StopSteam();
@@ -491,7 +533,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             // than leaving Steam closed with a failure reported. The backup folder still has the originals.
             if (wasRunning) steam.StartSteam();
 
-            InstallTools(staged, ToolsDir);
+            InstallTools(staged, EffectiveToolsDir);
 
             WriteManifest(new Manifest
             {
@@ -535,10 +577,44 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     }
 
     /// <summary>
+    /// The SHA-256 digest this release asset must match, or <see langword="null"/> to refuse it.
+    /// For the pinned <see cref="AppConfig.AmethystToolPinnedTag"/> / <see cref="AppConfig.AmethystToolPinnedAssetName"/>,
+    /// the compiled-in constant ALWAYS wins over whatever digest the release JSON reported. The tag is
+    /// compared without its <c>v</c> prefix, so a mirror re-tagging the release "1.7.0" still hits the pin.
+    /// Any other release takes the digest GitHub published — but only when GitHub itself served the JSON.
+    /// When <paramref name="servedByMirror"/>, that digest is the mirror's word about bytes the mirror may
+    /// also be serving, so it vouches for nothing and the release is refused.
+    /// </summary>
+    internal static string? ResolveExpectedDigest(string? tagName, GithubAsset asset, bool servedByMirror)
+    {
+        if (string.Equals(BareVersion(tagName), BareVersion(AppConfig.AmethystToolPinnedTag), StringComparison.OrdinalIgnoreCase)
+            || string.Equals(asset.Name, AppConfig.AmethystToolPinnedAssetName, StringComparison.OrdinalIgnoreCase))
+            return AssetIntegrity.ParseDigest(AppConfig.AmethystToolPinnedSha256);
+
+        return servedByMirror ? null : AssetIntegrity.ParseDigest(asset.Digest);
+    }
+
+    private static string? BareVersion(string? tag) => tag?.Trim().TrimStart('v', 'V');
+
+    /// <summary>Returns the first ZIP entry flagged with Unix symlink mode (<c>S_IFLNK</c>), or null.</summary>
+    internal static string? FindSymlinkEntry(ZipArchive archive)
+    {
+        const uint UnixFileTypeMask = 0xF000;
+        const uint UnixSymlinkType = 0xA000;
+        foreach (var entry in archive.Entries)
+        {
+            uint mode = (uint)entry.ExternalAttributes >> 16;
+            if ((mode & UnixFileTypeMask) == UnixSymlinkType)
+                return entry.FullName;
+        }
+        return null;
+    }
+
+    /// <summary>
     /// The switches carried across an update, each with the engine's default. The payload's amethysttool.toml
     /// replaces the one on disk, so without the carry every update would silently put them back:
-    /// Denuvo Mode off, and — engine v1.6.0 — <c>[shadow] record</c> off, which leaves <c>auto_migrate</c>
-    /// with no fingerprints to migrate from on the next Steam update.
+    /// Denuvo Mode off, and — engine v1.6.0+ / v1.7.0 — <c>[shadow] record</c> off (whose toggle must survive
+    /// engine updates) and <c>[shadow] auto_migrate</c> on (with no fingerprints when <c>record</c> is off).
     /// </summary>
     private static readonly (string Section, string Key, bool Default)[] CarriedSettings =
     [
@@ -610,39 +686,105 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         }
     }
 
-    /// <summary>The allow-listed CLIs present under <c>tools\</c> in the staging folder.</summary>
-    private static List<string> StagedTools(string staged) =>
-        [.. AmethystToolPlan.ToolFiles
-            .Select(name => Path.Combine(staged, AmethystToolPlan.ToolsDirectory, name))
-            .Where(File.Exists)];
+    private static bool IsReparsePoint(string path) =>
+        (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
+
+    /// <summary>The allow-listed CLIs present under <c>tools\</c> in the staging folder, skipping symlinks/reparse points.</summary>
+    private static List<string> StagedTools(string staged)
+    {
+        if (!FixAnalyzer.IsContained(staged, AmethystToolPlan.ToolsDirectory, out string toolsSubdir)
+            || !Directory.Exists(toolsSubdir)
+            || IsReparsePoint(toolsSubdir))
+            return [];
+
+        var list = new List<string>();
+        foreach (string name in AmethystToolPlan.ToolFiles)
+        {
+            string rel = Path.Combine(AmethystToolPlan.ToolsDirectory, name);
+            if (FixAnalyzer.IsContained(staged, rel, out string source)
+                && File.Exists(source)
+                && !IsReparsePoint(source))
+                list.Add(source);
+        }
+        return list;
+    }
 
     /// <summary>
     /// Copy the release's maintenance CLIs out of the staging folder before it is deleted. Only the names in
     /// <see cref="AmethystToolPlan.ToolFiles"/>, from the already verified and screened archive. Best effort:
     /// the engine is installed by now, and a missing CLI must not turn that into a reported failure.
+    ///
+    /// <para>
+    /// The new set is built in a sibling folder and swapped in with two renames. Deleting the old folder in
+    /// place could fail halfway on a CLI that is still running and leave a mix of both releases; a rename of
+    /// the folder fails as a whole instead, so the previous set stays intact and the next install retries.
+    /// A CLI an older release shipped and this one dropped goes away with the retired folder.
+    /// </para>
     /// </summary>
-    /// <returns>The names copied.</returns>
+    /// <returns>The names now in <paramref name="toolsDir"/>; empty when the previous set was kept.</returns>
     internal static IReadOnlyList<string> InstallTools(string staged, string toolsDir)
     {
+        string incoming = toolsDir + ".new";
+        string retired = toolsDir + ".old";
         var copied = new List<string>();
+        bool swapped = false;
         try
         {
-            // Start empty: a CLI an older release shipped and this one dropped must not outlive it.
-            if (Directory.Exists(toolsDir)) Directory.Delete(toolsDir, recursive: true);
+            // A crash between the two renames leaves the only copy of the previous set in tools.old.
+            TryRestore(retired, toolsDir);
+            DeleteDirectoryIfExists(incoming); // leftovers of an interrupted run
+            DeleteDirectoryIfExists(retired);
+            Directory.CreateDirectory(incoming);
             foreach (string source in StagedTools(staged))
             {
-                Directory.CreateDirectory(toolsDir);
                 string name = Path.GetFileName(source);
-                File.Copy(source, Path.Combine(toolsDir, name), overwrite: true);
+                File.Copy(source, Path.Combine(incoming, name));
                 copied.Add(name);
             }
+
+            if (Directory.Exists(toolsDir)) Directory.Move(toolsDir, retired);
+            if (copied.Count > 0) Directory.Move(incoming, toolsDir);
+            swapped = true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            AppLog.Log($"amethysttool: could not keep the release CLIs: {ex.Message}");
+            AppLog.Log($"amethysttool: could not replace the release CLIs, previous set kept: {ex.Message}");
+            TryRestore(retired, toolsDir);
+            copied.Clear();
         }
+
+        // Best effort. tools.old is kept while it is the only copy (a failed restore); the next run restores it.
+        try
+        {
+            DeleteDirectoryIfExists(incoming);
+            if (swapped || Directory.Exists(toolsDir)) DeleteDirectoryIfExists(retired);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Log($"amethysttool: could not clean up the CLI staging folders: {ex.Message}");
+        }
+
         if (copied.Count > 0) AppLog.Log($"amethysttool: CLIs kept in {toolsDir}: {string.Join(", ", copied)}");
         return copied;
+    }
+
+    private static void DeleteDirectoryIfExists(string path)
+    {
+        // A junction is removed as a link; Directory.Delete does not follow it into its target.
+        if (Directory.Exists(path)) Directory.Delete(path, recursive: true);
+    }
+
+    /// <summary>Puts the retired set back if the swap moved it away but could not finish.</summary>
+    private static void TryRestore(string retired, string toolsDir)
+    {
+        try
+        {
+            if (!Directory.Exists(toolsDir) && Directory.Exists(retired)) Directory.Move(retired, toolsDir);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Log($"amethysttool: could not restore the previous CLIs: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -741,11 +883,11 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
                 PluginIds.AmethystTool, local.Tag, DateTimeOffset.Now, files));
     }
 
-    private static void ClearManifest()
+    private void ClearManifest()
     {
-        try { if (File.Exists(ManifestPath)) File.Delete(ManifestPath); }
+        try { if (File.Exists(EffectiveManifestPath)) File.Delete(EffectiveManifestPath); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* best effort */ }
-        try { if (Directory.Exists(ToolsDir)) Directory.Delete(ToolsDir, recursive: true); }
+        try { if (Directory.Exists(EffectiveToolsDir)) Directory.Delete(EffectiveToolsDir, recursive: true); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* best effort */ }
     }
 

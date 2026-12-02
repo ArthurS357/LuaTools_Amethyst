@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Security.Cryptography;
 
@@ -115,7 +116,7 @@ internal static class AssetIntegrity
     ///
     /// <para>Hashing consumes the stream, so callers must reset <c>Position</c> before reusing it.</para>
     /// </summary>
-    public static bool MatchesStream(Stream stream, string? publishedDigest)
+    public static bool MatchesStream(Stream stream, [NotNullWhen(true)] string? publishedDigest)
     {
         if (ParseDigest(publishedDigest) is not { } want) return false;
 

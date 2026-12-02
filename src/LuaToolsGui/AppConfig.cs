@@ -317,13 +317,18 @@ public static class AppConfig
     // matching digest) and having every later check pass. Compiled in on purpose: NOT settings-driven, so
     // no configuration file can redirect an install that lands next to steam.exe.
     //
-    // The asset is matched by prefix + ".zip" (e.g. "AmethystTool-v1.0.0.zip") rather than by an exact
+    // The asset is matched by prefix + ".zip" (e.g. "AmethystTool-v1.7.0.zip") rather than by an exact
     // name, so a new release installs without an app rebuild while still refusing every other asset in the
-    // release. Verification stays fail-closed either way: the release's published sha256 digest is
-    // required, and v1.0.0 carries one (unlike Steamless above, no pinned hash is needed here).
+    // release. For the pinned v1.7.0 build, the compiled-in SHA-256 below is ALWAYS required (mirroring
+    // SteamlessPinnedSha256), while future releases continue requiring a well-formed published digest
+    // (fail-closed).
     public const string AmethystToolOwner = "ArthurS357";
     public const string AmethystToolRepo = "BetterSteamTools-Amethyst";
     public const string AmethystToolAssetPrefix = "AmethystTool-";
+    public const string AmethystToolPinnedTag = "v1.7.0";
+    public const string AmethystToolPinnedAssetName = "AmethystTool-v1.7.0.zip";
+    public const string AmethystToolPinnedSha256 =
+        "d6bce9919682aa2aefdff2a64c9fc2ab7287ded607399093bd4ac899d7adaa8b";
 
     // ── GitHub proxy mirrors (for blocked/throttled regions, e.g. China) ──────────────
     // github.com / api.github.com are often unreachable in some countries. Any GitHub request is tried

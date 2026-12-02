@@ -172,6 +172,7 @@
                     Margin="{DynamicResource SpaceLeft16}"
                     VerticalAlignment="Center"
                     Appearance="Caution"
+                    AutomationProperties.Name="{x:Static res:Strings.Settings_Btn_ClearAppInfo}"
                     Command="{Binding ClearAppInfoCommand}"
                     Content="{x:Static res:Strings.Settings_Btn_ClearAppInfo}"
                     Icon="{ui:SymbolIcon Warning24}"

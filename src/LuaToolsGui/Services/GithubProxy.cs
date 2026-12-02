@@ -159,6 +159,7 @@ public class GithubProxy
                     // too, not only on the next failure. Returning early used to leak it (and its pooled
                     // connection) on every request where a mirror succeeded after a direct failure.
                     lastResponse?.Dispose();
+                    if (candidate != url) MarkServedByMirror(res, candidate);
                     return res;
                 }
                 lastResponse?.Dispose();
@@ -175,6 +176,23 @@ public class GithubProxy
         }
         return lastResponse; // null if every attempt threw; else the last failed response
     }
+
+    private static readonly HttpRequestOptionsKey<bool> ServedByMirrorKey = new("LuaTools.GithubProxy.ServedByMirror");
+
+    private static void MarkServedByMirror(HttpResponseMessage res, string candidate)
+    {
+        res.RequestMessage ??= new HttpRequestMessage(HttpMethod.Get, candidate);
+        res.RequestMessage.Options.Set(ServedByMirrorKey, true);
+    }
+
+    /// <summary>
+    /// Whether <see cref="SendAsync"/> got <paramref name="res"/> from a third-party mirror rather than the
+    /// URL itself. Anything the mirror's JSON asserts — a digest above all — is then only the mirror's word:
+    /// a caller that places executable bytes must not let it vouch for them (see
+    /// <see cref="AmethystToolService.ResolveExpectedDigest"/>).
+    /// </summary>
+    public static bool CameFromMirror(HttpResponseMessage? res) =>
+        res?.RequestMessage?.Options.TryGetValue(ServedByMirrorKey, out bool viaMirror) == true && viaMirror;
 
     /// <summary>
     /// Download a (GitHub) URL to a file, trying direct then mirrors, streaming with progress. Throws if
