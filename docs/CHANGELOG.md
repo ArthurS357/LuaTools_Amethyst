@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.9.1 — 2026-12-02 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.9.0` publica (que segue como `Latest`). Nenhuma request de rede nova, nenhum pacote NuGet novo.
+
+### Aparencia: swatches de paleta e contraste WCAG AA
+
+- `Configuracoes -> Aparencia`: o `ComboBox` + botao Aplicar vira um `ItemsControl` de cards (`AccentSwatchCardStyle`, `RadioButton` em `WrapPanel`) com miniatura da janela, do card, do preenchimento 600 e do destaque 400 de cada paleta (`ResourceKeyToBrushConverter` aceita chave de `Color`). Um clique aplica ao vivo e persiste (`SelectAccentCommand` -> `SelectedAccent`, sem disparo duplo); foco `DefaultControlFocusVisualStyle`, `AutomationProperties.Name` por card. Chave `Settings_Accent_Apply` removida dos 30 `.resx` (orfa).
+- `TextOnAccentBrush` passa a usar o neutro mais profundo de cada paleta (`AccentPalette.OnAccentKey => Neutrals.DeepKey`, `*975Color`): branco sobre os 400 ficava entre 1,9:1 e 2,7:1; o 975 da 7,45:1 (Amethyst), 10,54:1 (Green), 7,52:1 (Red) e 9,48:1 (Charcoal). Usado so sobre `AccentBrush` (pills de Correcoes, flyout, `ViewModeToggle`).
+- `SuccessScrimBrush` (selo "Instalado" em Gerenciar/Correcoes): `#CC16A34A` -> `#E6166534` (green-800 a 90%); texto branco >= 5,67:1 ate sobre capa branca.
+
+### Atalhos
+
+- `Ctrl+1..8` (linha de cima ou NumPad) navegam para os 8 itens da sidebar na ordem do menu (Inicio, Adicionar, Downloads, Gerenciar, Depots, Correcoes, Extensoes, Sobre); `Ctrl+,` abre Configuracoes. `Ctrl` exato, sem repeticao, bloqueados como `Ctrl+B`/`Ctrl+K` (modal, onboarding, overlay com `ScrimBrush`/`ScrimSoftBrush`).
+- `Esc` (`ISearchFocusable.TryClearFocusedSearch`) limpa a busca focada e preenchida em Adicionar, Gerenciar, Depots e Correcoes, depois que overlays, flyouts e o dropdown de resultados ja tiveram prioridade; busca vazia ou foco fora dela deixa o `Esc` passar.
+
+### Gerenciar e Depots: ordenacao, limpar busca e contador
+
+- Ordenacao na barra de busca: Gerenciar ganha Nome (Z-A) e App ID (o seletor sai do painel de filtros); Depots ganha Nome (A-Z/Z-A), App ID e Adicionados recentemente. Desempate `.ThenBy(AppId)` em toda ordenacao, so com campos em memoria (zero I/O novo).
+- Botao `x` (`Common_ClearSearch`) ao lado da busca, visivel so com texto; `ClearButtonEnabled="False"` no `ui:TextBox`.
+- Contador `filtrados / total` (`PagedListViewModel.FilteredCount`) visivel so com busca ou filtro ativo, atualizado ao filtrar, limpar, recarregar e remover.
+
+### Correcoes: guia "Faca seu fix"
+
+- Botao no cabecalho abre `FixesMakeFixOverlay` (`ScrimBrush`, bloqueia os atalhos do shell): como o fix funciona, estrutura do `.zip` + `Get-FileHash`, validacao local com aviso de anti-cheat e envio para `ArthurS357/LuaTools-Catalog`. Fecha por `Esc` (prioridade sobre reverter, detalhe e busca), clique no fundo ou Fechar; o foco entra no guia ao abrir (`TabNavigation=Cycle`) e volta para o botao ao fechar.
+- "Copiar modelo de envio" copia um modelo Markdown sem URL nem request; falha de area de transferencia (`ExternalException`) vira aviso, anunciado por `LiveSetting=Polite`.
+
+### Testes
+
+- `ThemeHost` aplica Amethyst ao subir e os testes de tema voltam a Amethyst em `finally`/`Dispose`: resultado independente da ordem.
+- Novos/ampliados: `ShellShortcutsAndUpdateBadgesTests`, `FixesAndDownloadsUiTests`, `GameCleanupAndDepotsUiTests`, `ManageViewModelTests`, `SettingsPanelUiTests`, `AccentPaletteTests`, `ChangelogTests`.
+
 ## 1.9.0 — 2026-12-02
 
 Release publica que consolida as builds internas 1.8.3-1.8.13 (ultima publica: 1.8.2), com destaque para o ciclo 1.8.10-1.8.13 (todos os paineis modernizados, `Extensoes` unificado, Configuracoes em 4 abas, sidebar recolhivel) e fecha o polimento do shell: botao de recolher expandido, atalhos `Ctrl+B`/`Ctrl+K` e pontos de atualizacao disponivel.

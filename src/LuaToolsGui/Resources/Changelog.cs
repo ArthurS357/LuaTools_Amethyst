@@ -29,6 +29,15 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.9.1", "2026-12-02",
+            "Internal build: palette swatches in Appearance with readable on-accent text everywhere, Ctrl+1..8 and Ctrl+, navigation, sort and search clearing in Manage and Depots, and a Make your fix guide in Fixes.",
+            [
+                "Appearance shows each palette as a clickable swatch card that applies and saves in one click; the on-accent text of all four palettes is now dark (7.4:1 or better) and the Installed badge sits on a deeper green that keeps white text readable over any cover art.",
+                "Ctrl+1 to Ctrl+8 open the sidebar pages in order and Ctrl+, opens Settings; Esc clears a focused, filled search box once every overlay is closed. All shortcuts stay off while a confirmation or guide is open.",
+                "Manage and Depots sort by name (A-Z or Z-A), App ID or recently added with a stable tie-break, gain a clear-search button, and show a filtered / total counter while a search or filter is active.",
+                "Fixes gains a Make your fix guide: how online fixes work, packaging the .zip with its SHA-256, testing locally, and submitting to ArthurS357/LuaTools-Catalog, with a copyable submission template. No new network request.",
+                "Theme tests now start from and return to the Amethyst palette, so their result no longer depends on the order they run in.",
+            ]),
         new("1.9.0", "2026-12-02",
             "Every page on the modern layout, one Extensions page, Settings in four tabs, a collapsible sidebar with keyboard shortcuts and update dots, and a fourth Charcoal palette.",
             [
