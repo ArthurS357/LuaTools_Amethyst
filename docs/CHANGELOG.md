@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.9.0 — 2026-12-01 (pre-release local / candidato a 1.9.0, sem tag nem release publicada)
+
+Candidato a 1.9.0 empacotado so localmente para uma semana de testes. Consolida o ciclo 1.8.10-1.8.13 (todos os paineis modernizados, `Extensoes` unificado, Configuracoes em 4 abas, sidebar recolhivel) e fecha o polimento do shell: botao de recolher expandido, atalhos `Ctrl+B`/`Ctrl+K` e pontos de atualizacao disponivel.
+
+### Sidebar: botao de recolher expandido
+
+- Recolhida (64 px): o botao de expandir segue identico, caixa 40 x 36 com `PanelLeftExpand24` centrado em 25 DIP (teste exige largura 40, altura 36, sem rotulo nem dica).
+- Expandida (212 px): o `SidebarToggleButton` ocupa a linha (`Width=Auto`, `Stretch`, `SidebarToggleExpandedMargin` / `SidebarToggleExpandedPadding` em `Themes/Controls.xaml`): `PanelLeftContract24` na mesma celula de 40 px (dx <= 1 px entre estados), rotulo `Nav_Sidebar_Collapse` na coluna de texto dos `NavigationViewItem` (x = 45 DIP, dx <= 1 px) e dica `Ctrl+B` em pilula `ShortcutHintStyle` (`TextMutedBrush`, `SurfaceGhostBrush`, `RadiusSmall`). Hover `SurfaceTintBrush`, press `SurfaceActiveBrush`, foco `DefaultControlFocusVisualStyle`, `ToolTip` e `AutomationProperties.Name` preservados; rodape clicavel a 560 px.
+- O template do `SidebarToggleButtonStyle` passa a respeitar `HorizontalContentAlignment`/`Padding`; os valores do estilo base nao mudaram.
+
+### Atalhos globais
+
+- `MainWindow.HandleShellShortcut` (via `PreviewKeyDown`, ignorando repeticao de tecla): so `Ctrl` exato + `B`/`K`; `Ctrl+C`/`V`/`A`/`X`/`Z` e qualquer outra combinacao passam intactos, e `e.Handled` so e marcado quando o atalho rodou.
+- `Ctrl+B` executa `ToggleSidebarCommand` (persistido em `SettingsService.SidebarCollapsed`).
+- `Ctrl+K`: nas paginas com busca (`ISearchFocusable` em `DownloadView`, `ManageView`, `BuildsView`, `FixesView`; caixa `SearchBox`) foca e seleciona o texto; nas demais navega para Adicionar e foca a busca quando a pagina termina de carregar (`ISearchFocusable.Focus` espera o `Loaded`). O shell so conhece a interface.
+- Bloqueio: janela modal (`ComponentDispatcher.IsThreadModal`: `RemoveGameDialog`, `MessageBox`), onboarding aberto ou overlay de confirmacao visivel na pagina atual (`HasOpenOverlay`: camada visivel pintada com `ScrimBrush`, usado so por `ConfirmOverlay`, `AddOverwriteOverlay`, o overlay do Modo e o de reverter Correcoes, ou `ScrimSoftBrush`, usado so pelos flyouts de detalhe de Gerenciar e Correcoes).
+
+### Pontos de atualizacao disponivel
+
+- `AmethystToolService` e `PluginInstallerService` ganham `UpdateAvailabilityChanged`, disparado ao fim de cada `GetStatusAsync` (Home, pagina Plugin, card AmethystTool, auto-update ao abrir a Steam). Offline ou fonte ativa quebrada = `false`: nunca falso positivo.
+- `ExtensionsViewModel` (`HasModeUpdate`, `HasPluginUpdate`, `HasAnyUpdate`, rotulos acessiveis) marshala para a UI; `MainViewModel` expoe `Extensions`, `HasAppUpdate` (via `UpdateService.UpdateReady`, so com update da GUI baixado e preparado), `ExtensionsNavLabel` e `AboutNavLabel`.
+- Sidebar: `InfoBadge` nativo do `NavigationViewItem` com `NavUpdateBadgeStyle` (ponto 6 x 6 em `AccentBrush`, em `App.xaml` por ser `BasedOn` de `DotInfoBadgeStyle`): no canto do icone recolhido, centrado a direita expandido; icones sem deslocamento nos dois estados. Abas `Modo`/`Plugin`: `UpdateDotStyle` (`Ellipse` 8 x 8). `ToolTip` e `AutomationProperties.Name` viram "<item> · Update available" reaproveitando `Plugin_Badge_UpdateAvailable` (zero chave nova).
+- Limpeza automatica: o refresh forcado que a instalacao/atualizacao ja faz republica `false`; o auto-update sem pagina (`AutoUpdateAsync`, Steam aberta ou `/check-updates`) publica `false` ao instalar com sucesso. `OnUi` sempre enfileira, entao os reports chegam a UI na ordem em que foram feitos.
+- **Request nova (declarada):** uma consulta da release do AmethystTool no startup, so quando ele esta instalado; o card do Modo reaproveita o cache depois. O ponto do Sobre nao faz request propria: com `AppUpdateRepos` vazio (padrao do fork) nunca aparece. Nao existe ajuste `AutoCheckUpdates`.
+
+### Testes
+
+- `ShellShortcutsAndUpdateBadgesTests` (novo): status real do AmethystTool publica `true` e offline `false`; pontos seguem os servicos de qualquer thread e os rotulos dizem isso; atualizacao limpa os pontos (pela pagina e pelo `AutoUpdateAsync`); as 4 paginas com busca expoem `ISearchFocusable` e as 5 sem nao; `Ctrl+B`/`Ctrl+K` em qualquer pagina e bloqueados sob overlay/onboarding; overlay (`ScrimBrush` ou `ScrimSoftBrush`) so conta enquanto visivel.
+- `SidebarCollapseTests`: botao recolhido 40 x 36 sem rotulo, expandido > 150 px com rotulo na coluna do texto e dica dentro do botao, pontos visiveis em `AccentBrush` dentro do item sem mover icones (64 e 212 px).
+- `ChangelogTests`: `AppVersion.Current == "1.9.0"` e entrada 1.9.0.
+- 3.415 / 3.415 verdes; `DesignFoundationTests` segue em `1 / 59 / 2`; 30 `.resx` x 869 chaves, `PENDING_TRANSLATION = 0`.
 ## 1.8.13 — 2026-11-29 (build interna, sem tag nem release)
 
 Toggle da sidebar com icone de painel alinhado ao trilho e painel Adicionar modernizado: `DropZone` compacta inline, capas de ponta a ponta com cantos realmente arredondados e cards elevados. So existe na `main` e em pacote local; a proxima versao publica e a 1.9.0.
