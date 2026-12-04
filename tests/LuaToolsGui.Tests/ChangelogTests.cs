@@ -67,6 +67,9 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("Generate local package");    // Manage action
         text.Should().ContainEquivalentOf("config.vdf");                // local, read-only source
         text.Should().ContainEquivalentOf("metadata.json");             // verified backup format
+        text.Should().ContainEquivalentOf("stplug-in lua");             // second key source
+        text.Should().ContainEquivalentOf("lua-only backup");           // completed, not narrowed
+        text.Should().ContainEquivalentOf("full-width");                // detail actions no longer clipped
         text.Should().ContainEquivalentOf("No new network request");    // fork policy
     }
 

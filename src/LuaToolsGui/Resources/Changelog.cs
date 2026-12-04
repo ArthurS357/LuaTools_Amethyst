@@ -34,7 +34,9 @@ public static class Changelog
             [
                 "Add accepts Ctrl+V with .zip, .lua or .manifest files copied in Explorer, through the same install flow as drag and drop; a text-only clipboard still pastes into the search box, and nothing is taken while a dialog or confirmation is open.",
                 "Packages shared on Discord that wrap their files in one folder and add a readme install as they are; a dropped or pasted zip that carries an .exe, .dll or .bat, a symlink entry or a path outside its folder is refused whole.",
-                "Manage gains Generate local package: it reads only Steam's own appmanifest, depotcache and config.vdf, and writes the lua plus manifests into the manifest backup as a verified zip with metadata.json, or nothing at all when a depot is missing its manifest or decryption key. A different backup the game already has is never replaced.",
+                "Manage gains Generate local package: it reads only Steam's own appmanifest, depotcache and config.vdf, and writes the lua plus manifests into the manifest backup as a verified zip with metadata.json, or nothing at all when a depot is missing its manifest or decryption key. A depot key config.vdf lacks is taken from the game's installed stplug-in lua.",
+                "A lua-only backup (no manifests yet) is completed with the manifests, keeping every DLC and key its lua unlocked; a backup that already holds manifests is never replaced.",
+                "The quick actions in a game's detail are full-width buttons, so longer labels such as \"Abrir página da loja\" are no longer cut.",
                 "Depot keys never appear in the log or in any message. No new network request.",
             ]),
         new("1.9.3", "2026-12-02",

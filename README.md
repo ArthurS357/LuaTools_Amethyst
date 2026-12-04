@@ -589,8 +589,10 @@ Internal (on `main`, not released), working without Hubcap:
 - **Paste to install** — 1.9.4: Ctrl+V on the Add page installs `.zip`/`.lua`/`.manifest` files copied in Explorer,
   the same way as dropping them.
 - **Generate local package** — 1.9.4: Manage builds a package for a game Steam already has installed, from its
-  appmanifest, depotcache and `config.vdf` only (read-only, offline), into the manifest backup folder. Every depot
-  needs its manifest and decryption key, or nothing is written; a different backup the game already has is kept, not
+  appmanifest, depotcache and `config.vdf` only (read-only, offline), into the manifest backup folder. A key
+  `config.vdf` lacks (a game installed through a lua) comes from the installed `config\stplug-in\<appid>.lua`. Every
+  depot needs its manifest and decryption key, or nothing is written. A lua-only backup is completed with the
+  manifests and keeps every DLC and key its lua unlocked; a backup that already holds manifests is kept, not
   replaced; keys never reach the log. Note that the package holds
   those keys, so a backup folder synced to a cloud drive uploads them with it.
 
