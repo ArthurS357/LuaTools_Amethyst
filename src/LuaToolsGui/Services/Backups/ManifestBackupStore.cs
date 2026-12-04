@@ -661,6 +661,28 @@ public static class ManifestBackupStore
     }
 
     /// <summary>
+    /// The lua of the game's backup, read through the restore gate below (zip hash, exactly one lua, lua hash,
+    /// screening), and whether that backup is lua-only (metadata.json records no manifest). Null when there is no
+    /// backup or it does not verify: the local package generator only ever builds on a backup it can fully read.
+    /// </summary>
+    internal static (string Lua, bool LuaOnly)? ReadVerifiedLua(long appId, string destRoot)
+    {
+        string appDir = Path.Combine(destRoot, appId.ToString(CultureInfo.InvariantCulture));
+        string zipPath = ZipPath(appDir, appId);
+        if (IsLink(appDir) || IsLink(zipPath) || ReadMetadata(appDir, appId) is not { } meta) return null;
+        try
+        {
+            using var fs = new FileStream(zipPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            if (!VerifyArchive(fs, appId, meta)) return null;
+            using var zip = new ZipArchive(fs, ZipArchiveMode.Read);
+            return zip.GetEntry($"{appId.ToString(CultureInfo.InvariantCulture)}.lua") is { } entry
+                   && ReadEntry(entry, ManifestBackupPolicy.MaxLuaBytes) is { } lua
+                ? (DecodeText(lua), meta.Manifests.Count == 0 && !meta.EffectiveHasManifests) : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException) { return null; }
+    }
+
+    /// <summary>
     /// The restore gate: the zip must hash to the recorded SHA-256, hold exactly one <c>&lt;appid&gt;.lua</c>,
     /// and nothing but root-level lua/manifest entries — no folders, no "..", no drive letters, no symlink
     /// entries. Every entry must also agree with metadata.json (same manifest set, same per-file SHA-256) and be

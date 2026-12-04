@@ -15,7 +15,7 @@ public enum LocalPackageFailure
     NotInstalled,
     MissingManifest,
     MissingKey,
-    /// <summary>The game already has a different backup (usually its stplug-in lua, which may unlock more): kept.</summary>
+    /// <summary>The game already has a different backup with manifests (or one that does not verify): kept.</summary>
     ExistingBackup,
     WriteFailed,
 }
@@ -33,7 +33,8 @@ internal readonly record struct InstalledDepot(long DepotId, string ManifestId, 
 /// <summary>
 /// Builds a manifest package for a game Steam already has installed, from Steam's own files only:
 /// <c>steamapps\appmanifest_&lt;appid&gt;.acf</c> (installed depots and their manifest ids),
-/// <c>depotcache\&lt;depot&gt;_&lt;manifest&gt;.manifest</c> and the depot keys in <c>config\config.vdf</c>.
+/// <c>depotcache\&lt;depot&gt;_&lt;manifest&gt;.manifest</c> and the depot keys in <c>config\config.vdf</c>, with the
+/// installed <c>config\stplug-in\&lt;appid&gt;.lua</c> as a second key source for depots config.vdf lacks.
 /// </summary>
 /// <remarks>
 /// <para><b>Read-only and offline.</b> Steam files are only read (shared), nothing touches the network.</para>
@@ -41,7 +42,8 @@ internal readonly record struct InstalledDepot(long DepotId, string ManifestId, 
 /// <para><b>Fail-closed.</b> Every installed depot must have both a whole manifest in depotcache and a key, or
 /// nothing is written: a package missing one depot would restore a game that cannot start. The write itself is
 /// <see cref="ManifestBackupStore.BackupGenerated"/>: same atomic zip + metadata.json as every backup, and it
-/// re-checks every pinned manifest before writing. A different backup of the same game is never replaced.</para>
+/// re-checks every pinned manifest before writing. A different backup with manifests is never replaced; a lua-only
+/// one is completed, keeping everything its lua unlocks.</para>
 ///
 /// <para><b>Keys stay out of logs and messages.</b> They exist only in the lua bytes that go into the zip; the
 /// result type carries ids and counts, and only the store's reason (never lua text) reaches the log.</para>
@@ -53,8 +55,11 @@ public static partial class SteamLocalPackageExporter
 
     /// <summary>Package <paramref name="appId"/> into <paramref name="destRoot"/>.</summary>
     /// <param name="acfPath">The app's appmanifest, or null when Steam has none (not installed).</param>
+    /// <param name="stPlugInLuaPath"><c>config\stplug-in\&lt;appid&gt;.lua</c>: the second key source, read only for
+    /// depots config.vdf has no key for (a game installed through a lua). Null to use config.vdf alone.</param>
     public static LocalPackageResult Export(
-        long appId, string? acfPath, string depotCacheDir, string configVdfPath, string destRoot, string? name)
+        long appId, string? acfPath, string depotCacheDir, string configVdfPath, string? stPlugInLuaPath,
+        string destRoot, string? name)
     {
         if (appId is <= 0 or > uint.MaxValue || acfPath is null) return new(LocalPackageFailure.NotInstalled);
 
@@ -66,6 +71,9 @@ public static partial class SteamLocalPackageExporter
         var keys = new Dictionary<long, string>();
         foreach (var pair in SteamConfigVdf.ExtractKeys(config))
             keys[pair.DepotId] = pair.Key;
+        if (depots.Any(d => !keys.ContainsKey(d.DepotId)))
+            foreach (var entry in KeyedEntries(stPlugInLuaPath is null ? null : ReadUnlinked(stPlugInLuaPath), appId))
+                keys.TryAdd(entry.Id, entry.Key!); // config.vdf wins: a lua key only fills a gap
 
         foreach (var d in depots)
         {
@@ -78,7 +86,19 @@ public static partial class SteamLocalPackageExporter
         }
 
         byte[] lua = Encoding.UTF8.GetBytes(BuildLua(appId, depots, keys));
-        if (HasOtherBackup(appId, lua, destRoot)) return new(LocalPackageFailure.ExistingBackup);
+        if (HasOtherBackup(appId, lua, destRoot))
+        {
+            // A lua-only backup (no manifest) is completed, never narrowed: the new lua keeps, verbatim, every line of
+            // the stored one that is not about an id this package declares (DLC unlocks, tokens, pins and keys of
+            // depots this PC never installed, switched-off lines). The same merge over a backup with manifests that
+            // comes out identical is this export's own earlier promotion: accepted like an identical package.
+            // Anything else (a different backup with manifests, one that does not verify) is kept.
+            if (ManifestBackupStore.ReadVerifiedLua(appId, destRoot) is not { } stored
+                || CarriedLines(appId, depots, stored.Lua) is not { } carried)
+                return new(LocalPackageFailure.ExistingBackup);
+            lua = Encoding.UTF8.GetBytes(BuildLua(appId, depots, keys, carried));
+            if (!stored.LuaOnly && HasOtherBackup(appId, lua, destRoot)) return new(LocalPackageFailure.ExistingBackup);
+        }
 
         var outcome = ManifestBackupStore.BackupGenerated(
             appId, lua, depots.ToDictionary(static d => d.DepotId, static d => d.ManifestId), depotCacheDir, destRoot, name);
@@ -104,6 +124,48 @@ public static partial class SteamLocalPackageExporter
             Convert.ToHexStringLower(SHA256.HashData(lua)), StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>A lua's active <c>addappid(id, 1, "key")</c> entries whose id and key are well formed (64 hex).
+    /// Commented-out lines are not entries; anything malformed is skipped, never echoed.</summary>
+    private static IEnumerable<LuaEntry> KeyedEntries(string? luaText, long appId) =>
+        luaText is null ? [] : LuaFileParser.ParseText(luaText, appId).Entries
+            .Where(static e => SteamConfigVdf.IsValidPair(e.Id.ToString(CultureInfo.InvariantCulture), e.Key));
+
+    /// <summary>A Steam-side file's text, unless the path is a symlink or junction (it would read outside Steam).</summary>
+    private static string? ReadUnlinked(string path) =>
+        ManifestBackupStore.IsLink(path) ? null : SteamLibraryService.ReadSharedText(path);
+
+    /// <summary>
+    /// The stored lua's lines, verbatim, minus blanks, this generator's own headers and the lines about ids the
+    /// generated lua declares (its key and pin supersede them, commented or not). Null when one line names both a
+    /// declared id and another one: it cannot be split, so nothing is replaced.
+    /// </summary>
+    /// <remarks>Ids are read straight off every <c>addappid(</c>/<c>setManifestid(</c> call in the line, not through
+    /// <see cref="LuaFileParser"/>: a line the parser does not match (two calls, a trailing <c>;</c>) must not slip a
+    /// second, older key for an installed depot past this filter.</remarks>
+    private static List<string>? CarriedLines(long appId, IReadOnlyList<InstalledDepot> depots, string storedLua)
+    {
+        var declared = depots.Select(static d => d.DepotId).Concat(depots.Select(static d => d.DlcAppId).OfType<long>())
+            .Append(appId).ToHashSet();
+        var carried = new List<string>();
+        foreach (string raw in storedLua.Split('\n'))
+        {
+            string line = raw.TrimEnd('\r');
+            if (line.Trim() is "" or GeneratedHeader or KeptHeader) continue;
+            var ids = LuaCallIdRegex().Matches(line).Select(static m => long.TryParse(m.Groups[1].Value,
+                NumberStyles.None, CultureInfo.InvariantCulture, out long id) ? id : -1).ToList();
+            int mine = ids.Count(declared.Contains);
+            if (mine == 0) carried.Add(line);
+            else if (mine < ids.Count) return null;
+        }
+        return carried;
+    }
+
+    [GeneratedRegex(@"(?:addappid|setmanifestid)\s*\(\s*(\d+)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex LuaCallIdRegex();
+
+    private const string GeneratedHeader = "-- Generated by LuaTools from this PC's Steam installation";
+    private const string KeptHeader = "-- Kept from the earlier lua-only backup";
+
     /// <summary>
     /// <c>AppState → InstalledDepots → &lt;depot&gt; → manifest</c> (and <c>dlcappid</c>). Null when the file is
     /// unreadable or any installed depot is malformed: a depot that cannot be read cannot be packaged, and
@@ -128,12 +190,14 @@ public static partial class SteamLocalPackageExporter
         return depots;
     }
 
-    /// <summary>The SteamTools lua for these depots: the app, its installed DLCs, then each depot's key and pin.</summary>
-    internal static string BuildLua(long appId, IReadOnlyList<InstalledDepot> depots, IReadOnlyDictionary<long, string> keys)
+    /// <summary>The SteamTools lua for these depots: the app, its installed DLCs, then each depot's key and pin,
+    /// then any <paramref name="carried"/> lines of a lua-only backup being completed (see <see cref="CarriedLines"/>).</summary>
+    internal static string BuildLua(long appId, IReadOnlyList<InstalledDepot> depots, IReadOnlyDictionary<long, string> keys,
+        IReadOnlyList<string>? carried = null)
     {
         var inv = CultureInfo.InvariantCulture;
         var sb = new StringBuilder();
-        sb.Append("-- Generated by LuaTools from this PC's Steam installation\n");
+        sb.Append(GeneratedHeader + "\n");
         sb.Append(inv, $"addappid({appId})\n");
         foreach (long dlc in depots.Select(static d => d.DlcAppId).OfType<long>().Where(d => d != appId).Distinct().Order())
             sb.Append(inv, $"addappid({dlc})\n");
@@ -141,6 +205,11 @@ public static partial class SteamLocalPackageExporter
         {
             sb.Append(inv, $"addappid({d.DepotId}, 1, \"{keys[d.DepotId]}\")\n");
             sb.Append(inv, $"setManifestid({d.DepotId}, \"{d.ManifestId}\", 0)\n");
+        }
+        if (carried is { Count: > 0 })
+        {
+            sb.Append(KeptHeader + "\n");
+            foreach (string line in carried) sb.Append(line).Append('\n');
         }
         return sb.ToString();
     }

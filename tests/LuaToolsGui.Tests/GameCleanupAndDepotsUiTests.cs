@@ -1,8 +1,10 @@
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using AwesomeAssertions;
 using LuaToolsGui.Services;
 using LuaToolsGui.Services.Downloads;
@@ -1059,6 +1061,102 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
                 window?.Close();
                 Themes.Motion.AnimationsEnabledProvider = originalMotion;
             });
+        }
+    }
+
+    /// <summary>1.9.4: the quick actions sat in a 2-column grid that clipped "Abrir página da loja" (pt-BR) at the
+    /// flyout's width. Every action button must show its whole label, in every shipped language.</summary>
+    [Fact]
+    public async Task Manage_detail_action_labels_are_never_clipped_in_any_language()
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        env.WriteAcf(400, "Portal", 2048, 401);
+        await env.ManageVm.LoadAsync();
+        env.ManageVm.CancelBackgroundPrefetch();
+        await env.ManageVm.PrefetchTask;
+        await env.ManageVm.OpenDetailCommand.ExecuteAsync(env.ManageVm.Items.Single(t => t.AppId == 400));
+
+        string[] cultures = ["en", "ar", "bg", "cs", "da", "de", "el", "es", "es-419", "fi", "fr", "hu", "id", "it", "ja",
+            "ko", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sv", "th", "tr", "uk", "vi", "zh-Hans", "zh-Hant"];
+        host.On(_ =>
+        {
+            var originalCulture = CultureInfo.CurrentUICulture;
+            var originalMotion = Themes.Motion.AnimationsEnabledProvider;
+            Themes.Motion.AnimationsEnabledProvider = static () => false;
+            var clipped = new List<string>();
+            int checkedButtons = 0;
+            try
+            {
+                foreach (string culture in cultures)
+                {
+                    // x:Static labels resolve when the view loads, on this thread: a fresh flyout per language.
+                    CultureInfo.CurrentUICulture = new CultureInfo(culture);
+                    var flyout = new Views.ManageDetailFlyout { DataContext = env.ManageVm };
+                    var window = new Window
+                    {
+                        Width = 960,
+                        Height = 720,
+                        Left = -20000,
+                        Top = -20000,
+                        ShowActivated = false,
+                        ShowInTaskbar = false,
+                        WindowStartupLocation = WindowStartupLocation.Manual,
+                        Content = flyout,
+                    };
+                    try
+                    {
+                        window.Show();
+                        window.UpdateLayout();
+                        flyout.OpenStoreButton.Content.Should().Be(Resources.Strings.Manage_Action_OpenStore);
+                        if (culture == "pt-BR") // the label reported cut: really rendered in that language
+                            flyout.OpenStoreButton.Content.Should().Be("Abrir página da loja");
+                        foreach (var button in Descendants<Wpf.Ui.Controls.Button>(flyout))
+                        {
+                            if (button.Content is not string label || !button.IsVisible) continue;
+                            var text = Descendants<TextBlock>(button).FirstOrDefault(t => t.Text == label);
+                            if (text is null) continue;
+                            checkedButtons++;
+                            if (IsClippedWithin(text, button)) clipped.Add($"{culture}: {label}");
+                        }
+                    }
+                    finally { window.Close(); }
+                }
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = originalCulture;
+                Themes.Motion.AnimationsEnabledProvider = originalMotion;
+            }
+            checkedButtons.Should().BeGreaterThan(cultures.Length * 10, "every language renders the full action list");
+            clipped.Should().BeEmpty("a detail action must never cut its own label");
+        });
+    }
+
+    /// <summary>
+    /// Whether layout cut <paramref name="text"/> anywhere up to <paramref name="container"/>. An element arranged
+    /// narrower than it asked for keeps its full ActualWidth and gets a layout clip instead, so the clip is the
+    /// evidence (a ClipToBounds clip as wide as the element itself is not a cut).
+    /// </summary>
+    private static bool IsClippedWithin(FrameworkElement text, FrameworkElement container)
+    {
+        for (DependencyObject? node = text; node is not null; node = System.Windows.Media.VisualTreeHelper.GetParent(node))
+        {
+            if (node is FrameworkElement fe && System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(fe) is { } clip
+                && !clip.Bounds.IsEmpty && clip.Bounds.Width + 0.5 < fe.RenderSize.Width)
+                return true;
+            if (ReferenceEquals(node, container)) return false;
+        }
+        return false;
+    }
+
+    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is T match) yield return match;
+            foreach (var nested in Descendants<T>(child)) yield return nested;
         }
     }
 }

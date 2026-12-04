@@ -227,7 +227,10 @@ public sealed class ManifestBackupService : IDisposable
         string? acf = new SteamLibraryService(_steam).FindAppInstall(appId)?.AcfPath;
         try
         {
-            return SteamLocalPackageExporter.Export(appId, acf, depot, Path.Combine(root, "config", "config.vdf"),
+            // The lua path is built from the numeric appid, so it cannot point outside config\stplug-in.
+            string? lua = _steam.StPlugInDir is { } plug
+                ? Path.Combine(plug, $"{appId.ToString(CultureInfo.InvariantCulture)}.lua") : null;
+            return SteamLocalPackageExporter.Export(appId, acf, depot, Path.Combine(root, "config", "config.vdf"), lua,
                 dest, _appList.GetName(appId));
         }
         catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)

@@ -311,42 +311,43 @@
                                 Content="{x:Static res:Strings.Manage_Action_RemoveDrm}"
                                 Icon="{ui:SymbolIcon WrenchScrewdriver24}"
                                 IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
-                            <UniformGrid Margin="{DynamicResource SpaceTop8}" Columns="2" Rows="2">
-                                <ui:Button
-                                    Margin="0,0,4,4"
-                                    HorizontalAlignment="Stretch"
-                                    Command="{Binding DataContext.OpenStorePageCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static res:Strings.Manage_Action_OpenStore}"
-                                    Icon="{ui:SymbolIcon Globe24}"
-                                    ToolTip="{x:Static res:Strings.Manage_Action_OpenStore}" />
-                                <ui:Button
-                                    Margin="4,0,0,4"
-                                    HorizontalAlignment="Stretch"
-                                    Command="{Binding DataContext.OpenInSteamCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static res:Strings.Manage_Action_OpenInSteam}"
-                                    Icon="{ui:SymbolIcon Open24}"
-                                    ToolTip="{x:Static res:Strings.Manage_Action_OpenInSteam}" />
-                                <ui:Button
-                                    Margin="0,4,4,0"
-                                    HorizontalAlignment="Stretch"
-                                    Command="{Binding DataContext.RevealFileCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static res:Strings.Manage_Action_Reveal}"
-                                    Icon="{ui:SymbolIcon FolderOpen24}"
-                                    ToolTip="{x:Static res:Strings.Manage_Action_Reveal}" />
-                                <ui:Button
-                                    x:Name="CopyAppIdButton"
-                                    Margin="4,4,0,0"
-                                    HorizontalAlignment="Stretch"
-                                    AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
-                                    Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
-                                    CommandParameter="{Binding}"
-                                    Content="{x:Static res:Strings.Manage_Action_CopyAppId}"
-                                    Icon="{ui:SymbolIcon Copy24}"
-                                    ToolTip="{x:Static res:Strings.Manage_Action_CopyAppId}" />
-                            </UniformGrid>
+                            <!-- Full width like every other action: a 2-column grid clipped longer labels
+                                 ("Abrir página da loja" in pt-BR) at the flyout's 380 px. -->
+                            <ui:Button
+                                x:Name="OpenStoreButton"
+                                Margin="{DynamicResource SpaceTop8}"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding DataContext.OpenStorePageCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_OpenStore}"
+                                Icon="{ui:SymbolIcon Globe24}"
+                                ToolTip="{x:Static res:Strings.Manage_Action_OpenStore}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceTop8}"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding DataContext.OpenInSteamCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_OpenInSteam}"
+                                Icon="{ui:SymbolIcon Open24}"
+                                ToolTip="{x:Static res:Strings.Manage_Action_OpenInSteam}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceTop8}"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding DataContext.RevealFileCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_Reveal}"
+                                Icon="{ui:SymbolIcon FolderOpen24}"
+                                ToolTip="{x:Static res:Strings.Manage_Action_Reveal}" />
+                            <ui:Button
+                                x:Name="CopyAppIdButton"
+                                Margin="{DynamicResource SpaceTop8}"
+                                HorizontalAlignment="Stretch"
+                                AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
+                                Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_CopyAppId}"
+                                Icon="{ui:SymbolIcon Copy24}"
+                                ToolTip="{x:Static res:Strings.Manage_Action_CopyAppId}" />
                             <ui:Button
                                 x:Name="OpenGameFolderButton"
                                 Margin="{DynamicResource SpaceTop8}"

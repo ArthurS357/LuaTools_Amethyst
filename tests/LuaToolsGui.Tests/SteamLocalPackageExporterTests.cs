@@ -36,7 +36,7 @@ public sealed class SteamLocalPackageExporterTests : IDisposable
         _steamRoot = Path.Combine(_dir, "steam");
         _dest = Path.Combine(_dir, "backup");
         Directory.CreateDirectory(Path.Combine(_steamRoot, "steamapps"));
-        Directory.CreateDirectory(Path.Combine(_steamRoot, "config"));
+        Directory.CreateDirectory(StPlugIn);
         Directory.CreateDirectory(DepotCache);
     }
 
@@ -48,6 +48,8 @@ public sealed class SteamLocalPackageExporterTests : IDisposable
     private string DepotCache => Path.Combine(_steamRoot, "depotcache");
     private string AcfPath => Path.Combine(_steamRoot, "steamapps", $"appmanifest_{App}.acf");
     private string ConfigVdf => Path.Combine(_steamRoot, "config", "config.vdf");
+    private string StPlugIn => Path.Combine(_steamRoot, "config", "stplug-in");
+    private string InstalledLua => Path.Combine(StPlugIn, $"{App}.lua");
     private string AppDir => Path.Combine(_dest, App.ToString(CultureInfo.InvariantCulture));
 
     private void WriteAcf() => File.WriteAllText(AcfPath, $$"""
@@ -119,7 +121,21 @@ public sealed class SteamLocalPackageExporterTests : IDisposable
     }
 
     private LocalPackageResult Export() =>
-        SteamLocalPackageExporter.Export(App, AcfPath, DepotCache, ConfigVdf, _dest, "Test Game");
+        SteamLocalPackageExporter.Export(App, AcfPath, DepotCache, ConfigVdf, InstalledLua, _dest, "Test Game");
+
+    /// <summary>The generated package as the restore gate hands it back: its entries, its parsed lua and its text.</summary>
+    private (List<string> Entries, LuaContents Lua, string Text) Restored()
+    {
+        var staged = ManifestBackupStore.StageVerifiedRestore(App, _dest, Path.Combine(_dir, "staging"));
+        staged.Should().NotBeNull("the package must pass the restore gate");
+        using (staged!.Value.Pin)
+        using (var zip = new ZipArchive(staged.Value.Pin, ZipArchiveMode.Read, leaveOpen: true))
+        using (var reader = new StreamReader(zip.GetEntry($"{App}.lua")!.Open()))
+        {
+            string text = reader.ReadToEnd();
+            return ([.. zip.Entries.Select(static e => e.FullName)], LuaFileParser.ParseText(text, App), text);
+        }
+    }
 
     // ── Success ─────────────────────────────────────────────────────
 
@@ -194,7 +210,7 @@ public sealed class SteamLocalPackageExporterTests : IDisposable
     public void No_appmanifest_or_no_depots_is_not_installed()
     {
         WriteConfig();
-        SteamLocalPackageExporter.Export(App, null, DepotCache, ConfigVdf, _dest, null).Failure
+        SteamLocalPackageExporter.Export(App, null, DepotCache, ConfigVdf, InstalledLua, _dest, null).Failure
             .Should().Be(LocalPackageFailure.NotInstalled);
 
         File.WriteAllText(AcfPath, "\"AppState\" { \"appid\" \"1245620\" \"InstalledDepots\" { } }");
@@ -218,6 +234,116 @@ public sealed class SteamLocalPackageExporterTests : IDisposable
         Export().Should().Be(new LocalPackageResult(LocalPackageFailure.ExistingBackup));
         File.ReadAllBytes(Path.Combine(AppDir, $"{App}.zip")).Should().Equal(zipBefore);
         File.ReadAllText(metadata).Should().Be(metaBefore);
+    }
+
+    // ── Second key source: the installed stplug-in lua ──────────────
+
+    [Fact]
+    public void A_key_config_vdf_lacks_comes_from_the_installed_lua_and_config_vdf_still_wins()
+    {
+        WriteInstalledGame(withDlcKey: false);
+        string otherBaseKey = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
+        File.WriteAllText(InstalledLua,
+            $"addappid({App})\naddappid({BaseDepot}, 1, \"{otherBaseKey}\")\naddappid({DlcDepot}, 1, \"{_dlcKey}\") -- DLC\n");
+
+        Export().Should().Be(new LocalPackageResult(LocalPackageFailure.None, DepotCount: 2));
+
+        var (entries, lua, _) = Restored();
+        entries.Should().Contain($"{DlcDepot}_{DlcGid}.manifest");
+        lua.Entries.Single(e => e.Id == DlcDepot).Key.Should().Be(_dlcKey, "config.vdf had none, the lua fills the gap");
+        lua.Entries.Single(e => e.Id == BaseDepot).Key.Should().Be(_baseKey, "config.vdf stays the first source");
+        TestLogRedirect.ReadLog().Should().NotContainEquivalentOf(_dlcKey).And.NotContainEquivalentOf(otherBaseKey);
+    }
+
+    [Theory]
+    [InlineData("-- addappid({0}, 1, \"{1}\")")]     // commented out
+    [InlineData("addappid({0}, 1, \"{1}zz\")")]      // not 64 hex
+    [InlineData("addappid({0}, 1, \"0123\")")]       // too short
+    [InlineData("addappid({0})")]                    // no key at all
+    public void A_commented_or_malformed_lua_key_is_no_key(string line)
+    {
+        WriteInstalledGame(withDlcKey: false);
+        File.WriteAllText(InstalledLua, string.Format(CultureInfo.InvariantCulture, line, DlcDepot, _dlcKey));
+
+        Export().Should().Be(new LocalPackageResult(LocalPackageFailure.MissingKey, DepotId: DlcDepot));
+        Directory.Exists(_dest).Should().BeFalse("nothing is written");
+    }
+
+    // ── Completing a lua-only backup ────────────────────────────────
+
+    /// <summary>The usual lua-only backup: the stplug-in lua backed up before Steam downloaded any manifest.</summary>
+    private void BackUpLuaOnly(string lua)
+    {
+        File.WriteAllText(InstalledLua, lua);
+        ManifestBackupStore.BackupOne(App, StPlugIn, DepotCache, _dest, "Test Game").Failed.Should().BeFalse();
+        ManifestBackupStore.ReadMetadata(AppDir, App)!.EffectiveHasManifests.Should().BeFalse();
+    }
+
+    [Fact]
+    public void A_lua_only_backup_is_completed_and_keeps_everything_its_lua_unlocked()
+    {
+        const long OtherDlc = 3333330, OtherDepot = 4444441, OffDepot = 4444442;
+        string otherKey = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
+        string offKey = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
+        string staleKey = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
+        string[] kept =
+        [
+            "-- from the Discord pack",
+            $"addtoken({App}, \"1234567890\")",
+            $"addappid({OtherDlc})",
+            $"addappid({OtherDepot}, 1, \"{otherKey}\") -- Extra depot",
+            $"setManifestid({OtherDepot}, \"999\", 0)",
+            $"-- addappid({OffDepot}, 1, \"{offKey}\")",
+        ];
+        BackUpLuaOnly(string.Join("\r\n", [
+            $"addappid({App})", .. kept,
+            // About installed depots: superseded by this PC's key and pin, even in a form the parser misses.
+            $"addappid({BaseDepot}, 1, \"{staleKey}\");", $"setManifestid({BaseDepot}, \"111\", 0)", $"-- setManifestid({DlcDepot}, \"222\", 0)",
+        ]) + "\r\n");
+        WriteInstalledGame();
+
+        Export().Should().Be(new LocalPackageResult(LocalPackageFailure.None, DepotCount: 2));
+
+        var (entries, lua, text) = Restored();
+        entries.Should().BeEquivalentTo($"{App}.lua", $"{BaseDepot}_{BaseGid}.manifest", $"{DlcDepot}_{DlcGid}.manifest");
+        text.Split('\n').Should().Contain(kept, "every line about an id this PC did not install is kept verbatim");
+        text.Should().NotContain(staleKey).And.NotContain("\"111\"").And.NotContain("\"222\"").And.NotContain("\r");
+        lua.Entries.Single(e => e.Id == BaseDepot).Key.Should().Be(_baseKey);
+        lua.ActivePins.Should().Contain(BaseDepot, BaseGid).And.Contain(DlcDepot, DlcGid).And.Contain(OtherDepot, "999");
+        lua.DisabledEntries.Should().ContainSingle(e => e.Id == OffDepot);
+        ManifestBackupStore.ReadMetadata(AppDir, App)!.EffectiveManifestCount.Should().Be(2);
+        ManifestBackupStore.LoadOrScanIndex(_dest).Games.Should().ContainSingle(g => g.AppId == App && g.ManifestCount == 2);
+        TestLogRedirect.ReadLog().Should().NotContainEquivalentOf(otherKey).And.NotContainEquivalentOf(offKey)
+            .And.NotContainEquivalentOf(staleKey);
+
+        // Exporting again over its own promotion is the same package, not "another backup".
+        Export().Should().Be(new LocalPackageResult(LocalPackageFailure.None, DepotCount: 2));
+        Restored().Text.Should().Be(text);
+    }
+
+    [Fact]
+    public void A_lua_only_backup_with_a_line_that_cannot_be_split_is_kept()
+    {
+        BackUpLuaOnly($"addappid({App})\naddappid({BaseDepot}, 1, \"{new string('b', 64)}\") addappid(3333330)\n");
+        byte[] zipBefore = File.ReadAllBytes(Path.Combine(AppDir, $"{App}.zip"));
+        WriteInstalledGame();
+
+        Export().Should().Be(new LocalPackageResult(LocalPackageFailure.ExistingBackup));
+        File.ReadAllBytes(Path.Combine(AppDir, $"{App}.zip")).Should().Equal(zipBefore);
+    }
+
+    [Fact]
+    public void A_lua_only_backup_that_does_not_verify_is_kept()
+    {
+        BackUpLuaOnly($"addappid({App})\naddappid(3333330)\n");
+        string zip = Path.Combine(AppDir, $"{App}.zip");
+        byte[] tampered = File.ReadAllBytes(zip);
+        tampered[^1] ^= 0xFF;
+        File.WriteAllBytes(zip, tampered);
+        WriteInstalledGame();
+
+        Export().Should().Be(new LocalPackageResult(LocalPackageFailure.ExistingBackup));
+        File.ReadAllBytes(zip).Should().Equal(tampered);
     }
 
     [Fact]
