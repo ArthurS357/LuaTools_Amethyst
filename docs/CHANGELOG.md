@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.9.5 — 2026-12-04 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.9.0` publica (que segue como `Latest`). Fecha o segundo pilar pos-Hubcap: trocar pacotes entre cofres e instalar sem rede, com pasta em nuvem segura. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.
+
+### Backup de manifests: exportar indice e sincronizacao automatica
+
+- Botao "Exportar indice" grava `manifest-index.json` na raiz do cofre (`AtomicFile.WriteAllBytes`, `inPlaceFallback: false`): `schemaVersion` 1, `generatedAtUtc` e `entries` ordenadas por AppID com `appId`, `gameName`, `kind` (`complete`/`lua-only`), `depotCount`, `zipFileName` (`<id>/<id>.zip`), `zipSizeBytes`, `zipSha256` e `updatedAtUtc`. Cada zip passa pelo gate do restore (`ManifestBackupStore.ArchiveProblem`, SHA-256 do `metadata.json`) antes de entrar; o que nao verifica fica fora e e contado como recusado. Nunca leva `DecryptionKey`, `addtoken` nem texto do lua. Roda fora da UI, serializado com as outras passadas do backup, com retorno inline (`LiveSetting=Polite`).
+- Quando `manifest-index.json` ja existe no cofre, qualquer gravacao bem-sucedida no cofre (`BackupOne`, `BackupGenerated`, `SteamLocalPackageExporter`, `ImportFolder`, `GenerateMissing` e `BackupAll`, que tambem poda pastas removidas) atualiza atomicamente o indice por metadados (sem hidratar zips em nuvem e sem criar o arquivo se ainda nao foi exportado); se o arquivo estiver bloqueado no momento, a operacao principal segue integra, o indice existente e preservado e um `WARN` limpo vai ao log.
+
+### Fonte customizada (somente leitura)
+
+- Configuracoes › Backup de manifests ganha "Fonte customizada" (Procurar…/Limpar com `CanExecute` reativo, `CustomSourceDirectory` em `settings.json`). Aceita so caminho absoluto existente, que nao seja link e que nao se sobreponha a pasta do backup (validacao bidirecional em `TrySetFolder` e `TrySetCustomSource`). Layout de cofre (`<id>\<id>.zip` + `metadata.json`) ou zips soltos `<appid>.zip`; `manifest-index.json`, quando existe, manda (indice ilegivel, link, `kind`/`depotCount`/`zipSizeBytes` invalidos ou entrada ausente = recusa fail-closed na listagem e na instalacao).
+- A busca da aba Adicionar lista, ao lado dos resultados online e nunca no lugar deles, os pacotes do Backup Local e da Fonte Customizada por nome ou AppID, com selo de origem, tooltip e botao Instalar (limpa matches offline ao selecionar/semear jogo; status de falha em `DangerBrush`). Funciona com Hubcap fora do ar ou sem chave. Catalogo em cache de 60 s, lido fora da UI e invalidado apos escrita/exportacao/troca de modo ou pasta.
+- Instalar copia o zip para o staging, fixa a copia (`AssetIntegrity.OpenPinned`), valida a pasta/fonte fora da thread de UI (`Task.Run`) e so chama o `LuaInstaller` se a copia bater com o SHA-256 do indice/`metadata.json`, passar no gate do cofre e no `LuaInstaller.DroppedZipProblem`. Qualquer divergencia nao instala nada; a pasta de origem nunca e escrita. Backup Local reusa o restore verificado existente.
+
+### Importar pasta e cobertura
+
+- "Importar pasta…" valida `manifest-index.json` (se presente e corrompido/link, recusa o lote inteiro fail-closed), exige `metadata.json` valido em subpastas `<appid>\<appid>.zip`, exige acordo entre layout e `zipFileName` do indice, fixa a copia via `AssetIntegrity.OpenPinned`, valida SHA-256 + `DroppedZipProblem` + gate do cofre e grava pelo `ManifestBackupStore.BackupGenerated`: jogo novo e importado, backup so-lua e promovido quando o pacote traz manifests dos depots que ele declara, backup com manifests e mantido. Resultado inline: "X importados, Y promovidos, Z ja existentes, W recusados". Importar o cofre nele mesmo (ou pasta que o contem) e recusado.
+- Verificar agora tambem cruza os jogos instalados (`appmanifest` com `StateFlags` instalado) com o cofre fora da thread de UI e informa "N sem backup"; o botao "Gerar faltantes" gera os pacotes com o `SteamLocalPackageExporter`, jogo a jogo, sem chave no log. Controles em `SettingsManifestBackupSection` usam `WrapPanel` + `SpaceAll4` + `HelpText` sem corte a 560 px.
+
+### Testes
+
+- Novo: `ManifestPackageExchangeTests` (indice ordenado com SHA exato e tipos, zip rasgado fora do indice, sem chave nem lua no indice, cofre ausente, `zipFileName` nao canonico / `kind` / contagens invalidos invalidam o indice inteiro, auto-sync de `manifest-index.json` em `BackupOne`/`BackupGenerated`/promocao/`ImportFolder`/`BackupAll` sem criar quando ausente e preservado sob lock com `WARN` no log, recusa fail-closed de indice corrompido em `ImportFolder` e `ListCustomSource`, recusa sem `metadata.json` e layout divergente, busca por nome/AppID com origem, zips soltos, staging verificado, digest adulterado, zip trocado depois do indice, payload `.exe`, instalacao pela fonte sem escrever nela, pacote adulterado sem instalar nada, sobreposicao bidirecional de pastas, `ClearCustomSourceCommand.CanExecute`, invalidacao do catalogo offline, totais da importacao, `metadata.json` divergente, so-lua sobre so-lua mantido, auto-importacao recusada, cobertura e geracao dos faltantes sem chave no log). Ampliados: `HomeAddAndPanelsUiTests` (busca/instalacao offline, limpeza em `SeedSearch`, `DangerBrush` em falha e wrap sem corte a 560 px), `ViewSplitTests`, `ChangelogTests`. Controles criticos provados por mutacao (auto-sync `manifest-index.json`, recusa de indice corrompido na importacao, guarda bidirecional de sobreposicao).
+
 ## 1.9.4 — 2026-12-04 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.9.0` publica (que segue como `Latest`). O criador do Hubcap anunciou que para de adicionar jogos/DLCs em 2027-01-01 (API legada segue no ar): a integracao Hubcap fica intacta e o app ganha caminhos que nao dependem dela. Nenhuma request de rede nova, nenhum pacote NuGet novo.

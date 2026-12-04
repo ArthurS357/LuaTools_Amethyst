@@ -29,6 +29,15 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.9.5", "2026-12-04",
+            "Internal build: exchange manifest backups between vaults and install them with no network at all, from your own backup or a read-only custom source folder. Hubcap keeps working as before.",
+            [
+                "Export index writes manifest-index.json at the root of the manifest backup: app, name, complete or lua-only, depot count, zip name, size and SHA-256 of every backup that verifies. Once exported, it is automatically kept in sync when backups are written, promoted or imported (never created unsolicited, and never holding a depot key, addtoken or any lua text).",
+                "A custom source is a read-only folder (another vault, or loose <appid>.zip files) set in Settings. The Add search lists its packages and your local backup by name or App ID, with an origin badge and a one-click Install that works even when Hubcap is unreachable.",
+                "Nothing from a custom source is installed unless the copy matches the SHA-256 in manifest-index.json or metadata.json and passes the same screen as a dropped zip; the source folder is never written.",
+                "Import folder brings packages into the vault after the same checks: new games are imported, lua-only backups are completed with manifests, backups that already hold manifests are kept, and bad zips are refused, with the four totals shown inline.",
+                "Verify also lists the installed games that have no backup, and Generate missing packages them from Steam's own files. No new network request.",
+            ]),
         new("1.9.4", "2026-12-04",
             "Internal build: paste downloaded packages into Add with Ctrl+V, and turn a game Steam already has installed into a local package in your manifest backup. Hubcap keeps working as before.",
             [

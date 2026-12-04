@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.9.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.9.0)** · The `main` branch is **1.9.4**, an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.9.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.9.0)** · The `main` branch is **1.9.5**, an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -595,6 +595,17 @@ Internal (on `main`, not released), working without Hubcap:
   manifests and keeps every DLC and key its lua unlocked; a backup that already holds manifests is kept, not
   replaced; keys never reach the log. Note that the package holds
   those keys, so a backup folder synced to a cloud drive uploads them with it.
+- **Export index** — 1.9.5: Settings › Manifest backup writes `manifest-index.json` at the vault root: appid, name,
+  `complete`/`lua-only`, depot count, zip name, size and SHA-256 of every backup that verifies. Never a key or lua text;
+  once exported, it stays automatically in sync across vault writes, promotions and imports.
+- **Custom source** — 1.9.5: a read-only folder (another vault, or loose `<appid>.zip` files) set in Settings. The Add
+  search lists matches from it and from the local backup, with an origin badge and a one-click Install that works
+  without Hubcap. The copy is checked against `manifest-index.json`/`metadata.json` (SHA-256) and the drop screen
+  first; any mismatch installs nothing. The folder is never written.
+- **Import folder** — 1.9.5: brings packages from a folder into the vault after the same checks: new games are
+  imported, lua-only backups are completed, backups with manifests are kept, bad zips are refused.
+- **Coverage** — 1.9.5: Verify also reports the installed games with no backup, and one button generates their
+  packages with Generate local package.
 
 ## Configuration
 
@@ -754,7 +765,7 @@ vpk pack --packId LuaToolsAmethyst --packVersion <x.y.z> --runtime win-x64 `
 
 > **The `packId` never changes**: it keys every existing install and renaming it orphans them. The pack version is
 > the app version. Packages are published manually, not by a workflow; `Releases/` is git-ignored. A build on `main`
-> with no tag (1.9.4 today) is only ever packed locally.
+> with no tag (1.9.5 today) is only ever packed locally.
 
 ### Code signing (optional)
 
