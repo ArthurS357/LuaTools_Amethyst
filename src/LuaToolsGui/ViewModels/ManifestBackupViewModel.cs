@@ -26,6 +26,8 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsOn))]
     [NotifyCanExecuteChangedFor(nameof(BackupAllCommand))]
     [NotifyCanExecuteChangedFor(nameof(VerifyCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ExportIndexCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ImportFolderCommand))]
     private ManifestBackupModeOption _selectedMode;
 
     /// <summary>Drives the folder row and the batch button: shown only while the feature is on.</summary>
@@ -34,6 +36,8 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(BackupAllCommand))]
     [NotifyCanExecuteChangedFor(nameof(VerifyCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ExportIndexCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ImportFolderCommand))]
     private string _folder;
 
     /// <summary>Why the picked folder was refused, or null.</summary>
@@ -47,8 +51,27 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(BrowseCommand))]
     [NotifyCanExecuteChangedFor(nameof(BackupAllCommand))]
     [NotifyCanExecuteChangedFor(nameof(VerifyCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ExportIndexCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ImportFolderCommand))]
+    [NotifyCanExecuteChangedFor(nameof(GenerateMissingCommand))]
     [NotifyCanExecuteChangedFor(nameof(CancelRunCommand))]
     private bool _isRunning;
+
+    /// <summary>Installed games with no backup, from the last "Verify integrity" (empty until then).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasMissing))]
+    [NotifyCanExecuteChangedFor(nameof(GenerateMissingCommand))]
+    private IReadOnlyList<long> _missing = [];
+
+    public bool HasMissing => Missing.Count > 0;
+
+    /// <summary>The read-only custom source folder ("" = none).</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ClearCustomSourceCommand))]
+    private string _customSource;
+
+    /// <summary>Why the picked custom source was refused, or null.</summary>
+    [ObservableProperty] private string? _customSourceError;
 
     public bool IsNotRunning => !IsRunning;
 
@@ -58,12 +81,14 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
         _backups = backups;
         _selectedMode = ModeOptions.First(o => o.Mode == settings.ManifestBackupMode); // field init: no write-back
         _folder = settings.ManifestBackupFolder ?? "";
+        _customSource = settings.CustomSourceDirectory ?? "";
     }
 
     partial void OnSelectedModeChanged(ManifestBackupModeOption value)
     {
         _settings.ManifestBackupMode = value.Mode;
         if (value.Mode == ManifestBackupMode.Disabled) FolderError = null;
+        _backups.InvalidateCatalog();
     }
 
     private bool CanBrowse() => !IsRunning;
@@ -82,7 +107,8 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     /// <summary>Persist <paramref name="path"/> when the policy accepts it; otherwise keep the old folder and say why.</summary>
     public bool TrySetFolder(string path)
     {
-        if (!_backups.IsAcceptableFolder(path))
+        if (!_backups.IsAcceptableFolder(path)
+            || (_settings.CustomSourceDirectory is { } src && ManifestPackageExchange.Overlaps(path, src)))
         {
             FolderError = Resources.Strings.Settings_ManifestBackup_FolderRefused;
             return false;
@@ -91,6 +117,7 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
         FolderError = null;
         _settings.ManifestBackupFolder = path;
         Folder = path;
+        _backups.InvalidateCatalog();
         return true;
     }
 
@@ -110,7 +137,11 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     private Task VerifyAsync(CancellationToken ct) => RunAsync("verify", async progress =>
     {
         var report = await _backups.VerifyVaultAsync(progress, ct);
-        return report is null ? Resources.Strings.Settings_ManifestBackup_FolderRefused : Describe(report);
+        if (report is null) return Resources.Strings.Settings_ManifestBackup_FolderRefused;
+        // Coverage rides along: installed games against the vault's catalog (metadata only, no extra hydration).
+        var coverage = await _backups.GetCoverageAsync(ct);
+        Missing = coverage?.Missing ?? [];
+        return coverage is null ? Describe(report) : Describe(report) + " " + Describe(coverage);
     }, Resources.Strings.Settings_ManifestBackup_Verifying);
 
     /// <summary>
@@ -123,6 +154,91 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     {
         BackupAllCommand.Cancel();
         VerifyCommand.Cancel();
+        ExportIndexCommand.Cancel();
+        ImportFolderCommand.Cancel();
+        GenerateMissingCommand.Cancel();
+    }
+
+    /// <summary>"Export index": the verified manifest-index.json other PCs read as a custom source.</summary>
+    [RelayCommand(CanExecute = nameof(CanRun))]
+    private Task ExportIndexAsync(CancellationToken ct) => RunAsync("export", async _ =>
+    {
+        var export = await _backups.ExportIndexAsync(ct);
+        return export is null ? Resources.Strings.Settings_ManifestBackup_FolderRefused : string.Format(
+            CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_ExportIndexDone, export.Exported, export.Refused);
+    }, Resources.Strings.Settings_ManifestBackup_Running);
+
+    /// <summary>"Import folder…": pick a folder of packages, then <see cref="ImportFromAsync"/>.</summary>
+    [RelayCommand(CanExecute = nameof(CanRun))]
+    private Task ImportFolderAsync(CancellationToken ct)
+    {
+        var dialog = new OpenFolderDialog { Title = Resources.Strings.Settings_ManifestBackup_ImportFolder };
+        return dialog.ShowDialog() == true ? ImportFromAsync(dialog.FolderName, ct) : Task.CompletedTask;
+    }
+
+    /// <summary>Import <paramref name="folder"/> into the vault and report the four totals inline.</summary>
+    internal Task ImportFromAsync(string folder, CancellationToken ct)
+    {
+        if (ManifestPackageExchange.Overlaps(folder, Folder))
+        {
+            Status = Resources.Strings.Settings_ManifestBackup_ImportRefusedFolder;
+            return Task.CompletedTask;
+        }
+        return RunAsync("import", async progress =>
+        {
+            var s = await _backups.ImportFolderAsync(folder, progress, ct);
+            return s is null ? Resources.Strings.Settings_ManifestBackup_FolderRefused : Describe(s);
+        }, Resources.Strings.Settings_ManifestBackup_Running);
+    }
+
+    private bool CanGenerate() => CanRun() && HasMissing;
+
+    /// <summary>Package every installed game the last check found without a backup.</summary>
+    [RelayCommand(CanExecute = nameof(CanGenerate))]
+    private Task GenerateMissingAsync(CancellationToken ct) => RunAsync("generate", async progress =>
+    {
+        var (generated, failed) = await _backups.GenerateMissingAsync(Missing, progress, ct);
+        var coverage = await _backups.GetCoverageAsync(ct);
+        Missing = coverage?.Missing ?? [];
+        return string.Format(CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_GenerateResult,
+            generated, failed);
+    }, Resources.Strings.Settings_ManifestBackup_Running);
+
+    [RelayCommand]
+    private void BrowseCustomSource()
+    {
+        var dialog = new OpenFolderDialog
+        {
+            Title = Resources.Strings.Settings_CustomSource_Title,
+            InitialDirectory = System.IO.Directory.Exists(CustomSource) ? CustomSource : "",
+        };
+        if (dialog.ShowDialog() == true) TrySetCustomSource(dialog.FolderName);
+    }
+
+    /// <summary>Persist <paramref name="path"/> as the custom source when acceptable; otherwise keep the old one.</summary>
+    public bool TrySetCustomSource(string path)
+    {
+        if (!_backups.IsAcceptableCustomSource(path))
+        {
+            CustomSourceError = Resources.Strings.Settings_CustomSource_Refused;
+            return false;
+        }
+        CustomSourceError = null;
+        _settings.CustomSourceDirectory = path;
+        CustomSource = path;
+        _backups.InvalidateCatalog();
+        return true;
+    }
+
+    private bool HasCustomSource() => !string.IsNullOrEmpty(CustomSource);
+
+    [RelayCommand(CanExecute = nameof(HasCustomSource))]
+    private void ClearCustomSource()
+    {
+        CustomSourceError = null;
+        _settings.CustomSourceDirectory = null;
+        CustomSource = "";
+        _backups.InvalidateCatalog();
     }
 
     /// <summary>Shared run shell: IsRunning, progress text that a late callback cannot overwrite, and the outcome.</summary>
@@ -169,6 +285,13 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
             CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_VerifyAttention,
             string.Join(", ", r.NeedsAttention.Select(static id => id.ToString(CultureInfo.InvariantCulture))));
     }
+
+    internal static string Describe(ManifestCoverage c) => string.Format(
+        CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_Coverage, c.Missing.Count, c.Installed);
+
+    internal static string Describe(ManifestImportSummary s) => string.Format(
+        CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_ImportResult,
+        s.Imported, s.Promoted, s.Existing, s.Refused);
 
     internal static string Describe(ManifestBackupSummary s) => string.Format(
         CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_Result,

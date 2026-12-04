@@ -995,4 +995,23 @@ SHA-256 {3}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam няма ключ за дешифриране на депо {0}. Нищо не е записано.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Локалният пакет не можа да бъде записан. Нищо не е променено.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Тази игра вече има друго резервно копие на манифестите, което е запазено. Нищо не е записано.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Експорт на индекса</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json е записан: {0} проверени архива, {1} пропуснати (неуспешна проверка).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Импорт на папка…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Импорт: {0} импортирани, {1} допълнени, {2} вече налични, {3} отказани.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Изберете папка, която не е папката за архиви (нито в нея, нито около нея).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} от {1} инсталирани игри нямат архив.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Създай липсващите</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Създаване: {0} пакетирани, {1} непакетирани (вижте дневника).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Собствен източник (само за четене)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Папка, която вашият собствен клиент поддържа синхронизирана (Google Drive, OneDrive, Syncthing), с manifest-index.json или пакети &lt;appid&gt;.zip. Страницата Добавяне търси в нея офлайн; там никога нищо не се записва.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Изчисти</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Тази папка не може да се използва: трябва да съществува, да не е връзка и да не се припокрива с папката за архиви на манифести.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Офлайн пакети</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Локален архив</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Собствен източник</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>само .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Инсталирай</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} е инсталирана от офлайн пакета. Рестартирайте Steam, за да се приложи.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Офлайн пакетът за {0} беше отказан (проверка на целостта или валидиране от инсталатора). Нищо не беше инсталирано.</value></data>
 </root>

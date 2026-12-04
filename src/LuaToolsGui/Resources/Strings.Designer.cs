@@ -1002,4 +1002,23 @@ public static class Strings
     public static string Manage_LocalPackage_MissingKey => Get(nameof(Manage_LocalPackage_MissingKey));
     public static string Manage_LocalPackage_Failed => Get(nameof(Manage_LocalPackage_Failed));
     public static string Manage_LocalPackage_ExistingBackup => Get(nameof(Manage_LocalPackage_ExistingBackup));
+    public static string Settings_ManifestBackup_ExportIndex => Get(nameof(Settings_ManifestBackup_ExportIndex));
+    public static string Settings_ManifestBackup_ExportIndexDone => Get(nameof(Settings_ManifestBackup_ExportIndexDone));
+    public static string Settings_ManifestBackup_ImportFolder => Get(nameof(Settings_ManifestBackup_ImportFolder));
+    public static string Settings_ManifestBackup_ImportResult => Get(nameof(Settings_ManifestBackup_ImportResult));
+    public static string Settings_ManifestBackup_ImportRefusedFolder => Get(nameof(Settings_ManifestBackup_ImportRefusedFolder));
+    public static string Settings_ManifestBackup_Coverage => Get(nameof(Settings_ManifestBackup_Coverage));
+    public static string Settings_ManifestBackup_GenerateMissing => Get(nameof(Settings_ManifestBackup_GenerateMissing));
+    public static string Settings_ManifestBackup_GenerateResult => Get(nameof(Settings_ManifestBackup_GenerateResult));
+    public static string Settings_CustomSource_Title => Get(nameof(Settings_CustomSource_Title));
+    public static string Settings_CustomSource_Hint => Get(nameof(Settings_CustomSource_Hint));
+    public static string Settings_CustomSource_Clear => Get(nameof(Settings_CustomSource_Clear));
+    public static string Settings_CustomSource_Refused => Get(nameof(Settings_CustomSource_Refused));
+    public static string Add_Local_Title => Get(nameof(Add_Local_Title));
+    public static string Add_Local_Badge_Backup => Get(nameof(Add_Local_Badge_Backup));
+    public static string Add_Local_Badge_Custom => Get(nameof(Add_Local_Badge_Custom));
+    public static string Add_Local_Kind_LuaOnly => Get(nameof(Add_Local_Kind_LuaOnly));
+    public static string Add_Local_Install => Get(nameof(Add_Local_Install));
+    public static string Add_Local_Installed => Get(nameof(Add_Local_Installed));
+    public static string Add_Local_Failed => Get(nameof(Add_Local_Failed));
 }

@@ -10,6 +10,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Models;
 using LuaToolsGui.Services;
+using LuaToolsGui.Services.Backups;
 using LuaToolsGui.Services.Downloads;
 
 namespace LuaToolsGui.ViewModels;
@@ -99,6 +100,28 @@ public partial class SearchResultItem(SteamSearchResult result) : ObservableObje
     internal bool CoverRequested { get; set; }
 }
 
+/// <summary>An offline package on the Add page (local backup or custom source), installable in one click.</summary>
+public sealed partial class LocalPackageRowViewModel(DownloadViewModel parent, LocalPackageHit hit) : ObservableObject
+{
+    public LocalPackageHit Hit { get; } = hit;
+    public long AppId => Hit.AppId;
+    public string Name => Hit.Name;
+    public bool LuaOnly => Hit.LuaOnly;
+
+    public string OriginLabel => Hit.Origin == LocalPackageOrigin.LocalBackup
+        ? Resources.Strings.Add_Local_Badge_Backup
+        : Resources.Strings.Add_Local_Badge_Custom;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(InstallCommand))]
+    private bool _isInstalling;
+
+    private bool CanInstall() => !IsInstalling;
+
+    [RelayCommand(CanExecute = nameof(CanInstall))]
+    private Task InstallAsync() => parent.InstallLocalAsync(this);
+}
+
 public partial class DownloadViewModel : ObservableObject
 {
     private readonly LuaToolsApiClient _api;
@@ -115,7 +138,9 @@ public partial class DownloadViewModel : ObservableObject
     private readonly CacheService _cache;
     private readonly DownloadQueue _queue;
     private readonly ManifestJobFactory _jobs;
+    private readonly ManifestBackupService? _backups;
     private CancellationTokenSource? _searchCts;
+    private CancellationTokenSource? _localCts;
     private CancellationTokenSource? _detailsCts;
 
     /// <summary>Scopes the source-availability fetch (Hubcap status + stats + lua.tools CheckSources).
@@ -146,6 +171,15 @@ public partial class DownloadViewModel : ObservableObject
     public Action? NavigateToAdd { get; set; }
 
     public ObservableCollection<SearchResultItem> SearchResults { get; } = [];
+
+    /// <summary>Offline matches for the search text: the local backup vault and the custom source (no network).</summary>
+    public ObservableCollection<LocalPackageRowViewModel> LocalResults { get; } = [];
+
+    public bool HasLocalResults => LocalResults.Count > 0;
+
+    /// <summary>Outcome of the last offline install, shown under the offline list (null = hidden).</summary>
+    [ObservableProperty] private string? _localStatus;
+    [ObservableProperty] private bool _localFailed;
     public ObservableCollection<SourceRowViewModel> Sources { get; } = [];
     public ObservableCollection<DlcDepot> DlcDepots { get; } = [];
 
@@ -240,6 +274,7 @@ public partial class DownloadViewModel : ObservableObject
         _suppressSearch = true;
         SearchText = appId.ToString();
         _suppressSearch = false;
+        ClearLocalResults();
         ResetResults();
         IsResultsOpen = false;
 
@@ -284,6 +319,7 @@ public partial class DownloadViewModel : ObservableObject
         _suppressSearch = true;
         SearchText = appId.ToString();
         _suppressSearch = false;
+        ClearLocalResults();
         ResetResults();
         IsResultsOpen = false;
         InstallStatus = null;
@@ -366,8 +402,9 @@ public partial class DownloadViewModel : ObservableObject
         AuthService auth, ToastService toast, LuaInstaller installer,
         SteamAppListCache appList, SteamAppInfoCache appInfo, CoverCache covers, SteamDepotInfo depotInfo,
         HardwareAppIdService hardware, DropInstallViewModel drop, CacheService cache,
-        DownloadQueue queue, ManifestJobFactory jobs)
+        DownloadQueue queue, ManifestJobFactory jobs, ManifestBackupService? backups = null)
     {
+        _backups = backups;
         _api = api;
         _hubcap = hubcap;
         _settings = settings;
@@ -397,6 +434,7 @@ public partial class DownloadViewModel : ObservableObject
         SearchText = appId.ToString();
         _suppressSearch = false;
 
+        ClearLocalResults();
         ResetResults();
         Details = null;
         IsResultsOpen = false;
@@ -426,6 +464,8 @@ public partial class DownloadViewModel : ObservableObject
         // (ResetResults already cleared Error). Otherwise HasInstallResult keeps the featured strips hidden.
         if (string.IsNullOrWhiteSpace(value))
             InstallStatus = null;
+
+        _ = SearchLocalAsync(value);
 
         string? appid = ExtractAppId(value);
         if (appid is not null)
@@ -470,6 +510,65 @@ public partial class DownloadViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Offline search, beside (never instead of) the online one: it answers even when lua.tools / Hubcap are
+    /// unreachable or no key is set. Reads only local metadata (index.json / manifest-index.json), off the UI thread.
+    /// </summary>
+    internal async Task SearchLocalAsync(string query, int debounceMs = 250)
+    {
+        _localCts?.Cancel();
+        var cts = _localCts = new CancellationTokenSource();
+        try
+        {
+            LocalStatus = null;
+            LocalFailed = false;
+            IReadOnlyList<LocalPackageHit> hits = [];
+            if (_backups is { } backups && !string.IsNullOrWhiteSpace(query) && query.Length <= 100)
+            {
+                await Task.Delay(debounceMs, cts.Token);
+                hits = await Task.Run(() => backups.SearchLocalPackages(query), cts.Token);
+            }
+            if (cts.Token.IsCancellationRequested) return;
+            LocalResults.Clear();
+            foreach (var h in hits) LocalResults.Add(new LocalPackageRowViewModel(this, h));
+            OnPropertyChanged(nameof(HasLocalResults));
+        }
+        catch (OperationCanceledException) { /* superseded by newer input */ }
+        finally
+        {
+            if (ReferenceEquals(_localCts, cts)) _localCts = null;
+            cts.Dispose();
+        }
+    }
+
+    private void ClearLocalResults()
+    {
+        _localCts?.Cancel();
+        _localCts = null;
+        LocalResults.Clear();
+        OnPropertyChanged(nameof(HasLocalResults));
+        LocalStatus = null;
+        LocalFailed = false;
+    }
+
+    /// <summary>One-click offline install: verified (SHA-256 + screen) by the service before the installer runs.</summary>
+    internal async Task InstallLocalAsync(LocalPackageRowViewModel row)
+    {
+        if (_backups is not { } backups || row.IsInstalling) return;
+        row.IsInstalling = true;
+        LocalStatus = null;
+        try
+        {
+            var result = await backups.InstallLocalPackageAsync(row.Hit);
+            LocalFailed = !result.Ok;
+            LocalStatus = string.Format(System.Globalization.CultureInfo.CurrentCulture,
+                result.Ok ? Resources.Strings.Add_Local_Installed : Resources.Strings.Add_Local_Failed, row.Name);
+            if (!result.Ok) AppLog.Log($"Download: offline install of {row.AppId} failed: {result.Failure}");
+        }
+        catch (OperationCanceledException) { /* app shutting down */ }
+        finally { row.IsInstalling = false; }
+    }
+
     private async Task FetchDetailsDebouncedAsync(string appid)
     {
         _detailsCts?.Cancel();
@@ -501,6 +600,7 @@ public partial class DownloadViewModel : ObservableObject
         _suppressSearch = false;
 
         IsResultsOpen = false;
+        ClearLocalResults();
         ResetResults();
 
         _detailsCts?.Cancel();

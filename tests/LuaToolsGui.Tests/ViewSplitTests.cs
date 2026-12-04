@@ -36,6 +36,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("SettingsSteamSection")]
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
+    [InlineData("AddLocalPackagesSection")]
     public void The_split_controls_sit_in_the_scanned_views_folder(string name)
     {
         var scanned = Directory.GetFiles(ViewsDir(), "*.xaml").Select(Path.GetFileNameWithoutExtension);
@@ -100,6 +101,7 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.SettingsSteamSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsBackupsSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsManifestBackupSection().Should().NotBeNull();
+            new LuaToolsGui.Views.AddLocalPackagesSection().Should().NotBeNull();
         });
     }
 }

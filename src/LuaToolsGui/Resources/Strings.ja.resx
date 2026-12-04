@@ -995,4 +995,23 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam に depot {0} の復号キーがありません。何も保存されていません。</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>ローカルパッケージを保存できませんでした。何も変更されていません。</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>このゲームには別のマニフェストのバックアップが既にあり、そのまま残しました。何も保存されていません。</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>インデックスをエクスポート</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json を書き込みました: 検証済みバックアップ {0} 件、スキップ {1} 件 (検証失敗)。</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>フォルダーをインポート…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>インポート: 追加 {0} 件、補完 {1} 件、既存 {2} 件、拒否 {3} 件。</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>バックアップ フォルダー以外 (その内側や外側でもない) のフォルダーを選んでください。</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>インストール済み {1} 本のうち {0} 本にバックアップがありません。</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>不足分を作成</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>作成: パッケージ化 {0} 件、未パッケージ化 {1} 件 (ログを参照)。</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>カスタム ソース (読み取り専用)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>ご自身のクライアント (Google Drive、OneDrive、Syncthing) が同期しているフォルダーで、manifest-index.json または &lt;appid&gt;.zip パッケージを含むもの。追加ページがオフラインで検索し、そこには一切書き込みません。</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>クリア</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>このフォルダーは使用できません: 存在し、リンクではなく、マニフェスト バックアップ フォルダーと重ならない必要があります。</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>オフライン パッケージ</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>ローカル バックアップ</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>カスタム ソース</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>.lua のみ</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>インストール</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} をオフライン パッケージからインストールしました。適用するには Steam を再起動してください。</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>{0} のオフライン パッケージは拒否されました (整合性チェックまたはインストーラーの検証)。何もインストールされていません。</value></data>
 </root>

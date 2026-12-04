@@ -995,4 +995,23 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam non ha la chiave di decrittazione del depot {0}. Non è stato salvato nulla.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Impossibile salvare il pacchetto locale. Non è stato modificato nulla.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Questo gioco ha già un altro backup dei manifest, che è stato mantenuto. Non è stato salvato nulla.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Esporta indice</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json scritto: {0} backup verificati, {1} saltati (verifica non riuscita).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importa cartella…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Importazione: {0} importati, {1} promossi, {2} già presenti, {3} rifiutati.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Scegli una cartella diversa da quella dei backup (né al suo interno né che la contenga).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} giochi installati su {1} non hanno un backup.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Genera mancanti</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generazione: {0} impacchettati, {1} non impacchettati (vedi il log).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Sorgente personalizzata (sola lettura)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Una cartella sincronizzata dal tuo client (Google Drive, OneDrive, Syncthing) con un manifest-index.json o pacchetti &lt;appid&gt;.zip. La pagina Aggiungi la cerca offline; non vi viene mai scritto nulla.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Cancella</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Questa cartella non è utilizzabile: deve esistere, non essere un collegamento e non sovrapporsi alla cartella dei backup dei manifest.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Pacchetti offline</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Backup locale</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Sorgente personalizzata</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>solo .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Installa</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installato dal pacchetto offline. Riavvia Steam per applicare.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Il pacchetto offline di {0} è stato rifiutato (controllo di integrità o convalida dell’installer). Non è stato installato nulla.</value></data>
 </root>

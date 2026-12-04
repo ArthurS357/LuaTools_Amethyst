@@ -1030,4 +1030,23 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam has no decryption key for depot {0}. Nothing was saved.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>The local package could not be saved. Nothing was changed.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>This game already has a different manifest backup, which was kept. Nothing was saved.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Export index</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json written: {0} verified backup(s), {1} skipped (failed verification).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Import folder…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} imported, {1} promoted, {2} already present, {3} refused.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Pick a folder that is not the backup folder (nor inside or around it).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} of {1} installed games have no backup.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Generate missing</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generate: {0} packaged, {1} not packaged (see the log).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Custom source (read-only)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>A folder your own client keeps in sync (Google Drive, OneDrive, Syncthing) with a manifest-index.json or &lt;appid&gt;.zip packages. The Add page searches it offline; nothing is ever written there.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>That folder can't be used: it must exist, not be a link, and not overlap the manifest backup folder.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Offline packages</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Local Backup</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Custom Source</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>lua only</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installed from the offline package. Restart Steam to apply.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>The offline package for {0} was refused (integrity check or installer validation). Nothing was installed.</value></data>
 </root>

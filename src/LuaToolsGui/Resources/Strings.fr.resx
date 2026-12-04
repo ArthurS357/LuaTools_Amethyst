@@ -995,4 +995,23 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam n'a pas de clé de déchiffrement pour le dépôt {0}. Rien n'a été enregistré.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Impossible d'enregistrer le paquet local. Rien n'a été modifié.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Ce jeu a déjà une autre sauvegarde des manifests, qui a été conservée. Rien n'a été enregistré.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Exporter l’index</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json écrit : {0} sauvegarde(s) vérifiée(s), {1} ignorée(s) (échec de la vérification).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importer un dossier…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import : {0} importés, {1} promus, {2} déjà présents, {3} refusés.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Choisissez un dossier qui n’est pas le dossier de sauvegarde (ni à l’intérieur, ni le contenant).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} jeux installés sur {1} n’ont pas de sauvegarde.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Générer les manquants</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Génération : {0} empaquetés, {1} non empaquetés (voir le journal).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Source personnalisée (lecture seule)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Un dossier synchronisé par votre propre client (Google Drive, OneDrive, Syncthing) contenant un manifest-index.json ou des paquets &lt;appid&gt;.zip. La page Ajouter le consulte hors ligne ; rien n’y est jamais écrit.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Effacer</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Ce dossier est inutilisable : il doit exister, ne pas être un lien et ne pas chevaucher le dossier de sauvegarde des manifests.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Paquets hors ligne</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Sauvegarde locale</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Source personnalisée</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>lua seul</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Installer</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installé depuis le paquet hors ligne. Redémarrez Steam pour appliquer.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Le paquet hors ligne de {0} a été refusé (contrôle d’intégrité ou validation de l’installateur). Rien n’a été installé.</value></data>
 </root>

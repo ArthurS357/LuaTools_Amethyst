@@ -995,4 +995,23 @@ Steam\config\stplug-in의 활성 .lua 파일만 삭제됩니다. 이 중 {1}개 
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam에 depot {0}의 복호화 키가 없습니다. 아무것도 저장되지 않았습니다.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>로컬 패키지를 저장할 수 없습니다. 아무것도 변경되지 않았습니다.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>이 게임에는 이미 다른 매니페스트 백업이 있어 그대로 유지했습니다. 아무것도 저장되지 않았습니다.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>인덱스 내보내기</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json 작성됨: 검증된 백업 {0}개, 건너뜀 {1}개(검증 실패).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>폴더 가져오기…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>가져오기: {0}개 가져옴, {1}개 보완, {2}개 이미 있음, {3}개 거부.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>백업 폴더가 아닌(그 안에 있거나 그것을 포함하지도 않는) 폴더를 선택하세요.</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>설치된 게임 {1}개 중 {0}개에 백업이 없습니다.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>누락된 항목 생성</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>생성: {0}개 패키징, {1}개 패키징 안 됨(로그 참조).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>사용자 지정 소스(읽기 전용)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>직접 사용하는 클라이언트(Google Drive, OneDrive, Syncthing)가 동기화하는 폴더로, manifest-index.json 또는 &lt;appid&gt;.zip 패키지가 들어 있습니다. 추가 페이지가 오프라인으로 검색하며, 그곳에는 아무것도 쓰지 않습니다.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>지우기</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>이 폴더는 사용할 수 없습니다. 존재해야 하고, 링크가 아니어야 하며, 매니페스트 백업 폴더와 겹치지 않아야 합니다.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>오프라인 패키지</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>로컬 백업</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>사용자 지정 소스</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>.lua만</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>설치</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>오프라인 패키지에서 {0}을(를) 설치했습니다. 적용하려면 Steam을 다시 시작하세요.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>{0}의 오프라인 패키지가 거부되었습니다(무결성 검사 또는 설치 프로그램 검증). 아무것도 설치되지 않았습니다.</value></data>
 </root>

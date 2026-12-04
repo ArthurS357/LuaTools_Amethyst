@@ -995,4 +995,23 @@ Es werden nur die aktiven .lua-Dateien aus Steam\config\stplug-in gelöscht. {1}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam hat keinen Entschlüsselungsschlüssel für Depot {0}. Es wurde nichts gespeichert.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Das lokale Paket konnte nicht gespeichert werden. Es wurde nichts geändert.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Für dieses Spiel gibt es bereits eine andere Manifest-Sicherung; sie wurde behalten. Es wurde nichts gespeichert.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Index exportieren</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json geschrieben: {0} geprüfte Sicherung(en), {1} übersprungen (Prüfung fehlgeschlagen).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Ordner importieren…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} importiert, {1} hochgestuft, {2} bereits vorhanden, {3} abgelehnt.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Wähle einen Ordner, der nicht der Sicherungsordner ist (weder darin noch darüber).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} von {1} installierten Spielen haben keine Sicherung.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Fehlende erzeugen</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Erzeugen: {0} verpackt, {1} nicht verpackt (siehe Protokoll).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Eigene Quelle (schreibgeschützt)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Ein Ordner, den dein eigener Client synchron hält (Google Drive, OneDrive, Syncthing), mit einer manifest-index.json oder &lt;appid&gt;.zip-Paketen. Die Seite Hinzufügen durchsucht ihn offline; dort wird nie etwas geschrieben.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Leeren</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Dieser Ordner ist nicht nutzbar: Er muss existieren, darf kein Link sein und darf sich nicht mit dem Manifest-Sicherungsordner überschneiden.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Offline-Pakete</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Lokale Sicherung</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Eigene Quelle</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>nur .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Installieren</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} aus dem Offline-Paket installiert. Starte Steam neu, um es anzuwenden.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Das Offline-Paket für {0} wurde abgelehnt (Integritätsprüfung oder Installer-Validierung). Es wurde nichts installiert.</value></data>
 </root>

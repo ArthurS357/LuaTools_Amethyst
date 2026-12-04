@@ -995,4 +995,23 @@ SHA-256 {3}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam ไม่มีคีย์ถอดรหัสสำหรับ depot {0} ไม่ได้บันทึกอะไรเลย</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>ไม่สามารถบันทึกแพ็กเกจในเครื่องได้ ไม่มีการเปลี่ยนแปลงใด ๆ</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>เกมนี้มีข้อมูลสำรอง manifest อื่นอยู่แล้วและเก็บไว้ตามเดิม ไม่ได้บันทึกอะไรเลย</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>ส่งออกดัชนี</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>เขียน manifest-index.json แล้ว: สำรองที่ตรวจสอบแล้ว {0} รายการ ข้าม {1} รายการ (ตรวจสอบไม่ผ่าน)</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>นำเข้าโฟลเดอร์…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>นำเข้า: นำเข้า {0} เติมให้สมบูรณ์ {1} มีอยู่แล้ว {2} ปฏิเสธ {3}</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>เลือกโฟลเดอร์ที่ไม่ใช่โฟลเดอร์สำรอง (ไม่อยู่ภายในหรือครอบมัน)</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>เกมที่ติดตั้ง {0} จาก {1} เกมยังไม่มีการสำรอง</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>สร้างส่วนที่ขาด</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>การสร้าง: แพ็กแล้ว {0} ไม่ได้แพ็ก {1} (ดูบันทึก)</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>แหล่งกำหนดเอง (อ่านอย่างเดียว)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>โฟลเดอร์ที่ไคลเอนต์ของคุณเองซิงก์ไว้ (Google Drive, OneDrive, Syncthing) ซึ่งมี manifest-index.json หรือแพ็กเกจ &lt;appid&gt;.zip หน้าเพิ่มจะค้นหาแบบออฟไลน์ และจะไม่มีการเขียนอะไรลงไปเลย</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>ล้าง</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>ใช้โฟลเดอร์นี้ไม่ได้: ต้องมีอยู่จริง ไม่ใช่ลิงก์ และไม่ซ้อนทับกับโฟลเดอร์สำรอง manifest</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>แพ็กเกจออฟไลน์</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>สำรองในเครื่อง</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>แหล่งกำหนดเอง</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>เฉพาะ .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>ติดตั้ง</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>ติดตั้ง {0} จากแพ็กเกจออฟไลน์แล้ว รีสตาร์ท Steam เพื่อใช้งาน</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>แพ็กเกจออฟไลน์ของ {0} ถูกปฏิเสธ (การตรวจสอบความสมบูรณ์หรือการตรวจสอบของตัวติดตั้ง) ไม่มีการติดตั้งใดๆ</value></data>
 </root>

@@ -995,4 +995,23 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steamilla ei ole depotin {0} salauksen purkuavainta. Mitään ei tallennettu.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Paikallista pakettia ei voitu tallentaa. Mitään ei muutettu.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Pelillä on jo toinen manifestien varmuuskopio, joka säilytettiin. Mitään ei tallennettu.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Vie hakemisto</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json kirjoitettu: {0} tarkistettua varmuuskopiota, {1} ohitettu (tarkistus epäonnistui).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Tuo kansio…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Tuonti: {0} tuotu, {1} täydennetty, {2} jo olemassa, {3} hylätty.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Valitse kansio, joka ei ole varmuuskopiokansio (eikä sen sisällä tai ympärillä).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0}/{1} asennetulla pelillä ei ole varmuuskopiota.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Luo puuttuvat</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Luonti: {0} paketoitu, {1} paketoimatta (katso loki).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Oma lähde (vain luku)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Oman asiakasohjelmasi synkronoima kansio (Google Drive, OneDrive, Syncthing), jossa on manifest-index.json tai &lt;appid&gt;.zip-paketteja. Lisää-sivu hakee siitä offline-tilassa; sinne ei koskaan kirjoiteta mitään.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Tyhjennä</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Kansiota ei voi käyttää: sen on oltava olemassa, se ei saa olla linkki eikä se saa olla päällekkäin manifest-varmuuskopiokansion kanssa.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Offline-paketit</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Paikallinen varmuuskopio</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Oma lähde</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>vain .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Asenna</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} asennettu offline-paketista. Käynnistä Steam uudelleen, jotta muutos tulee voimaan.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Pelin {0} offline-paketti hylättiin (eheystarkistus tai asennusohjelman tarkistus). Mitään ei asennettu.</value></data>
 </root>

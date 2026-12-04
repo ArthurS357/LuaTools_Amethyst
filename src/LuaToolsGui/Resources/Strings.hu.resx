@@ -995,4 +995,23 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>A Steamnek nincs visszafejtési kulcsa a(z) {0} depothoz. Semmi sem lett mentve.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>A helyi csomagot nem sikerült menteni. Semmi sem változott.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Ennek a játéknak már van másik manifest-mentése, amely megmaradt. Semmi sem lett mentve.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Index exportálása</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json kiírva: {0} ellenőrzött mentés, {1} kihagyva (sikertelen ellenőrzés).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Mappa importálása…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Importálás: {0} importálva, {1} kiegészítve, {2} már megvan, {3} elutasítva.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Olyan mappát válassz, amely nem a mentési mappa (se benne, se körülötte).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{1} telepített játékból {0} nem rendelkezik mentéssel.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Hiányzók létrehozása</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Létrehozás: {0} csomagolva, {1} nem csomagolva (lásd a naplót).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Egyéni forrás (csak olvasható)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Egy mappa, amelyet a saját kliensed tart szinkronban (Google Drive, OneDrive, Syncthing), manifest-index.json fájllal vagy &lt;appid&gt;.zip csomagokkal. A Hozzáadás oldal offline keres benne; oda soha semmi nem íródik.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Törlés</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Ez a mappa nem használható: léteznie kell, nem lehet hivatkozás, és nem fedheti át a manifestmentési mappát.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Offline csomagok</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Helyi mentés</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Egyéni forrás</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>csak .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} telepítve az offline csomagból. Az alkalmazáshoz indítsd újra a Steamet.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>A(z) {0} offline csomagja el lett utasítva (integritásellenőrzés vagy telepítőellenőrzés). Semmi sem lett telepítve.</value></data>
 </root>

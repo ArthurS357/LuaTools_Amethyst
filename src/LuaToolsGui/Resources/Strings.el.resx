@@ -995,4 +995,23 @@ SHA-256 {3}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Το Steam δεν έχει κλειδί αποκρυπτογράφησης για το depot {0}. Δεν αποθηκεύτηκε τίποτα.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση του τοπικού πακέτου. Δεν άλλαξε τίποτα.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Αυτό το παιχνίδι έχει ήδη άλλο αντίγραφο ασφαλείας των manifest, το οποίο διατηρήθηκε. Δεν αποθηκεύτηκε τίποτα.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Εξαγωγή ευρετηρίου</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>Γράφτηκε το manifest-index.json: {0} επαληθευμένα αντίγραφα, {1} παραλείφθηκαν (αποτυχία επαλήθευσης).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Εισαγωγή φακέλου…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Εισαγωγή: {0} εισήχθησαν, {1} συμπληρώθηκαν, {2} υπήρχαν ήδη, {3} απορρίφθηκαν.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Επιλέξτε φάκελο που δεν είναι ο φάκελος αντιγράφων (ούτε μέσα του ούτε γύρω του).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} από {1} εγκατεστημένα παιχνίδια δεν έχουν αντίγραφο.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Δημιουργία ελλειπόντων</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Δημιουργία: {0} πακεταρίστηκαν, {1} δεν πακεταρίστηκαν (δείτε το αρχείο καταγραφής).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Προσαρμοσμένη πηγή (μόνο ανάγνωση)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Ένας φάκελος που συγχρονίζει ο δικός σας πελάτης (Google Drive, OneDrive, Syncthing) με manifest-index.json ή πακέτα &lt;appid&gt;.zip. Η σελίδα Προσθήκη τον αναζητά εκτός σύνδεσης· δεν γράφεται ποτέ τίποτα εκεί.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Εκκαθάριση</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Αυτός ο φάκελος δεν μπορεί να χρησιμοποιηθεί: πρέπει να υπάρχει, να μην είναι σύνδεσμος και να μην επικαλύπτεται με τον φάκελο αντιγράφων manifest.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Πακέτα εκτός σύνδεσης</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Τοπικό αντίγραφο</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Προσαρμοσμένη πηγή</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>μόνο .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Εγκατάσταση</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>Το {0} εγκαταστάθηκε από το πακέτο εκτός σύνδεσης. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Το πακέτο εκτός σύνδεσης για το {0} απορρίφθηκε (έλεγχος ακεραιότητας ή επικύρωση εγκαταστάτη). Δεν εγκαταστάθηκε τίποτα.</value></data>
 </root>

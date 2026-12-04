@@ -241,6 +241,9 @@
                             Style="{StaticResource LoadingStateStyle}"
                             Visibility="{Binding IsSearching, Converter={StaticResource BoolToVis}}" />
 
+                        <!-- Offline matches: local backup + custom source (AddLocalPackagesSection, 1.9.5). -->
+                        <views:AddLocalPackagesSection />
+
                         <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource RowDividerStyle}" />
 
                         <TextBlock

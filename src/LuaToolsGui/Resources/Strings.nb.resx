@@ -995,4 +995,23 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam har ingen dekrypteringsnøkkel for depot {0}. Ingenting ble lagret.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Den lokale pakken kunne ikke lagres. Ingenting ble endret.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Dette spillet har allerede en annen manifest-sikkerhetskopi, som ble beholdt. Ingenting ble lagret.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Eksporter indeks</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json skrevet: {0} verifiserte sikkerhetskopier, {1} hoppet over (verifisering mislyktes).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importer mappe…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} importert, {1} oppgradert, {2} finnes fra før, {3} avvist.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Velg en mappe som ikke er sikkerhetskopimappen (verken i den eller rundt den).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} av {1} installerte spill mangler sikkerhetskopi.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Lag manglende</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Laging: {0} pakket, {1} ikke pakket (se loggen).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Egen kilde (skrivebeskyttet)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>En mappe som din egen klient holder synkronisert (Google Drive, OneDrive, Syncthing), med en manifest-index.json eller &lt;appid&gt;.zip-pakker. Siden Legg til søker i den frakoblet; ingenting skrives noen gang dit.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Tøm</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Mappen kan ikke brukes: den må finnes, ikke være en lenke og ikke overlappe mappen for manifest-sikkerhetskopier.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Frakoblede pakker</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Lokal sikkerhetskopi</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Egen kilde</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>bare .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Installer</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installert fra den frakoblede pakken. Start Steam på nytt for å ta det i bruk.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Den frakoblede pakken for {0} ble avvist (integritetssjekk eller installasjonsvalidering). Ingenting ble installert.</value></data>
 </root>

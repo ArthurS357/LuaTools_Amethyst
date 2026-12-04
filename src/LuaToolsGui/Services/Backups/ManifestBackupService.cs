@@ -23,6 +23,17 @@ public sealed record ManifestBackupRestoreResult(
     ManifestBackupRestoreFailure Failure,
     string? Error);
 
+/// <summary>Installed games against the vault: how many are installed and which have no backup yet.</summary>
+public sealed record ManifestCoverage(int Installed, IReadOnlyList<long> Missing)
+{
+    public static ManifestCoverage From(IEnumerable<long> installed, IEnumerable<long> backedUp)
+    {
+        var have = backedUp.ToHashSet();
+        var all = installed.Distinct().ToList();
+        return new(all.Count, [.. all.Where(id => !have.Contains(id)).Order()]);
+    }
+}
+
 /// <summary>
 /// The app-facing manifest backup: decides whether it is on, backs a game up after every install, runs the
 /// "back up existing games" batch, stages a verified backup when a download source fails, and exposes
@@ -128,7 +139,7 @@ public sealed class ManifestBackupService : IDisposable
     /// <summary>Back up every installed game. Null when the feature is off or Steam is not located.</summary>
     public async Task<ManifestBackupSummary?> BackupAllAsync(IProgress<(int Done, int Total)>? progress, CancellationToken ct)
     {
-        if (ActiveFolder is not { } dest || _steam.StPlugInDir is not { } plug || _steam.DepotCacheDir is not { } depot)
+        if (!IsConfigured || _steam.StPlugInDir is not { } plug || _steam.DepotCacheDir is not { } depot)
             return null;
 
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
@@ -138,11 +149,17 @@ public sealed class ManifestBackupService : IDisposable
             await _gate.WaitAsync(linked.Token);
             try
             {
-                return await Task.Run(
-                    () => ManifestBackupStore.BackupAll(plug, depot, dest, _appList.GetName, progress, linked.Token),
+                return await Task.Run(() =>
+                    ActiveFolder is { } dest
+                        ? ManifestBackupStore.BackupAll(plug, depot, dest, _appList.GetName, progress, linked.Token)
+                        : null,
                     linked.Token);
             }
-            finally { _gate.Release(); }
+            finally
+            {
+                _gate.Release();
+                InvalidateCatalog();
+            }
         }
         finally { Interlocked.Decrement(ref _batchRuns); }
     }
@@ -174,7 +191,11 @@ public sealed class ManifestBackupService : IDisposable
 
                 var outcome = ManifestBackupStore.BackupOne(appId, plug, depot, dest, _appList.GetName(appId));
                 if (outcome.Error is { } error) Warn(appId, error);
-                else AppLog.Log($"manifest backup: {appId} {outcome.Change} ({outcome.ManifestCount} manifest(s))");
+                else
+                {
+                    InvalidateCatalog();
+                    AppLog.Log($"manifest backup: {appId} {outcome.Change} ({outcome.ManifestCount} manifest(s))");
+                }
             }
             finally { _gate.Release(); }
         }
@@ -208,6 +229,7 @@ public sealed class ManifestBackupService : IDisposable
             try
             {
                 var result = await Task.Run(() => ExportCore(appId), linked.Token);
+                if (result.Ok) InvalidateCatalog();
                 // Ids and counts only: the result type cannot carry a key, and neither does this line.
                 AppLog.Log($"manifest backup: local package for {appId}: {result.Failure}, {result.DepotCount} depot(s)" +
                            (result.DepotId is { } depot ? $", blocked by depot {depot}" : ""));
@@ -248,18 +270,23 @@ public sealed class ManifestBackupService : IDisposable
     /// <exception cref="IOException">The vault folder cannot be listed (drive offline).</exception>
     public async Task<ManifestVaultReport?> VerifyVaultAsync(IProgress<(int Done, int Total)>? progress, CancellationToken ct)
     {
-        if (ActiveFolder is not { } dest) return null;
+        if (!IsConfigured) return null;
 
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
         var token = linked.Token;
         token.ThrowIfCancellationRequested();
-        ManifestVaultGame Gated(long appId)
+        var report = await Task.Run(() =>
         {
-            _gate.Wait(token); // a pool thread (Task.Run below), never the UI thread
-            try { return ManifestVaultVerifier.VerifyGame(dest, appId); }
-            finally { _gate.Release(); }
-        }
-        var report = await Task.Run(() => ManifestVaultVerifier.VerifyVault(dest, progress, token, Gated), token);
+            if (ActiveFolder is not { } dest) return null;
+            ManifestVaultGame Gated(long appId)
+            {
+                _gate.Wait(token); // a pool thread (Task.Run below), never the UI thread
+                try { return ManifestVaultVerifier.VerifyGame(dest, appId); }
+                finally { _gate.Release(); }
+            }
+            return ManifestVaultVerifier.VerifyVault(dest, progress, token, Gated);
+        }, token);
+        if (report is null) return null;
         AppLog.Log($"manifest backup: verify: {report.Count(ManifestVaultHealth.Healthy)} healthy, " +
                    $"{report.Count(ManifestVaultHealth.LuaOnly)} lua only, {report.Count(ManifestVaultHealth.Corrupt)} corrupt, " +
                    $"{report.Count(ManifestVaultHealth.Unreadable)} unreadable; index readable={report.IndexReadable}, " +
@@ -302,7 +329,7 @@ public sealed class ManifestBackupService : IDisposable
 
     private async Task<ManifestBackupRestoreResult> RestoreCoreAsync(long appId, CancellationToken ct)
     {
-        if (ActiveFolder is not { } dest)
+        if (!IsConfigured)
             return new(false, false, 0, ManifestBackupRestoreFailure.Disabled, "Manifest backup is not enabled");
         if (_steam.StPlugInDir is null || _steam.DepotCacheDir is null)
             return new(false, false, 0, ManifestBackupRestoreFailure.SteamNotFound, "Steam is not located");
@@ -313,40 +340,234 @@ public sealed class ManifestBackupService : IDisposable
         await _gate.WaitAsync(linked.Token);
         try
         {
-            staged = await Task.Run(() => TryStageRestore(appId), linked.Token);
-            if (staged is null)
+            var (status, stagedFile) = await Task.Run(() =>
             {
+                if (ActiveFolder is not { } dest)
+                    return (ManifestBackupRestoreFailure.Disabled, (DownloadedFile?)null);
+                if (TryStageRestore(appId) is { } file)
+                    return (ManifestBackupRestoreFailure.None, file);
+
                 string zipPath = Path.Combine(dest, appId.ToString(CultureInfo.InvariantCulture),
                     $"{appId.ToString(CultureInfo.InvariantCulture)}.zip");
                 bool exists = !ManifestBackupStore.IsLink(zipPath) && File.Exists(zipPath);
-                return exists
-                    ? new(false, false, 0, ManifestBackupRestoreFailure.VerificationFailed, "Backup failed integrity verification")
-                    : new(false, false, 0, ManifestBackupRestoreFailure.NotFound, "No backup found for this app");
+                return (exists ? ManifestBackupRestoreFailure.VerificationFailed : ManifestBackupRestoreFailure.NotFound,
+                    (DownloadedFile?)null);
+            }, linked.Token);
+            if (stagedFile is null)
+            {
+                return status switch
+                {
+                    ManifestBackupRestoreFailure.Disabled => new(false, false, 0, status, "Manifest backup is not enabled"),
+                    ManifestBackupRestoreFailure.VerificationFailed => new(false, false, 0, status, "Backup failed integrity verification"),
+                    _ => new(false, false, 0, ManifestBackupRestoreFailure.NotFound, "No backup found for this app"),
+                };
             }
+            staged = stagedFile;
         }
         finally { _gate.Release(); }
 
         try
         {
-            var result = await Task.Run(() => _installer.InstallZip(staged.FilePath, appId, source: "backup"), linked.Token);
-            if (result.Error is not null)
-            {
-                AppLog.Log($"manifest backup restore refused for {appId}: {LogSanitizer.Sanitize(result.Error)}");
-                return new(false, false, 0, ManifestBackupRestoreFailure.InstallRefused,
-                    "Backup archive was refused by installer validation");
-            }
-            if (result.AnyFailed)
-            {
-                AppLog.Log($"manifest backup restore failed for {appId}: {result.Failed.Count} entry failure(s)");
-                return new(false, result.LuaInstalled, result.ManifestCount, ManifestBackupRestoreFailure.InstallFailed,
-                    "Failed to install backup files");
-            }
-            return new(true, result.LuaInstalled, result.ManifestCount, ManifestBackupRestoreFailure.None, null);
+            return await InstallStagedAsync(staged, appId, "backup", linked.Token);
         }
         finally
         {
             staged.Discard();
         }
+    }
+
+    /// <summary>Install a verified, still-pinned staged zip. The caller discards it.</summary>
+    private async Task<ManifestBackupRestoreResult> InstallStagedAsync(
+        DownloadedFile staged, long appId, string source, CancellationToken ct)
+    {
+        var result = await Task.Run(() => _installer.InstallZip(staged.FilePath, appId, source: source), ct);
+        if (result.Error is not null)
+        {
+            AppLog.Log($"manifest backup {source} install refused for {appId}: {LogSanitizer.Sanitize(result.Error)}");
+            return new(false, false, 0, ManifestBackupRestoreFailure.InstallRefused,
+                "Backup archive was refused by installer validation");
+        }
+        if (result.AnyFailed)
+        {
+            AppLog.Log($"manifest backup {source} install failed for {appId}: {result.Failed.Count} entry failure(s)");
+            return new(false, result.LuaInstalled, result.ManifestCount, ManifestBackupRestoreFailure.InstallFailed,
+                "Failed to install backup files");
+        }
+        return new(true, result.LuaInstalled, result.ManifestCount, ManifestBackupRestoreFailure.None, null);
+    }
+
+    // ── 1.9.5: index export, folder import, custom source, coverage ──
+
+    /// <summary>Write the vault's verified <c>manifest-index.json</c>. Null when the feature is off.</summary>
+    public async Task<ManifestIndexExport?> ExportIndexAsync(CancellationToken ct)
+    {
+        if (!IsConfigured) return null;
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
+        await _gate.WaitAsync(linked.Token);
+        try
+        {
+            var export = await Task.Run(() =>
+                ActiveFolder is { } dest ? ManifestPackageExchange.ExportIndex(dest, linked.Token) : null, linked.Token);
+            if (export is not null)
+                AppLog.Log($"manifest backup: manifest-index.json exported: {export.Exported} game(s), {export.Refused} refused");
+            return export;
+        }
+        finally
+        {
+            _gate.Release();
+            InvalidateCatalog();
+        }
+    }
+
+    /// <summary>Import a folder of packages into the vault (<see cref="ManifestPackageExchange.ImportFolder"/>).
+    /// Null when the feature is off.</summary>
+    /// <exception cref="ArgumentException">The folder overlaps the vault.</exception>
+    public async Task<ManifestImportSummary?> ImportFolderAsync(
+        string folder, IProgress<(int Done, int Total)>? progress, CancellationToken ct)
+    {
+        if (!IsConfigured) return null;
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
+        await _gate.WaitAsync(linked.Token);
+        try
+        {
+            return await Task.Run(() =>
+                ActiveFolder is { } dest
+                    ? ManifestPackageExchange.ImportFolder(folder, dest, _appList.GetName, progress, linked.Token)
+                    : null,
+                linked.Token);
+        }
+        finally
+        {
+            _gate.Release();
+            InvalidateCatalog();
+        }
+    }
+
+    /// <summary>Path-only custom-source check (no disk access): safe for the UI thread.</summary>
+    public bool IsCustomSourceConfigured =>
+        _settings.CustomSourceDirectory is { } dir && !string.IsNullOrWhiteSpace(dir) && Path.IsPathFullyQualified(dir)
+        && (_settings.ManifestBackupFolder is not { } vault || !ManifestPackageExchange.Overlaps(dir, vault));
+
+    /// <summary>A read-only custom source may be any existing, fully qualified folder that is not a link and does
+    /// not overlap the vault (a vault reading itself as a source would loop its own backups back in).</summary>
+    public bool IsAcceptableCustomSource(string? path) =>
+        !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path) && Directory.Exists(path)
+        && !ManifestBackupStore.IsLink(path)
+        && (_settings.ManifestBackupFolder is not { } vault || !ManifestPackageExchange.Overlaps(path, vault));
+
+    /// <summary>The configured custom source when it still passes <see cref="IsAcceptableCustomSource"/>; else null.</summary>
+    public string? CustomSource =>
+        _settings.CustomSourceDirectory is { } dir && IsAcceptableCustomSource(dir) ? dir : null;
+
+    private readonly Lock _catalogLock = new();
+    private (string? Vault, string? Source, DateTime AtUtc, List<LocalPackageHit> Hits)? _catalog;
+
+    /// <summary>Forget the cached offline catalog (after the vault changed).</summary>
+    public void InvalidateCatalog()
+    {
+        lock (_catalogLock) _catalog = null;
+    }
+
+    /// <summary>Offline search over the local vault and the custom source. Touches disk: call off the UI thread.</summary>
+    public IReadOnlyList<LocalPackageHit> SearchLocalPackages(string query) =>
+        ManifestPackageExchange.Search(LocalCatalog(), query);
+
+    /// <summary>Both listings, cached briefly so typing does not re-read a synced folder per keystroke.</summary>
+    /// <remarks>ponytail: 60 s TTL + explicit invalidation; watch the folders if staleness ever matters.</remarks>
+    private List<LocalPackageHit> LocalCatalog()
+    {
+        string? vault = ActiveFolder, source = CustomSource;
+        lock (_catalogLock)
+        {
+            if (_catalog is { } c && c.Vault == vault && c.Source == source && DateTime.UtcNow - c.AtUtc < TimeSpan.FromSeconds(60))
+                return c.Hits;
+        }
+
+        var hits = new List<LocalPackageHit>();
+        try
+        {
+            if (vault is not null) hits.AddRange(ManifestPackageExchange.ListLocalBackup(vault, _appList.GetName));
+            if (source is not null) hits.AddRange(ManifestPackageExchange.ListCustomSource(source, _appList.GetName));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Log($"manifest backup: offline catalog incomplete: {ex.GetType().Name}");
+        }
+        lock (_catalogLock) _catalog = (vault, source, DateTime.UtcNow, hits);
+        return hits;
+    }
+
+    /// <summary>
+    /// The Add page's one-click install of an offline package. A local backup goes through <see cref="RestoreAsync"/>
+    /// (its restore gate is stricter than the drop screen: lua and manifests only). A custom-source package is copied,
+    /// pinned and checked (<see cref="ManifestPackageExchange.StageCustomSource"/>) before the installer sees it.
+    /// </summary>
+    public async Task<ManifestBackupRestoreResult> InstallLocalPackageAsync(LocalPackageHit hit, CancellationToken ct = default)
+    {
+        if (hit.Origin == LocalPackageOrigin.LocalBackup) return await RestoreAsync(hit.AppId, ct);
+        if (!IsCustomSourceConfigured)
+            return new(false, false, 0, ManifestBackupRestoreFailure.Disabled, "No custom source is configured");
+        if (_steam.StPlugInDir is null || _steam.DepotCacheDir is null)
+            return new(false, false, 0, ManifestBackupRestoreFailure.SteamNotFound, "Steam is not located");
+
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
+        var (configured, staged) = await Task.Run(() =>
+            CustomSource is { } source
+                ? (true, ManifestPackageExchange.StageCustomSource(hit.AppId, source, Path.GetTempPath()))
+                : (false, null), linked.Token);
+        if (!configured)
+            return new(false, false, 0, ManifestBackupRestoreFailure.Disabled, "No custom source is configured");
+        if (staged is not { } s)
+        {
+            AppLog.Log($"manifest backup: custom source package for {hit.AppId} refused by verification");
+            return new(false, false, 0, ManifestBackupRestoreFailure.VerificationFailed,
+                "Package failed integrity verification");
+        }
+
+        var file = new DownloadedFile(s.Path, Path.GetFileName(s.Path), Pin: s.Pin, FromBackup: true);
+        try { return await InstallStagedAsync(file, hit.AppId, "custom-source", linked.Token); }
+        finally { file.Discard(); }
+    }
+
+    /// <summary>
+    /// Installed games (Steam's appmanifests, fully installed) against the vault's catalog (metadata only).
+    /// Null when the feature is off or the Steam library could not be read.
+    /// </summary>
+    public async Task<ManifestCoverage?> GetCoverageAsync(CancellationToken ct)
+    {
+        if (!IsConfigured) return null;
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
+        return await Task.Run(() =>
+        {
+            if (ActiveFolder is not { } dest) return null;
+            var (games, failed) = new SteamLibraryService(_steam).ScanFullyInstalled();
+            if (failed && games.Count == 0) return null;
+            return ManifestCoverage.From(games.Select(static g => g.AppId),
+                ManifestBackupStore.LoadOrScanIndex(dest).Games.Select(static g => g.AppId));
+        }, linked.Token);
+    }
+
+    /// <summary>Package every missing game from Steam's own files, one at a time (each takes the pass gate and
+    /// keeps an existing backup, <see cref="LocalPackageFailure.ExistingBackup"/>). Ids and counts only in the log.</summary>
+    public async Task<(int Generated, int Failed)> GenerateMissingAsync(
+        IReadOnlyList<long> missing, IProgress<(int Done, int Total)>? progress, CancellationToken ct)
+    {
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
+        var token = linked.Token;
+        int generated = 0, failed = 0;
+        progress?.Report((0, missing.Count));
+        try
+        {
+            for (int i = 0; i < missing.Count; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                if ((await ExportLocalPackageAsync(missing[i], token)).Ok) generated++;
+                else failed++;
+                progress?.Report((i + 1, missing.Count));
+            }
+        }
+        finally { InvalidateCatalog(); }
+        return (generated, failed);
     }
 
     /// <summary>

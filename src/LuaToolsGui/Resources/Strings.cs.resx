@@ -995,4 +995,23 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam nemá dešifrovací klíč pro depot {0}. Nic nebylo uloženo.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Místní balíček nelze uložit. Nic nebylo změněno.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Tato hra už má jinou zálohu manifestů, která byla zachována. Nic nebylo uloženo.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Exportovat index</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>Zapsán manifest-index.json: {0} ověřených záloh, {1} přeskočeno (ověření selhalo).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importovat složku…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} importováno, {1} doplněno, {2} již existuje, {3} odmítnuto.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Vyberte složku, která není složkou záloh (ani v ní, ani ji neobsahuje).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} z {1} nainstalovaných her nemá zálohu.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Vytvořit chybějící</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Vytvoření: {0} zabaleno, {1} nezabaleno (viz protokol).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Vlastní zdroj (jen pro čtení)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Složka synchronizovaná vaším vlastním klientem (Google Drive, OneDrive, Syncthing) se souborem manifest-index.json nebo balíčky &lt;appid&gt;.zip. Stránka Přidat v ní hledá offline; nic se do ní nikdy nezapisuje.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Vymazat</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Tuto složku nelze použít: musí existovat, nesmí být odkazem a nesmí se překrývat se složkou záloh manifestů.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Offline balíčky</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Místní záloha</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Vlastní zdroj</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>jen .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Instalovat</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} nainstalováno z offline balíčku. Pro použití restartujte Steam.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Offline balíček pro {0} byl odmítnut (kontrola integrity nebo ověření instalátoru). Nic nebylo nainstalováno.</value></data>
 </root>

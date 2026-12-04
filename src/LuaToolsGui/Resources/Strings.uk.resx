@@ -995,4 +995,23 @@ SHA-256 {3}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>У Steam немає ключа розшифрування для депо {0}. Нічого не збережено.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Не вдалося зберегти локальний пакет. Нічого не змінено.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Ця гра вже має іншу резервну копію маніфестів, її збережено. Нічого не збережено.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Експорт індексу</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json записано: перевірених резервних копій — {0}, пропущено — {1} (перевірку не пройдено).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Імпорт теки…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Імпорт: імпортовано — {0}, доповнено — {1}, уже є — {2}, відхилено — {3}.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Виберіть теку, яка не є текою резервних копій (не всередині неї і не містить її).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>У {0} з {1} встановлених ігор немає резервної копії.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Створити відсутні</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Створення: запаковано — {0}, не запаковано — {1} (див. журнал).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Власне джерело (лише читання)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Тека, яку синхронізує ваш власний клієнт (Google Drive, OneDrive, Syncthing), з manifest-index.json або пакетами &lt;appid&gt;.zip. Сторінка «Додати» шукає в ній офлайн; туди нічого не записується.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Очистити</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Цю теку не можна використати: вона має існувати, не бути посиланням і не перетинатися з текою резервних копій маніфестів.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Офлайн-пакети</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Локальна копія</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Власне джерело</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>лише .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Встановити</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0}: встановлено з офлайн-пакета. Перезапустіть Steam, щоб застосувати.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Офлайн-пакет для {0} відхилено (перевірка цілісності або перевірка інсталятором). Нічого не встановлено.</value></data>
 </root>

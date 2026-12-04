@@ -1021,4 +1021,23 @@ SHA-256 {3}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>لا يملك Steam مفتاح فك التشفير للمستودع {0}. لم يتم حفظ أي شيء.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>تعذّر حفظ الحزمة المحلية. لم يتغير أي شيء.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>لدى هذه اللعبة نسخة احتياطية أخرى للـ manifest وقد تم الاحتفاظ بها. لم يتم حفظ أي شيء.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>تصدير الفهرس</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>تمت كتابة manifest-index.json: {0} نسخة احتياطية تم التحقق منها، وتم تخطي {1} (فشل التحقق).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>استيراد مجلد…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>الاستيراد: {0} مستوردة، {1} مكتملة، {2} موجودة مسبقًا، {3} مرفوضة.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>اختر مجلدًا غير مجلد النسخ الاحتياطي (وليس داخله ولا يحتويه).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} من أصل {1} لعبة مثبتة بلا نسخة احتياطية.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>إنشاء الناقص</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>الإنشاء: {0} تم تحزيمها، {1} لم تُحزَّم (راجع السجل).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>مصدر مخصص (للقراءة فقط)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>مجلد يزامنه عميلك الخاص (Google Drive أو OneDrive أو Syncthing) ويحتوي على manifest-index.json أو حزم &lt;appid&gt;.zip. تبحث فيه صفحة الإضافة دون اتصال، ولا يُكتب فيه أي شيء أبدًا.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>مسح</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>لا يمكن استخدام هذا المجلد: يجب أن يكون موجودًا، وألا يكون رابطًا، وألا يتداخل مع مجلد النسخ الاحتياطي للمانيفست.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>حزم دون اتصال</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>نسخة احتياطية محلية</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>مصدر مخصص</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>.lua فقط</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>تم تثبيت {0} من الحزمة دون اتصال. أعد تشغيل Steam للتطبيق.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>تم رفض الحزمة دون اتصال الخاصة بـ {0} (فحص السلامة أو تحقق المثبت). لم يُثبَّت أي شيء.</value></data>
 </root>

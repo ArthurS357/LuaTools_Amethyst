@@ -995,4 +995,23 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam har ingen dekrypteringsnøgle til depot {0}. Intet blev gemt.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Den lokale pakke kunne ikke gemmes. Intet blev ændret.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Dette spil har allerede en anden manifest-backup, som blev bevaret. Intet blev gemt.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Eksportér indeks</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json skrevet: {0} verificerede sikkerhedskopier, {1} sprunget over (verificering mislykkedes).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importér mappe…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} importeret, {1} opgraderet, {2} findes allerede, {3} afvist.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Vælg en mappe, der ikke er sikkerhedskopimappen (hverken i den eller omkring den).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} af {1} installerede spil har ingen sikkerhedskopi.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Opret manglende</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Oprettelse: {0} pakket, {1} ikke pakket (se loggen).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Egen kilde (skrivebeskyttet)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>En mappe, som din egen klient holder synkroniseret (Google Drive, OneDrive, Syncthing), med en manifest-index.json eller &lt;appid&gt;.zip-pakker. Siden Tilføj søger i den offline; der skrives aldrig noget dér.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Ryd</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Mappen kan ikke bruges: den skal findes, må ikke være et link og må ikke overlappe mappen til manifest-sikkerhedskopier.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Offlinepakker</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Lokal sikkerhedskopi</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Egen kilde</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>kun .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Installér</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installeret fra offlinepakken. Genstart Steam for at anvende.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Offlinepakken til {0} blev afvist (integritetstjek eller installationsvalidering). Intet blev installeret.</value></data>
 </root>

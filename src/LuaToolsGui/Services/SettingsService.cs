@@ -47,6 +47,10 @@ public class AppSettings
     public string? ManifestBackupMode { get; set; }
     public string? ManifestBackupFolder { get; set; }
 
+    // Read-only custom package source (1.9.5): a folder the user's own sync client keeps (shared vault or loose zips).
+    // Never written; re-validated on every use (ManifestBackupService.IsAcceptableCustomSource).
+    public string? CustomSourceDirectory { get; set; }
+
     // Save folders the user registered by hand, per appid. Together with the known Windows roots these are
     // the only places a save restore may write to.
     public Dictionary<long, List<string>>? CustomSaveFolders { get; set; }
@@ -301,6 +305,17 @@ public sealed class SettingsService
         set
         {
             _settings.ManifestBackupFolder = !string.IsNullOrWhiteSpace(value) && Path.IsPathFullyQualified(value) ? value : null;
+            Save();
+        }
+    }
+    /// <summary>Read-only custom package source folder, or null. Only a fully-qualified path is kept; the full policy
+    /// (exists, not a link, not overlapping the vault) is applied at the point of use.</summary>
+    public string? CustomSourceDirectory
+    {
+        get => _settings.CustomSourceDirectory is { } f && Path.IsPathFullyQualified(f) ? f : null;
+        set
+        {
+            _settings.CustomSourceDirectory = !string.IsNullOrWhiteSpace(value) && Path.IsPathFullyQualified(value) ? value : null;
             Save();
         }
     }
@@ -695,6 +710,7 @@ public sealed class SettingsService
             && _settings.SaveBackupFolder is null
             && _settings.ManifestBackupMode is null
             && _settings.ManifestBackupFolder is null
+            && _settings.CustomSourceDirectory is null
             && _settings.CustomSaveFolders is null
             && _settings.FixesPageSize is null
             && _settings.BuildsPageSize is null

@@ -995,4 +995,23 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam không có khóa giải mã cho depot {0}. Không có gì được lưu.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Không thể lưu gói cục bộ. Không có gì thay đổi.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Trò chơi này đã có một bản sao lưu manifest khác và đã được giữ lại. Không có gì được lưu.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Xuất chỉ mục</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>Đã ghi manifest-index.json: {0} bản sao lưu đã xác minh, bỏ qua {1} (xác minh thất bại).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Nhập thư mục…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Nhập: {0} đã nhập, {1} đã bổ sung, {2} đã có sẵn, {3} bị từ chối.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Hãy chọn thư mục không phải thư mục sao lưu (không nằm trong hoặc chứa nó).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} trong {1} trò chơi đã cài chưa có bản sao lưu.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Tạo phần còn thiếu</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Tạo: {0} đã đóng gói, {1} chưa đóng gói (xem nhật ký).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Nguồn tùy chỉnh (chỉ đọc)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Một thư mục do chính ứng dụng đồng bộ của bạn giữ (Google Drive, OneDrive, Syncthing) chứa manifest-index.json hoặc gói &lt;appid&gt;.zip. Trang Thêm tìm trong đó khi ngoại tuyến; không bao giờ ghi gì vào đó.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Xóa</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Không thể dùng thư mục này: phải tồn tại, không phải liên kết và không chồng lấn thư mục sao lưu manifest.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Gói ngoại tuyến</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Sao lưu cục bộ</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Nguồn tùy chỉnh</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>chỉ .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>Đã cài {0} từ gói ngoại tuyến. Khởi động lại Steam để áp dụng.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Gói ngoại tuyến của {0} bị từ chối (kiểm tra toàn vẹn hoặc xác thực của trình cài đặt). Không có gì được cài.</value></data>
 </root>

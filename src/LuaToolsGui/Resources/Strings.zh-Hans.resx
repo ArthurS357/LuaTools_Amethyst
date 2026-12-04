@@ -1015,4 +1015,23 @@ SHA-256 {3}
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam 中没有 depot {0} 的解密密钥。未保存任何内容。</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>无法保存本地包。未做任何更改。</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>这款游戏已有另一份清单备份，已予以保留。未保存任何内容。</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>导出索引</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>已写入 manifest-index.json：{0} 个已验证的备份，跳过 {1} 个（验证失败）。</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>导入文件夹…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>导入：已导入 {0} 个，已补全 {1} 个，已存在 {2} 个，已拒绝 {3} 个。</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>请选择不是备份文件夹的文件夹（既不在其中，也不包含它）。</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{1} 个已安装游戏中有 {0} 个没有备份。</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>生成缺失项</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>生成：已打包 {0} 个，未打包 {1} 个（参见日志）。</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>自定义来源（只读）</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>由你自己的客户端（Google Drive、OneDrive、Syncthing）保持同步的文件夹，包含 manifest-index.json 或 &lt;appid&gt;.zip 包。添加页面会离线搜索它；绝不会向其中写入任何内容。</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>无法使用该文件夹：它必须存在、不能是链接，且不能与清单备份文件夹重叠。</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>离线包</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>本地备份</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>自定义来源</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>仅 .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>安装</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>已从离线包安装 {0}。重新启动 Steam 以应用。</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>{0} 的离线包被拒绝（完整性检查或安装程序验证）。未安装任何内容。</value></data>
 </root>

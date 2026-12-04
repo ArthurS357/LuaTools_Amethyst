@@ -76,6 +76,7 @@ public static class ManifestBackupStore
                 SweepStaleTemps(destRoot);
                 SyncIndex(destRoot);
             });
+            RefreshManifestIndex(destRoot, () => ManifestPackageExchange.SyncExistingIndex(destRoot));
         }
         return new ManifestBackupSummary(outcomes);
     }
@@ -88,7 +89,11 @@ public static class ManifestBackupStore
         EnsureDestination(destRoot, depotCacheDir);
         string luaPath = Path.Combine(stPlugInDir, $"{appId.ToString(CultureInfo.InvariantCulture)}.lua");
         var outcome = BackupGame(appId, luaPath, IndexDepotCache(depotCacheDir), destRoot, name);
-        if (!outcome.Failed) RefreshIndex(destRoot, () => UpsertIndex(destRoot, appId));
+        if (!outcome.Failed)
+        {
+            RefreshIndex(destRoot, () => UpsertIndex(destRoot, appId));
+            RefreshManifestIndex(destRoot, () => ManifestPackageExchange.UpsertExistingIndex(destRoot, appId));
+        }
         return outcome;
     }
 
@@ -103,7 +108,11 @@ public static class ManifestBackupStore
     {
         EnsureDestination(destRoot, depotCacheDir);
         var outcome = BackupGameBytes(appId, luaBytes, IndexDepotCache(depotCacheDir), destRoot, name, required);
-        if (!outcome.Failed) RefreshIndex(destRoot, () => UpsertIndex(destRoot, appId));
+        if (!outcome.Failed)
+        {
+            RefreshIndex(destRoot, () => UpsertIndex(destRoot, appId));
+            RefreshManifestIndex(destRoot, () => ManifestPackageExchange.UpsertExistingIndex(destRoot, appId));
+        }
         return outcome;
     }
 
@@ -591,6 +600,17 @@ public static class ManifestBackupStore
         }
     }
 
+    /// <summary>An already-exported manifest-index.json is kept in sync on every vault write; a transient lock
+    /// never fails the primary backup/import/promotion and never deletes the existing file.</summary>
+    private static void RefreshManifestIndex(string destRoot, Action write)
+    {
+        try { write(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            AppLog.Log($"WARN manifest backup: manifest-index.json not updated: {ex.GetType().Name}: {LogSanitizer.Sanitize(ex.Message)}");
+        }
+    }
+
     private static void SyncIndex(string destRoot)
     {
         Directory.CreateDirectory(destRoot);
@@ -841,14 +861,14 @@ public static class ManifestBackupStore
     }
 
     /// <summary>A zip entry's bytes, or null past <paramref name="max"/> (decompressed, whatever its header says).</summary>
-    private static byte[]? ReadEntry(ZipArchiveEntry entry, int max)
+    internal static byte[]? ReadEntry(ZipArchiveEntry entry, int max)
     {
         if (entry.Length > max) return null;
         using var s = entry.Open();
         return ManifestFile.ReadBounded(s, max);
     }
 
-    private static string DecodeText(byte[] bytes)
+    internal static string DecodeText(byte[] bytes)
     {
         using var reader = new StreamReader(new MemoryStream(bytes), detectEncodingFromByteOrderMarks: true);
         return reader.ReadToEnd();

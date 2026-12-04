@@ -995,4 +995,23 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam no tiene la clave de descifrado del depot {0}. No se guardó nada.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>No se pudo guardar el paquete local. No se cambió nada.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Este juego ya tiene otro respaldo de manifiestos, que se conservó. No se guardó nada.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Exportar índice</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json escrito: {0} respaldo(s) verificado(s), {1} omitido(s) (falló la verificación).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importar carpeta…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Importación: {0} importados, {1} promovidos, {2} ya existentes, {3} rechazados.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Elige una carpeta que no sea la carpeta de respaldos (ni esté dentro de ella ni la contenga).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} de {1} juegos instalados no tienen respaldo.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Generar los faltantes</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generación: {0} empaquetados, {1} sin empaquetar (revisa el registro).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Fuente personalizada (solo lectura)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Una carpeta que tu propio cliente mantiene sincronizada (Google Drive, OneDrive, Syncthing) con un manifest-index.json o paquetes &lt;appid&gt;.zip. La página Agregar la busca sin conexión; nunca se escribe nada ahí.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Borrar</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Esa carpeta no se puede usar: debe existir, no ser un vínculo y no superponerse con la carpeta de respaldos de manifests.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Paquetes sin conexión</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Respaldo local</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Fuente personalizada</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>solo .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Instalar</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} instalado desde el paquete sin conexión. Reinicia Steam para aplicarlo.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>El paquete sin conexión de {0} fue rechazado (verificación de integridad o validación del instalador). No se instaló nada.</value></data>
 </root>

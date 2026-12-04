@@ -52,6 +52,6 @@ internal static class AtomicFile
     public static void WriteAllText(string path, string contents, bool inPlaceFallback = true) =>
         Write(path, p => File.WriteAllText(p, contents), inPlaceFallback);
 
-    public static void WriteAllBytes(string path, byte[] bytes) =>
-        Write(path, p => File.WriteAllBytes(p, bytes));
+    public static void WriteAllBytes(string path, byte[] bytes, bool inPlaceFallback = true) =>
+        Write(path, p => File.WriteAllBytes(p, bytes), inPlaceFallback);
 }

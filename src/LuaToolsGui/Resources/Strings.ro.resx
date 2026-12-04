@@ -995,4 +995,23 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam nu are cheia de decriptare pentru depotul {0}. Nu s-a salvat nimic.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Pachetul local nu a putut fi salvat. Nu s-a modificat nimic.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Acest joc are deja altă copie de rezervă a manifestelor, care a fost păstrată. Nu s-a salvat nimic.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Exportă indexul</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json scris: {0} copii verificate, {1} omise (verificare eșuată).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importă folder…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} importate, {1} promovate, {2} existente deja, {3} refuzate.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Alege un folder care să nu fie folderul de copii (nici în interiorul lui, nici care să-l conțină).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} din {1} jocuri instalate nu au copie de rezervă.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Generează lipsurile</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generare: {0} împachetate, {1} neîmpachetate (vezi jurnalul).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Sursă personalizată (doar citire)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Un folder ținut sincronizat de propriul tău client (Google Drive, OneDrive, Syncthing), cu un manifest-index.json sau pachete &lt;appid&gt;.zip. Pagina Adaugă îl caută offline; nu se scrie niciodată nimic acolo.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Golește</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Folderul nu poate fi folosit: trebuie să existe, să nu fie o legătură și să nu se suprapună cu folderul de copii ale manifestelor.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Pachete offline</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Copie locală</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Sursă personalizată</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>doar .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Instalează</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} instalat din pachetul offline. Repornește Steam pentru a aplica.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Pachetul offline pentru {0} a fost refuzat (verificarea integrității sau validarea instalatorului). Nu s-a instalat nimic.</value></data>
 </root>

@@ -995,4 +995,23 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam nie ma klucza deszyfrującego dla depotu {0}. Niczego nie zapisano.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Nie udało się zapisać pakietu lokalnego. Niczego nie zmieniono.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Ta gra ma już inną kopię zapasową manifestów, którą zachowano. Niczego nie zapisano.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Eksportuj indeks</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>Zapisano manifest-index.json: {0} zweryfikowanych kopii, {1} pominiętych (weryfikacja nieudana).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Importuj folder…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} zaimportowanych, {1} uzupełnionych, {2} już istniejących, {3} odrzuconych.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Wybierz folder inny niż folder kopii (ani w nim, ani go zawierający).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} z {1} zainstalowanych gier nie ma kopii zapasowej.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Wygeneruj brakujące</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generowanie: {0} spakowanych, {1} niespakowanych (zobacz dziennik).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Własne źródło (tylko do odczytu)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Folder synchronizowany przez Twojego własnego klienta (Google Drive, OneDrive, Syncthing) z plikiem manifest-index.json lub paczkami &lt;appid&gt;.zip. Strona Dodaj przeszukuje go offline; nic nie jest w nim zapisywane.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Wyczyść</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Tego folderu nie można użyć: musi istnieć, nie może być dowiązaniem i nie może nakładać się na folder kopii manifestów.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Paczki offline</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Kopia lokalna</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Własne źródło</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>tylko .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Zainstaluj</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>Zainstalowano {0} z paczki offline. Uruchom ponownie Steam, aby zastosować.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Paczka offline dla {0} została odrzucona (kontrola integralności lub walidacja instalatora). Niczego nie zainstalowano.</value></data>
 </root>

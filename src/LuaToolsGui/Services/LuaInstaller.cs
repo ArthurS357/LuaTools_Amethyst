@@ -291,7 +291,7 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     /// names for this appid count; several → highest build id (a plain &lt;appid&gt;.lua ranks lowest),
     /// ties by ordinal FullName. Null when none qualifies.
     /// </summary>
-    private static ZipArchiveEntry? SelectLuaEntry(ZipArchive archive, long appId) =>
+    internal static ZipArchiveEntry? SelectLuaEntry(ZipArchive archive, long appId) =>
         archive.Entries
             .Where(e => e.Name.EndsWith(".lua", StringComparison.OrdinalIgnoreCase) && AppIdFromFileName(e.Name) == appId)
             .OrderByDescending(e => long.TryParse(BuildIdFromFileName(e.Name), out long b) ? b : -1)

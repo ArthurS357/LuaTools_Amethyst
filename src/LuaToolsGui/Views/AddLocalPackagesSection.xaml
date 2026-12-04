@@ -1,0 +1,120 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.AddLocalPackagesSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:DownloadViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- 1.9.5: offline matches for the search text (local backup vault + read-only custom source). Shown beside the
+         online results, never instead of them; each row installs in one click after the service verifies it. -->
+    <StackPanel>
+        <StackPanel Margin="{DynamicResource SpaceTop8}" Visibility="{Binding HasLocalResults, Converter={StaticResource BoolToVis}}">
+            <TextBlock
+                Foreground="{StaticResource TextDimBrush}"
+                Style="{StaticResource TextCaption}"
+                Text="{x:Static res:Strings.Add_Local_Title}" />
+            <ItemsControl
+                MaxHeight="220"
+                Margin="{DynamicResource SpaceTop4}"
+                AutomationProperties.Name="{x:Static res:Strings.Add_Local_Title}"
+                ItemsSource="{Binding LocalResults}"
+                ScrollViewer.CanContentScroll="True"
+                VirtualizingPanel.IsVirtualizing="True"
+                VirtualizingPanel.ScrollUnit="Pixel"
+                VirtualizingPanel.VirtualizationMode="Recycling">
+                <ItemsControl.Template>
+                    <ControlTemplate TargetType="ItemsControl">
+                        <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ItemsControl.Template>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="{DynamicResource SpaceTop4}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextBody}"
+                                Text="{Binding Name}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{Binding Name}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                VerticalAlignment="Center"
+                                Foreground="{StaticResource TextDimBrush}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{Binding AppId}" />
+                            <Border
+                                Grid.Column="2"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                Padding="{DynamicResource SpaceAll4}"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource AccentTintBrush}"
+                                CornerRadius="{DynamicResource RadiusSmall}">
+                                <TextBlock
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Style="{StaticResource TextCaption}"
+                                    Text="{Binding OriginLabel}" />
+                            </Border>
+                            <Border
+                                Grid.Column="3"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                Padding="{DynamicResource SpaceAll4}"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource SurfaceGhostBrush}"
+                                CornerRadius="{DynamicResource RadiusSmall}"
+                                Visibility="{Binding LuaOnly, Converter={StaticResource BoolToVis}}">
+                                <TextBlock
+                                    Foreground="{StaticResource TextDimBrush}"
+                                    Style="{StaticResource TextCaption}"
+                                    Text="{x:Static res:Strings.Add_Local_Kind_LuaOnly}" />
+                            </Border>
+                            <ui:Button
+                                Grid.Column="4"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                AutomationProperties.HelpText="{Binding Name}"
+                                Appearance="Primary"
+                                Command="{Binding InstallCommand}"
+                                Content="{x:Static res:Strings.Add_Local_Install}"
+                                Icon="{ui:SymbolIcon ArrowDownload24}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        <TextBlock
+            Margin="{DynamicResource SpaceTop8}"
+            AutomationProperties.LiveSetting="Polite"
+            Text="{Binding LocalStatus}"
+            Visibility="{Binding LocalStatus, Converter={StaticResource NullToCollapsed}}">
+            <TextBlock.Style>
+                <Style BasedOn="{StaticResource TextCaption}" TargetType="TextBlock">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding LocalFailed}" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+    </StackPanel>
+</UserControl>

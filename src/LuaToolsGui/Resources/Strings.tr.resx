@@ -995,4 +995,23 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam'de {0} deposu için şifre çözme anahtarı yok. Hiçbir şey kaydedilmedi.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Yerel paket kaydedilemedi. Hiçbir şey değiştirilmedi.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Bu oyunun zaten farklı bir manifest yedeği var ve korundu. Hiçbir şey kaydedilmedi.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Dizini dışa aktar</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json yazıldı: {0} doğrulanmış yedek, {1} atlandı (doğrulama başarısız).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Klasör içe aktar…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>İçe aktarma: {0} içe aktarıldı, {1} tamamlandı, {2} zaten var, {3} reddedildi.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Yedek klasörü olmayan (içinde ya da onu kapsayan da olmayan) bir klasör seçin.</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>Yüklü {1} oyundan {0} tanesinin yedeği yok.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Eksikleri oluştur</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Oluşturma: {0} paketlendi, {1} paketlenmedi (günlüğe bakın).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Özel kaynak (salt okunur)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Kendi istemcinizin eşitlediği (Google Drive, OneDrive, Syncthing), manifest-index.json veya &lt;appid&gt;.zip paketleri içeren bir klasör. Ekle sayfası onu çevrimdışı arar; oraya hiçbir zaman bir şey yazılmaz.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Temizle</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Bu klasör kullanılamaz: var olmalı, bağlantı olmamalı ve manifest yedek klasörüyle çakışmamalı.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Çevrimdışı paketler</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Yerel yedek</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Özel kaynak</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>yalnızca .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Yükle</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} çevrimdışı paketten yüklendi. Uygulamak için Steam'i yeniden başlatın.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>{0} için çevrimdışı paket reddedildi (bütünlük denetimi veya yükleyici doğrulaması). Hiçbir şey yüklenmedi.</value></data>
 </root>

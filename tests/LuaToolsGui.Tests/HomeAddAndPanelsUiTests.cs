@@ -203,12 +203,12 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
                 Unlocker, Plugin, Amethyst, Updates, Toast, Queue, Backup);
         }
 
-        public DownloadViewModel CreateDownloadVm()
+        public DownloadViewModel CreateDownloadVm(bool offline = false)
         {
             var drop = new DropInstallViewModel(Installer, AppList, AppInfo, DepotInfo);
             return new DownloadViewModel(
                 Api, Hubcap, Settings, Auth, Toast, Installer,
-                AppList, AppInfo, Covers, DepotInfo, Hardware, drop, Cache, Queue, Jobs);
+                AppList, AppInfo, Covers, DepotInfo, Hardware, drop, Cache, Queue, Jobs, offline ? Backup : null);
         }
     }
 
@@ -1492,6 +1492,130 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
             bytes = ms.ToArray();
         });
         return bytes;
+    }
+
+    [Fact]
+    public async Task AddVm_FindsAndInstallsAnOfflineBackup_WithHubcapUnreachable()
+    {
+        // 1.9.5: the Add search lists the local vault beside the online results and installs a hit in one click,
+        // with no network at all (the stub handler answers nothing useful here).
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Settings.ManifestBackupFolder = env.BackupDir;
+        env.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        const long app = 999_995;
+        string depotCache = Path.Combine(_root, "other-steam", "depotcache"); // its parent must not hold the vault
+        Directory.CreateDirectory(depotCache);
+        ManifestBackupStore.BackupGenerated(app, "addappid(999995)\n"u8.ToArray(), new Dictionary<long, string>(),
+            depotCache, env.BackupDir, "Offline Quest").Failed.Should().BeFalse();
+
+        var offline = env.CreateDownloadVm(offline: true);
+        await offline.SearchLocalAsync("offline q", debounceMs: 0);
+        offline.HasLocalResults.Should().BeTrue();
+        var row = offline.LocalResults.Should().ContainSingle().Subject;
+        (row.AppId, row.Name, row.LuaOnly).Should().Be((app, "Offline Quest", true));
+        row.OriginLabel.Should().Be(LuaToolsGui.Resources.Strings.Add_Local_Badge_Backup);
+
+        await offline.InstallLocalAsync(row);
+        offline.LocalFailed.Should().BeFalse(offline.LocalStatus);
+        File.Exists(Path.Combine(env.PlugDir, "999995.lua")).Should().BeTrue();
+
+        // Without the service (or with an empty query) the section stays hidden instead of throwing.
+        var online = env.CreateDownloadVm();
+        await online.SearchLocalAsync("offline q", debounceMs: 0);
+        online.HasLocalResults.Should().BeFalse();
+        await offline.SearchLocalAsync("  ", debounceMs: 0);
+        offline.HasLocalResults.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task AddVm_ClearsLocalResults_OnSeedSearch()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Settings.ManifestBackupFolder = env.BackupDir;
+        env.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        string depotCache = Path.Combine(_root, "other-steam-seed", "depotcache");
+        Directory.CreateDirectory(depotCache);
+        ManifestBackupStore.BackupGenerated(999_996, "addappid(999996)\n"u8.ToArray(), new Dictionary<long, string>(),
+            depotCache, env.BackupDir, "Seed Quest").Failed.Should().BeFalse();
+
+        var offline = env.CreateDownloadVm(offline: true);
+        await offline.SearchLocalAsync("seed q", debounceMs: 0);
+        offline.HasLocalResults.Should().BeTrue();
+
+        offline.SeedSearch(999_996);
+
+        offline.HasLocalResults.Should().BeFalse();
+        offline.LocalStatus.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task LocalStatus_UsesDangerBrushOnFailure_AndSettingsBackupButtonsDoNotClipAt560Px()
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Settings.ManifestBackupFolder = env.BackupDir;
+        env.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        string depotCache = Path.Combine(_root, "other-steam-ui", "depotcache");
+        Directory.CreateDirectory(depotCache);
+        ManifestBackupStore.BackupGenerated(999_997, "addappid(999997)\n"u8.ToArray(), new Dictionary<long, string>(),
+            depotCache, env.BackupDir, "Broken Quest").Failed.Should().BeFalse();
+
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            var offline = env.CreateDownloadVm(offline: true);
+            offline.LocalFailed = true;
+            offline.LocalStatus = "Offline failure message";
+
+            var backupVm = new ManifestBackupViewModel(env.Settings, env.Backup)
+            {
+                Missing = [480],
+            };
+
+            host.On(app =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+
+                var localSection = new AddLocalPackagesSection { DataContext = offline };
+                var backupSection = new SettingsManifestBackupSection { DataContext = backupVm };
+                var panel = new StackPanel();
+                panel.Children.Add(localSection);
+                panel.Children.Add(backupSection);
+
+                window = MakeOffscreenWindow(panel, width: 560, height: 760);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                var statusTb = AllDescendants<TextBlock>(localSection).Single(tb => tb.Text == "Offline failure message");
+                var danger = ((SolidColorBrush)app.FindResource("DangerBrush")).Color;
+                ((SolidColorBrush)statusTb.Foreground).Color.Should().Be(danger);
+
+                var buttons = AllDescendants<Wpf.Ui.Controls.Button>(backupSection).Where(b => b.IsVisible).ToList();
+                buttons.Should().NotBeEmpty();
+                foreach (var b in buttons)
+                {
+                    foreach (var tb in AllDescendants<TextBlock>(b).Where(t => !string.IsNullOrEmpty(t.Text)))
+                    {
+                        var clip = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(tb);
+                        if (clip is not null && !clip.Bounds.IsEmpty)
+                            clip.Bounds.Width.Should().BeGreaterThanOrEqualTo(tb.RenderSize.Width - 0.5, tb.Text);
+                    }
+                }
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
     }
 
     /// <summary>Real input order: tunnelling PreviewMouseWheel first, then bubbling MouseWheel unless handled.</summary>

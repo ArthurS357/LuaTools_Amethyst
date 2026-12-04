@@ -995,4 +995,23 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam heeft geen ontsleutelingssleutel voor depot {0}. Er is niets opgeslagen.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Het lokale pakket kon niet worden opgeslagen. Er is niets gewijzigd.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Deze game heeft al een andere manifestback-up, die is behouden. Er is niets opgeslagen.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Index exporteren</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json geschreven: {0} gecontroleerde back-up(s), {1} overgeslagen (controle mislukt).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Map importeren…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Import: {0} geïmporteerd, {1} opgewaardeerd, {2} al aanwezig, {3} geweigerd.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Kies een map die niet de back-upmap is (en er ook niet in of omheen ligt).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} van {1} geïnstalleerde games hebben geen back-up.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Ontbrekende maken</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Maken: {0} verpakt, {1} niet verpakt (zie het logboek).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Eigen bron (alleen-lezen)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Een map die je eigen client gesynchroniseerd houdt (Google Drive, OneDrive, Syncthing) met een manifest-index.json of &lt;appid&gt;.zip-pakketten. De pagina Toevoegen doorzoekt hem offline; er wordt nooit iets in geschreven.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Wissen</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Die map is onbruikbaar: hij moet bestaan, geen koppeling zijn en niet overlappen met de manifest-back-upmap.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Offline pakketten</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Lokale back-up</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Eigen bron</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>alleen .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Installeren</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} geïnstalleerd uit het offline pakket. Start Steam opnieuw om het toe te passen.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Het offline pakket voor {0} is geweigerd (integriteitscontrole of installervalidatie). Er is niets geïnstalleerd.</value></data>
 </root>

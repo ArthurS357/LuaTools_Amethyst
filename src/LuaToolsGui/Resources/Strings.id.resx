@@ -995,4 +995,23 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam tidak memiliki kunci dekripsi untuk depot {0}. Tidak ada yang disimpan.</value></data>
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Paket lokal tidak dapat disimpan. Tidak ada yang diubah.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Game ini sudah memiliki cadangan manifest lain, yang tetap disimpan. Tidak ada yang disimpan.</value></data>
+  <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Ekspor indeks</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json ditulis: {0} cadangan terverifikasi, {1} dilewati (verifikasi gagal).</value></data>
+  <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Impor folder…</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Impor: {0} diimpor, {1} dilengkapi, {2} sudah ada, {3} ditolak.</value></data>
+  <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Pilih folder yang bukan folder cadangan (tidak di dalamnya maupun memuatnya).</value></data>
+  <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>{0} dari {1} game terpasang belum punya cadangan.</value></data>
+  <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Buat yang kurang</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Pembuatan: {0} dikemas, {1} tidak dikemas (lihat log).</value></data>
+  <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Sumber kustom (hanya baca)</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Folder yang disinkronkan oleh klien Anda sendiri (Google Drive, OneDrive, Syncthing) berisi manifest-index.json atau paket &lt;appid&gt;.zip. Halaman Tambah mencarinya secara offline; tidak ada yang pernah ditulis di sana.</value></data>
+  <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Folder itu tidak dapat dipakai: harus ada, bukan tautan, dan tidak tumpang tindih dengan folder cadangan manifest.</value></data>
+  <data name="Add_Local_Title" xml:space="preserve"><value>Paket offline</value></data>
+  <data name="Add_Local_Badge_Backup" xml:space="preserve"><value>Cadangan lokal</value></data>
+  <data name="Add_Local_Badge_Custom" xml:space="preserve"><value>Sumber kustom</value></data>
+  <data name="Add_Local_Kind_LuaOnly" xml:space="preserve"><value>hanya .lua</value></data>
+  <data name="Add_Local_Install" xml:space="preserve"><value>Pasang</value></data>
+  <data name="Add_Local_Installed" xml:space="preserve"><value>{0} dipasang dari paket offline. Mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Add_Local_Failed" xml:space="preserve"><value>Paket offline untuk {0} ditolak (pemeriksaan integritas atau validasi installer). Tidak ada yang dipasang.</value></data>
 </root>
