@@ -882,7 +882,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Bladeren…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Kies de map voor de manifest-back-up</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Die map kan niet worden gebruikt. Kies er een die geen stationsroot, geen Windows- of Program Files-map is en niet in Steam staat.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Bestaande games back-uppen</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Back-up maken</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Back-up van {0} van {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Klaar: {0} nieuw, {1} bijgewerkt, {2} ongewijzigd, {3} mislukt. {4} zonder lokaal manifest.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Integriteit controleren</value></data>
@@ -1004,7 +1004,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Ontbrekende maken</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Maken: {0} verpakt, {1} niet verpakt (zie het logboek).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Eigen bron (alleen-lezen)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Een map die je eigen client gesynchroniseerd houdt (Google Drive, OneDrive, Syncthing) met een manifest-index.json of &lt;appid&gt;.zip-pakketten. De pagina Toevoegen doorzoekt hem offline; er wordt nooit iets in geschreven.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Optionele tweede gedeelde map (Google Drive, OneDrive, Syncthing) met manifest-index.json of &lt;appid&gt;.zip-pakketten. Je back-upmap hierboven wordt al automatisch doorzocht op Toevoegen; hier wordt niets geschreven.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Wissen</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Die map is onbruikbaar: hij moet bestaan, geen koppeling zijn en niet overlappen met de manifest-back-upmap.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Offline pakketten</value></data>
@@ -1014,4 +1014,11 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Add_Local_Install" xml:space="preserve"><value>Installeren</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} geïnstalleerd uit het offline pakket. Start Steam opnieuw om het toe te passen.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Het offline pakket voor {0} is geweigerd (integriteitscontrole of installervalidatie). Er is niets geïnstalleerd.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Bibliotheekback-up</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Sla LuaTools-spellen op in de kluis of verpak ontbrekende geïnstalleerde Steam-spellen na een controle.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Kluiscontrole</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Controleer de SHA-256-integriteit van elke back-up en detecteer geïnstalleerde Steam-spellen zonder back-up.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index en import</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exporteer manifest-index.json (zonder sleutels) om te delen of importeer geverifieerde .zip-pakketten uit een andere map.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Spelopslag, back-up en hulpmiddelen</value></data>
 </root>

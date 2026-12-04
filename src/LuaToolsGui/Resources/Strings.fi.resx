@@ -882,7 +882,7 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Selaa…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Valitse manifestien varmuuskopiokansio</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Tätä kansiota ei voi käyttää. Valitse kansio, joka ei ole aseman juuri, Windows- tai Program Files -kansio eikä sijaitse Steamin sisällä.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Varmuuskopioi nykyiset pelit</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Varmuuskopioi</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Varmuuskopioidaan {0}/{1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Valmis: {0} uutta, {1} päivitetty, {2} ennallaan, {3} epäonnistui. {4} ilman paikallista manifestia.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Tarkista eheys</value></data>
@@ -1004,7 +1004,7 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Luo puuttuvat</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Luonti: {0} paketoitu, {1} paketoimatta (katso loki).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Oma lähde (vain luku)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Oman asiakasohjelmasi synkronoima kansio (Google Drive, OneDrive, Syncthing), jossa on manifest-index.json tai &lt;appid&gt;.zip-paketteja. Lisää-sivu hakee siitä offline-tilassa; sinne ei koskaan kirjoiteta mitään.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Valinnainen toinen jaettu kansio (Google Drive, OneDrive, Syncthing), jossa on manifest-index.json tai &lt;appid&gt;.zip-paketteja. Yllä oleva varmuuskopiokansio haetaan jo automaattisesti Lisää-sivulla; tänne ei kirjoiteta mitään.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Tyhjennä</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Kansiota ei voi käyttää: sen on oltava olemassa, se ei saa olla linkki eikä se saa olla päällekkäin manifest-varmuuskopiokansion kanssa.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Offline-paketit</value></data>
@@ -1014,4 +1014,11 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Add_Local_Install" xml:space="preserve"><value>Asenna</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} asennettu offline-paketista. Käynnistä Steam uudelleen, jotta muutos tulee voimaan.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Pelin {0} offline-paketti hylättiin (eheystarkistus tai asennusohjelman tarkistus). Mitään ei asennettu.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Kirjaston varmuuskopio</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Tallenna LuaTools-pelit holviin tai paketoi puuttuvat asennetut Steam-pelit tarkistuksen jälkeen.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Holvin tarkastus</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Tarkista jokaisen varmuuskopion SHA-256-eheys ja havaitse asennetut Steam-pelit ilman varmuuskopiota.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Hakemisto ja tuonti</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Vie manifest-index.json (ilman avaimia) jakamista varten tai tuo vahvistetut .zip-paketit toisesta kansiosta.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Tallennukset, varmuuskopiot ja työkalut</value></data>
 </root>

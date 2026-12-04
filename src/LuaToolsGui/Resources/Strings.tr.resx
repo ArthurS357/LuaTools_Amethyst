@@ -882,7 +882,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Gözat…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Manifest yedeği klasörünü seç</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Bu klasör kullanılamaz. Sürücü kökü, Windows veya Program Files klasörü olmayan ve Steam'in içinde bulunmayan bir klasör seçin.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Mevcut oyunları yedekle</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Yedekle</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Yedekleniyor: {0} / {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Bitti: {0} yeni, {1} güncellendi, {2} değişmedi, {3} başarısız. {4} oyunda yerel manifest yok.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Bütünlüğü doğrula</value></data>
@@ -1004,7 +1004,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Eksikleri oluştur</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Oluşturma: {0} paketlendi, {1} paketlenmedi (günlüğe bakın).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Özel kaynak (salt okunur)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Kendi istemcinizin eşitlediği (Google Drive, OneDrive, Syncthing), manifest-index.json veya &lt;appid&gt;.zip paketleri içeren bir klasör. Ekle sayfası onu çevrimdışı arar; oraya hiçbir zaman bir şey yazılmaz.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>manifest-index.json veya &lt;appid&gt;.zip paketleri içeren isteğe bağlı ikinci paylaşılan klasör (Google Drive, OneDrive, Syncthing). Yukarıdaki yedek klasörünüz Ekle sayfasında zaten otomatik taranır; buraya hiçbir şey yazılmaz.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Temizle</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Bu klasör kullanılamaz: var olmalı, bağlantı olmamalı ve manifest yedek klasörüyle çakışmamalı.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Çevrimdışı paketler</value></data>
@@ -1014,4 +1014,11 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Add_Local_Install" xml:space="preserve"><value>Yükle</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} çevrimdışı paketten yüklendi. Uygulamak için Steam'i yeniden başlatın.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>{0} için çevrimdışı paket reddedildi (bütünlük denetimi veya yükleyici doğrulaması). Hiçbir şey yüklenmedi.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Kütüphane yedeği</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>LuaTools oyunlarını kasaya kaydedin veya doğrulamadan sonra eksik kurulu Steam oyunlarını paketleyin.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Kasa denetimi</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Her yedeğin SHA-256 bütünlüğünü doğrulayın ve yedeği olmayan kurulu Steam oyunlarını tespit edin.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Dizin ve içe aktarma</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Paylaşmak için manifest-index.json'u (anahtarsız) dışa aktarın veya başka klasörden doğrulanmış .zip paketlerini içe aktarın.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Kayıtlar, yedekleme ve araçlar</value></data>
 </root>

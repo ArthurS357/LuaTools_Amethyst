@@ -882,7 +882,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>参照…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>マニフェストのバックアップ フォルダーを選択</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>このフォルダーは使用できません。ドライブのルート、Windows や Program Files のフォルダー、Steam 内以外のフォルダーを選んでください。</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>既存のゲームをバックアップ</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>バックアップ</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>バックアップ中 {0} / {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>完了: 新規 {0}、更新 {1}、変更なし {2}、失敗 {3}。ローカルのマニフェストなし {4}。</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>整合性を確認</value></data>
@@ -1004,7 +1004,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>不足分を作成</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>作成: パッケージ化 {0} 件、未パッケージ化 {1} 件 (ログを参照)。</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>カスタム ソース (読み取り専用)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>ご自身のクライアント (Google Drive、OneDrive、Syncthing) が同期しているフォルダーで、manifest-index.json または &lt;appid&gt;.zip パッケージを含むもの。追加ページがオフラインで検索し、そこには一切書き込みません。</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>manifest-index.json または &lt;appid&gt;.zip パッケージを含む任意の2つ目の共有フォルダー（Google Drive、OneDrive、Syncthing）。上のバックアップフォルダーは追加ページで既に自動検索されます。ここには何も書き込まれません。</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>クリア</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>このフォルダーは使用できません: 存在し、リンクではなく、マニフェスト バックアップ フォルダーと重ならない必要があります。</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>オフライン パッケージ</value></data>
@@ -1014,4 +1014,11 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Add_Local_Install" xml:space="preserve"><value>インストール</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} をオフライン パッケージからインストールしました。適用するには Steam を再起動してください。</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>{0} のオフライン パッケージは拒否されました (整合性チェックまたはインストーラーの検証)。何もインストールされていません。</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>ライブラリバックアップ</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>LuaTools のゲームを保管庫へ保存するか、確認後に不足しているインストール済み Steam ゲームをパッケージ化します。</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>保管庫の監査</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>各バックアップの SHA-256 整合性を検証し、未バックアップのインストール済み Steam ゲームを検出します。</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>インデックスとインポート</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>共有用に manifest-index.json（キーなし）をエクスポートするか、別フォルダーの検証済み .zip パッケージをインポートします。</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>セーブ・バックアップとツール</value></data>
 </root>

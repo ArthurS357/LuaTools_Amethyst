@@ -44,10 +44,13 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     [ObservableProperty] private string? _folderError;
 
     /// <summary>Progress while the batch runs, then its summary. Null = hidden.</summary>
-    [ObservableProperty] private string? _status;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowStatusBar))]
+    private string? _status;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsNotRunning))]
+    [NotifyPropertyChangedFor(nameof(ShowStatusBar))]
     [NotifyCanExecuteChangedFor(nameof(BrowseCommand))]
     [NotifyCanExecuteChangedFor(nameof(BackupAllCommand))]
     [NotifyCanExecuteChangedFor(nameof(VerifyCommand))]
@@ -74,6 +77,9 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
     [ObservableProperty] private string? _customSourceError;
 
     public bool IsNotRunning => !IsRunning;
+
+    /// <summary>Drives the discrete status banner: shown while running or when a status message is present.</summary>
+    public bool ShowStatusBar => IsRunning || Status is not null;
 
     public ManifestBackupViewModel(SettingsService settings, ManifestBackupService backups)
     {

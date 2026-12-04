@@ -882,7 +882,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Procházet…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Vyberte složku pro zálohu manifestů</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Tuto složku nelze použít. Vyberte složku, která není kořenem disku, složkou Windows ani Program Files a není uvnitř Steamu.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Zálohovat stávající hry</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Zálohovat</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Zálohování {0} z {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Hotovo: nové {0}, aktualizované {1}, beze změny {2}, neúspěšné {3}. Bez místního manifestu: {4}.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Ověřit integritu</value></data>
@@ -1004,7 +1004,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Vytvořit chybějící</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Vytvoření: {0} zabaleno, {1} nezabaleno (viz protokol).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Vlastní zdroj (jen pro čtení)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Složka synchronizovaná vaším vlastním klientem (Google Drive, OneDrive, Syncthing) se souborem manifest-index.json nebo balíčky &lt;appid&gt;.zip. Stránka Přidat v ní hledá offline; nic se do ní nikdy nezapisuje.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Volitelná druhá sdílená složka (Google Drive, OneDrive, Syncthing) s manifest-index.json nebo balíčky &lt;appid&gt;.zip. Vaše složka záloh výše se na stránce Přidat prohledává automaticky; sem se nic nezapisuje.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Vymazat</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Tuto složku nelze použít: musí existovat, nesmí být odkazem a nesmí se překrývat se složkou záloh manifestů.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Offline balíčky</value></data>
@@ -1014,4 +1014,11 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Add_Local_Install" xml:space="preserve"><value>Instalovat</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} nainstalováno z offline balíčku. Pro použití restartujte Steam.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Offline balíček pro {0} byl odmítnut (kontrola integrity nebo ověření instalátoru). Nic nebylo nainstalováno.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Záloha knihovny</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Uložte hry LuaTools do trezoru nebo po kontrole zabalte chybějící nainstalované hry ze Steamu.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Audit trezoru</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Ověřte SHA-256 integritu každé zálohy a najděte nainstalované hry ze Steamu bez zálohy.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index a import</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportujte manifest-index.json (bez klíčů) ke sdílení nebo importujte ověřené .zip balíčky z jiné složky.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Uložené hry, záloha a nástroje</value></data>
 </root>

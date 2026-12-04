@@ -882,7 +882,7 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Gennemse…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Vælg mappen til manifest-sikkerhedskopier</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Den mappe kan ikke bruges. Vælg en, der ikke er roden af et drev, en Windows- eller Program Files-mappe eller ligger i Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Sikkerhedskopiér eksisterende spil</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Sikkerhedskopier</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Sikkerhedskopierer {0} af {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Færdig: {0} nye, {1} opdateret, {2} uændret, {3} mislykket. {4} uden lokalt manifest.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Kontrollér integritet</value></data>
@@ -1004,7 +1004,7 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Opret manglende</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Oprettelse: {0} pakket, {1} ikke pakket (se loggen).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Egen kilde (skrivebeskyttet)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>En mappe, som din egen klient holder synkroniseret (Google Drive, OneDrive, Syncthing), med en manifest-index.json eller &lt;appid&gt;.zip-pakker. Siden Tilføj søger i den offline; der skrives aldrig noget dér.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Valgfri anden delt mappe (Google Drive, OneDrive, Syncthing) med manifest-index.json eller &lt;appid&gt;.zip-pakker. Din sikkerhedskopimappe ovenfor gennemsøges allerede automatisk på siden Tilføj; intet skrives her.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Ryd</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Mappen kan ikke bruges: den skal findes, må ikke være et link og må ikke overlappe mappen til manifest-sikkerhedskopier.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Offlinepakker</value></data>
@@ -1014,4 +1014,11 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Add_Local_Install" xml:space="preserve"><value>Installér</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installeret fra offlinepakken. Genstart Steam for at anvende.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Offlinepakken til {0} blev afvist (integritetstjek eller installationsvalidering). Intet blev installeret.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Bibliotekssikkerhedskopi</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Gem LuaTools-spil i boksen, eller pak manglende installerede Steam-spil efter en kontrol.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Boksrevision</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Kontrollér hver sikkerhedskopis SHA-256-integritet, og find installerede Steam-spil uden sikkerhedskopi.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Indeks og import</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Eksportér manifest-index.json (uden nøgler) til deling, eller importér verificerede .zip-pakker fra en anden mappe.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Gemte spil, sikkerhedskopi og værktøjer</value></data>
 </root>

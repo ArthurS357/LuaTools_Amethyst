@@ -882,7 +882,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Αναζήτηση…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Επιλέξτε τον φάκελο αντιγράφων ασφαλείας manifest</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Αυτός ο φάκελος δεν μπορεί να χρησιμοποιηθεί. Επιλέξτε έναν που δεν είναι ρίζα μονάδας δίσκου, φάκελος των Windows ή του Program Files και δεν βρίσκεται μέσα στο Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Αντίγραφα των υπαρχόντων παιχνιδιών</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Αντίγραφο</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Αντιγραφή {0} από {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Ολοκληρώθηκε: {0} νέα, {1} ενημερωμένα, {2} αμετάβλητα, {3} απέτυχαν. {4} χωρίς τοπικό manifest.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Έλεγχος ακεραιότητας</value></data>
@@ -1004,7 +1004,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Δημιουργία ελλειπόντων</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Δημιουργία: {0} πακεταρίστηκαν, {1} δεν πακεταρίστηκαν (δείτε το αρχείο καταγραφής).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Προσαρμοσμένη πηγή (μόνο ανάγνωση)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Ένας φάκελος που συγχρονίζει ο δικός σας πελάτης (Google Drive, OneDrive, Syncthing) με manifest-index.json ή πακέτα &lt;appid&gt;.zip. Η σελίδα Προσθήκη τον αναζητά εκτός σύνδεσης· δεν γράφεται ποτέ τίποτα εκεί.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Προαιρετικός δεύτερος κοινόχρηστος φάκελος (Google Drive, OneDrive, Syncthing) με manifest-index.json ή πακέτα &lt;appid&gt;.zip. Ο φάκελος αντιγράφων παραπάνω αναζητάται ήδη αυτόματα στη σελίδα Προσθήκη· δεν εγγράφεται τίποτα εδώ.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Εκκαθάριση</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Αυτός ο φάκελος δεν μπορεί να χρησιμοποιηθεί: πρέπει να υπάρχει, να μην είναι σύνδεσμος και να μην επικαλύπτεται με τον φάκελο αντιγράφων manifest.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Πακέτα εκτός σύνδεσης</value></data>
@@ -1014,4 +1014,11 @@ SHA-256 {3}
   <data name="Add_Local_Install" xml:space="preserve"><value>Εγκατάσταση</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>Το {0} εγκαταστάθηκε από το πακέτο εκτός σύνδεσης. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Το πακέτο εκτός σύνδεσης για το {0} απορρίφθηκε (έλεγχος ακεραιότητας ή επικύρωση εγκαταστάτη). Δεν εγκαταστάθηκε τίποτα.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Αντίγραφο βιβλιοθήκης</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Αποθηκεύστε τα παιχνίδια του LuaTools στο θησαυροφυλάκιο ή πακετάρετε όσα εγκατεστημένα Steam λείπουν μετά από έλεγχο.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Έλεγχος θησαυροφυλακίου</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Ελέγξτε την ακεραιότητα SHA-256 κάθε αντιγράφου και εντοπίστε εγκατεστημένα παιχνίδια Steam χωρίς αντίγραφο.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Ευρετήριο και εισαγωγή</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Εξάγετε το manifest-index.json (χωρίς κλειδιά) για κοινοποίηση ή εισαγάγετε επαληθευμένα πακέτα .zip από άλλον φάκελο.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Αποθηκεύσεις, αντίγραφα και εργαλεία</value></data>
 </root>

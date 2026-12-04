@@ -882,7 +882,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Răsfoiește…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Alege dosarul pentru copia de rezervă a manifestelor</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Acest dosar nu poate fi folosit. Alege unul care nu este rădăcina unei unități, un dosar Windows sau Program Files și nu se află în Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Fă copii ale jocurilor existente</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Fă backup</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Se copiază {0} din {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Gata: {0} noi, {1} actualizate, {2} neschimbate, {3} eșuate. {4} fără manifest local.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Verifică integritatea</value></data>
@@ -1004,7 +1004,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Generează lipsurile</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generare: {0} împachetate, {1} neîmpachetate (vezi jurnalul).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Sursă personalizată (doar citire)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Un folder ținut sincronizat de propriul tău client (Google Drive, OneDrive, Syncthing), cu un manifest-index.json sau pachete &lt;appid&gt;.zip. Pagina Adaugă îl caută offline; nu se scrie niciodată nimic acolo.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Al doilea folder partajat opțional (Google Drive, OneDrive, Syncthing) cu manifest-index.json sau pachete &lt;appid&gt;.zip. Folderul de backup de mai sus este deja căutat automat în pagina Adaugă; aici nu se scrie nimic.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Golește</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Folderul nu poate fi folosit: trebuie să existe, să nu fie o legătură și să nu se suprapună cu folderul de copii ale manifestelor.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Pachete offline</value></data>
@@ -1014,4 +1014,11 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Add_Local_Install" xml:space="preserve"><value>Instalează</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} instalat din pachetul offline. Repornește Steam pentru a aplica.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Pachetul offline pentru {0} a fost refuzat (verificarea integrității sau validarea instalatorului). Nu s-a instalat nimic.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Backup bibliotecă</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Salvează jocurile LuaTools în seif sau împachetează jocurile Steam instalate care lipsesc după verificare.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Audit seif</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Verifică integritatea SHA-256 a fiecărui backup și detectează jocurile Steam instalate fără backup.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index și import</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportă manifest-index.json (fără chei) pentru partajare sau importă pachete .zip verificate dintr-un alt folder.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Salvări, backup și instrumente</value></data>
 </root>

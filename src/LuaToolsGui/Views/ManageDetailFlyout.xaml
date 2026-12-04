@@ -106,7 +106,7 @@
                                     Text="{x:Static res:Strings.Manage_Badge_Installed}" />
                             </StackPanel>
                             <Button
-                                x:Name="HeaderCopyAppIdButton"
+                                x:Name="CopyAppIdButton"
                                 Margin="{DynamicResource SpaceTop4}"
                                 HorizontalAlignment="Left"
                                 AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
@@ -115,6 +115,7 @@
                                 Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
                                 CommandParameter="{Binding}"
                                 Cursor="Hand"
+                                FocusVisualStyle="{DynamicResource DefaultControlFocusVisualStyle}"
                                 ToolTip="{x:Static res:Strings.Manage_CopyAppIdTip}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
@@ -230,7 +231,7 @@
                         <!-- Actions -->
                         <StackPanel Margin="{DynamicResource SpaceTop16}">
                             <TextBlock
-                                Margin="0,0,0,8"
+                                Margin="{DynamicResource SpaceBottom8}"
                                 FontSize="{DynamicResource FontSizeBody}"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource TextSecondaryBrush}"
@@ -239,14 +240,13 @@
                             <!-- Steamless progress (only while running) -->
                             <ProgressBar
                                 Height="3"
-                                Margin="0,0,0,8"
+                                Margin="{DynamicResource SpaceBottom8}"
                                 IsIndeterminate="{Binding DataContext.IsProgressIndeterminate, ElementName=Root}"
                                 Maximum="100"
                                 Value="{Binding DataContext.Progress, ElementName=Root}"
                                 Visibility="{Binding DataContext.IsBusy, ElementName=Root, Converter={StaticResource BoolToVis}}" />
 
-                            <!-- Play/Install: the label follows the game's install state (SteamLaunchPolicy
-                                 decides which verb), so the button says what it is about to do. -->
+                            <!-- 1. Primary CTA: Play / Install -->
                             <ui:Button
                                 HorizontalAlignment="Stretch"
                                 Appearance="Primary"
@@ -254,8 +254,65 @@
                                 CommandParameter="{Binding}"
                                 Content="{Binding PlayLabel}"
                                 Icon="{ui:SymbolIcon Play24}" />
+
+                            <!-- 2. Compact horizontal icon shortcut strip (ToolTip + AutomationProperties.Name) -->
+                            <Grid x:Name="ShortcutActionsBar" Margin="{DynamicResource SpaceTop8}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:Button
+                                    x:Name="OpenGameFolderButton"
+                                    Grid.Column="0"
+                                    Padding="{DynamicResource SpaceAll8}"
+                                    HorizontalAlignment="Stretch"
+                                    AutomationProperties.Name="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                                    Command="{Binding DataContext.OpenGameFolderCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}"
+                                    Icon="{ui:SymbolIcon FolderOpen24}"
+                                    IsEnabled="{Binding DataContext.CanOpenSelectedGameFolder, ElementName=Root}"
+                                    ToolTip="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
+                                    ToolTipService.ShowOnDisabled="True" />
+                                <ui:Button
+                                    x:Name="RevealFileButton"
+                                    Grid.Column="2"
+                                    Padding="{DynamicResource SpaceAll8}"
+                                    HorizontalAlignment="Stretch"
+                                    AutomationProperties.Name="{x:Static res:Strings.Manage_Action_Reveal}"
+                                    Command="{Binding DataContext.RevealFileCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}"
+                                    Icon="{ui:SymbolIcon Document24}"
+                                    ToolTip="{x:Static res:Strings.Manage_Action_Reveal}" />
+                                <ui:Button
+                                    x:Name="OpenInSteamButton"
+                                    Grid.Column="4"
+                                    Padding="{DynamicResource SpaceAll8}"
+                                    HorizontalAlignment="Stretch"
+                                    AutomationProperties.Name="{x:Static res:Strings.Manage_Action_OpenInSteam}"
+                                    Command="{Binding DataContext.OpenInSteamCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}"
+                                    Icon="{ui:SymbolIcon Open24}"
+                                    ToolTip="{x:Static res:Strings.Manage_Action_OpenInSteam}" />
+                                <ui:Button
+                                    x:Name="OpenStoreButton"
+                                    Grid.Column="6"
+                                    Padding="{DynamicResource SpaceAll8}"
+                                    HorizontalAlignment="Stretch"
+                                    AutomationProperties.Name="{x:Static res:Strings.Manage_Action_OpenStore}"
+                                    Command="{Binding DataContext.OpenStorePageCommand, ElementName=Root}"
+                                    CommandParameter="{Binding}"
+                                    Icon="{ui:SymbolIcon Globe24}"
+                                    ToolTip="{x:Static res:Strings.Manage_Action_OpenStore}" />
+                            </Grid>
+
+                            <!-- 3. Direct game actions -->
                             <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
+                                Margin="{DynamicResource SpaceTop12}"
                                 HorizontalAlignment="Stretch"
                                 Command="{Binding DataContext.ManageBuildCommand, ElementName=Root}"
                                 CommandParameter="{Binding}"
@@ -276,96 +333,66 @@
                                 CommandParameter="{Binding}"
                                 Content="{x:Static res:Strings.Manage_Action_LaunchOptions}"
                                 Icon="{ui:SymbolIcon Play24}" />
+
+                            <!-- 4. Collapsed-by-default Expander: Saves, backup & tools -->
+                            <Expander
+                                x:Name="ToolsExpander"
+                                Margin="{DynamicResource SpaceTop12}"
+                                Padding="{DynamicResource SpaceAll12}"
+                                AutomationProperties.Name="{x:Static res:Strings.Manage_ToolsSection_Header}"
+                                Background="{StaticResource SurfaceGhostBrush}"
+                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                IsExpanded="False">
+                                <Expander.Header>
+                                    <TextBlock
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{x:Static res:Strings.Manage_ToolsSection_Header}"
+                                        TextWrapping="Wrap" />
+                                </Expander.Header>
+                                <StackPanel>
+                                    <ui:Button
+                                        HorizontalAlignment="Stretch"
+                                        Command="{Binding DataContext.SaveBackupCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static res:Strings.Manage_Action_SaveBackup}"
+                                        Icon="{ui:SymbolIcon FolderZip24}" />
+                                    <ui:Button
+                                        Margin="{DynamicResource SpaceTop8}"
+                                        HorizontalAlignment="Stretch"
+                                        Command="{Binding DataContext.ImportSaveCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static res:Strings.Manage_Action_ImportSave}"
+                                        Icon="{ui:SymbolIcon ArrowImport24}" />
+                                    <ui:Button
+                                        x:Name="GenerateLocalPackageButton"
+                                        Margin="{DynamicResource SpaceTop8}"
+                                        HorizontalAlignment="Stretch"
+                                        AutomationProperties.Name="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}"
+                                        Command="{Binding DataContext.GenerateLocalPackageCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}"
+                                        Icon="{ui:SymbolIcon Archive24}"
+                                        ToolTip="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}" />
+                                    <ui:Button
+                                        Margin="{DynamicResource SpaceTop8}"
+                                        HorizontalAlignment="Stretch"
+                                        Command="{Binding DataContext.RemoveDrmCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Content="{x:Static res:Strings.Manage_Action_RemoveDrm}"
+                                        Icon="{ui:SymbolIcon WrenchScrewdriver24}"
+                                        IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
+                                </StackPanel>
+                            </Expander>
+
+                            <!-- 5. Danger zone footer -->
+                            <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource RowDividerStyle}" />
                             <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
+                                x:Name="RemoveGameButton"
+                                Margin="{DynamicResource SpaceTop12}"
                                 HorizontalAlignment="Stretch"
-                                Command="{Binding DataContext.SaveBackupCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_SaveBackup}"
-                                Icon="{ui:SymbolIcon FolderZip24}" />
-                            <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                Command="{Binding DataContext.ImportSaveCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_ImportSave}"
-                                Icon="{ui:SymbolIcon ArrowImport24}" />
-                            <!-- Builds a lua + manifests package from Steam's own files (appmanifest, depotcache,
-                                 config.vdf) into the manifest backup; the outcome lands in the polite feedback line. -->
-                            <ui:Button
-                                x:Name="GenerateLocalPackageButton"
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                Appearance="Transparent"
-                                AutomationProperties.Name="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}"
-                                Command="{Binding DataContext.GenerateLocalPackageCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}"
-                                Icon="{ui:SymbolIcon Archive24}"
-                                ToolTip="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}" />
-                            <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                Command="{Binding DataContext.RemoveDrmCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_RemoveDrm}"
-                                Icon="{ui:SymbolIcon WrenchScrewdriver24}"
-                                IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
-                            <!-- Full width like every other action: a 2-column grid clipped longer labels
-                                 ("Abrir página da loja" in pt-BR) at the flyout's 380 px. -->
-                            <ui:Button
-                                x:Name="OpenStoreButton"
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                Command="{Binding DataContext.OpenStorePageCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_OpenStore}"
-                                Icon="{ui:SymbolIcon Globe24}"
-                                ToolTip="{x:Static res:Strings.Manage_Action_OpenStore}" />
-                            <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                Command="{Binding DataContext.OpenInSteamCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_OpenInSteam}"
-                                Icon="{ui:SymbolIcon Open24}"
-                                ToolTip="{x:Static res:Strings.Manage_Action_OpenInSteam}" />
-                            <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                Command="{Binding DataContext.RevealFileCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_Reveal}"
-                                Icon="{ui:SymbolIcon FolderOpen24}"
-                                ToolTip="{x:Static res:Strings.Manage_Action_Reveal}" />
-                            <ui:Button
-                                x:Name="CopyAppIdButton"
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
-                                Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_CopyAppId}"
-                                Icon="{ui:SymbolIcon Copy24}"
-                                ToolTip="{x:Static res:Strings.Manage_Action_CopyAppId}" />
-                            <ui:Button
-                                x:Name="OpenGameFolderButton"
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
-                                AutomationProperties.Name="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
-                                Command="{Binding DataContext.OpenGameFolderCommand, ElementName=Root}"
-                                CommandParameter="{Binding}"
-                                Content="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
-                                Icon="{ui:SymbolIcon FolderOpen24}"
-                                IsEnabled="{Binding DataContext.CanOpenSelectedGameFolder, ElementName=Root}"
-                                ToolTip="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
-                                ToolTipService.ShowOnDisabled="True" />
-                            <ui:Button
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Stretch"
+                                Appearance="Danger"
                                 Command="{Binding DataContext.DeleteCommand, ElementName=Root}"
                                 CommandParameter="{Binding}"
-                                Appearance="Danger"
                                 Content="{x:Static res:Strings.Manage_RemoveGame}"
                                 Icon="{ui:SymbolIcon Delete24}" />
                         </StackPanel>

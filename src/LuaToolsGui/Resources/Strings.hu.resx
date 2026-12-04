@@ -882,7 +882,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Tallózás…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Válassza ki a manifestmentés mappáját</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Ez a mappa nem használható. Olyat válasszon, amely nem meghajtógyökér, nem Windows- vagy Program Files-mappa, és nincs a Steamen belül.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Meglévő játékok mentése</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Biztonsági mentés</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Mentés: {0} / {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Kész: {0} új, {1} frissítve, {2} változatlan, {3} sikertelen. {4} helyi manifest nélkül.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Épség ellenőrzése</value></data>
@@ -1004,7 +1004,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Hiányzók létrehozása</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Létrehozás: {0} csomagolva, {1} nem csomagolva (lásd a naplót).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Egyéni forrás (csak olvasható)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Egy mappa, amelyet a saját kliensed tart szinkronban (Google Drive, OneDrive, Syncthing), manifest-index.json fájllal vagy &lt;appid&gt;.zip csomagokkal. A Hozzáadás oldal offline keres benne; oda soha semmi nem íródik.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Opcionális második megosztott mappa (Google Drive, OneDrive, Syncthing) manifest-index.json vagy &lt;appid&gt;.zip csomagokkal. A fenti mentési mappát a Hozzáadás oldal már automatikusan keresi; ide semmi nem íródik.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Törlés</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Ez a mappa nem használható: léteznie kell, nem lehet hivatkozás, és nem fedheti át a manifestmentési mappát.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Offline csomagok</value></data>
@@ -1014,4 +1014,11 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Add_Local_Install" xml:space="preserve"><value>Telepítés</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} telepítve az offline csomagból. Az alkalmazáshoz indítsd újra a Steamet.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>A(z) {0} offline csomagja el lett utasítva (integritásellenőrzés vagy telepítőellenőrzés). Semmi sem lett telepítve.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Könyvtár mentése</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Mentsd a LuaTools-játékokat a széfbe, vagy csomagold be az ellenőrzés után hiányzó telepített Steam-játékokat.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Széf ellenőrzése</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Ellenőrizd minden mentés SHA-256 integritását, és keresd meg a mentés nélküli telepített Steam-játékokat.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index és importálás</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportáld a manifest-index.json fájlt (kulcsok nélkül) megosztáshoz, vagy importálj ellenőrzött .zip csomagokat másik mappából.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Mentések, biztonsági másolat és eszközök</value></data>
 </root>

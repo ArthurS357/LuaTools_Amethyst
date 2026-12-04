@@ -882,7 +882,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>เรียกดู…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>เลือกโฟลเดอร์สำรองข้อมูล manifest</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>ใช้โฟลเดอร์นี้ไม่ได้ เลือกโฟลเดอร์ที่ไม่ใช่รากของไดรฟ์ ไม่ใช่โฟลเดอร์ Windows หรือ Program Files และไม่อยู่ใน Steam</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>สำรองข้อมูลเกมที่มีอยู่</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>สำรองข้อมูล</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>กำลังสำรอง {0} จาก {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>เสร็จสิ้น: ใหม่ {0} อัปเดต {1} ไม่เปลี่ยนแปลง {2} ล้มเหลว {3} ไม่มี manifest ในเครื่อง {4}</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>ตรวจสอบความสมบูรณ์</value></data>
@@ -1004,7 +1004,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>สร้างส่วนที่ขาด</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>การสร้าง: แพ็กแล้ว {0} ไม่ได้แพ็ก {1} (ดูบันทึก)</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>แหล่งกำหนดเอง (อ่านอย่างเดียว)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>โฟลเดอร์ที่ไคลเอนต์ของคุณเองซิงก์ไว้ (Google Drive, OneDrive, Syncthing) ซึ่งมี manifest-index.json หรือแพ็กเกจ &lt;appid&gt;.zip หน้าเพิ่มจะค้นหาแบบออฟไลน์ และจะไม่มีการเขียนอะไรลงไปเลย</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>โฟลเดอร์แชร์สำรองอีกแห่งแบบไม่บังคับ (Google Drive, OneDrive, Syncthing) ที่มี manifest-index.json หรือแพ็กเกจ &lt;appid&gt;.zip โฟลเดอร์สำรองข้อมูลด้านบนจะถูกค้นหาอัตโนมัติในหน้าเพิ่มอยู่แล้ว และจะไม่มีการเขียนข้อมูลลงที่นี่</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>ล้าง</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>ใช้โฟลเดอร์นี้ไม่ได้: ต้องมีอยู่จริง ไม่ใช่ลิงก์ และไม่ซ้อนทับกับโฟลเดอร์สำรอง manifest</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>แพ็กเกจออฟไลน์</value></data>
@@ -1014,4 +1014,11 @@ SHA-256 {3}
   <data name="Add_Local_Install" xml:space="preserve"><value>ติดตั้ง</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>ติดตั้ง {0} จากแพ็กเกจออฟไลน์แล้ว รีสตาร์ท Steam เพื่อใช้งาน</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>แพ็กเกจออฟไลน์ของ {0} ถูกปฏิเสธ (การตรวจสอบความสมบูรณ์หรือการตรวจสอบของตัวติดตั้ง) ไม่มีการติดตั้งใดๆ</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>สำรองคลังเกม</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>บันทึกเกม LuaTools ลงในคลัง หรือแพ็กเกม Steam ที่ติดตั้งแล้วซึ่งยังขาดอยู่หลังการตรวจสอบ</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>ตรวจสอบคลัง</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>ตรวจความถูกต้อง SHA-256 ของทุกไฟล์สำรอง และตรวจหาเกม Steam ที่ติดตั้งแล้วแต่ยังไม่มีไฟล์สำรอง</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>ดัชนีและนำเข้า</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>ส่งออก manifest-index.json (ไม่มีคีย์) เพื่อแชร์ หรือนำเข้าแพ็กเกจ .zip ที่ผ่านการตรวจจากโฟลเดอร์อื่น</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>เซฟ การสำรองข้อมูล และเครื่องมือ</value></data>
 </root>

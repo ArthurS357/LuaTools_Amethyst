@@ -882,7 +882,7 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Duyệt…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Chọn thư mục sao lưu manifest</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Không thể dùng thư mục đó. Hãy chọn thư mục không phải gốc ổ đĩa, không phải thư mục Windows hay Program Files và không nằm trong Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Sao lưu các game hiện có</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Sao lưu</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Đang sao lưu {0}/{1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Xong: {0} mới, {1} đã cập nhật, {2} không đổi, {3} lỗi. {4} không có manifest cục bộ.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Kiểm tra toàn vẹn</value></data>
@@ -1004,7 +1004,7 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Tạo phần còn thiếu</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Tạo: {0} đã đóng gói, {1} chưa đóng gói (xem nhật ký).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Nguồn tùy chỉnh (chỉ đọc)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Một thư mục do chính ứng dụng đồng bộ của bạn giữ (Google Drive, OneDrive, Syncthing) chứa manifest-index.json hoặc gói &lt;appid&gt;.zip. Trang Thêm tìm trong đó khi ngoại tuyến; không bao giờ ghi gì vào đó.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Thư mục chia sẻ thứ hai tùy chọn (Google Drive, OneDrive, Syncthing) chứa manifest-index.json hoặc gói &lt;appid&gt;.zip. Thư mục sao lưu ở trên đã được tự động tìm trong trang Thêm; không có gì được ghi vào đây.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Xóa</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Không thể dùng thư mục này: phải tồn tại, không phải liên kết và không chồng lấn thư mục sao lưu manifest.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Gói ngoại tuyến</value></data>
@@ -1014,4 +1014,11 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Add_Local_Install" xml:space="preserve"><value>Cài đặt</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>Đã cài {0} từ gói ngoại tuyến. Khởi động lại Steam để áp dụng.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Gói ngoại tuyến của {0} bị từ chối (kiểm tra toàn vẹn hoặc xác thực của trình cài đặt). Không có gì được cài.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Sao lưu thư viện</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Lưu game LuaTools vào kho, hoặc đóng gói các game Steam đã cài còn thiếu sau khi kiểm tra.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Kiểm tra kho</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Kiểm tra tính toàn vẹn SHA-256 của từng bản sao lưu và phát hiện game Steam đã cài chưa có bản sao lưu.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Chỉ mục &amp; nhập</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Xuất manifest-index.json (không kèm khóa) để chia sẻ hoặc nhập các gói .zip đã xác minh từ thư mục khác.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Tệp save, sao lưu &amp; công cụ</value></data>
 </root>

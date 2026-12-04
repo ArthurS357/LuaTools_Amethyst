@@ -1064,8 +1064,12 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         }
     }
 
-    /// <summary>1.9.4: the quick actions sat in a 2-column grid that clipped "Abrir página da loja" (pt-BR) at the
-    /// flyout's width. Every action button must show its whole label, in every shipped language.</summary>
+    /// <summary>
+    /// 1.9.5: ManageDetailFlyout groups actions into Play, a 4-icon shortcut bar (no duplicate Copy App ID button),
+    /// 3 direct actions, a collapsed-by-default "Saves, backup &amp; tools" Expander, and Remove game at the footer.
+    /// Every icon shortcut must expose localized ToolTip + AutomationProperties.Name, and no visible label may clip
+    /// across all 30 shipped languages.
+    /// </summary>
     [Fact]
     public async Task Manage_detail_action_labels_are_never_clipped_in_any_language()
     {
@@ -1108,9 +1112,55 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
                     {
                         window.Show();
                         window.UpdateLayout();
-                        flyout.OpenStoreButton.Content.Should().Be(Resources.Strings.Manage_Action_OpenStore);
-                        if (culture == "pt-BR") // the label reported cut: really rendered in that language
-                            flyout.OpenStoreButton.Content.Should().Be("Abrir página da loja");
+
+                        flyout.ToolsExpander.IsExpanded.Should().BeFalse(
+                            $"tools expander starts collapsed in {culture}");
+
+                        // Only one Copy App ID button exists (in the header; redundant full-width copy removed).
+                        Descendants<System.Windows.Controls.Primitives.ButtonBase>(flyout)
+                            .Count(b => ReferenceEquals(b.Command, env.ManageVm.CopyAppIdCommand))
+                            .Should().Be(1, $"Copy App ID should live solely in the header in {culture}");
+
+                        // Compact 4-icon shortcut strip carries localized ToolTip + accessible Name without label text.
+                        (Wpf.Ui.Controls.Button Btn, string Key)[] shortcuts =
+                        [
+                            (flyout.OpenGameFolderButton, Resources.Strings.Manage_Action_OpenGameFolder),
+                            (flyout.RevealFileButton, Resources.Strings.Manage_Action_Reveal),
+                            (flyout.OpenInSteamButton, Resources.Strings.Manage_Action_OpenInSteam),
+                            (flyout.OpenStoreButton, Resources.Strings.Manage_Action_OpenStore),
+                        ];
+                        foreach (var (btn, localized) in shortcuts)
+                        {
+                            btn.IsVisible.Should().BeTrue($"{culture}: shortcut should be visible");
+                            btn.Content.Should().BeNull($"{culture}: shortcut is icon-only");
+                            btn.ToolTip.Should().Be(localized);
+                            System.Windows.Automation.AutomationProperties.GetName(btn).Should().Be(localized);
+                        }
+                        if (culture == "pt-BR")
+                            flyout.OpenStoreButton.ToolTip.Should().Be("Abrir página da loja");
+
+                        // Expand the tools section so its header and all 4 nested action labels are laid out too.
+                        flyout.ToolsExpander.IsExpanded = true;
+                        System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(
+                            static () => { }, System.Windows.Threading.DispatcherPriority.Background);
+                        window.UpdateLayout();
+                        System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(
+                            static () => { }, System.Windows.Threading.DispatcherPriority.Background);
+                        window.UpdateLayout();
+
+                        if (Descendants<TextBlock>(flyout.ToolsExpander)
+                            .FirstOrDefault(t => t.Text == Resources.Strings.Manage_ToolsSection_Header) is { } hdrTb
+                            && IsClippedWithin(hdrTb, flyout.ToolsExpander))
+                        {
+                            clipped.Add($"{culture}: ExpanderHeader({hdrTb.Text})");
+                        }
+
+                        var expanderButtons = Descendants<Wpf.Ui.Controls.Button>(flyout.ToolsExpander)
+                            .Where(b => b.IsVisible)
+                            .ToList();
+                        expanderButtons.Should().HaveCount(4,
+                            $"all 4 backup/save/tool actions should sit inside ToolsExpander in {culture}");
+
                         foreach (var button in Descendants<Wpf.Ui.Controls.Button>(flyout))
                         {
                             if (button.Content is not string label || !button.IsVisible) continue;
@@ -1128,8 +1178,82 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
                 CultureInfo.CurrentUICulture = originalCulture;
                 Themes.Motion.AnimationsEnabledProvider = originalMotion;
             }
-            checkedButtons.Should().BeGreaterThan(cultures.Length * 10, "every language renders the full action list");
-            clipped.Should().BeEmpty("a detail action must never cut its own label");
+            checkedButtons.Should().BeGreaterThanOrEqualTo(cultures.Length * 9,
+                "every language renders Play, 3 direct actions, 4 expanded tool actions, and Remove game");
+            clipped.Should().BeEmpty("a detail action or expander header must never cut its own label");
+        });
+    }
+
+    [Fact]
+    public async Task Manage_detail_flyout_loads_via_CompiledBaml_with_4_icon_bar_and_collapsed_expander()
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        env.WriteAcf(400, "Portal", 2048, 401);
+        await env.ManageVm.LoadAsync();
+        env.ManageVm.CancelBackgroundPrefetch();
+        await env.ManageVm.PrefetchTask;
+        await env.ManageVm.OpenDetailCommand.ExecuteAsync(env.ManageVm.Items.Single(t => t.AppId == 400));
+
+        host.On(_ =>
+        {
+            var originalMotion = Themes.Motion.AnimationsEnabledProvider;
+            Themes.Motion.AnimationsEnabledProvider = static () => false;
+            var flyout = CompiledBaml.LoadView("Views/ManageDetailFlyout.xaml");
+            flyout.DataContext = env.ManageVm;
+            var window = new Window
+            {
+                Width = 960,
+                Height = 720,
+                Left = -20000,
+                Top = -20000,
+                ShowActivated = false,
+                ShowInTaskbar = false,
+                WindowStartupLocation = WindowStartupLocation.Manual,
+                Content = flyout,
+            };
+            try
+            {
+                window.Show();
+                window.UpdateLayout();
+
+                var shortcutBar = Descendants<Grid>(flyout).Single(g => g.Name == "ShortcutActionsBar");
+                var shortcutButtons = Descendants<Wpf.Ui.Controls.Button>(shortcutBar).ToList();
+                shortcutButtons.Should().HaveCount(4);
+                shortcutButtons.Should().OnlyContain(b => b.IsVisible && b.Content == null && b.ActualWidth > 0);
+
+                Descendants<Wpf.Ui.Controls.Button>(flyout)
+                    .Should().NotContain(b => ReferenceEquals(b.Command, env.ManageVm.CopyAppIdCommand),
+                        "redundant full-width Copy App ID action was removed");
+                Descendants<System.Windows.Controls.Button>(flyout)
+                    .Should().ContainSingle(b => b.Name == "CopyAppIdButton"
+                        && ReferenceEquals(b.Command, env.ManageVm.CopyAppIdCommand));
+
+                var expander = Descendants<Expander>(flyout).Single(e => e.Name == "ToolsExpander");
+                expander.IsExpanded.Should().BeFalse();
+                expander.IsExpanded = true;
+                System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(
+                    static () => { }, System.Windows.Threading.DispatcherPriority.Background);
+                window.UpdateLayout();
+                System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(
+                    static () => { }, System.Windows.Threading.DispatcherPriority.Background);
+                window.UpdateLayout();
+
+                var nested = Descendants<Wpf.Ui.Controls.Button>(expander).Where(b => b.IsVisible).ToList();
+                nested.Should().HaveCount(4);
+                nested.Select(b => b.Command).Should().Contain(
+                [
+                    env.ManageVm.SaveBackupCommand,
+                    env.ManageVm.ImportSaveCommand,
+                    env.ManageVm.GenerateLocalPackageCommand,
+                    env.ManageVm.RemoveDrmCommand,
+                ]);
+            }
+            finally
+            {
+                window.Close();
+                Themes.Motion.AnimationsEnabledProvider = originalMotion;
+            }
         });
     }
 

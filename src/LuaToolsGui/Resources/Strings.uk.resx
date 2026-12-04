@@ -882,7 +882,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Огляд…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Виберіть теку резервних копій маніфестів</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Цю теку не можна використати. Виберіть теку, яка не є коренем диска, текою Windows чи Program Files і не міститься в Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Створити копії наявних ігор</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Зробити копії</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Копіювання {0} з {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Готово: нових — {0}, оновлено — {1}, без змін — {2}, з помилкою — {3}. Без локального маніфесту — {4}.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Перевірити цілісність</value></data>
@@ -1004,7 +1004,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Створити відсутні</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Створення: запаковано — {0}, не запаковано — {1} (див. журнал).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Власне джерело (лише читання)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Тека, яку синхронізує ваш власний клієнт (Google Drive, OneDrive, Syncthing), з manifest-index.json або пакетами &lt;appid&gt;.zip. Сторінка «Додати» шукає в ній офлайн; туди нічого не записується.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Необов’язкова друга спільна тека (Google Drive, OneDrive, Syncthing) з manifest-index.json або пакетами &lt;appid&gt;.zip. Ваша тека копій вище вже автоматично шукається на сторінці «Додати»; сюди нічого не записується.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Очистити</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Цю теку не можна використати: вона має існувати, не бути посиланням і не перетинатися з текою резервних копій маніфестів.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Офлайн-пакети</value></data>
@@ -1014,4 +1014,11 @@ SHA-256 {3}
   <data name="Add_Local_Install" xml:space="preserve"><value>Встановити</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0}: встановлено з офлайн-пакета. Перезапустіть Steam, щоб застосувати.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Офлайн-пакет для {0} відхилено (перевірка цілісності або перевірка інсталятором). Нічого не встановлено.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Резервна копія бібліотеки</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Зберігайте ігри LuaTools у сховищі або пакуйте відсутні встановлені ігри Steam після перевірки.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Аудит сховища</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Перевіряйте SHA-256 цілісність кожної копії та виявляйте встановлені ігри Steam без копій.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Індекс та імпорт</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Експортуйте manifest-index.json (без ключів) для обміну або імпортуйте перевірені .zip-пакети з іншої теки.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Збереження, копії та інструменти</value></data>
 </root>

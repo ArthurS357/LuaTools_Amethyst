@@ -882,7 +882,7 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Procurar…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Escolha a pasta da cópia de segurança de manifests</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Essa pasta não pode ser usada. Escolha uma que não seja a raiz de uma unidade, uma pasta do Windows ou dos Programas, nem esteja dentro do Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Copiar os jogos existentes</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Fazer cópia</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>A copiar {0} de {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Concluído: {0} novos, {1} atualizados, {2} inalterados, {3} com falha. {4} sem manifest local.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Verificar integridade</value></data>
@@ -1004,7 +1004,7 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Gerar em falta</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Geração: {0} empacotados, {1} não empacotados (veja o registo).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Fonte personalizada (só de leitura)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Uma pasta mantida sincronizada pelo seu próprio cliente (Google Drive, OneDrive, Syncthing) com um manifest-index.json ou pacotes &lt;appid&gt;.zip. A página Adicionar pesquisa-a offline; nada é gravado lá.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Segunda pasta partilhada opcional (Google Drive, OneDrive, Syncthing) com manifest-index.json ou pacotes &lt;appid&gt;.zip. A pasta de cópias acima já é pesquisada automaticamente na página Adicionar; nada é gravado aqui.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Limpar</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Essa pasta não pode ser usada: tem de existir, não ser uma ligação e não se sobrepor à pasta de cópias de manifests.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Pacotes offline</value></data>
@@ -1014,4 +1014,11 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Add_Local_Install" xml:space="preserve"><value>Instalar</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} instalado a partir do pacote offline. Reinicie o Steam para aplicar.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>O pacote offline de {0} foi recusado (verificação de integridade ou validação do instalador). Nada foi instalado.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Cópia da biblioteca</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Guarde os jogos do LuaTools no cofre ou empacote jogos instalados no Steam que faltam após verificar.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Auditoria do cofre</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Valide o SHA-256 das cópias e detete jogos instalados no Steam que ainda não têm cópia.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Índice e importação</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exporte manifest-index.json (sem chaves) para partilha ou importe pacotes .zip verificados de outra pasta.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Jogos guardados, cópias e ferramentas</value></data>
 </root>

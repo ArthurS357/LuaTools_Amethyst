@@ -20,8 +20,8 @@
                 Style="{StaticResource TextCaption}"
                 Text="{x:Static res:Strings.Add_Local_Title}" />
             <ItemsControl
-                MaxHeight="220"
-                Margin="{DynamicResource SpaceTop4}"
+                MaxHeight="240"
+                Margin="{DynamicResource SpaceTop8}"
                 AutomationProperties.Name="{x:Static res:Strings.Add_Local_Title}"
                 ItemsSource="{Binding LocalResults}"
                 ScrollViewer.CanContentScroll="True"
@@ -42,61 +42,69 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid Margin="{DynamicResource SpaceTop4}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                Style="{StaticResource TextBody}"
-                                Text="{Binding Name}"
-                                TextTrimming="CharacterEllipsis"
-                                ToolTip="{Binding Name}" />
-                            <TextBlock
-                                Grid.Column="1"
-                                Margin="{DynamicResource SpaceLeft8}"
-                                VerticalAlignment="Center"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{Binding AppId}" />
-                            <Border
-                                Grid.Column="2"
-                                Margin="{DynamicResource SpaceLeft8}"
-                                Padding="{DynamicResource SpaceAll4}"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource AccentTintBrush}"
-                                CornerRadius="{DynamicResource RadiusSmall}">
+                        <Border
+                            Margin="{DynamicResource SpaceBottom8}"
+                            Padding="{DynamicResource SpaceAll8}"
+                            Background="{StaticResource SurfaceGhostBrush}"
+                            BorderBrush="{StaticResource BorderSubtleBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusMedium}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
                                 <TextBlock
-                                    Foreground="{StaticResource AccentBrush}"
-                                    Style="{StaticResource TextCaption}"
-                                    Text="{Binding OriginLabel}" />
-                            </Border>
-                            <Border
-                                Grid.Column="3"
-                                Margin="{DynamicResource SpaceLeft8}"
-                                Padding="{DynamicResource SpaceAll4}"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource SurfaceGhostBrush}"
-                                CornerRadius="{DynamicResource RadiusSmall}"
-                                Visibility="{Binding LuaOnly, Converter={StaticResource BoolToVis}}">
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource TextBody}"
+                                    Text="{Binding Name}"
+                                    TextTrimming="CharacterEllipsis"
+                                    ToolTip="{Binding Name}" />
                                 <TextBlock
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Center"
                                     Foreground="{StaticResource TextDimBrush}"
                                     Style="{StaticResource TextCaption}"
-                                    Text="{x:Static res:Strings.Add_Local_Kind_LuaOnly}" />
-                            </Border>
-                            <ui:Button
-                                Grid.Column="4"
-                                Margin="{DynamicResource SpaceLeft8}"
-                                AutomationProperties.HelpText="{Binding Name}"
-                                Appearance="Primary"
-                                Command="{Binding InstallCommand}"
-                                Content="{x:Static res:Strings.Add_Local_Install}"
-                                Icon="{ui:SymbolIcon ArrowDownload24}" />
-                        </Grid>
+                                    Text="{Binding AppId}" />
+                                <Border
+                                    Grid.Column="2"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Padding="{DynamicResource SpaceAll4}"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource AccentTintBrush}"
+                                    CornerRadius="{DynamicResource RadiusSmall}">
+                                    <TextBlock
+                                        Foreground="{StaticResource AccentBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{Binding OriginLabel}" />
+                                </Border>
+                                <Border
+                                    Grid.Column="3"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Padding="{DynamicResource SpaceAll4}"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource SurfaceTintBrush}"
+                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                    Visibility="{Binding LuaOnly, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        Foreground="{StaticResource TextDimBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{x:Static res:Strings.Add_Local_Kind_LuaOnly}" />
+                                </Border>
+                                <ui:Button
+                                    Grid.Column="4"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    AutomationProperties.HelpText="{Binding Name}"
+                                    Appearance="Primary"
+                                    Command="{Binding InstallCommand}"
+                                    Content="{x:Static res:Strings.Add_Local_Install}"
+                                    Icon="{ui:SymbolIcon ArrowDownload24}" />
+                            </Grid>
+                        </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

@@ -882,7 +882,7 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Przeglądaj…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Wybierz folder kopii manifestów</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Nie można użyć tego folderu. Wybierz taki, który nie jest katalogiem głównym dysku, folderem Windows ani Program Files i nie leży w folderze Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Utwórz kopię istniejących gier</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Kopia zapasowa</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Kopiowanie {0} z {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Gotowe: nowe {0}, zaktualizowane {1}, bez zmian {2}, nieudane {3}. Bez lokalnego manifestu: {4}.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Sprawdź integralność</value></data>
@@ -1004,7 +1004,7 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Wygeneruj brakujące</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generowanie: {0} spakowanych, {1} niespakowanych (zobacz dziennik).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Własne źródło (tylko do odczytu)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Folder synchronizowany przez Twojego własnego klienta (Google Drive, OneDrive, Syncthing) z plikiem manifest-index.json lub paczkami &lt;appid&gt;.zip. Strona Dodaj przeszukuje go offline; nic nie jest w nim zapisywane.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Opcjonalny drugi folder udostępniony (Google Drive, OneDrive, Syncthing) z manifest-index.json lub paczkami &lt;appid&gt;.zip. Twój folder kopii powyżej jest już automatycznie przeszukiwany na stronie Dodaj; tutaj nic nie jest zapisywane.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Wyczyść</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Tego folderu nie można użyć: musi istnieć, nie może być dowiązaniem i nie może nakładać się na folder kopii manifestów.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Paczki offline</value></data>
@@ -1014,4 +1014,11 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Add_Local_Install" xml:space="preserve"><value>Zainstaluj</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>Zainstalowano {0} z paczki offline. Uruchom ponownie Steam, aby zastosować.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Paczka offline dla {0} została odrzucona (kontrola integralności lub walidacja instalatora). Niczego nie zainstalowano.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Kopia biblioteki</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Zapisz gry LuaTools w skarbcu lub spakuj brakujące zainstalowane gry Steam po sprawdzeniu.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Audyt skarbca</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Sprawdź sumy SHA-256 każdej kopii i wykryj zainstalowane gry Steam bez kopii zapasowej.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Indeks i import</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Eksportuj manifest-index.json (bez kluczy) do udostępnienia lub zaimportuj zweryfikowane paczki .zip z innego folderu.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Zapisy, kopia i narzędzia</value></data>
 </root>

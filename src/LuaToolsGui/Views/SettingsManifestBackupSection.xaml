@@ -31,7 +31,10 @@
         <Border Padding="{DynamicResource SpaceNone}" Style="{StaticResource CardStyle}">
             <StackPanel>
                 <StackPanel Margin="{DynamicResource SpaceAll16}">
-                    <TextBlock Style="{StaticResource TextCaption}" Text="{x:Static res:Strings.Settings_ManifestBackup_Hint}" />
+                    <TextBlock
+                        Style="{StaticResource TextCaption}"
+                        Text="{x:Static res:Strings.Settings_ManifestBackup_Hint}"
+                        TextWrapping="Wrap" />
                     <ComboBox
                         MinWidth="220"
                         Margin="{DynamicResource SpaceTop8}"
@@ -74,14 +77,70 @@
                             Text="{Binding FolderError}"
                             TextWrapping="Wrap"
                             Visibility="{Binding FolderError, Converter={StaticResource NullToCollapsed}}" />
-                        <!-- Disabled until a valid folder is set (CanExecute), and while either run is in progress. -->
-                        <WrapPanel Margin="{DynamicResource SpaceTop12}">
+                    </StackPanel>
+
+                    <!-- Row 1: Library backup — LuaTools vault backup + Generate missing from Steam. -->
+                    <Border Style="{StaticResource RowDividerStyle}" />
+                    <Grid Margin="{DynamicResource SpaceAll16}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource TextBodyStrong}"
+                                Text="{x:Static res:Strings.Settings_ManifestBackup_RowLibrary_Title}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop4}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{x:Static res:Strings.Settings_ManifestBackup_RowLibrary_Desc}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <WrapPanel
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceLeft16}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
                             <ui:Button
                                 Margin="{DynamicResource SpaceAll4}"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_RowLibrary_Desc}"
                                 Command="{Binding BackupAllCommand}"
                                 Content="{x:Static res:Strings.Settings_ManifestBackup_RunAll}"
                                 Icon="{ui:SymbolIcon Archive24}" />
-                            <!-- Read-only check of every zip in the vault (hydrates cloud placeholders, so only on demand). -->
+                            <ui:Button
+                                Margin="{DynamicResource SpaceAll4}"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_RowLibrary_Desc}"
+                                Command="{Binding GenerateMissingCommand}"
+                                Content="{x:Static res:Strings.Settings_ManifestBackup_GenerateMissing}"
+                                Icon="{ui:SymbolIcon BoxMultiple24}"
+                                Visibility="{Binding HasMissing, Converter={StaticResource BoolToVis}}" />
+                        </WrapPanel>
+                    </Grid>
+
+                    <!-- Row 2: Vault audit — read-only SHA-256 verification and Steam coverage check. -->
+                    <Border Style="{StaticResource RowDividerStyle}" />
+                    <Grid Margin="{DynamicResource SpaceAll16}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource TextBodyStrong}"
+                                Text="{x:Static res:Strings.Settings_ManifestBackup_RowAudit_Title}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop4}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{x:Static res:Strings.Settings_ManifestBackup_RowAudit_Desc}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <WrapPanel
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceLeft16}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
                             <ui:Button
                                 Margin="{DynamicResource SpaceAll4}"
                                 AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}"
@@ -89,6 +148,64 @@
                                 Content="{x:Static res:Strings.Settings_ManifestBackup_Verify}"
                                 Icon="{ui:SymbolIcon CheckmarkCircle24}"
                                 ToolTip="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}" />
+                        </WrapPanel>
+                    </Grid>
+
+                    <!-- Row 3: Index & import — portable manifest-index.json export and external zip import. -->
+                    <Border Style="{StaticResource RowDividerStyle}" />
+                    <Grid Margin="{DynamicResource SpaceAll16}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource TextBodyStrong}"
+                                Text="{x:Static res:Strings.Settings_ManifestBackup_RowExchange_Title}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop4}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{x:Static res:Strings.Settings_ManifestBackup_RowExchange_Desc}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <WrapPanel
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceLeft16}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                            <ui:Button
+                                Margin="{DynamicResource SpaceAll4}"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_RowExchange_Desc}"
+                                Command="{Binding ExportIndexCommand}"
+                                Content="{x:Static res:Strings.Settings_ManifestBackup_ExportIndex}"
+                                Icon="{ui:SymbolIcon DocumentArrowRight24}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceAll4}"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_RowExchange_Desc}"
+                                Command="{Binding ImportFolderCommand}"
+                                Content="{x:Static res:Strings.Settings_ManifestBackup_ImportFolder}"
+                                Icon="{ui:SymbolIcon FolderArrowRight24}" />
+                        </WrapPanel>
+                    </Grid>
+
+                    <!-- Discrete status container: shown only while a batch/audit runs or holds a status message. -->
+                    <Border Style="{StaticResource RowDividerStyle}" Visibility="{Binding ShowStatusBar, Converter={StaticResource BoolToVis}}" />
+                    <Border
+                        x:Name="StatusBanner"
+                        Margin="{DynamicResource SpaceAll16}"
+                        Padding="{DynamicResource SpaceAll12}"
+                        Background="{StaticResource SurfaceBaseBrush}"
+                        BorderBrush="{StaticResource BorderSubtleBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource RadiusMedium}"
+                        Visibility="{Binding ShowStatusBar, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
                             <ui:ProgressRing
                                 Width="16"
                                 Height="16"
@@ -96,42 +213,25 @@
                                 VerticalAlignment="Center"
                                 IsIndeterminate="True"
                                 Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
-                            <!-- Only while a batch or verify runs; stops it between games (index.json re-synced). -->
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.LiveSetting="Polite"
+                                Style="{StaticResource TextCaption}"
+                                Text="{Binding Status}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
                             <ui:Button
-                                Margin="{DynamicResource SpaceAll4}"
+                                Grid.Column="2"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                VerticalAlignment="Center"
                                 Command="{Binding CancelRunCommand}"
                                 Content="{x:Static res:Strings.Builds_Action_Cancel}"
                                 Icon="{ui:SymbolIcon Dismiss24}"
                                 Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
-                        </WrapPanel>
-                        <!-- 1.9.5: portable index, folder import, and packaging the installed games the last check found
-                             without a backup. All read Steam only; the import folder is only read. -->
-                        <WrapPanel Margin="{DynamicResource SpaceTop8}">
-                            <ui:Button
-                                Margin="{DynamicResource SpaceAll4}"
-                                Command="{Binding ExportIndexCommand}"
-                                Content="{x:Static res:Strings.Settings_ManifestBackup_ExportIndex}"
-                                Icon="{ui:SymbolIcon DocumentArrowRight24}" />
-                            <ui:Button
-                                Margin="{DynamicResource SpaceAll4}"
-                                Command="{Binding ImportFolderCommand}"
-                                Content="{x:Static res:Strings.Settings_ManifestBackup_ImportFolder}"
-                                Icon="{ui:SymbolIcon FolderArrowRight24}" />
-                            <ui:Button
-                                Margin="{DynamicResource SpaceAll4}"
-                                Command="{Binding GenerateMissingCommand}"
-                                Content="{x:Static res:Strings.Settings_ManifestBackup_GenerateMissing}"
-                                Icon="{ui:SymbolIcon BoxMultiple24}"
-                                Visibility="{Binding HasMissing, Converter={StaticResource BoolToVis}}" />
-                        </WrapPanel>
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop8}"
-                            AutomationProperties.LiveSetting="Polite"
-                            Style="{StaticResource TextCaption}"
-                            Text="{Binding Status}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
-                    </StackPanel>
+                        </Grid>
+                    </Border>
                 </StackPanel>
 
                 <!-- Read-only custom source (BYOS): another vault or a folder of zips kept by the user's own sync

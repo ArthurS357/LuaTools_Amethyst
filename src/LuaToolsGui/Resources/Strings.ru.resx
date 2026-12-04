@@ -882,7 +882,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Обзор…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Выберите папку резервных копий манифестов</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Эту папку нельзя использовать. Выберите папку, которая не является корнем диска, папкой Windows или Program Files и не находится внутри Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Создать копии существующих игр</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Создать копии</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Копирование {0} из {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Готово: новых — {0}, обновлено — {1}, без изменений — {2}, с ошибкой — {3}. Без локального манифеста — {4}.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Проверить целостность</value></data>
@@ -1004,7 +1004,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Создать недостающие</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Создание: упаковано — {0}, не упаковано — {1} (см. журнал).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Свой источник (только чтение)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Папка, которую синхронизирует ваш собственный клиент (Google Drive, OneDrive, Syncthing), с manifest-index.json или пакетами &lt;appid&gt;.zip. Страница «Добавить» ищет в ней офлайн; туда ничего не записывается.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Необязательная вторая общая папка (Google Drive, OneDrive, Syncthing) с manifest-index.json или пакетами &lt;appid&gt;.zip. Папка резервных копий выше уже автоматически ищется на странице «Добавить»; сюда ничего не записывается.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Очистить</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Эту папку нельзя использовать: она должна существовать, не быть ссылкой и не пересекаться с папкой резервных копий манифестов.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Офлайн-пакеты</value></data>
@@ -1014,4 +1014,11 @@ SHA-256 {3}
   <data name="Add_Local_Install" xml:space="preserve"><value>Установить</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0}: установлено из офлайн-пакета. Перезапустите Steam, чтобы применить.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Офлайн-пакет для {0} отклонён (проверка целостности или проверка установщиком). Ничего не установлено.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Резервная копия библиотеки</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Сохраняйте игры LuaTools в хранилище или упаковывайте недостающие установленные игры Steam после проверки.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Аудит хранилища</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Проверяйте целостность SHA-256 каждой копии и находите установленные игры Steam без копий.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Индекс и импорт</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Экспортируйте manifest-index.json (без ключей) для обмена или импортируйте проверенные .zip-пакеты из другой папки.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Сохранения, копии и инструменты</value></data>
 </root>

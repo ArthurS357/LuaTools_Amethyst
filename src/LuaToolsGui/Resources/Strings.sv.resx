@@ -882,7 +882,7 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Bläddra…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Välj mapp för manifest-säkerhetskopior</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Den mappen kan inte användas. Välj en som inte är en enhetsrot, en Windows- eller Program Files-mapp eller ligger i Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Säkerhetskopiera befintliga spel</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Säkerhetskopiera</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Säkerhetskopierar {0} av {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Klart: {0} nya, {1} uppdaterade, {2} oförändrade, {3} misslyckade. {4} utan lokalt manifest.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Kontrollera integritet</value></data>
@@ -1004,7 +1004,7 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Skapa saknade</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Skapa: {0} paketerade, {1} inte paketerade (se loggen).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Egen källa (skrivskyddad)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>En mapp som din egen klient håller synkad (Google Drive, OneDrive, Syncthing) med en manifest-index.json eller &lt;appid&gt;.zip-paket. Sidan Lägg till söker i den offline; inget skrivs någonsin dit.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Valfri andra delad mapp (Google Drive, OneDrive, Syncthing) med manifest-index.json eller &lt;appid&gt;.zip-paket. Din säkerhetskopiamapp ovan genomsöks redan automatiskt på sidan Lägg till; inget skrivs här.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Rensa</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Mappen kan inte användas: den måste finnas, inte vara en länk och inte överlappa mappen för manifest-säkerhetskopior.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Offlinepaket</value></data>
@@ -1014,4 +1014,11 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Add_Local_Install" xml:space="preserve"><value>Installera</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installerades från offlinepaketet. Starta om Steam för att tillämpa.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Offlinepaketet för {0} avvisades (integritetskontroll eller installationsvalidering). Inget installerades.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Bibliotekssäkerhetskopia</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Spara LuaTools-spel i valvet eller paketera saknade installerade Steam-spel efter en kontroll.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Valvgranskning</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Kontrollera varje säkerhetskopias SHA-256-integritet och hitta installerade Steam-spel som saknar säkerhetskopia.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index och import</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportera manifest-index.json (utan nycklar) för delning eller importera verifierade .zip-paket från en annan mapp.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Sparfiler, säkerhetskopior och verktyg</value></data>
 </root>

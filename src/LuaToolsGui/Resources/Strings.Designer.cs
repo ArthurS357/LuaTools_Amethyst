@@ -1021,4 +1021,11 @@ public static class Strings
     public static string Add_Local_Install => Get(nameof(Add_Local_Install));
     public static string Add_Local_Installed => Get(nameof(Add_Local_Installed));
     public static string Add_Local_Failed => Get(nameof(Add_Local_Failed));
+    public static string Settings_ManifestBackup_RowLibrary_Title => Get(nameof(Settings_ManifestBackup_RowLibrary_Title));
+    public static string Settings_ManifestBackup_RowLibrary_Desc => Get(nameof(Settings_ManifestBackup_RowLibrary_Desc));
+    public static string Settings_ManifestBackup_RowAudit_Title => Get(nameof(Settings_ManifestBackup_RowAudit_Title));
+    public static string Settings_ManifestBackup_RowAudit_Desc => Get(nameof(Settings_ManifestBackup_RowAudit_Desc));
+    public static string Settings_ManifestBackup_RowExchange_Title => Get(nameof(Settings_ManifestBackup_RowExchange_Title));
+    public static string Settings_ManifestBackup_RowExchange_Desc => Get(nameof(Settings_ManifestBackup_RowExchange_Desc));
+    public static string Manage_ToolsSection_Header => Get(nameof(Manage_ToolsSection_Header));
 }

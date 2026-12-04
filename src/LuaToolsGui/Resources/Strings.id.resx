@@ -882,7 +882,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Telusuri…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Pilih folder cadangan manifest</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Folder itu tidak dapat digunakan. Pilih folder yang bukan root drive, bukan folder Windows atau Program Files, dan tidak berada di dalam Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Cadangkan game yang ada</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Cadangkan</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Mencadangkan {0} dari {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Selesai: {0} baru, {1} diperbarui, {2} tidak berubah, {3} gagal. {4} tanpa manifest lokal.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Periksa integritas</value></data>
@@ -1004,7 +1004,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Buat yang kurang</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Pembuatan: {0} dikemas, {1} tidak dikemas (lihat log).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Sumber kustom (hanya baca)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Folder yang disinkronkan oleh klien Anda sendiri (Google Drive, OneDrive, Syncthing) berisi manifest-index.json atau paket &lt;appid&gt;.zip. Halaman Tambah mencarinya secara offline; tidak ada yang pernah ditulis di sana.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Folder bersama kedua opsional (Google Drive, OneDrive, Syncthing) berisi manifest-index.json atau paket &lt;appid&gt;.zip. Folder cadangan di atas sudah dicari otomatis di halaman Tambah; tidak ada yang ditulis di sini.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Hapus</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Folder itu tidak dapat dipakai: harus ada, bukan tautan, dan tidak tumpang tindih dengan folder cadangan manifest.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Paket offline</value></data>
@@ -1014,4 +1014,11 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Add_Local_Install" xml:space="preserve"><value>Pasang</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} dipasang dari paket offline. Mulai ulang Steam untuk menerapkan.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Paket offline untuk {0} ditolak (pemeriksaan integritas atau validasi installer). Tidak ada yang dipasang.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Cadangan pustaka</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Simpan game LuaTools ke brankas, atau kemas game Steam terpasang yang belum punya cadangan setelah pemeriksaan.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Audit brankas</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Periksa integritas SHA-256 tiap cadangan dan deteksi game Steam terpasang yang belum dicadangkan.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Indeks &amp; impor</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Ekspor manifest-index.json (tanpa kunci) untuk dibagikan, atau impor paket .zip terverifikasi dari folder lain.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Save, cadangan &amp; alat</value></data>
 </root>

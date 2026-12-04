@@ -882,7 +882,7 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Sfoglia…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Scegli la cartella di backup dei manifest</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Questa cartella non può essere usata. Scegline una che non sia la radice di un'unità, una cartella di Windows o dei Programmi, né si trovi dentro Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Esegui il backup dei giochi esistenti</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Esegui backup</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Backup di {0} di {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Fatto: {0} nuovi, {1} aggiornati, {2} invariati, {3} non riusciti. {4} senza manifest locale.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Verifica integrità</value></data>
@@ -1004,7 +1004,7 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Genera mancanti</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Generazione: {0} impacchettati, {1} non impacchettati (vedi il log).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Sorgente personalizzata (sola lettura)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Una cartella sincronizzata dal tuo client (Google Drive, OneDrive, Syncthing) con un manifest-index.json o pacchetti &lt;appid&gt;.zip. La pagina Aggiungi la cerca offline; non vi viene mai scritto nulla.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Seconda cartella condivisa facoltativa (Google Drive, OneDrive, Syncthing) con manifest-index.json o pacchetti &lt;appid&gt;.zip. La cartella di backup sopra viene già cercata automaticamente in Aggiungi; qui non viene scritto nulla.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Cancella</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Questa cartella non è utilizzabile: deve esistere, non essere un collegamento e non sovrapporsi alla cartella dei backup dei manifest.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Pacchetti offline</value></data>
@@ -1014,4 +1014,11 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Add_Local_Install" xml:space="preserve"><value>Installa</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} installato dal pacchetto offline. Riavvia Steam per applicare.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Il pacchetto offline di {0} è stato rifiutato (controllo di integrità o convalida dell’installer). Non è stato installato nulla.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Backup libreria</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Salva i giochi LuaTools nel vault o impacchetta i giochi Steam installati mancanti dopo la verifica.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Verifica del vault</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Controlla l'integrità SHA-256 di ogni backup e rileva i giochi Steam installati privi di backup.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Indice e importazione</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Esporta manifest-index.json (senza chiavi) da condividere o importa pacchetti .zip verificati da un'altra cartella.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Salvataggi, backup e strumenti</value></data>
 </root>

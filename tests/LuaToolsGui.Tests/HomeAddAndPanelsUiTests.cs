@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -1611,6 +1612,132 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
         {
             host.On(_ =>
             {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Theory]
+    [InlineData("pt-BR", 560)]
+    [InlineData("pt-BR", 900)]
+    [InlineData("en", 560)]
+    [InlineData("en", 900)]
+    public async Task SettingsManifestBackup_AndAddLocalPackages_LayoutCleanlyAcrossWidthsAndLocales(
+        string cultureName, double width)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Settings.ManifestBackupFolder = env.BackupDir;
+        env.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        string depotCache = Path.Combine(_root, $"steam-{cultureName}-{width}", "depotcache");
+        Directory.CreateDirectory(depotCache);
+        ManifestBackupStore.BackupGenerated(999_991, "addappid(999991)\n"u8.ToArray(), new Dictionary<long, string>(),
+            depotCache, env.BackupDir, "Alpha Quest").Failed.Should().BeFalse();
+        ManifestBackupStore.BackupGenerated(999_992, "addappid(999992)\n"u8.ToArray(), new Dictionary<long, string>(),
+            depotCache, env.BackupDir, "Alpha Quest II").Failed.Should().BeFalse();
+
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        var originalUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo(cultureName);
+            var offline = env.CreateDownloadVm(offline: true);
+            await offline.SearchLocalAsync("alpha", debounceMs: 0);
+            offline.LocalResults.Should().HaveCount(2);
+
+            host.On(_ =>
+            {
+                CultureInfo.CurrentUICulture = new CultureInfo(cultureName);
+                Motion.AnimationsEnabledProvider = static () => false;
+
+                var backupVm = new ManifestBackupViewModel(env.Settings, env.Backup)
+                {
+                    Missing = [480],
+                };
+                backupVm.ShowStatusBar.Should().BeFalse("idle state with no status hides the banner");
+
+                var localSection = CompiledBaml.LoadView("Views/AddLocalPackagesSection.xaml");
+                localSection.DataContext = offline;
+                var backupSection = CompiledBaml.LoadView("Views/SettingsManifestBackupSection.xaml");
+                backupSection.DataContext = backupVm;
+
+                var panel = new StackPanel();
+                panel.Children.Add(localSection);
+                panel.Children.Add(backupSection);
+
+                window = MakeOffscreenWindow(panel, width: width, height: 960);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                var statusBanner = Named<Border>(backupSection, "StatusBanner");
+                statusBanner.IsVisible.Should().BeFalse();
+
+                backupVm.Status = "Checked: 2 healthy";
+                backupVm.ShowStatusBar.Should().BeTrue();
+                window.UpdateLayout();
+                Flush();
+                statusBanner.IsVisible.Should().BeTrue();
+
+                // Every action command sits cleanly in its Fluent row, and Cancel stays wired inside the banner.
+                var allButtons = AllDescendants<Wpf.Ui.Controls.Button>(backupSection).ToList();
+                var visibleActionCommands = new System.Windows.Input.ICommand[]
+                {
+                    backupVm.BackupAllCommand,
+                    backupVm.GenerateMissingCommand,
+                    backupVm.VerifyCommand,
+                    backupVm.ExportIndexCommand,
+                    backupVm.ImportFolderCommand,
+                };
+                foreach (var cmd in visibleActionCommands)
+                {
+                    allButtons.Should().Contain(b => ReferenceEquals(b.Command, cmd) && b.IsVisible,
+                        $"expected visible button for command at {width} px ({cultureName})");
+                }
+                allButtons.Should().Contain(b => ReferenceEquals(b.Command, backupVm.CancelRunCommand));
+
+                // No visible TextBlock inside SettingsManifestBackupSection (titles, descriptions, button labels,
+                // hints, or status banner) is clipped horizontally at narrow (560 px) or wide (900 px) layout.
+                foreach (var tb in AllDescendants<TextBlock>(backupSection)
+                    .Where(t => t.IsVisible && !string.IsNullOrEmpty(t.Text)))
+                {
+                    for (DependencyObject? node = tb; node is not null; node = VisualTreeHelper.GetParent(node))
+                    {
+                        if (node is FrameworkElement fe
+                            && System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(fe) is { } clip
+                            && !clip.Bounds.IsEmpty)
+                        {
+                            clip.Bounds.Width.Should().BeGreaterThanOrEqualTo(fe.RenderSize.Width - 0.5,
+                                $"text '{tb.Text}' clipped at {width} px ({cultureName})");
+                        }
+                        if (ReferenceEquals(node, backupSection)) break;
+                    }
+                }
+
+                // Consecutive rows in AddLocalPackagesSection must keep visible vertical separation between Install buttons.
+                var installButtons = AllDescendants<Wpf.Ui.Controls.Button>(localSection)
+                    .Where(b => b.IsVisible)
+                    .ToList();
+                installButtons.Should().HaveCount(2);
+                var pos0 = installButtons[0].TransformToAncestor(localSection).Transform(new Point(0, 0));
+                var pos1 = installButtons[1].TransformToAncestor(localSection).Transform(new Point(0, 0));
+                var (upperBtn, upperY, lowerY) = pos0.Y <= pos1.Y
+                    ? (installButtons[0], pos0.Y, pos1.Y)
+                    : (installButtons[1], pos1.Y, pos0.Y);
+                double verticalGap = lowerY - (upperY + upperBtn.ActualHeight);
+                verticalGap.Should().BeGreaterThanOrEqualTo(8.0,
+                    $"adjacent Install buttons in AddLocalPackagesSection must not touch vertically at {width} px");
+            });
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = originalUiCulture;
+            host.On(_ =>
+            {
+                CultureInfo.CurrentUICulture = originalUiCulture;
                 window?.Close();
                 Motion.AnimationsEnabledProvider = originalMotion;
             });

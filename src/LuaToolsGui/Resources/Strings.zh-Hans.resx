@@ -902,7 +902,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>浏览…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>选择清单备份文件夹</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>无法使用该文件夹。请选择不是驱动器根目录、不是 Windows 或 Program Files 文件夹、且不在 Steam 内的文件夹。</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>备份现有游戏</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>立即备份</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>正在备份 {0}/{1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>完成：新增 {0}，更新 {1}，未变 {2}，失败 {3}。{4} 个没有本地清单。</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>验证完整性</value></data>
@@ -1024,7 +1024,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>生成缺失项</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>生成：已打包 {0} 个，未打包 {1} 个（参见日志）。</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>自定义来源（只读）</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>由你自己的客户端（Google Drive、OneDrive、Syncthing）保持同步的文件夹，包含 manifest-index.json 或 &lt;appid&gt;.zip 包。添加页面会离线搜索它；绝不会向其中写入任何内容。</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>可选的第二个共享文件夹（Google Drive、OneDrive、Syncthing），包含 manifest-index.json 或 &lt;appid&gt;.zip 包。上方的备份文件夹已在添加页面中自动搜索；此处绝不会写入任何内容。</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>清除</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>无法使用该文件夹：它必须存在、不能是链接，且不能与清单备份文件夹重叠。</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>离线包</value></data>
@@ -1034,4 +1034,11 @@ SHA-256 {3}
   <data name="Add_Local_Install" xml:space="preserve"><value>安装</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>已从离线包安装 {0}。重新启动 Steam 以应用。</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>{0} 的离线包被拒绝（完整性检查或安装程序验证）。未安装任何内容。</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>游戏库备份</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>将 LuaTools 游戏保存到保险库，或在检查后打包缺失的已安装 Steam 游戏。</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>保险库审计</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>校验每个备份的 SHA-256 完整性，并检测缺少备份的已安装 Steam 游戏。</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>索引与导入</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>导出 manifest-index.json（不含密钥）以便共享，或从其他文件夹导入已验证的 .zip 包。</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>存档、备份与工具</value></data>
 </root>

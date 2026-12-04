@@ -908,7 +908,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>استعراض…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>اختر مجلد النسخ الاحتياطي لملفات manifest</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>لا يمكن استخدام هذا المجلد. اختر مجلدًا ليس جذر محرك أقراص ولا مجلد Windows أو Program Files ولا يقع داخل Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>نسخ الألعاب الموجودة احتياطيًا</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>نسخ احتياطي</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>جارٍ نسخ {0} من {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>تم: {0} جديدة، {1} محدّثة، {2} دون تغيير، {3} فشلت. {4} بلا ملف manifest محلي.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>التحقق من السلامة</value></data>
@@ -1030,7 +1030,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>إنشاء الناقص</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>الإنشاء: {0} تم تحزيمها، {1} لم تُحزَّم (راجع السجل).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>مصدر مخصص (للقراءة فقط)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>مجلد يزامنه عميلك الخاص (Google Drive أو OneDrive أو Syncthing) ويحتوي على manifest-index.json أو حزم &lt;appid&gt;.zip. تبحث فيه صفحة الإضافة دون اتصال، ولا يُكتب فيه أي شيء أبدًا.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>مجلد ثانٍ مشترك اختياري (Google Drive أو OneDrive أو Syncthing) يحتوي على manifest-index.json أو حزم &lt;appid&gt;.zip. يتم البحث تلقائياً في مجلد النسخ الاحتياطي أعلاه داخل صفحة الإضافة؛ ولا يُكتب أي شيء هنا.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>مسح</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>لا يمكن استخدام هذا المجلد: يجب أن يكون موجودًا، وألا يكون رابطًا، وألا يتداخل مع مجلد النسخ الاحتياطي للمانيفست.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>حزم دون اتصال</value></data>
@@ -1040,4 +1040,11 @@ SHA-256 {3}
   <data name="Add_Local_Install" xml:space="preserve"><value>تثبيت</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>تم تثبيت {0} من الحزمة دون اتصال. أعد تشغيل Steam للتطبيق.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>تم رفض الحزمة دون اتصال الخاصة بـ {0} (فحص السلامة أو تحقق المثبت). لم يُثبَّت أي شيء.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>نسخ المكتبة احتياطياً</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>احفظ ألعاب LuaTools في الخزنة، أو احزم ألعاب Steam المثبتة المفقودة بعد الفحص.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>تدقيق الخزنة</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>تحقق من سلامة SHA-256 لكل نسخة احتياطية واكتشف ألعاب Steam المثبتة التي بلا نسخة احتياطية.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>الفهرس والاستيراد</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>صدّر manifest-index.json (بدون مفاتيح) للمشاركة، أو استورد حزم .zip متحققاً منها من مجلد آخر.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>الحفظ والنسخ الاحتياطي والأدوات</value></data>
 </root>

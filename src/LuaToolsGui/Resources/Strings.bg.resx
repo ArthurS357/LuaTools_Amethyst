@@ -882,7 +882,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_Browse" xml:space="preserve"><value>Преглед…</value></data>
   <data name="Settings_ManifestBackup_ChooseFolder" xml:space="preserve"><value>Изберете папката за резервни копия на манифестите</value></data>
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Тази папка не може да се използва. Изберете папка, която не е корен на диск, папка на Windows или Program Files и не е в Steam.</value></data>
-  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Копиране на съществуващите игри</value></data>
+  <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Архивирай</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Копиране на {0} от {1}…</value></data>
   <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Готово: нови {0}, обновени {1}, непроменени {2}, неуспешни {3}. Без локален манифест: {4}.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Проверка на целостта</value></data>
@@ -1004,7 +1004,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Създай липсващите</value></data>
   <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Създаване: {0} пакетирани, {1} непакетирани (вижте дневника).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Собствен източник (само за четене)</value></data>
-  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Папка, която вашият собствен клиент поддържа синхронизирана (Google Drive, OneDrive, Syncthing), с manifest-index.json или пакети &lt;appid&gt;.zip. Страницата Добавяне търси в нея офлайн; там никога нищо не се записва.</value></data>
+  <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Незадължителна втора споделена папка (Google Drive, OneDrive, Syncthing) с manifest-index.json или пакети &lt;appid&gt;.zip. Папката за архивиране по-горе вече се претърсва автоматично на страница Добавяне; тук не се записва нищо.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Изчисти</value></data>
   <data name="Settings_CustomSource_Refused" xml:space="preserve"><value>Тази папка не може да се използва: трябва да съществува, да не е връзка и да не се припокрива с папката за архиви на манифести.</value></data>
   <data name="Add_Local_Title" xml:space="preserve"><value>Офлайн пакети</value></data>
@@ -1014,4 +1014,11 @@ SHA-256 {3}
   <data name="Add_Local_Install" xml:space="preserve"><value>Инсталирай</value></data>
   <data name="Add_Local_Installed" xml:space="preserve"><value>{0} е инсталирана от офлайн пакета. Рестартирайте Steam, за да се приложи.</value></data>
   <data name="Add_Local_Failed" xml:space="preserve"><value>Офлайн пакетът за {0} беше отказан (проверка на целостта или валидиране от инсталатора). Нищо не беше инсталирано.</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Title" xml:space="preserve"><value>Архив на библиотеката</value></data>
+  <data name="Settings_ManifestBackup_RowLibrary_Desc" xml:space="preserve"><value>Запазете игрите на LuaTools в трезора или пакетирайте липсващи инсталирани Steam игри след проверка.</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Title" xml:space="preserve"><value>Одит на трезора</value></data>
+  <data name="Settings_ManifestBackup_RowAudit_Desc" xml:space="preserve"><value>Проверете SHA-256 целостта на всеки архив и открийте инсталирани Steam игри без архив.</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Индекс и импорт</value></data>
+  <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Експортирайте manifest-index.json (без ключове) за споделяне или импортирайте проверени .zip пакети от друга папка.</value></data>
+  <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Записи, архиви и инструменти</value></data>
 </root>
