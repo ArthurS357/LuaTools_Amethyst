@@ -29,6 +29,14 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.9.4", "2026-12-04",
+            "Internal build: paste downloaded packages into Add with Ctrl+V, and turn a game Steam already has installed into a local package in your manifest backup. Hubcap keeps working as before.",
+            [
+                "Add accepts Ctrl+V with .zip, .lua or .manifest files copied in Explorer, through the same install flow as drag and drop; a text-only clipboard still pastes into the search box, and nothing is taken while a dialog or confirmation is open.",
+                "Packages shared on Discord that wrap their files in one folder and add a readme install as they are; a dropped or pasted zip that carries an .exe, .dll or .bat, a symlink entry or a path outside its folder is refused whole.",
+                "Manage gains Generate local package: it reads only Steam's own appmanifest, depotcache and config.vdf, and writes the lua plus manifests into the manifest backup as a verified zip with metadata.json, or nothing at all when a depot is missing its manifest or decryption key. A different backup the game already has is never replaced.",
+                "Depot keys never appear in the log or in any message. No new network request.",
+            ]),
         new("1.9.3", "2026-12-02",
             "Internal build: pairs with the AmethystTool v1.7.0 engine, pinned to its SHA-256, and makes engine upgrades keep your switches and its tools folder whole.",
             [

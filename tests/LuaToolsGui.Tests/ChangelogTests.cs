@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.9.3");
+        AppVersion.Current.Should().Be("1.9.4");
     }
 
     [Fact]
@@ -53,6 +53,21 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_9_4_entry_names_what_that_release_was_about()
+    {
+        string text = string.Join(" ", Changelog.Entries.Single(e => e.Version == "1.9.4").Highlights);
+
+        text.Should().ContainEquivalentOf("Ctrl+V");                    // paste into Add
+        text.Should().ContainEquivalentOf("search box");                // text paste untouched
+        text.Should().ContainEquivalentOf("Discord");                   // wrapped packages
+        text.Should().ContainEquivalentOf(".exe");                      // refused content
+        text.Should().ContainEquivalentOf("Generate local package");    // Manage action
+        text.Should().ContainEquivalentOf("config.vdf");                // local, read-only source
+        text.Should().ContainEquivalentOf("metadata.json");             // verified backup format
+        text.Should().ContainEquivalentOf("No new network request");    // fork policy
     }
 
     [Fact]

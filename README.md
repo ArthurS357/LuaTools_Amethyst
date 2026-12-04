@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.9.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.9.0)** · The `main` branch is **1.9.3**, an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.9.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.9.0)** · The `main` branch is **1.9.4**, an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -217,10 +217,15 @@ Every decision is written to `plugin-backend.log`, and a refusal is shown as a t
 (The file keeps that name for continuity — it is the app's only log, not just the plugin bridge's. The
 class behind it is `AppLog`.)
 
-Manifest zips installed any other way — the Add page, the store plugin, the local bridge, drag-and-drop —
+Manifest zips installed any other way — the Add page's downloads, the store plugin, the local bridge —
 do **not** go through `FixAnalyzer`. For those, [`LuaInstaller.InstallZip`](src/LuaToolsGui/Services/LuaInstaller.cs)
 only extracts `.manifest` entries named `<depot>_<gid>.manifest`; anything else in the archive is skipped
 and reported.
+
+A zip **you** hand in — dropped on the drop zone, picked with Browse, or pasted with **Ctrl+V** on the Add page
+(1.9.4) — does go through `FixAnalyzer` first, with a stricter rule than Fixes: an `.exe`/`.dll`/`.bat`, a symlink
+entry or a path outside the archive's folder refuses the whole zip, because a manifest package never needs any of
+them. A package wrapped in one folder with a readme next to it (the usual Discord shape) installs as is.
 
 ## Where Modes and the Plugin come from
 
@@ -579,6 +584,16 @@ Public through 1.9.0:
 - **Manifest warning.** You are notified when a source does not deliver the manifests needed for the
   download.
 
+Internal (on `main`, not released), working without Hubcap:
+
+- **Paste to install** — 1.9.4: Ctrl+V on the Add page installs `.zip`/`.lua`/`.manifest` files copied in Explorer,
+  the same way as dropping them.
+- **Generate local package** — 1.9.4: Manage builds a package for a game Steam already has installed, from its
+  appmanifest, depotcache and `config.vdf` only (read-only, offline), into the manifest backup folder. Every depot
+  needs its manifest and decryption key, or nothing is written; a different backup the game already has is kept, not
+  replaced; keys never reach the log. Note that the package holds
+  those keys, so a backup folder synced to a cloud drive uploads them with it.
+
 ## Configuration
 
 Settings live in `%AppData%\LuaToolsAmethyst\settings.json`. Most are managed from the Settings page; the
@@ -737,7 +752,7 @@ vpk pack --packId LuaToolsAmethyst --packVersion <x.y.z> --runtime win-x64 `
 
 > **The `packId` never changes**: it keys every existing install and renaming it orphans them. The pack version is
 > the app version. Packages are published manually, not by a workflow; `Releases/` is git-ignored. A build on `main`
-> with no tag (1.9.3 today) is only ever packed locally.
+> with no tag (1.9.4 today) is only ever packed locally.
 
 ### Code signing (optional)
 

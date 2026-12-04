@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.9.4 — 2026-12-04 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.9.0` publica (que segue como `Latest`). O criador do Hubcap anunciou que para de adicionar jogos/DLCs em 2027-01-01 (API legada segue no ar): a integracao Hubcap fica intacta e o app ganha caminhos que nao dependem dela. Nenhuma request de rede nova, nenhum pacote NuGet novo.
+
+### Adicionar: colar pacote com Ctrl+V
+
+- `Ctrl+V` na aba Adicionar encaminha a lista de arquivos da area de transferencia (`FileDropList`) ao mesmo fluxo do arrastar-e-soltar. Modificador exato, sem repeticao, bloqueado sob modal/overlay (`ComponentDispatcher.IsThreadModal` + `MainWindow.HasOpenOverlay`). Texto puro nunca e interceptado: colar na busca continua igual. Dica discreta abaixo da area de soltar.
+- Zips entregues pelo usuario (soltar, Procurar, `Ctrl+V`) passam por `LuaInstaller.DroppedZipProblem`: `.exe`/`.dll`/`.bat`, caminho absoluto ou que escapa da raiz e entrada symlink Unix recusam o zip inteiro (`Drop_Err_ZipRefused`). Pasta-raiz embrulhando e `.txt`/`.md`/`.url` extras (pacotes do Discord) seguem aceitos. Funciona com AppID fora do Hubcap; o backup de manifests continua recebendo o zip quando ligado.
+
+### Gerenciar: Gerar pacote local
+
+- Botao "Gerar pacote local" no detalhe do jogo. `SteamLocalPackageExporter` le, so leitura e sem rede, `appmanifest_<AppID>.acf` (`InstalledDepots`), `depotcache\<depot>_<gid>.manifest` (`ManifestFile.IsIntact`) e a `DecryptionKey` de `config\config.vdf` (parser existente `SteamConfigVdf`). Fail-closed: depot malformado, manifest ausente/danificado ou chave ausente nao grava nada e diz qual depot falta.
+- Saida no formato do backup de manifests (`ManifestBackupStore.BackupGenerated`): `<AppID>.zip` + `metadata.json` atomicos, aceitos pelo mesmo gate SHA-256 do restore (`StageVerifiedRestore`). Backup desligado = mensagem clara, nada gravado.
+- O store reconfere cada manifest fixado ANTES de escrever (a Steam pode trocar o manifest entre a checagem e a escrita): pacote parcial nunca e commitado. Um backup diferente ja existente do jogo (em geral o lua do `stplug-in`, que pode liberar DLCs e levar chaves de depots nao instalados) e mantido: o gerador devolve `ExistingBackup` sem tocar nele. `config.vdf` ilegivel = `SteamNotFound`, nao "chave ausente". O motivo de uma falha de escrita vai para o log (texto fixo ou I/O, nunca o lua). Em Ctrl+V dentro de um campo de texto, se a area de transferencia tem texto alem dos arquivos, o texto vence.
+- Chaves de depot nunca vao para o log nem para mensagens. Ressalva: pasta de backup em nuvem sincronizada sobe o zip com as chaves (mesma exposicao dos backups de lua do Hubcap, decisao M5).
+
+### Testes
+
+- Novo: `SteamLocalPackageExporterTests` (pacote aceito pelo gate do restore, indice, manifest ausente/danificado, manifest que some antes da escrita, backup existente mantido, chave ausente, `config.vdf` ilegivel, ACF malformado, Steam so leitura, log e mensagens sem chave, backup desligado, mensagens localizadas). Ampliados: `DropInstallTests` (zip do Discord, `.exe`/`.dll`/`.bat`/`../`/`C:/`, symlink, guarda do `Ctrl+V`), `ChangelogTests`. Suite: 3.590 testes; controles novos provados por mutacao.
+
 ## 1.9.3 — 2026-12-02 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.9.0` publica (que segue como `Latest`), pareada com o motor `AmethystTool v1.7.0`. Nenhuma request de rede nova, nenhum pacote NuGet novo.
