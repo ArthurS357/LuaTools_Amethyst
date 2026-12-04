@@ -984,4 +984,15 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Fokuskan pencarian di tab saat ini (atau buka Tambah)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Segarkan tab aktif</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Tutup modal/panel terbuka atau bersihkan pencarian yang difokuskan</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Seret file ke sini atau tempel dengan Ctrl+V: .zip, .lua, atau .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>"{0}" ditolak: paket hanya boleh berisi file .lua dan .manifest (ditambah teks readme).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Buat paket lokal</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Membuat paket lokal…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Paket lokal disimpan ke cadangan manifest ({0} depot).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Aktifkan cadangan manifest di Pengaturan untuk memilih lokasi penyimpanan paket lokal.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam tidak memiliki salinan terinstal dari game ini untuk dipaketkan.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} tidak memiliki manifest di depotcache Steam. Tidak ada yang disimpan.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam tidak memiliki kunci dekripsi untuk depot {0}. Tidak ada yang disimpan.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Paket lokal tidak dapat disimpan. Tidak ada yang diubah.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Game ini sudah memiliki cadangan manifest lain, yang tetap disimpan. Tidak ada yang disimpan.</value></data>
 </root>

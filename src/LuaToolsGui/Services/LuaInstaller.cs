@@ -316,6 +316,35 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     }
 
     /// <summary>
+    /// Why a zip the USER handed in (drag-and-drop, Ctrl+V, Browse) must not be installed, or null. Packages shared on
+    /// Discord often wrap their files in one folder and add a readme; <see cref="InstallZip"/> already flattens by entry
+    /// name and skips text files, so both are fine. What is refused outright: anything <see cref="FixAnalyzer"/> blocks
+    /// (rooted or escaping paths, bombs, a hostile lua), executable content, and symlink entries — a manifest package
+    /// never carries either. NOT applied to Fixes, whose zips are executables by nature.
+    /// </summary>
+    public static string? DroppedZipProblem(string zipPath)
+    {
+        // A throwaway root: only GetFullPath runs on it (no disk access), and it turns on the zip-slip and
+        // duplicate-destination checks that a null root would skip.
+        var analysis = FixAnalyzer.AnalyzeArchive(zipPath, Path.Combine(Path.GetTempPath(), "luatools_drop_screen"));
+        if (analysis.Blocked) return analysis.BlockReason;
+        if (analysis.Findings.FirstOrDefault(static f => f.Kind == FixFindingKind.ExecutableContent) is { } exe)
+            return exe.ToString();
+
+        try
+        {
+            using var archive = ZipFile.OpenRead(zipPath);
+            const int UnixTypeMask = 0xF000, UnixSymlink = 0xA000;
+            var link = archive.Entries.FirstOrDefault(static e => ((e.ExternalAttributes >> 16) & UnixTypeMask) == UnixSymlink);
+            return link is null ? null : $"{link.FullName}: symlink entry";
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            return "the archive could not be read";
+        }
+    }
+
+    /// <summary>
     /// Resolve the appid for a dropped .zip: the zip's own filename if numeric, else the numeric name
     /// of the .lua entry inside it (e.g. a zip containing 480.lua). Null if neither yields an appid.
     /// </summary>

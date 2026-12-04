@@ -984,4 +984,15 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Ustaw fokus na wyszukiwaniu na bieżącej karcie (lub przejdź do Dodaj)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Odśwież aktywną kartę</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Zamknij otwarte okno modalne/panel lub wyczyść aktywne wyszukiwanie</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Przeciągnij pliki tutaj lub wklej je skrótem Ctrl+V: .zip, .lua lub .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>Odrzucono „{0}”: pakiet może zawierać tylko pliki .lua i .manifest (oraz tekst readme).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Utwórz pakiet lokalny</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Tworzenie pakietu lokalnego…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Pakiet lokalny zapisano w kopii zapasowej manifestów (depoty: {0}).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Włącz kopię zapasową manifestów w Ustawieniach, aby wybrać, gdzie zapisywać pakiety lokalne.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam nie ma zainstalowanej kopii tej gry do spakowania.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} nie ma manifestu w depotcache Steam. Niczego nie zapisano.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam nie ma klucza deszyfrującego dla depotu {0}. Niczego nie zapisano.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Nie udało się zapisać pakietu lokalnego. Niczego nie zmieniono.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Ta gra ma już inną kopię zapasową manifestów, którą zachowano. Niczego nie zapisano.</value></data>
 </root>

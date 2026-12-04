@@ -984,4 +984,15 @@ SHA-256 {3}
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>โฟกัสช่องค้นหาในแท็บปัจจุบัน (หรือข้ามไปที่ เพิ่ม)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>รีเฟรชแท็บที่ใช้งานอยู่</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>ปิดหน้าต่าง/แผงที่เปิดอยู่ หรือล้างช่องค้นหาที่โฟกัสอยู่</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>ลากไฟล์มาที่นี่หรือวางด้วย Ctrl+V: .zip, .lua หรือ .manifest</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>ปฏิเสธ "{0}": แพ็กเกจมีได้เฉพาะไฟล์ .lua และ .manifest (รวมข้อความ readme)</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>สร้างแพ็กเกจในเครื่อง</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>กำลังสร้างแพ็กเกจในเครื่อง…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>บันทึกแพ็กเกจในเครื่องลงในข้อมูลสำรอง manifest แล้ว ({0} depot)</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>เปิดการสำรอง manifest ในการตั้งค่าเพื่อเลือกตำแหน่งบันทึกแพ็กเกจในเครื่อง</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam ไม่มีสำเนาที่ติดตั้งของเกมนี้ให้สร้างแพ็กเกจ</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>depot {0} ไม่มี manifest ใน depotcache ของ Steam ไม่ได้บันทึกอะไรเลย</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam ไม่มีคีย์ถอดรหัสสำหรับ depot {0} ไม่ได้บันทึกอะไรเลย</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>ไม่สามารถบันทึกแพ็กเกจในเครื่องได้ ไม่มีการเปลี่ยนแปลงใด ๆ</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>เกมนี้มีข้อมูลสำรอง manifest อื่นอยู่แล้วและเก็บไว้ตามเดิม ไม่ได้บันทึกอะไรเลย</value></data>
 </root>

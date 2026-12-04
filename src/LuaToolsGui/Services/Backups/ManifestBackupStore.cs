@@ -92,6 +92,21 @@ public static class ManifestBackupStore
         return outcome;
     }
 
+    /// <summary>Back up a lua that was built in memory rather than read from stplug-in (the local package
+    /// generator). Same zip, metadata.json commit marker and restore gate as every other backup.</summary>
+    /// <param name="required">Every depot → manifest id the lua pins. If any of them is not in the zip about to
+    /// be written (Steam replaced it in depotcache since it was checked), nothing is written.</param>
+    /// <exception cref="ArgumentException"><paramref name="destRoot"/> is not an acceptable destination.</exception>
+    public static ManifestBackupOutcome BackupGenerated(
+        long appId, byte[] luaBytes, IReadOnlyDictionary<long, string> required, string depotCacheDir, string destRoot,
+        string? name)
+    {
+        EnsureDestination(destRoot, depotCacheDir);
+        var outcome = BackupGameBytes(appId, luaBytes, IndexDepotCache(depotCacheDir), destRoot, name, required);
+        if (!outcome.Failed) RefreshIndex(destRoot, () => UpsertIndex(destRoot, appId));
+        return outcome;
+    }
+
     /// <summary>Every well-named manifest in depotcache, grouped by depot. Read once per pass.</summary>
     public static ILookup<long, DepotManifest> IndexDepotCache(string depotCacheDir)
     {
@@ -114,7 +129,20 @@ public static class ManifestBackupStore
 
             // The lua is read ONCE: these bytes are parsed, hashed and stored, so a write by Steam or another
             // tool mid-pass cannot leave a zip whose lua disagrees with the recorded hash.
-            byte[] luaBytes = ReadShared(luaPath, ManifestBackupPolicy.MaxLuaBytes);
+            return BackupGameBytes(appId, ReadShared(luaPath, ManifestBackupPolicy.MaxLuaBytes), index, destRoot, name);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            return new(appId, null, 0, ex.Message);
+        }
+    }
+
+    private static ManifestBackupOutcome BackupGameBytes(
+        long appId, byte[] luaBytes, ILookup<long, DepotManifest> index, string destRoot, string? name,
+        IReadOnlyDictionary<long, string>? required = null)
+    {
+        try
+        {
             string luaText = DecodeText(luaBytes);
             if (ManifestBackupPolicy.LuaProblem(luaText) is { } luaProblem)
                 return new(appId, null, 0, $"{luaProblem}; not backed up");
@@ -189,6 +217,10 @@ public static class ManifestBackupStore
 
             var effectiveSelected = reconciled.Selected;
             var carried = reconciled.Carried;
+            // Checked BEFORE anything is written: a partial package must never be committed.
+            if (required?.Any(r => !effectiveSelected.Any(m => m.DepotId == r.Key && m.ManifestId == r.Value)
+                    && !carried.Any(m => m.DepotId == r.Key && m.ManifestId == r.Value)) == true)
+                return new(appId, null, 0, "a pinned manifest is no longer in depotcache; not backed up");
             var snapshot = effectiveSelected.Concat(carried.Select(static m => new DepotManifest(m.DepotId, m.ManifestId, "", default)));
             var change = ManifestBackupPolicy.Decide(stored, zipIntact, luaSha, snapshot);
             if (change == ManifestBackupChange.Unchanged)

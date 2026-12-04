@@ -1004,4 +1004,15 @@ SHA-256 {3}
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>聚焦当前标签页搜索框（或跳转到添加）</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>刷新当前标签页</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>关闭打开的弹窗/面板或清空已聚焦的搜索</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>将文件拖到此处，或用 Ctrl+V 粘贴：.zip、.lua 或 .manifest。</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>已拒绝“{0}”：包中只能包含 .lua 和 .manifest 文件（以及说明文本）。</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>生成本地包</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>正在生成本地包…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>本地包已保存到清单备份（{0} 个 depot）。</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>请在设置中开启清单备份，以选择本地包的保存位置。</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam 中没有这款游戏的已安装副本可供打包。</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Steam 的 depotcache 中没有 depot {0} 的清单。未保存任何内容。</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam 中没有 depot {0} 的解密密钥。未保存任何内容。</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>无法保存本地包。未做任何更改。</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>这款游戏已有另一份清单备份，已予以保留。未保存任何内容。</value></data>
 </root>

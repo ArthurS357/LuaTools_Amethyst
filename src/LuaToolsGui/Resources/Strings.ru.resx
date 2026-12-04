@@ -984,4 +984,15 @@ SHA-256 {3}
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Перевести фокус на поиск на текущей вкладке (или перейти в Добавить)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Обновить активную вкладку</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Закрыть открытое окно/панель или очистить поиск в фокусе</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Перетащите файлы сюда или вставьте их через Ctrl+V: .zip, .lua или .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>«{0}» отклонён: пакет может содержать только файлы .lua и .manifest (и текст readme).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Создать локальный пакет</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Создание локального пакета…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Локальный пакет сохранён в резервную копию манифестов (депо: {0}).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Включите резервное копирование манифестов в настройках, чтобы выбрать, куда сохранять локальные пакеты.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>В Steam нет установленной копии этой игры для упаковки.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>У депо {0} нет манифеста в depotcache Steam. Ничего не сохранено.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>В Steam нет ключа расшифровки для депо {0}. Ничего не сохранено.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Не удалось сохранить локальный пакет. Ничего не изменено.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>У этой игры уже есть другая резервная копия манифестов, она сохранена. Ничего не сохранено.</value></data>
 </root>

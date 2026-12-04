@@ -1203,6 +1203,8 @@ public partial class App : Application
             vm.Load(appId, name);
             _ = vm.ImportCommand.ExecuteAsync(null);
         });
+        manage.ExportLocalPackage = appId =>
+            _host.Services.GetRequiredService<Services.Backups.ManifestBackupService>().ExportLocalPackageAsync(appId);
 
         // Steam regenerates appinfo.vdf from PICS, wiping launch edits. Check once at startup and
         // OFFER to re-apply — never silently, since applying closes Steam.

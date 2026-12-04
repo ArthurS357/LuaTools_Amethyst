@@ -1019,4 +1019,15 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Focus search on the current tab (or jump to Add)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Refresh the active tab</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Close open modal/flyout or clear focused search</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Drag files here or paste them with Ctrl+V: .zip, .lua or .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>"{0}" was refused: a package may only hold .lua and .manifest files (plus readme text).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Generate local package</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Generating the local package…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Local package saved to the manifest backup ({0} depot(s)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Turn on the manifest backup in Settings to choose where local packages are saved.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam has no installed copy of this game to package.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} has no manifest in Steam's depotcache. Nothing was saved.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam has no decryption key for depot {0}. Nothing was saved.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>The local package could not be saved. Nothing was changed.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>This game already has a different manifest backup, which was kept. Nothing was saved.</value></data>
 </root>

@@ -9,6 +9,7 @@ using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Services;
+using LuaToolsGui.Services.Backups;
 
 namespace LuaToolsGui.ViewModels;
 
@@ -696,6 +697,39 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
                 _toast.Show(Resources.Strings.Manage_Action_OpenGameFolder, Resources.Strings.Game_FolderOpenFailed, error: true);
         }
     }
+
+    /// <summary>Set by App — packages an installed game from Steam's own files into the manifest backup.</summary>
+    public Func<long, Task<LocalPackageResult>>? ExportLocalPackage { get; set; }
+
+    /// <summary>"Generate local package": the read and zip run off the UI thread inside the backup service; the
+    /// outcome lands in the flyout's polite live region.</summary>
+    [RelayCommand]
+    private async Task GenerateLocalPackageAsync(LuaTileViewModel? tile)
+    {
+        if (tile is null || ExportLocalPackage is null) return;
+
+        QuickActionFailed = false;
+        QuickActionFeedback = Resources.Strings.Manage_LocalPackage_Working;
+        LocalPackageResult result;
+        try { result = await ExportLocalPackage(tile.AppId); }
+        catch (OperationCanceledException) { return; } // app shutting down
+
+        if (!ReferenceEquals(tile, SelectedTile)) return; // the flyout moved on; this message is about another game
+        QuickActionFailed = !result.Ok;
+        QuickActionFeedback = LocalPackageMessage(result);
+    }
+
+    internal static string LocalPackageMessage(LocalPackageResult result) => result.Failure switch
+    {
+        LocalPackageFailure.None => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Manage_LocalPackage_Done, result.DepotCount),
+        LocalPackageFailure.BackupDisabled => Resources.Strings.Manage_LocalPackage_BackupOff,
+        LocalPackageFailure.SteamNotFound => Resources.Strings.Err_SteamNotFound,
+        LocalPackageFailure.NotInstalled => Resources.Strings.Manage_LocalPackage_NotInstalled,
+        LocalPackageFailure.MissingManifest => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Manage_LocalPackage_MissingManifest, result.DepotId),
+        LocalPackageFailure.MissingKey => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Manage_LocalPackage_MissingKey, result.DepotId),
+        LocalPackageFailure.ExistingBackup => Resources.Strings.Manage_LocalPackage_ExistingBackup,
+        _ => Resources.Strings.Manage_LocalPackage_Failed,
+    };
 
     [RelayCommand]
     private void Update(LuaTileViewModel tile) => NavigateToAdd?.Invoke(tile.AppId);

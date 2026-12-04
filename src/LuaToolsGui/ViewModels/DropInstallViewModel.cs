@@ -146,6 +146,12 @@ public partial class DropInstallViewModel : ObservableObject
             }
             else // .zip
             {
+                if (await Task.Run(() => LuaInstaller.DroppedZipProblem(path)) is { } problem)
+                {
+                    AppLog.Log($"drop: refused {Path.GetFileName(path)}: {problem}");
+                    _tally.Errors.Add(string.Format(Resources.Strings.Drop_Err_ZipRefused, Path.GetFileName(path)));
+                    continue;
+                }
                 long? appId = LuaInstaller.AppIdForZip(path);
                 if (appId is null) { _tally.Skipped.Add(Path.GetFileName(path)); continue; }
                 if (await ConfirmIfOverwriteAsync(path, appId.Value, isZip: true)) return; // paused

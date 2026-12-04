@@ -984,4 +984,15 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Fokusér søgefeltet på den aktuelle fane (eller gå til Tilføj)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Opdater den aktive fane</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Luk åben modal/panel eller ryd fokuseret søgning</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Træk filer hertil, eller indsæt dem med Ctrl+V: .zip, .lua eller .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>"{0}" blev afvist: en pakke må kun indeholde .lua- og .manifest-filer (plus læs-mig-tekst).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Opret lokal pakke</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Opretter den lokale pakke…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Lokal pakke gemt i manifest-backuppen ({0} depot(er)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Slå manifest-backup til under Indstillinger for at vælge, hvor lokale pakker gemmes.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam har ingen installeret kopi af dette spil at pakke.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} har intet manifest i Steams depotcache. Intet blev gemt.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam har ingen dekrypteringsnøgle til depot {0}. Intet blev gemt.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Den lokale pakke kunne ikke gemmes. Intet blev ændret.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Dette spil har allerede en anden manifest-backup, som blev bevaret. Intet blev gemt.</value></data>
 </root>

@@ -984,4 +984,15 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Geçerli sekmedeki aramaya odaklanın (veya Ekle'ye gidin)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Etkin sekmeyi yenileyin</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Açık pencereyi/paneli kapatın veya odaklanmış aramayı temizleyin</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Dosyaları buraya sürükleyin veya Ctrl+V ile yapıştırın: .zip, .lua ya da .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>"{0}" reddedildi: bir paket yalnızca .lua ve .manifest dosyaları (ve benioku metni) içerebilir.</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Yerel paket oluştur</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Yerel paket oluşturuluyor…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Yerel paket manifest yedeğine kaydedildi ({0} depo).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Yerel paketlerin nereye kaydedileceğini seçmek için Ayarlar'dan manifest yedeğini açın.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam'de bu oyunun paketlenecek kurulu bir kopyası yok.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>{0} deposunun Steam depotcache klasöründe manifesti yok. Hiçbir şey kaydedilmedi.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam'de {0} deposu için şifre çözme anahtarı yok. Hiçbir şey kaydedilmedi.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Yerel paket kaydedilemedi. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Bu oyunun zaten farklı bir manifest yedeği var ve korundu. Hiçbir şey kaydedilmedi.</value></data>
 </root>

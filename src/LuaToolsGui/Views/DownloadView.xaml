@@ -254,6 +254,14 @@
                             Margin="{DynamicResource SpaceTop8}"
                             DataContext="{Binding Drop}"
                             IsCompact="True" />
+
+                        <!-- Ctrl+V with copied files feeds the same drop flow (DownloadView.ShouldPasteFiles). -->
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Add_PasteHint}"
+                            TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 

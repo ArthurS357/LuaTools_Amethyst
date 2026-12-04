@@ -984,4 +984,15 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Đặt tiêu điểm tìm kiếm ở tab hiện tại (hoặc chuyển đến Thêm)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Làm mới tab đang hoạt động</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Đóng hộp thoại/bảng đang mở hoặc xóa ô tìm kiếm đang chọn</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Kéo tệp vào đây hoặc dán bằng Ctrl+V: .zip, .lua hoặc .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>Đã từ chối "{0}": gói chỉ được chứa tệp .lua và .manifest (kèm văn bản readme).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Tạo gói cục bộ</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Đang tạo gói cục bộ…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Đã lưu gói cục bộ vào bản sao lưu manifest ({0} depot).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Bật sao lưu manifest trong Cài đặt để chọn nơi lưu các gói cục bộ.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam không có bản cài đặt của trò chơi này để đóng gói.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} không có manifest trong depotcache của Steam. Không có gì được lưu.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam không có khóa giải mã cho depot {0}. Không có gì được lưu.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Không thể lưu gói cục bộ. Không có gì thay đổi.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Trò chơi này đã có một bản sao lưu manifest khác và đã được giữ lại. Không có gì được lưu.</value></data>
 </root>

@@ -984,4 +984,15 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>現在のタブの検索にフォーカス（または「追加」へ移動）</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>アクティブなタブを更新</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>開いているモーダル／フライアウトを閉じるか、フォーカス中の検索をクリア</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>ファイルをここにドラッグするか、Ctrl+V で貼り付けてください: .zip、.lua、.manifest。</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>「{0}」は拒否されました: パッケージに含められるのは .lua と .manifest ファイル (と readme テキスト) だけです。</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>ローカルパッケージを生成</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>ローカルパッケージを生成中…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>ローカルパッケージをマニフェストのバックアップに保存しました ({0} 個の depot)。</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>ローカルパッケージの保存先を選ぶには、設定でマニフェストのバックアップを有効にしてください。</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam にはパッケージ化できるこのゲームのインストール済みコピーがありません。</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>depot {0} のマニフェストが Steam の depotcache にありません。何も保存されていません。</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam に depot {0} の復号キーがありません。何も保存されていません。</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>ローカルパッケージを保存できませんでした。何も変更されていません。</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>このゲームには別のマニフェストのバックアップが既にあり、そのまま残しました。何も保存されていません。</value></data>
 </root>

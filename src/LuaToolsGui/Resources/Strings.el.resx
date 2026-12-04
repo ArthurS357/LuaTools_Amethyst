@@ -984,4 +984,15 @@ SHA-256 {3}
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Εστίαση στην αναζήτηση της τρέχουσας καρτέλας (ή μετάβαση στην Προσθήκη)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Ανανέωση της ενεργής καρτέλας</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Κλείσιμο ανοιχτού διαλόγου/παραθύρου ή εκκαθάριση εστιασμένης αναζήτησης</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Σύρετε αρχεία εδώ ή επικολλήστε τα με Ctrl+V: .zip, .lua ή .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>Το «{0}» απορρίφθηκε: ένα πακέτο μπορεί να περιέχει μόνο αρχεία .lua και .manifest (και κείμενο readme).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Δημιουργία τοπικού πακέτου</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Δημιουργία του τοπικού πακέτου…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Το τοπικό πακέτο αποθηκεύτηκε στο αντίγραφο ασφαλείας των manifest ({0} depot).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Ενεργοποιήστε το αντίγραφο ασφαλείας των manifest στις Ρυθμίσεις για να επιλέξετε πού αποθηκεύονται τα τοπικά πακέτα.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Το Steam δεν έχει εγκατεστημένο αντίγραφο αυτού του παιχνιδιού για πακετάρισμα.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Το depot {0} δεν έχει manifest στο depotcache του Steam. Δεν αποθηκεύτηκε τίποτα.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Το Steam δεν έχει κλειδί αποκρυπτογράφησης για το depot {0}. Δεν αποθηκεύτηκε τίποτα.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση του τοπικού πακέτου. Δεν άλλαξε τίποτα.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Αυτό το παιχνίδι έχει ήδη άλλο αντίγραφο ασφαλείας των manifest, το οποίο διατηρήθηκε. Δεν αποθηκεύτηκε τίποτα.</value></data>
 </root>

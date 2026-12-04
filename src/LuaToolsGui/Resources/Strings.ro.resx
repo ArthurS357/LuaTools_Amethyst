@@ -984,4 +984,15 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Focalizați căutarea în fila curentă (sau săriți la Adaugă)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Reîmprospătați fila activă</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Închideți fereastra modală/panoul deschis sau ștergeți căutarea focalizată</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Trage fișierele aici sau lipește-le cu Ctrl+V: .zip, .lua sau .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>„{0}” a fost refuzat: un pachet poate conține doar fișiere .lua și .manifest (plus text readme).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Generează pachet local</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Se generează pachetul local…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Pachetul local a fost salvat în copia de rezervă a manifestelor ({0} depot(uri)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Activează copia de rezervă a manifestelor în Setări pentru a alege unde se salvează pachetele locale.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam nu are o copie instalată a acestui joc de împachetat.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depotul {0} nu are manifest în depotcache-ul Steam. Nu s-a salvat nimic.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam nu are cheia de decriptare pentru depotul {0}. Nu s-a salvat nimic.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Pachetul local nu a putut fi salvat. Nu s-a modificat nimic.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Acest joc are deja altă copie de rezervă a manifestelor, care a fost păstrată. Nu s-a salvat nimic.</value></data>
 </root>

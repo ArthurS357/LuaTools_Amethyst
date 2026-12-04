@@ -984,4 +984,15 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Focar a pesquisa no separador atual (ou ir para Adicionar)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Atualizar o separador ativo</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Fechar modal/painel aberto ou limpar pesquisa focada</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Arraste ficheiros para aqui ou cole com Ctrl+V: .zip, .lua ou .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>"{0}" foi recusado: um pacote só pode conter ficheiros .lua e .manifest (além de texto leia-me).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Gerar pacote local</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>A gerar o pacote local…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Pacote local guardado na cópia de segurança de manifests ({0} depot(s)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Ative a cópia de segurança de manifests nas Definições para escolher onde guardar os pacotes locais.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>O Steam não tem uma cópia instalada deste jogo para empacotar.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>O depot {0} não tem manifest no depotcache do Steam. Nada foi guardado.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>O Steam não tem a chave de desencriptação do depot {0}. Nada foi guardado.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Não foi possível guardar o pacote local. Nada foi alterado.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Este jogo já tem outra cópia de segurança de manifests, que foi mantida. Nada foi guardado.</value></data>
 </root>

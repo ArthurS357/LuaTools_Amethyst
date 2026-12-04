@@ -217,6 +217,122 @@ public sealed class DropInstallTests : IDisposable
         LuaInstaller.ParseZipLua(zip, 730).Should().BeNull("the diff must not show a lua that will not be installed");
     }
 
+    // ── 1.9.4: Discord packages and Ctrl+V ───────────────────────────────────
+
+    private string StPlugInFile(string name) => Path.Combine(StPlugIn, name);
+    private string DepotCacheDir => Path.Combine(_steamRoot, "depotcache");
+
+    private string MakeNamedZip(string fileName, params (string Name, string Content)[] entries)
+    {
+        string path = Path.Combine(_dir, "in", Guid.NewGuid().ToString("N"), fileName);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.Move(MakeZip(entries), path);
+        return path;
+    }
+
+    [Fact]
+    public async Task A_Discord_zip_with_a_root_folder_and_a_readme_installs_its_lua_and_manifest()
+    {
+        var vm = NewVm();
+        string zip = MakeNamedZip("Counter-Strike_730.zip",
+            ("Counter-Strike_730/730.lua", "addappid(730)\naddappid(731, 1, \"abc\")\n"),
+            ("Counter-Strike_730/731_99.manifest", "BYTES"),
+            ("Counter-Strike_730/Leia-me.txt", "obrigado"),
+            ("Counter-Strike_730/Discord.url", "[InternetShortcut]\nURL=https://example.invalid\n"),
+            ("Counter-Strike_730/NOTES.md", "# notes"));
+
+        LuaInstaller.DroppedZipProblem(zip).Should().BeNull("readme text next to the files is harmless");
+        await OnUi(async () => { await vm.HandleDropAsync([zip]); return 0; });
+
+        File.Exists(StPlugInFile("730.lua")).Should().BeTrue("the wrapping folder is flattened");
+        File.Exists(Path.Combine(DepotCacheDir, "731_99.manifest")).Should().BeTrue();
+        Directory.GetFiles(_steamRoot, "*", SearchOption.AllDirectories)
+            .Should().NotContain(f => f.EndsWith(".txt") || f.EndsWith(".url") || f.EndsWith(".md"));
+        _host.On(() => vm.ResultFailed).Should().BeFalse();
+    }
+
+    public static TheoryData<string> HostileEntries() => new()
+    {
+        "Game_730/setup.exe",
+        "Game_730/steam_api64.dll",
+        "Game_730/run.bat",
+        "../730_1.manifest",      // zip-slip
+        "C:/Windows/730_2.manifest", // rooted
+    };
+
+    [Theory]
+    [MemberData(nameof(HostileEntries))]
+    public async Task A_dropped_zip_carrying_executables_or_escaping_paths_is_refused_whole(string hostile)
+    {
+        var vm = NewVm();
+        string zip = MakeNamedZip("Game_730.zip", ("Game_730/730.lua", "addappid(730)\n"), (hostile, "MZ"));
+
+        LuaInstaller.DroppedZipProblem(zip).Should().NotBeNull();
+        await OnUi(async () => { await vm.HandleDropAsync([zip]); return 0; });
+
+        Directory.GetFiles(StPlugIn).Should().BeEmpty("fail-closed: not even the lua is installed");
+        Directory.GetFiles(DepotCacheDir).Should().BeEmpty();
+        _host.On(() => vm.ResultFailed).Should().BeTrue();
+        _host.On(() => vm.ResultText).Should().Contain(string.Format(Resources.Strings.Drop_Err_ZipRefused, "Game_730.zip"));
+    }
+
+    [Fact]
+    public void A_symlink_entry_is_refused()
+    {
+        string zip = Path.Combine(_dir, "link.zip");
+        using (var fs = File.Create(zip))
+        using (var archive = new ZipArchive(fs, ZipArchiveMode.Create))
+        {
+            using (var w = new StreamWriter(archive.CreateEntry("730.lua").Open())) w.Write("addappid(730)\n");
+            var link = archive.CreateEntry("730_1.manifest");
+            link.ExternalAttributes = unchecked((int)(0xA1FFu << 16)); // S_IFLNK | 0777
+            using var lw = new StreamWriter(link.Open());
+            lw.Write("/etc/passwd");
+        }
+
+        LuaInstaller.DroppedZipProblem(zip).Should().Contain("symlink");
+    }
+
+    [Theory]
+    [InlineData(System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.Control, false, true, false, true)]
+    [InlineData(System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.Control, false, false, false, false)] // text only: SearchBox keeps its paste
+    [InlineData(System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.Control, false, true, true, false)]   // modal/overlay open
+    [InlineData(System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.Control, true, true, false, false)]   // key repeat
+    [InlineData(System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.Control | System.Windows.Input.ModifierKeys.Shift, false, true, false, false)]
+    [InlineData(System.Windows.Input.Key.V, System.Windows.Input.ModifierKeys.None, false, true, false, false)]
+    [InlineData(System.Windows.Input.Key.C, System.Windows.Input.ModifierKeys.Control, false, true, false, false)]
+    public void Ctrl_V_takes_over_only_with_files_on_the_clipboard_and_nothing_modal(
+        System.Windows.Input.Key key, System.Windows.Input.ModifierKeys mods, bool repeat, bool files, bool modal, bool expected)
+    {
+        Views.DownloadView.ShouldPasteFiles(key, mods, repeat, () => files, () => modal).Should().Be(expected);
+    }
+
+    [Fact]
+    public void Ctrl_V_never_reads_the_clipboard_for_other_keys()
+    {
+        bool asked = false;
+        Views.DownloadView.ShouldPasteFiles(System.Windows.Input.Key.A, System.Windows.Input.ModifierKeys.Control, false,
+            () => asked = true, () => false).Should().BeFalse();
+        asked.Should().BeFalse("typing must not touch the clipboard");
+    }
+
+    [Fact]
+    public async Task Pasted_files_go_through_the_drop_flow()
+    {
+        var vm = NewVm();
+        var files = new System.Collections.Specialized.StringCollection
+        {
+            MakeNamedZip("pack_440.zip", ("pack_440/440.lua", "addappid(440)\n"), ("pack_440/readme.txt", "hi")),
+            Loose("730.lua", "addappid(730)\n"),
+        };
+
+        await OnUi(async () => { await Views.DownloadView.ForwardPastedFilesAsync(vm, files); return 0; });
+
+        File.Exists(StPlugInFile("440.lua")).Should().BeTrue();
+        File.Exists(StPlugInFile("730.lua")).Should().BeTrue();
+        _host.On(() => vm.ResultText).Should().Contain(string.Format(Resources.Strings.Drop_Count_Luas, 2));
+    }
+
     [Theory]
     [InlineData("1234_567.lua", 1234L)]
     [InlineData("990080_20773316.lua", 990080L)]  // the real Hogwarts Legacy build lua

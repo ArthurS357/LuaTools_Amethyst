@@ -193,6 +193,51 @@ public sealed class ManifestBackupService : IDisposable
     }
 
     /// <summary>
+    /// Build a package for an installed game from Steam's own files (<see cref="SteamLocalPackageExporter"/>) and
+    /// store it in the vault. Fail-closed: nothing is written unless every installed depot has its manifest and key.
+    /// </summary>
+    public async Task<LocalPackageResult> ExportLocalPackageAsync(long appId, CancellationToken ct = default)
+    {
+        if (!IsConfigured) return new(LocalPackageFailure.BackupDisabled);
+
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
+        MarkPending(appId); // cleanup must not delete the depotcache manifests being packaged
+        try
+        {
+            await _gate.WaitAsync(linked.Token);
+            try
+            {
+                var result = await Task.Run(() => ExportCore(appId), linked.Token);
+                // Ids and counts only: the result type cannot carry a key, and neither does this line.
+                AppLog.Log($"manifest backup: local package for {appId}: {result.Failure}, {result.DepotCount} depot(s)" +
+                           (result.DepotId is { } depot ? $", blocked by depot {depot}" : ""));
+                return result;
+            }
+            finally { _gate.Release(); }
+        }
+        finally { UnmarkPending(appId); }
+    }
+
+    private LocalPackageResult ExportCore(long appId)
+    {
+        if (ActiveFolder is not { } dest) return new(LocalPackageFailure.BackupDisabled);
+        if (_steam.EffectivePath is not { } root || _steam.DepotCacheDir is not { } depot)
+            return new(LocalPackageFailure.SteamNotFound);
+
+        string? acf = new SteamLibraryService(_steam).FindAppInstall(appId)?.AcfPath;
+        try
+        {
+            return SteamLocalPackageExporter.Export(appId, acf, depot, Path.Combine(root, "config", "config.vdf"),
+                dest, _appList.GetName(appId));
+        }
+        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)
+        {
+            AppLog.Log($"manifest backup: local package for {appId} failed: {ex.GetType().Name}");
+            return new(LocalPackageFailure.WriteFailed);
+        }
+    }
+
+    /// <summary>
     /// Read-only health check of the whole vault (<see cref="ManifestVaultVerifier"/>). Null when the feature is
     /// off. Takes the pass gate per GAME, not for the whole run: it never judges a half-written game, and a
     /// restore or post-install backup waits for one zip at most, not for the whole (possibly hydrating) vault.

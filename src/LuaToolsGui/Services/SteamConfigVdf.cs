@@ -23,8 +23,10 @@ internal abstract record VdfNode
 /// This is the PARSER half of what upstream keeps in <c>DonateKeysService</c>. The other half — uploading
 /// those keys to a community pool over cleartext HTTP, on by default — is deliberately absent and must not
 /// come back; see the "Removed: outbound data collection" note in <see cref="AppConfig"/>. Keys read here
-/// never leave the machine: the only consumer is <see cref="DepotDownloaderService.ResolveKeys"/>, which
-/// hands them to a local child process so it can decrypt depot chunks.
+/// are never sent over the network by this app. Two consumers, both local:
+/// <see cref="DepotDownloaderService.ResolveKeys"/> hands them to a local child process so it can decrypt depot
+/// chunks, and <see cref="Backups.SteamLocalPackageExporter"/> writes them into a game's lua inside the
+/// user-chosen manifest backup folder (which a cloud client may sync, like every other backed-up lua).
 /// </para>
 /// </summary>
 internal static partial class SteamConfigVdf

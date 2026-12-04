@@ -984,4 +984,15 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Zoekvak op het huidige tabblad focussen (of naar Toevoegen gaan)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Actieve tabblad vernieuwen</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Geopend modaal venster/paneel sluiten of gefocuste zoekopdracht wissen</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Sleep bestanden hierheen of plak ze met Ctrl+V: .zip, .lua of .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>"{0}" is geweigerd: een pakket mag alleen .lua- en .manifest-bestanden bevatten (plus leesmij-tekst).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Lokaal pakket maken</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Lokaal pakket wordt gemaakt…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Lokaal pakket opgeslagen in de manifestback-up ({0} depot(s)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Schakel de manifestback-up in bij Instellingen om te kiezen waar lokale pakketten worden opgeslagen.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam heeft geen geïnstalleerde kopie van deze game om in te pakken.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} heeft geen manifest in de depotcache van Steam. Er is niets opgeslagen.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam heeft geen ontsleutelingssleutel voor depot {0}. Er is niets opgeslagen.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Het lokale pakket kon niet worden opgeslagen. Er is niets gewijzigd.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Deze game heeft al een andere manifestback-up, die is behouden. Er is niets opgeslagen.</value></data>
 </root>

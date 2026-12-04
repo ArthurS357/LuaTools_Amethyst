@@ -984,4 +984,15 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Fokuser søk på gjeldende fane (eller gå til Legg til)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Oppdater den aktive fanen</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Lukk åpent modalt vindu/panel eller tøm fokusert søk</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Dra filer hit eller lim dem inn med Ctrl+V: .zip, .lua eller .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>«{0}» ble avvist: en pakke kan bare inneholde .lua- og .manifest-filer (pluss les-meg-tekst).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Lag lokal pakke</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Lager den lokale pakken…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Lokal pakke lagret i manifest-sikkerhetskopien ({0} depot(er)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Slå på manifest-sikkerhetskopien i Innstillinger for å velge hvor lokale pakker lagres.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam har ingen installert kopi av dette spillet å pakke.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} har ikke noe manifest i Steams depotcache. Ingenting ble lagret.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam har ingen dekrypteringsnøkkel for depot {0}. Ingenting ble lagret.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Den lokale pakken kunne ikke lagres. Ingenting ble endret.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Dette spillet har allerede en annen manifest-sikkerhetskopi, som ble beholdt. Ingenting ble lagret.</value></data>
 </root>

@@ -984,4 +984,15 @@ SHA-256 {3}
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>聚焦目前分頁搜尋框（或跳至新增）</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>重新整理目前分頁</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>關閉開啟的對話框／面板或清除已聚焦的搜尋</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>將檔案拖曳到此處，或用 Ctrl+V 貼上：.zip、.lua 或 .manifest。</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>已拒絕「{0}」：套件只能包含 .lua 與 .manifest 檔案（以及說明文字）。</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>產生本機套件</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>正在產生本機套件…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>本機套件已儲存到清單備份（{0} 個 depot）。</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>請在設定中開啟清單備份，以選擇本機套件的儲存位置。</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam 中沒有這款遊戲的已安裝副本可供封裝。</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Steam 的 depotcache 中沒有 depot {0} 的清單。未儲存任何內容。</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam 中沒有 depot {0} 的解密金鑰。未儲存任何內容。</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>無法儲存本機套件。未做任何變更。</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>這款遊戲已有另一份清單備份，已予以保留。未儲存任何內容。</value></data>
 </root>

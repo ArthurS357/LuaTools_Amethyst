@@ -1,7 +1,11 @@
+using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
@@ -56,7 +60,15 @@ public partial class DownloadView : UserControl, ISearchFocusable
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
-        if (e.Handled || e.Key != Key.Escape) return;
+        if (e.Handled) return;
+
+        if (ShouldPasteFiles(e.Key, Keyboard.Modifiers, e.IsRepeat, ClipboardHasFiles, IsModalOpen))
+        {
+            e.Handled = true;
+            PasteFiles();
+            return;
+        }
+        if (e.Key != Key.Escape) return;
 
         if (_viewModel.IsConfirmingOverwrite)
         {
@@ -77,6 +89,44 @@ public partial class DownloadView : UserControl, ISearchFocusable
         {
             ISearchFocusable.TryClearFocusedSearch(SearchBox, e);
         }
+    }
+
+    /// <summary>
+    /// Ctrl+V pastes FILES (copied in Explorer or a Discord download folder) into the same install flow as a drop.
+    /// Only with a file list on the clipboard: a text-only clipboard is never intercepted, so pasting into the
+    /// search box (or any text field here) works as always. Never under a modal or the page's own overlays, and
+    /// never on key repeat (holding Ctrl+V must not queue the same files again and again).
+    /// </summary>
+    /// <remarks>The clipboard and the overlay scan are callbacks, checked only once the keys match, so typing pays
+    /// for neither; the clipboard (cheap) is asked before the visual-tree walk.</remarks>
+    internal static bool ShouldPasteFiles(Key key, ModifierKeys modifiers, bool isRepeat,
+        Func<bool> clipboardHasFiles, Func<bool> modalOpen) =>
+        key == Key.V && modifiers == ModifierKeys.Control && !isRepeat && clipboardHasFiles() && !modalOpen();
+
+    /// <summary>The pasted file list, handed to the drop flow exactly as a drop's paths would be.</summary>
+    internal static Task ForwardPastedFilesAsync(DropInstallViewModel drop, StringCollection files) =>
+        drop.HandleDropAsync([.. files.Cast<string>()]);
+
+    /// <remarks>Some file managers put text next to the file list: inside a text field, the text wins.</remarks>
+    private static bool ClipboardHasFiles()
+    {
+        try { return Clipboard.ContainsFileDropList() && !(Keyboard.FocusedElement is TextBoxBase && Clipboard.ContainsText()); }
+        catch (ExternalException) { return false; } // clipboard held by another app: treat as "no files"
+    }
+
+    /// <summary>A dialog window, onboarding, the shortcuts guide, or any page confirm/flyout (the shell's own rule).</summary>
+    private bool IsModalOpen() =>
+        ComponentDispatcher.IsThreadModal
+        || MainWindow.HasOpenOverlay(Window.GetWindow(this) ?? (DependencyObject)this,
+            TryFindResource("ScrimBrush"), TryFindResource("ScrimSoftBrush"), TryFindResource("ScrimLightBrush"));
+
+    // async void like DropZone.OnDrop: an input handler, and a failure surfaces through the app's dispatcher handler.
+    private async void PasteFiles()
+    {
+        StringCollection files;
+        try { files = Clipboard.GetFileDropList(); }
+        catch (ExternalException) { return; } // the clipboard changed hands between the check and the read
+        await ForwardPastedFilesAsync(_viewModel.Drop, files);
     }
 
     // A fresh template root gets its DataContext before it is connected, so only Loaded sees the first

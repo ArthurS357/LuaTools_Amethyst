@@ -984,4 +984,15 @@ Es werden nur die aktiven .lua-Dateien aus Steam\config\stplug-in gelöscht. {1}
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Suche im aktuellen Tab fokussieren (oder zu Hinzufügen wechseln)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Aktiven Tab aktualisieren</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Offenes Modal/Flyout schließen oder fokussierte Suche leeren</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Dateien hierher ziehen oder mit Strg+V einfügen: .zip, .lua oder .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>„{0}“ wurde abgelehnt: Ein Paket darf nur .lua- und .manifest-Dateien enthalten (plus Liesmich-Text).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Lokales Paket erstellen</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Lokales Paket wird erstellt…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Lokales Paket in der Manifest-Sicherung gespeichert ({0} Depot(s)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Aktiviere die Manifest-Sicherung in den Einstellungen, um festzulegen, wo lokale Pakete gespeichert werden.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam hat keine installierte Kopie dieses Spiels, die verpackt werden kann.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} hat kein Manifest im depotcache von Steam. Es wurde nichts gespeichert.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam hat keinen Entschlüsselungsschlüssel für Depot {0}. Es wurde nichts gespeichert.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Das lokale Paket konnte nicht gespeichert werden. Es wurde nichts geändert.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Für dieses Spiel gibt es bereits eine andere Manifest-Sicherung; sie wurde behalten. Es wurde nichts gespeichert.</value></data>
 </root>

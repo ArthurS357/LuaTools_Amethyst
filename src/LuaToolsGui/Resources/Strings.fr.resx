@@ -984,4 +984,15 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Cibler la recherche de l'onglet actif (ou aller à Ajouter)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Actualiser l'onglet actif</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Fermer la fenêtre modale/le panneau ouvert ou effacer la recherche ciblée</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Glissez des fichiers ici ou collez-les avec Ctrl+V : .zip, .lua ou .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>« {0} » a été refusé : un paquet ne peut contenir que des fichiers .lua et .manifest (plus un texte lisez-moi).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Générer un paquet local</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Génération du paquet local…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Paquet local enregistré dans la sauvegarde des manifests ({0} dépôt(s)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Activez la sauvegarde des manifests dans les Paramètres pour choisir où enregistrer les paquets locaux.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam n'a aucune copie installée de ce jeu à empaqueter.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Le dépôt {0} n'a pas de manifest dans le depotcache de Steam. Rien n'a été enregistré.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam n'a pas de clé de déchiffrement pour le dépôt {0}. Rien n'a été enregistré.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Impossible d'enregistrer le paquet local. Rien n'a été modifié.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Ce jeu a déjà une autre sauvegarde des manifests, qui a été conservée. Rien n'a été enregistré.</value></data>
 </root>

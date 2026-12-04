@@ -984,4 +984,15 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Keresés fókuszálása az aktuális lapon (vagy ugrás a Hozzáadás lapra)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Aktív lap frissítése</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Nyitott modális ablak/panel bezárása vagy fókuszált keresés törlése</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Húzd ide a fájlokat, vagy illeszd be őket Ctrl+V-vel: .zip, .lua vagy .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>„{0}” elutasítva: egy csomag csak .lua és .manifest fájlokat tartalmazhat (plusz olvass-el szöveget).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Helyi csomag készítése</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>A helyi csomag készül…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>A helyi csomag a manifest-mentésbe került ({0} depot).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Kapcsold be a manifest-mentést a Beállításokban, hogy kiválaszd, hová kerüljenek a helyi csomagok.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>A Steamben nincs telepített példány ebből a játékból a csomagoláshoz.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>A(z) {0} depotnak nincs manifestje a Steam depotcache mappájában. Semmi sem lett mentve.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>A Steamnek nincs visszafejtési kulcsa a(z) {0} depothoz. Semmi sem lett mentve.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>A helyi csomagot nem sikerült menteni. Semmi sem változott.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Ennek a játéknak már van másik manifest-mentése, amely megmaradt. Semmi sem lett mentve.</value></data>
 </root>

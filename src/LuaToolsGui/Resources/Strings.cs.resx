@@ -984,4 +984,15 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Zaměřit vyhledávání na aktuální kartě (nebo přejít na Přidat)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Obnovit aktivní kartu</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Zavřít otevřené modální okno/panel nebo vymazat zaměřené vyhledávání</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Přetáhněte sem soubory nebo je vložte pomocí Ctrl+V: .zip, .lua nebo .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>„{0}“ byl odmítnut: balíček smí obsahovat jen soubory .lua a .manifest (plus text readme).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Vytvořit místní balíček</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Vytváří se místní balíček…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Místní balíček uložen do zálohy manifestů (depoty: {0}).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Zapněte zálohu manifestů v Nastavení a zvolte, kam se místní balíčky ukládají.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam nemá nainstalovanou kopii této hry k zabalení.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Depot {0} nemá manifest v depotcache Steamu. Nic nebylo uloženo.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam nemá dešifrovací klíč pro depot {0}. Nic nebylo uloženo.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Místní balíček nelze uložit. Nic nebylo změněno.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Tato hra už má jinou zálohu manifestů, která byla zachována. Nic nebylo uloženo.</value></data>
 </root>

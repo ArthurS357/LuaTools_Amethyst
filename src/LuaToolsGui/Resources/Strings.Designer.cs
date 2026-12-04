@@ -991,4 +991,15 @@ public static class Strings
     public static string Shortcuts_Desc_Search => Get(nameof(Shortcuts_Desc_Search));
     public static string Shortcuts_Desc_Refresh => Get(nameof(Shortcuts_Desc_Refresh));
     public static string Shortcuts_Desc_Escape => Get(nameof(Shortcuts_Desc_Escape));
+    public static string Add_PasteHint => Get(nameof(Add_PasteHint));
+    public static string Drop_Err_ZipRefused => Get(nameof(Drop_Err_ZipRefused));
+    public static string Manage_Action_GenerateLocalPackage => Get(nameof(Manage_Action_GenerateLocalPackage));
+    public static string Manage_LocalPackage_Working => Get(nameof(Manage_LocalPackage_Working));
+    public static string Manage_LocalPackage_Done => Get(nameof(Manage_LocalPackage_Done));
+    public static string Manage_LocalPackage_BackupOff => Get(nameof(Manage_LocalPackage_BackupOff));
+    public static string Manage_LocalPackage_NotInstalled => Get(nameof(Manage_LocalPackage_NotInstalled));
+    public static string Manage_LocalPackage_MissingManifest => Get(nameof(Manage_LocalPackage_MissingManifest));
+    public static string Manage_LocalPackage_MissingKey => Get(nameof(Manage_LocalPackage_MissingKey));
+    public static string Manage_LocalPackage_Failed => Get(nameof(Manage_LocalPackage_Failed));
+    public static string Manage_LocalPackage_ExistingBackup => Get(nameof(Manage_LocalPackage_ExistingBackup));
 }

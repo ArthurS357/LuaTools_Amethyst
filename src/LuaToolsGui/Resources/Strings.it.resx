@@ -984,4 +984,15 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Metti a fuoco la ricerca nella scheda corrente (o vai ad Aggiungi)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Aggiorna la scheda attiva</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Chiudi il modale/pannello aperto o svuota la ricerca attiva</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Trascina qui i file o incollali con Ctrl+V: .zip, .lua o .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>"{0}" è stato rifiutato: un pacchetto può contenere solo file .lua e .manifest (più un testo leggimi).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Genera pacchetto locale</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Generazione del pacchetto locale…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Pacchetto locale salvato nel backup dei manifest ({0} depot).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Attiva il backup dei manifest nelle Impostazioni per scegliere dove salvare i pacchetti locali.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam non ha una copia installata di questo gioco da impacchettare.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>Il depot {0} non ha un manifest nel depotcache di Steam. Non è stato salvato nulla.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam non ha la chiave di decrittazione del depot {0}. Non è stato salvato nulla.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Impossibile salvare il pacchetto locale. Non è stato modificato nulla.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Questo gioco ha già un altro backup dei manifest, che è stato mantenuto. Non è stato salvato nulla.</value></data>
 </root>

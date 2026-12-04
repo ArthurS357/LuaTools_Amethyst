@@ -984,4 +984,15 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Shortcuts_Desc_Search" xml:space="preserve"><value>Enfocar la búsqueda en la pestaña actual (o ir a Agregar)</value></data>
   <data name="Shortcuts_Desc_Refresh" xml:space="preserve"><value>Actualizar la pestaña activa</value></data>
   <data name="Shortcuts_Desc_Escape" xml:space="preserve"><value>Cerrar el modal/panel abierto o limpiar la búsqueda enfocada</value></data>
+  <data name="Add_PasteHint" xml:space="preserve"><value>Arrastra archivos aquí o pégalos con Ctrl+V: .zip, .lua o .manifest.</value></data>
+  <data name="Drop_Err_ZipRefused" xml:space="preserve"><value>Se rechazó "{0}": un paquete solo puede contener archivos .lua y .manifest (y texto léame).</value></data>
+  <data name="Manage_Action_GenerateLocalPackage" xml:space="preserve"><value>Generar paquete local</value></data>
+  <data name="Manage_LocalPackage_Working" xml:space="preserve"><value>Generando el paquete local…</value></data>
+  <data name="Manage_LocalPackage_Done" xml:space="preserve"><value>Paquete local guardado en el respaldo de manifiestos ({0} depot(s)).</value></data>
+  <data name="Manage_LocalPackage_BackupOff" xml:space="preserve"><value>Activa el respaldo de manifiestos en Configuración para elegir dónde se guardan los paquetes locales.</value></data>
+  <data name="Manage_LocalPackage_NotInstalled" xml:space="preserve"><value>Steam no tiene una copia instalada de este juego para empaquetar.</value></data>
+  <data name="Manage_LocalPackage_MissingManifest" xml:space="preserve"><value>El depot {0} no tiene manifiesto en el depotcache de Steam. No se guardó nada.</value></data>
+  <data name="Manage_LocalPackage_MissingKey" xml:space="preserve"><value>Steam no tiene la clave de descifrado del depot {0}. No se guardó nada.</value></data>
+  <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>No se pudo guardar el paquete local. No se cambió nada.</value></data>
+  <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>Este juego ya tiene otro respaldo de manifiestos, que se conservó. No se guardó nada.</value></data>
 </root>

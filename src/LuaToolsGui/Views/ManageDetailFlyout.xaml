@@ -290,6 +290,19 @@
                                 CommandParameter="{Binding}"
                                 Content="{x:Static res:Strings.Manage_Action_ImportSave}"
                                 Icon="{ui:SymbolIcon ArrowImport24}" />
+                            <!-- Builds a lua + manifests package from Steam's own files (appmanifest, depotcache,
+                                 config.vdf) into the manifest backup; the outcome lands in the polite feedback line. -->
+                            <ui:Button
+                                x:Name="GenerateLocalPackageButton"
+                                Margin="{DynamicResource SpaceTop8}"
+                                HorizontalAlignment="Stretch"
+                                Appearance="Transparent"
+                                AutomationProperties.Name="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}"
+                                Command="{Binding DataContext.GenerateLocalPackageCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}"
+                                Icon="{ui:SymbolIcon Archive24}"
+                                ToolTip="{x:Static res:Strings.Manage_Action_GenerateLocalPackage}" />
                             <ui:Button
                                 Margin="{DynamicResource SpaceTop8}"
                                 HorizontalAlignment="Stretch"
