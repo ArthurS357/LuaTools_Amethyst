@@ -29,6 +29,16 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.10.0", "2026-12-04",
+            "Public release: everything from the 1.9.1 to 1.9.5 internal builds (offline packages, keyboard-first navigation, AmethystTool v1.7.0) plus a final polish of the title bar, the Add page and the manifest backup settings.",
+            [
+                "Offline packages: export manifest-index.json from your manifest backup, add a read-only custom source folder, import a folder of packages in batch, and install from either on the Add page with one click, verified by SHA-256 before anything is written. Generate local package and Generate missing build them from Steam's own files.",
+                "Keyboard first: Ctrl+1..8 and Ctrl+, to move around, Ctrl+K to search, F5 / Ctrl+R to refresh, Ctrl+V to paste .zip, .lua or .manifest files into Add, Esc to close or clear, and an F1 guide that now lists Ctrl+V too.",
+                "Manage, Depots and Fixes sort, clear their search with one click and show a filtered / total counter; game details gain Copy App ID, Open game folder and a tidy tools section. Appearance shows palette swatches with WCAG AA on-accent text, and Fixes has a Make your fix guide.",
+                "AmethystTool v1.7.0 is pinned to its SHA-256 (mirror-supplied digests are refused), and engine upgrades keep the [shadow] switches and the tools folder whole.",
+                "Polish: the title bar's keyboard button lines up with the window buttons and no longer touches Minimize, maximized or not; the Add search gets a clear button and hides the drop zone while results are shown, with the Ctrl+V hint as a single badge inside it; the featured strips keep the focus ring visible; manifest backup actions wrap under their description in narrow windows.",
+                "No new network request.",
+            ]),
         new("1.9.5", "2026-12-04",
             "Internal build: exchange manifest backups between vaults and install them with no network at all, from your own backup or a read-only custom source folder. Hubcap keeps working as before.",
             [

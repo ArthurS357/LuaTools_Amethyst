@@ -1021,4 +1021,5 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Indeks &amp; impor</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Ekspor manifest-index.json (tanpa kunci) untuk dibagikan, atau impor paket .zip terverifikasi dari folder lain.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Save, cadangan &amp; alat</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Tempel file .zip, .lua, atau .manifest di tab Tambah</value></data>
 </root>

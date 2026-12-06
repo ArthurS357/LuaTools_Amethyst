@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.10.0 — 2026-12-04 (release publica, `Latest`)
+
+Release publica que sucede a `v1.9.0`: consolida as builds internas `1.9.1`–`1.9.5` e fecha a auditoria pre-release do redesign do painel de detalhes, do backup de manifests e da aba Adicionar. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.
+
+### Destaques consolidados (1.9.1–1.9.5)
+
+- Aparencia: paletas como swatches clicaveis, texto sobre acento escuro em contraste WCAG AA nas quatro paletas e selo Instalado legivel sobre qualquer capa (1.9.1).
+- Atalhos: `Ctrl+1..8`, `Ctrl+,`, `Ctrl+K`, `F5`/`Ctrl+R`, `Ctrl+V` (colar `.zip`/`.lua`/`.manifest` na aba Adicionar), `Esc` e o guia `F1`, todos bloqueados sob modal (1.9.1, 1.9.2, 1.9.4).
+- Gerenciar, Depots e Correcoes: ordenacao estavel, botao `x` de limpar busca, contador `filtrados / total`, Copiar AppID e Abrir pasta do jogo; guia "Faca seu fix" em Correcoes (1.9.1, 1.9.2).
+- `AmethystTool v1.7.0` pinado por SHA-256 compilado (digest de mirror fora do pin recusado), chaves `[shadow]` e pasta `tools` preservadas no upgrade (1.9.3).
+- Gerador local da Steam ("Gerar pacote local"), promocao de backup so `.lua`, fallback de chave do `stplug-in` (1.9.4).
+- Indice consolidado `manifest-index.json`, Fonte Customizada (BYOS, somente leitura), importacao em lote, cobertura "sem backup" + "Gerar faltantes" e busca/instalacao offline na aba Adicionar (1.9.5).
+- Redesign do painel de detalhes (barra de 4 icones + `Expander` de ferramentas), das linhas do backup de manifests e dos cards de pacotes offline (1.9.5).
+
+### Polimento final (1.10.0)
+
+- Barra de titulo: o botao de atalhos (`ShortcutsHelpButton`) ficava 9,5 px abaixo dos botoes de legenda (barra de 48 px com `VerticalAlignment="Center"`, legenda 44x30 presa ao topo) e encostado no Minimizar, em janela normal e maximizada. Agora usa a altura (30 px) e o topo dos botoes de legenda e um respiro de 12 px (`SpaceRight12`, token novo em `Spacing.xaml`); `WM_NCHITTEST` segue `HTCLIENT` no botao e `HTCAPTION` na barra nos dois estados.
+- Adicionar: botao `x` (`Common_ClearSearch`, `ClearButtonEnabled="False"`) igual a Gerenciar/Depots/Correcoes; a area "Ja tem os arquivos?" se recolhe enquanto a busca mostra resultados online ou offline e volta ao limpar a busca (ou quando um `Ctrl+V` tem resultado a mostrar); a dica solta de `Ctrl+V` abaixo da area virou um unico badge `Ctrl+V` ao lado de "Procurar arquivos..." (tooltip com a frase completa); "Pacotes offline" ganhou cabecalho com icone e contagem, separado 12 px da lista online.
+- Carrosseis "Mais vendidos"/"Lancamentos": o primeiro card ficava em 0,0 do viewport e o anel de foco do teclado (desenhado no `AdornerLayer` recortado do `ScrollContentPresenter`) era cortado a esquerda e no topo; painel com `SpaceAll4` e cabecalho alinhado aos cards.
+- Guia `F1`: nova linha `Ctrl+V` (`Shortcuts_Desc_Paste`, 30 `.resx`).
+- Auditoria do lote do AGY: as linhas do backup de manifests punham os botoes num `WrapPanel` dentro de coluna `Auto` (largura infinita, nunca quebra) e espremiam a descricao a ~150 px em 560 px (de/ru com 5 linhas); agora texto em cima e acoes quebrando embaixo. A capa do painel de detalhes virou `ImageBrush` arredondado (o `Image` com `ClipToBounds` vazava os cantos do `RadiusLarge`).
+
+### Testes
+
+- Novos: `ShortcutsHelpButton_aligns_with_the_caption_buttons_keeps_a_gap_and_hit_tests_in_normal_and_maximized`, `KeyboardShortcutsOverlay_lists_the_localized_CtrlV_paste_shortcut` (en, pt-BR), `DownloadView_ClearSearch_HidesDropZoneDuringSearch_AndShowsCtrlVOnceInsideTheZone` (560/900, BAML compilado), `DownloadView_FeaturedStrip_LeavesRoomForTheFocusRing_AndAlignsHeaderWithCards` (548/1708) e `The_1_10_0_entry_is_the_public_release_that_consolidates_1_9_1_to_1_9_5`. Ampliado: largura das descricoes do backup de manifests (+ `de` a 560 px). Tetos do `DesignFoundationTests` mantidos em `1 / 52 / 2`.
+
 ## 1.9.5 — 2026-12-04 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.9.0` publica (que segue como `Latest`). Fecha o segundo pilar pos-Hubcap: trocar pacotes entre cofres e instalar sem rede, com pasta em nuvem segura. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.

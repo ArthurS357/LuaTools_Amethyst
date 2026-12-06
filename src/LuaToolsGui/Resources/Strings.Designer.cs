@@ -1028,4 +1028,5 @@ public static class Strings
     public static string Settings_ManifestBackup_RowExchange_Title => Get(nameof(Settings_ManifestBackup_RowExchange_Title));
     public static string Settings_ManifestBackup_RowExchange_Desc => Get(nameof(Settings_ManifestBackup_RowExchange_Desc));
     public static string Manage_ToolsSection_Header => Get(nameof(Manage_ToolsSection_Header));
+    public static string Shortcuts_Desc_Paste => Get(nameof(Shortcuts_Desc_Paste));
 }

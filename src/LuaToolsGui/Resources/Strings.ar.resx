@@ -1047,4 +1047,5 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>الفهرس والاستيراد</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>صدّر manifest-index.json (بدون مفاتيح) للمشاركة، أو استورد حزم .zip متحققاً منها من مجلد آخر.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>الحفظ والنسخ الاحتياطي والأدوات</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>لصق ملفات ‎.zip‎ أو ‎.lua‎ أو ‎.manifest‎ في علامة التبويب إضافة</value></data>
 </root>

@@ -1021,4 +1021,5 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index és importálás</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportáld a manifest-index.json fájlt (kulcsok nélkül) megosztáshoz, vagy importálj ellenőrzött .zip csomagokat másik mappából.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Mentések, biztonsági másolat és eszközök</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>.zip, .lua vagy .manifest fájlok beillesztése a Hozzáadás lapon</value></data>
 </root>

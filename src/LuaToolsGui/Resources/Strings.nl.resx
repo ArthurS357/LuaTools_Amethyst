@@ -1021,4 +1021,5 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index en import</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exporteer manifest-index.json (zonder sleutels) om te delen of importeer geverifieerde .zip-pakketten uit een andere map.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Spelopslag, back-up en hulpmiddelen</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>.zip-, .lua- of .manifest-bestanden plakken op het tabblad Toevoegen</value></data>
 </root>

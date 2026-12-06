@@ -36,6 +36,9 @@
     <Thickness x:Key="SpaceLeft12">12,0,0,0</Thickness>
     <Thickness x:Key="SpaceLeft16">16,0,0,0</Thickness>
 
+    <!-- ── Right (gap before a fixed neighbour: the title bar's caption buttons, 1.10.0) ── -->
+    <Thickness x:Key="SpaceRight12">0,0,12,0</Thickness>
+
     <!-- ── Bottom (opens a stack) / None (rows pad themselves) ────────────────────── -->
     <Thickness x:Key="SpaceBottom8">0,0,0,8</Thickness>
     <Thickness x:Key="SpaceBottom12">0,0,0,12</Thickness>

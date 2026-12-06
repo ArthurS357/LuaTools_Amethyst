@@ -46,11 +46,17 @@
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/LuaTools;component/icon.ico" />
             </ui:TitleBar.Icon>
+            <!-- The bar is 48 px tall but WPF-UI pins its caption buttons (44 x 30) to the TOP. A Center-aligned
+                 button sat 9.5 px below them and touched Minimize: it takes their height and top edge instead
+                 (same centre line, Normal and Maximized), with a 12 px gap before Minimize. -->
             <ui:TitleBar.TrailingContent>
                 <ui:Button
                     x:Name="ShortcutsHelpButton"
-                    Margin="{DynamicResource SpaceLeft8}"
-                    VerticalAlignment="Center"
+                    Height="30"
+                    MinHeight="0"
+                    Margin="{DynamicResource SpaceRight12}"
+                    Padding="{DynamicResource SpaceAll4}"
+                    VerticalAlignment="Top"
                     AutomationProperties.Name="{x:Static res:Strings.Shortcuts_OpenTooltip}"
                     Command="{Binding ToggleKeyboardShortcutsCommand}"
                     Icon="{ui:SymbolIcon Keyboard24}"

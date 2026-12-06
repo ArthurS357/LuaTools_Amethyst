@@ -1021,4 +1021,5 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index et importation</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportez manifest-index.json (sans clés) pour le partage ou importez des paquets .zip vérifiés d’un autre dossier.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Sauvegardes, copies et outils</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Coller des fichiers .zip, .lua ou .manifest dans l’onglet Ajouter</value></data>
 </root>

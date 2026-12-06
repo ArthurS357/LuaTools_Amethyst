@@ -1021,4 +1021,5 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>ดัชนีและนำเข้า</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>ส่งออก manifest-index.json (ไม่มีคีย์) เพื่อแชร์ หรือนำเข้าแพ็กเกจ .zip ที่ผ่านการตรวจจากโฟลเดอร์อื่น</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>เซฟ การสำรองข้อมูล และเครื่องมือ</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>วางไฟล์ .zip, .lua หรือ .manifest ในแท็บเพิ่ม</value></data>
 </root>

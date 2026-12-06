@@ -1021,4 +1021,5 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Chỉ mục &amp; nhập</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Xuất manifest-index.json (không kèm khóa) để chia sẻ hoặc nhập các gói .zip đã xác minh từ thư mục khác.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Tệp save, sao lưu &amp; công cụ</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Dán tệp .zip, .lua hoặc .manifest trong thẻ Thêm</value></data>
 </root>

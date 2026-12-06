@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.9.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.9.0)** · The `main` branch is **1.9.5**, an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.10.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.0)** · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -584,7 +584,7 @@ Public through 1.9.0:
 - **Manifest warning.** You are notified when a source does not deliver the manifests needed for the
   download.
 
-Internal (on `main`, not released), working without Hubcap:
+Public in 1.10.0 (built in the 1.9.1–1.9.5 internal builds), working without Hubcap:
 
 - **Paste to install** — 1.9.4: Ctrl+V on the Add page installs `.zip`/`.lua`/`.manifest` files copied in Explorer,
   the same way as dropping them.
@@ -765,7 +765,7 @@ vpk pack --packId LuaToolsAmethyst --packVersion <x.y.z> --runtime win-x64 `
 
 > **The `packId` never changes**: it keys every existing install and renaming it orphans them. The pack version is
 > the app version. Packages are published manually, not by a workflow; `Releases/` is git-ignored. A build on `main`
-> with no tag (1.9.5 today) is only ever packed locally.
+> with no tag is only ever packed locally (`Releases\vpk-<x.y.z>-local`); a public release is packed to `Releases\vpk-<x.y.z>-final`.
 
 ### Code signing (optional)
 

@@ -14,11 +14,31 @@
     <!-- 1.9.5: offline matches for the search text (local backup vault + read-only custom source). Shown beside the
          online results, never instead of them; each row installs in one click after the service verifies it. -->
     <StackPanel>
-        <StackPanel Margin="{DynamicResource SpaceTop8}" Visibility="{Binding HasLocalResults, Converter={StaticResource BoolToVis}}">
-            <TextBlock
-                Foreground="{StaticResource TextDimBrush}"
-                Style="{StaticResource TextCaption}"
-                Text="{x:Static res:Strings.Add_Local_Title}" />
+        <!-- Its own titled block (icon + title + count), set 12 px below the online dropdown so the two lists never
+             read as one. -->
+        <StackPanel
+            x:Name="LocalResultsPanel"
+            Margin="{DynamicResource SpaceTop12}"
+            Visibility="{Binding HasLocalResults, Converter={StaticResource BoolToVis}}">
+            <StackPanel Orientation="Horizontal">
+                <ui:SymbolIcon
+                    VerticalAlignment="Center"
+                    FontSize="{DynamicResource FontSizeBody}"
+                    Foreground="{StaticResource AccentBrush}"
+                    Symbol="Archive24" />
+                <TextBlock
+                    Margin="{DynamicResource SpaceLeft8}"
+                    VerticalAlignment="Center"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    Style="{StaticResource TextBodyStrong}"
+                    Text="{x:Static res:Strings.Add_Local_Title}" />
+                <Border
+                    x:Name="LocalResultsCount"
+                    Margin="{DynamicResource SpaceLeft8}"
+                    Style="{StaticResource ShortcutHintStyle}">
+                    <TextBlock Text="{Binding LocalResults.Count}" />
+                </Border>
+            </StackPanel>
             <ItemsControl
                 MaxHeight="240"
                 Margin="{DynamicResource SpaceTop8}"

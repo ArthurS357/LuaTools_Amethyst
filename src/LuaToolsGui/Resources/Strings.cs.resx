@@ -1021,4 +1021,5 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Index a import</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportujte manifest-index.json (bez klíčů) ke sdílení nebo importujte ověřené .zip balíčky z jiné složky.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Uložené hry, záloha a nástroje</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Vložit soubory .zip, .lua nebo .manifest na kartě Přidat</value></data>
 </root>

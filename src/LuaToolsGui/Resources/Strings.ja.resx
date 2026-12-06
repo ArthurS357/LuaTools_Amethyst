@@ -1021,4 +1021,5 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>インデックスとインポート</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>共有用に manifest-index.json（キーなし）をエクスポートするか、別フォルダーの検証済み .zip パッケージをインポートします。</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>セーブ・バックアップとツール</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>［追加］タブで .zip / .lua / .manifest ファイルを貼り付け</value></data>
 </root>

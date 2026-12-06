@@ -1021,4 +1021,5 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Indeks og import</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Eksporter manifest-index.json (uten nøkler) for deling, eller importer verifiserte .zip-pakker fra en annen mappe.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Lagrede spill, sikkerhetskopi og verktøy</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Lim inn .zip-, .lua- eller .manifest-filer på Legg til-fanen</value></data>
 </root>

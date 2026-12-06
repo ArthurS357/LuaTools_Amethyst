@@ -132,12 +132,30 @@
                 <!-- Elevated search + above-the-fold inline file/link import card -->
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel>
-                        <ui:TextBox
-                            x:Name="SearchBox"
-                            AutomationProperties.Name="{x:Static res:Strings.Add_SearchPlaceholder}"
-                            Icon="{ui:SymbolIcon Search24}"
-                            PlaceholderText="{x:Static res:Strings.Add_SearchPlaceholder}"
-                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:TextBox
+                                x:Name="SearchBox"
+                                AutomationProperties.Name="{x:Static res:Strings.Add_SearchPlaceholder}"
+                                ClearButtonEnabled="False"
+                                Icon="{ui:SymbolIcon Search24}"
+                                PlaceholderText="{x:Static res:Strings.Add_SearchPlaceholder}"
+                                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:Button
+                                x:Name="ClearSearchButton"
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft4}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Static res:Strings.Common_ClearSearch}"
+                                Command="{Binding ClearSearchCommand}"
+                                Content="×"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{x:Static res:Strings.Common_ClearSearch}"
+                                Visibility="{Binding HasSearchText, Converter={StaticResource BoolToVis}}" />
+                        </Grid>
 
                         <!-- Virtualized autocomplete results -->
                         <Border
@@ -244,38 +262,38 @@
                         <!-- Offline matches: local backup + custom source (AddLocalPackagesSection, 1.9.5). -->
                         <views:AddLocalPackagesSection />
 
-                        <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource RowDividerStyle}" />
+                        <!-- Steps aside while a search shows results (ShowImportPanel); Ctrl+V still pastes files
+                             either way (DownloadView.ShouldPasteFiles), and its hint is the badge inside the zone.
+                             Deliberate trade-off: while hidden there is no drag-and-drop target; clearing the
+                             search (×) brings it back. -->
+                        <StackPanel x:Name="ImportPanel" Visibility="{Binding ShowImportPanel, Converter={StaticResource BoolToVis}}">
+                            <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource RowDividerStyle}" />
 
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop12}"
-                            Foreground="{StaticResource TextDimBrush}"
-                            Style="{StaticResource TextCaption}"
-                            Text="{x:Static res:Strings.Add_AlreadyHaveFiles}" />
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop12}"
+                                Foreground="{StaticResource TextDimBrush}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{x:Static res:Strings.Add_AlreadyHaveFiles}" />
 
-                        <views:DropZone
-                            x:Name="AddDropZone"
-                            Margin="{DynamicResource SpaceTop8}"
-                            DataContext="{Binding Drop}"
-                            IsCompact="True" />
-
-                        <!-- Ctrl+V with copied files feeds the same drop flow (DownloadView.ShouldPasteFiles). -->
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop4}"
-                            Foreground="{StaticResource TextDimBrush}"
-                            Style="{StaticResource TextCaption}"
-                            Text="{x:Static res:Strings.Add_PasteHint}"
-                            TextWrapping="Wrap" />
+                            <views:DropZone
+                                x:Name="AddDropZone"
+                                Margin="{DynamicResource SpaceTop8}"
+                                DataContext="{Binding Drop}"
+                                IsCompact="True" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
-                <!-- Featured rows (Steam top-sellers / new-releases), hidden once user searches or picks a game -->
+                <!-- Featured rows (Steam top-sellers / new-releases), hidden once user searches or picks a game. The strip
+                     panel is inset 4 px so the first/last card's keyboard focus ring (drawn outside the item, on the
+                     ScrollContentPresenter's own clipped adorner layer) is not cut off; the header is inset to match. -->
                 <StackPanel
                     Margin="{DynamicResource SpaceTop24}"
                     Visibility="{Binding ShowFeatured, Converter={StaticResource BoolToVis}}">
 
                     <!-- Top Sellers virtualized horizontal strip -->
                     <StackPanel Visibility="{Binding HasTopSellers, Converter={StaticResource BoolToVis}}">
-                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <StackPanel Margin="{DynamicResource SpaceLeft8}" VerticalAlignment="Center" Orientation="Horizontal">
                             <ui:SymbolIcon
                                 VerticalAlignment="Center"
                                 FontSize="{DynamicResource FontSizeSubtitle}"
@@ -311,7 +329,7 @@
                             VirtualizingPanel.VirtualizationMode="Recycling">
                             <ListBox.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <VirtualizingStackPanel Orientation="Horizontal" />
+                                    <VirtualizingStackPanel Margin="{DynamicResource SpaceAll4}" Orientation="Horizontal" />
                                 </ItemsPanelTemplate>
                             </ListBox.ItemsPanel>
                         </ListBox>
@@ -319,7 +337,7 @@
 
                     <!-- New Releases virtualized horizontal strip -->
                     <StackPanel Margin="{DynamicResource SpaceTop16}" Visibility="{Binding HasNewReleases, Converter={StaticResource BoolToVis}}">
-                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <StackPanel Margin="{DynamicResource SpaceLeft8}" VerticalAlignment="Center" Orientation="Horizontal">
                             <ui:SymbolIcon
                                 VerticalAlignment="Center"
                                 FontSize="{DynamicResource FontSizeSubtitle}"
@@ -355,7 +373,7 @@
                             VirtualizingPanel.VirtualizationMode="Recycling">
                             <ListBox.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <VirtualizingStackPanel Orientation="Horizontal" />
+                                    <VirtualizingStackPanel Margin="{DynamicResource SpaceAll4}" Orientation="Horizontal" />
                                 </ItemsPanelTemplate>
                             </ListBox.ItemsPanel>
                         </ListBox>

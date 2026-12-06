@@ -587,6 +587,170 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
         }
     }
 
+    /// <summary>
+    /// 1.10.0 Add panel: × clears the search (like Manage/Depots/Fixes), the drop zone steps aside while results are
+    /// shown and comes back when the search is cleared (or a paste has a result to report), the Ctrl+V hint lives
+    /// once, as a badge inside the zone, and the offline block has its own header with a count. Compiled BAML.
+    /// </summary>
+    [Theory]
+    [InlineData(560)]
+    [InlineData(900)]
+    public async Task DownloadView_ClearSearch_HidesDropZoneDuringSearch_AndShowsCtrlVOnceInsideTheZone(double width)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Settings.ManifestBackupFolder = env.BackupDir;
+        env.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        string depotCache = Path.Combine(_root, $"steam-add-{width}", "depotcache");
+        Directory.CreateDirectory(depotCache);
+        ManifestBackupStore.BackupGenerated(999_981, "addappid(999981)\n"u8.ToArray(), new Dictionary<long, string>(),
+            depotCache, env.BackupDir, "Beta Quest").Failed.Should().BeFalse();
+        ManifestBackupStore.BackupGenerated(999_982, "addappid(999982)\n"u8.ToArray(), new Dictionary<long, string>(),
+            depotCache, env.BackupDir, "Beta Quest II").Failed.Should().BeFalse();
+
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            var vm = env.CreateDownloadVm(offline: true);
+            vm.ShowImportPanel.Should().BeTrue("idle page: the drop zone is offered");
+            vm.HasSearchText.Should().BeFalse();
+            await vm.SearchLocalAsync("beta", debounceMs: 0);
+            vm.LocalResults.Should().HaveCount(2);
+
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                vm.SearchText = "beta"; // on the UI thread: the debounced searches resume on its dispatcher
+                var view = CompiledBaml.LoadView("Views/DownloadView.xaml");
+                view.DataContext = vm;
+                window = MakeOffscreenWindow(view, width: width, height: 760);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                var clear = Named<Wpf.Ui.Controls.Button>(view, "ClearSearchButton");
+                var search = Named<Wpf.Ui.Controls.TextBox>(view, "SearchBox");
+                var importPanel = Named<StackPanel>(view, "ImportPanel");
+                search.ClearButtonEnabled.Should().BeFalse("one clear affordance: the × button beside the box");
+                clear.IsVisible.Should().BeTrue();
+                System.Windows.Automation.AutomationProperties.GetName(clear).Should().Be(Resources.Strings.Common_ClearSearch);
+
+                // Searching with offline results: the zone steps aside, the offline block has a header + count.
+                importPanel.Visibility.Should().Be(Visibility.Collapsed, "results get the card while a search shows them");
+                var count = Named<Border>(view, "LocalResultsCount");
+                count.IsVisible.Should().BeTrue();
+                AllDescendants<TextBlock>(count).Single().Text.Should().Be("2");
+
+                // A paste during the search reports in the zone, so the zone comes back for its result line.
+                vm.Drop.ResultText = "1 installed";
+                window.UpdateLayout();
+                importPanel.Visibility.Should().Be(Visibility.Visible);
+                vm.Drop.ResultText = null;
+                window.UpdateLayout();
+                importPanel.Visibility.Should().Be(Visibility.Collapsed);
+
+                // × clears: back to the idle card, zone visible again, × hidden.
+                clear.Command!.Execute(null);
+                window.UpdateLayout();
+                Flush();
+                vm.SearchText.Should().BeEmpty();
+                importPanel.Visibility.Should().Be(Visibility.Visible);
+                clear.Visibility.Should().Be(Visibility.Collapsed);
+
+                // The Ctrl+V hint is shown exactly once, inside the zone, never as the old loose sentence.
+                var texts = AllDescendants<TextBlock>(view).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+                texts.Should().NotContain(Resources.Strings.Add_PasteHint, "the loose hint under the zone was duplicate text");
+                texts.Count(t => t.Contains("Ctrl+V", StringComparison.Ordinal)).Should().Be(1);
+                var badge = Named<Border>(view, "PasteShortcutBadge");
+                badge.IsVisible.Should().BeTrue();
+                badge.IsDescendantOf(Named<FrameworkElement>(view, "AddDropZone")).Should().BeTrue();
+                badge.ToolTip.Should().Be(Resources.Strings.Add_PasteHint);
+                System.Windows.Automation.AutomationProperties.GetHelpText(Named<Wpf.Ui.Controls.Button>(view, "CompactBrowseButton"))
+                    .Should().Be(Resources.Strings.Add_PasteHint, "the sentence must reach a screen reader via a focusable control");
+
+                // An old drop/paste result must not pin the zone open under the NEXT search's results.
+                vm.Drop.ResultText = "1 installed";
+                vm.SearchText = "beta";
+                vm.Drop.HasResult.Should().BeFalse("typing a new search retires the last drop result");
+                vm.LocalResults.Add(new LocalPackageRowViewModel(vm,
+                    new LocalPackageHit(999_981, "Beta Quest", LocalPackageOrigin.LocalBackup, LuaOnly: false)));
+                vm.ShowImportPanel.Should().BeFalse();
+
+                // Whitespace counts as text for the × (like Manage/Fixes/Depots) but runs no search.
+                vm.ClearSearchCommand.Execute(null);
+                vm.SearchText = "   ";
+                vm.HasSearchText.Should().BeTrue();
+                vm.ShowImportPanel.Should().BeTrue();
+                vm.ClearSearchCommand.Execute(null);
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    /// <summary>
+    /// 1.10.0: the featured strips keep the first card's keyboard focus ring inside the strip's viewport (it is drawn
+    /// on the ScrollContentPresenter's own clipped adorner layer), and the row header lines up with the cards.
+    /// Before: the first item sat at 0,0 of the viewport, so the ring's outset was cut off on the left and top.
+    /// </summary>
+    [Theory]
+    [InlineData(548)]   // 760 px window minus the 212 px expanded pane
+    [InlineData(1708)]  // maximized 1920 px minus the pane (content capped at 1040)
+    public async Task DownloadView_FeaturedStrip_LeavesRoomForTheFocusRing_AndAlignsHeaderWithCards(double width)
+    {
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        var vm = env.CreateDownloadVm();
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(app =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                for (int i = 0; i < 12; i++) vm.TopSellers.Add(new FeaturedItem(999_999_900 + i, "Game " + i, null));
+                var view = new DownloadView(vm);
+                window = MakeOffscreenWindow(view, width: width, height: 760);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                var fvs = (Style)app.FindResource("DefaultControlFocusVisualStyle");
+                var template = (ControlTemplate)fvs.Setters.OfType<Setter>().First(s => s.Property == Control.TemplateProperty).Value;
+                double outset = Math.Max(0, -((FrameworkElement)template.LoadContent()).Margin.Left);
+
+                var list = view.TopSellersList;
+                var presenter = AllDescendants<System.Windows.Controls.ScrollContentPresenter>(list).First();
+                var item0 = (ListBoxItem)list.ItemContainerGenerator.ContainerFromIndex(0);
+                Rect box = item0.TransformToAncestor(presenter).TransformBounds(new Rect(item0.RenderSize));
+                box.Left.Should().BeGreaterThanOrEqualTo(Math.Max(outset, 4), "the first card's focus ring must fit in the viewport");
+                box.Top.Should().BeGreaterThanOrEqualTo(Math.Max(outset, 4), "and its top edge too");
+
+                var header = (FrameworkElement)((StackPanel)list.Parent).Children[0];
+                double headerLeft = header.TransformToAncestor(view.ContentHost).Transform(new Point(0, 0)).X;
+                double cardLeft = Named<Grid>(item0, "CardHost").TransformToAncestor(view.ContentHost).Transform(new Point(0, 0)).X;
+                headerLeft.Should().BeApproximately(cardLeft, 2, "the row title starts where its cards start");
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            await env.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
     [Fact]
     public async Task DropZone_IsCompact_DefaultsFalse_AndDownloadViewUsesCompactInlineDropZone()
     {
@@ -1624,6 +1788,7 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
     [InlineData("pt-BR", 900)]
     [InlineData("en", 560)]
     [InlineData("en", 900)]
+    [InlineData("de", 560)]
     public async Task SettingsManifestBackup_AndAddLocalPackages_LayoutCleanlyAcrossWidthsAndLocales(
         string cultureName, double width)
     {
@@ -1715,6 +1880,20 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
                         }
                         if (ReferenceEquals(node, backupSection)) break;
                     }
+                }
+
+                // 1.10.0 audit: each row's description keeps the row's width (actions wrap BELOW it). With the actions
+                // in an Auto column the description was squeezed to ~150 px at 560 px.
+                foreach (string desc in new[]
+                         {
+                             Resources.Strings.Settings_ManifestBackup_RowLibrary_Desc,
+                             Resources.Strings.Settings_ManifestBackup_RowAudit_Desc,
+                             Resources.Strings.Settings_ManifestBackup_RowExchange_Desc,
+                         })
+                {
+                    var tb = AllDescendants<TextBlock>(backupSection).Single(t => t.Text == desc);
+                    tb.ActualWidth.Should().BeGreaterThan(backupSection.ActualWidth * 0.8,
+                        $"the description '{desc}' must not be squeezed by its buttons at {width} px ({cultureName})");
                 }
 
                 // Consecutive rows in AddLocalPackagesSection must keep visible vertical separation between Install buttons.

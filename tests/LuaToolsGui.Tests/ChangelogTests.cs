@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.9.5");
+        AppVersion.Current.Should().Be("1.10.0");
     }
 
     [Fact]
@@ -53,6 +53,26 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_10_0_entry_is_the_public_release_that_consolidates_1_9_1_to_1_9_5()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.10.0");
+        entry.Released.Should().Be("2026-12-04");
+        entry.Summary.Should().ContainEquivalentOf("Public release");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("manifest-index.json");     // 1.9.5 offline index
+        text.Should().ContainEquivalentOf("custom source");           // 1.9.5 BYOS
+        text.Should().ContainEquivalentOf("Generate local package");  // 1.9.4
+        text.Should().ContainEquivalentOf("Ctrl+1..8");               // 1.9.1
+        text.Should().ContainEquivalentOf("F5 / Ctrl+R");             // 1.9.2
+        text.Should().ContainEquivalentOf("Ctrl+V");                  // 1.9.4 + the F1 guide row
+        text.Should().ContainEquivalentOf("AmethystTool v1.7.0");     // 1.9.3
+        text.Should().ContainEquivalentOf("WCAG AA");                 // 1.9.1 swatches
+        text.Should().ContainEquivalentOf("Minimize");                // 1.10.0 title bar fix
+        text.Should().ContainEquivalentOf("No new network request");  // fork policy
     }
 
     [Fact]

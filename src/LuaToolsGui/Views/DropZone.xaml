@@ -188,14 +188,31 @@
                         Visibility="{Binding HasResult, Converter={StaticResource BoolToVis}}" />
                 </StackPanel>
 
-                <ui:Button
+                <!-- Ctrl+V (pasting copied files, handled by DownloadView) as a kbd badge beside Browse: the one
+                     place the hint appears. The full sentence is the badge's tooltip (mouse) and the Browse button's
+                     HelpText (focusable, so a screen reader reaches it; a Border has no automation peer). -->
+                <StackPanel
                     Grid.Column="2"
                     Margin="{DynamicResource SpaceLeft12}"
                     VerticalAlignment="Center"
-                    Click="OnBrowseClick"
-                    Content="{x:Static res:Strings.Drop_BrowseFiles}"
-                    FontSize="{DynamicResource FontSizeCaption}"
-                    Icon="{ui:SymbolIcon FolderOpen24}" />
+                    Orientation="Horizontal">
+                    <Border
+                        x:Name="PasteShortcutBadge"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource ShortcutHintStyle}"
+                        ToolTip="{x:Static res:Strings.Add_PasteHint}">
+                        <TextBlock Text="Ctrl+V" />
+                    </Border>
+                    <ui:Button
+                        x:Name="CompactBrowseButton"
+                        Margin="{DynamicResource SpaceLeft8}"
+                        VerticalAlignment="Center"
+                        AutomationProperties.HelpText="{x:Static res:Strings.Add_PasteHint}"
+                        Click="OnBrowseClick"
+                        Content="{x:Static res:Strings.Drop_BrowseFiles}"
+                        FontSize="{DynamicResource FontSizeCaption}"
+                        Icon="{ui:SymbolIcon FolderOpen24}" />
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>

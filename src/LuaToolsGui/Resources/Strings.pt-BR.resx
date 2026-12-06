@@ -1021,4 +1021,5 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Índice e importação</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exporte o manifest-index.json (sem chaves) ou importe pacotes .zip verificados de outra pasta.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Saves, backup e ferramentas</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Colar arquivos .zip, .lua ou .manifest na aba Adicionar</value></data>
 </root>

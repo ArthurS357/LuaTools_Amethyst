@@ -1041,4 +1041,5 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>索引与导入</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>导出 manifest-index.json（不含密钥）以便共享，或从其他文件夹导入已验证的 .zip 包。</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>存档、备份与工具</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>在“添加”标签页粘贴 .zip、.lua 或 .manifest 文件</value></data>
 </root>

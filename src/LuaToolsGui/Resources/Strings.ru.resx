@@ -1021,4 +1021,5 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Title" xml:space="preserve"><value>Индекс и импорт</value></data>
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Экспортируйте manifest-index.json (без ключей) для обмена или импортируйте проверенные .zip-пакеты из другой папки.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Сохранения, копии и инструменты</value></data>
+  <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Вставить файлы .zip, .lua или .manifest на вкладке «Добавить»</value></data>
 </root>

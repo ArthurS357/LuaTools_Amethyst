@@ -79,14 +79,12 @@
                             Visibility="{Binding FolderError, Converter={StaticResource NullToCollapsed}}" />
                     </StackPanel>
 
-                    <!-- Row 1: Library backup — LuaTools vault backup + Generate missing from Steam. -->
+                    <!-- Rows stack (text, then a WrapPanel of actions): a WrapPanel in an Auto column is measured with infinite
+                         width, never wraps, and squeezed the description to ~150 px at 560 px (1.10.0 audit).
+                         Row 1: Library backup — LuaTools vault backup + Generate missing from Steam. -->
                     <Border Style="{StaticResource RowDividerStyle}" />
-                    <Grid Margin="{DynamicResource SpaceAll16}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
+                    <StackPanel Margin="{DynamicResource SpaceAll16}">
+                        <StackPanel>
                             <TextBlock
                                 Style="{StaticResource TextBodyStrong}"
                                 Text="{x:Static res:Strings.Settings_ManifestBackup_RowLibrary_Title}"
@@ -97,11 +95,7 @@
                                 Text="{x:Static res:Strings.Settings_ManifestBackup_RowLibrary_Desc}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
-                        <WrapPanel
-                            Grid.Column="1"
-                            Margin="{DynamicResource SpaceLeft16}"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center">
+                        <WrapPanel Margin="{DynamicResource SpaceTop4}">
                             <ui:Button
                                 Margin="{DynamicResource SpaceAll4}"
                                 AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_RowLibrary_Desc}"
@@ -116,16 +110,12 @@
                                 Icon="{ui:SymbolIcon BoxMultiple24}"
                                 Visibility="{Binding HasMissing, Converter={StaticResource BoolToVis}}" />
                         </WrapPanel>
-                    </Grid>
+                    </StackPanel>
 
                     <!-- Row 2: Vault audit — read-only SHA-256 verification and Steam coverage check. -->
                     <Border Style="{StaticResource RowDividerStyle}" />
-                    <Grid Margin="{DynamicResource SpaceAll16}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
+                    <StackPanel Margin="{DynamicResource SpaceAll16}">
+                        <StackPanel>
                             <TextBlock
                                 Style="{StaticResource TextBodyStrong}"
                                 Text="{x:Static res:Strings.Settings_ManifestBackup_RowAudit_Title}"
@@ -136,11 +126,7 @@
                                 Text="{x:Static res:Strings.Settings_ManifestBackup_RowAudit_Desc}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
-                        <WrapPanel
-                            Grid.Column="1"
-                            Margin="{DynamicResource SpaceLeft16}"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center">
+                        <WrapPanel Margin="{DynamicResource SpaceTop4}">
                             <ui:Button
                                 Margin="{DynamicResource SpaceAll4}"
                                 AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}"
@@ -149,16 +135,12 @@
                                 Icon="{ui:SymbolIcon CheckmarkCircle24}"
                                 ToolTip="{x:Static res:Strings.Settings_ManifestBackup_VerifyHint}" />
                         </WrapPanel>
-                    </Grid>
+                    </StackPanel>
 
                     <!-- Row 3: Index & import — portable manifest-index.json export and external zip import. -->
                     <Border Style="{StaticResource RowDividerStyle}" />
-                    <Grid Margin="{DynamicResource SpaceAll16}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel VerticalAlignment="Center">
+                    <StackPanel Margin="{DynamicResource SpaceAll16}">
+                        <StackPanel>
                             <TextBlock
                                 Style="{StaticResource TextBodyStrong}"
                                 Text="{x:Static res:Strings.Settings_ManifestBackup_RowExchange_Title}"
@@ -169,11 +151,7 @@
                                 Text="{x:Static res:Strings.Settings_ManifestBackup_RowExchange_Desc}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
-                        <WrapPanel
-                            Grid.Column="1"
-                            Margin="{DynamicResource SpaceLeft16}"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center">
+                        <WrapPanel Margin="{DynamicResource SpaceTop4}">
                             <ui:Button
                                 Margin="{DynamicResource SpaceAll4}"
                                 AutomationProperties.HelpText="{x:Static res:Strings.Settings_ManifestBackup_RowExchange_Desc}"
@@ -187,7 +165,7 @@
                                 Content="{x:Static res:Strings.Settings_ManifestBackup_ImportFolder}"
                                 Icon="{ui:SymbolIcon FolderArrowRight24}" />
                         </WrapPanel>
-                    </Grid>
+                    </StackPanel>
 
                     <!-- Discrete status container: shown only while a batch/audit runs or holds a status message. -->
                     <Border Style="{StaticResource RowDividerStyle}" Visibility="{Binding ShowStatusBar, Converter={StaticResource BoolToVis}}" />

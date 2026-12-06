@@ -1119,6 +1119,141 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
         }
     }
 
+    /// <summary>
+    /// 1.10.0: the TitleBar shortcuts button shares the caption buttons' centre line and keeps a gap before Minimize,
+    /// in Normal AND Maximized (measured before the fix: 9.5 px lower and touching Minimize in both states).
+    /// </summary>
+    // Maximizing has no non-activating form (SW_MAXIMIZE): this window briefly covers the primary monitor.
+    // The trait lets a headless/CI run filter it out (--filter Category!=Desktop).
+    [Fact]
+    [Trait("Category", "Desktop")]
+    public void ShortcutsHelpButton_aligns_with_the_caption_buttons_keeps_a_gap_and_hit_tests_in_normal_and_maximized()
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var s = Build(new ReleaseHandler());
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, new ToastService());
+                var mainVm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                window = new MainWindow(mainVm, new Pages(), s.Settings, s.Steam)
+                {
+                    Width = 1080,
+                    Height = 720,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                var button = window.ShortcutsHelpButton;
+                var titleBar = (Wpf.Ui.Controls.TitleBar)window.ShellRoot.Children[0];
+                button.Margin.Right.Should().BeGreaterThan(0, "the button must not touch Minimize");
+
+                foreach (var state in new[] { WindowState.Normal, WindowState.Maximized })
+                {
+                    window.WindowState = state;
+                    Pump(window);
+
+                    var minimize = FindNamed(titleBar, "PART_MinimizeButton")
+                        ?? throw new InvalidOperationException("WPF-UI TitleBar has no PART_MinimizeButton");
+                    Rect buttonBox = button.TransformToAncestor(titleBar).TransformBounds(new Rect(button.RenderSize));
+                    Rect minimizeBox = minimize.TransformToAncestor(titleBar).TransformBounds(new Rect(minimize.RenderSize));
+
+                    (buttonBox.Top + buttonBox.Height / 2).Should().BeApproximately(minimizeBox.Top + minimizeBox.Height / 2, 1,
+                        $"the shortcuts button shares the caption buttons' centre line ({state})");
+                    (minimizeBox.Left - buttonBox.Right).Should().BeGreaterThanOrEqualTo(8, $"a visible gap before Minimize ({state})");
+                    buttonBox.Height.Should().BeGreaterThanOrEqualTo(24, "still a comfortable click target");
+
+                    NcHitTest(window, button, new Point(button.ActualWidth / 2, button.ActualHeight / 2))
+                        .Should().Be(HtClient, $"the button receives real mouse clicks ({state})");
+                    NcHitTest(window, titleBar, new Point(titleBar.ActualWidth / 2, titleBar.ActualHeight / 2))
+                        .Should().Be(HtCaption, $"the empty title bar still drags the window ({state})");
+                }
+
+                window.WindowState = WindowState.Normal;
+                Pump(window);
+            });
+        }
+        finally
+        {
+            host.On(_ => CloseForReal(window));
+        }
+    }
+
+    /// <summary>1.10.0: the F1 guide lists Ctrl+V (paste files on Add), localized, in the compiled BAML.</summary>
+    [Theory]
+    [InlineData("en")]
+    [InlineData("pt-BR")]
+    public void KeyboardShortcutsOverlay_lists_the_localized_CtrlV_paste_shortcut(string culture)
+    {
+        var original = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            host.On(_ =>
+            {
+                System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(culture);
+                var overlay = CompiledBaml.LoadView("Views/KeyboardShortcutsOverlay.xaml");
+                var window = new Window
+                {
+                    Width = 760,
+                    Height = 560,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                    Content = overlay,
+                };
+                try
+                {
+                    window.Show();
+                    Pump(window);
+                    var row = FindNamed(overlay, "PasteShortcutRow")
+                        ?? throw new InvalidOperationException("PasteShortcutRow missing from the F1 guide");
+                    var texts = new List<string>();
+                    void Collect(DependencyObject d)
+                    {
+                        if (d is TextBlock tb) texts.Add(tb.Text);
+                        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++) Collect(VisualTreeHelper.GetChild(d, i));
+                    }
+                    Collect(row);
+                    texts.Should().Contain("Ctrl+V");
+                    texts.Should().Contain(LuaToolsGui.Resources.Strings.Shortcuts_Desc_Paste);
+                    LuaToolsGui.Resources.Strings.Shortcuts_Desc_Paste.Should().NotBeNullOrWhiteSpace()
+                        .And.NotContain("PENDING_TRANSLATION");
+                    if (culture == "pt-BR")
+                        LuaToolsGui.Resources.Strings.Shortcuts_Desc_Paste.Should().Contain("Adicionar", "pt-BR is translated, not English");
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+        finally
+        {
+            host.On(_ => System.Globalization.CultureInfo.CurrentUICulture = original);
+            System.Globalization.CultureInfo.CurrentUICulture = original;
+        }
+    }
+
+    private static FrameworkElement? FindNamed(DependencyObject root, string name)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is FrameworkElement fe && fe.Name == name) return fe;
+            if (FindNamed(child, name) is { } hit) return hit;
+        }
+        return null;
+    }
+
     private const int WmNcHitTest = 0x0084;
     private const nint HtClient = 1;
     private const nint HtCaption = 2;

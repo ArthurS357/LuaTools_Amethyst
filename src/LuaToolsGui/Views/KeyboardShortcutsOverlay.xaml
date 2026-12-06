@@ -271,6 +271,25 @@
                                     </StackPanel>
                                 </Grid>
 
+                                <Grid x:Name="PasteShortcutRow" Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Desc_Paste}"
+                                        TextWrapping="Wrap" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+V" />
+                                    </Border>
+                                </Grid>
+
                                 <Grid Margin="{DynamicResource SpaceTop8}">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />

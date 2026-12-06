@@ -75,13 +75,19 @@
                     <StackPanel Margin="0,0,6,0">
                         <!-- Cover + title -->
                         <StackPanel>
-                            <Border
-                                Height="170"
-                                Background="{StaticResource SurfaceCardHoverBrush}"
-                                ClipToBounds="True"
-                                CornerRadius="{DynamicResource RadiusLarge}">
-                                <Image Source="{Binding Cover}" Stretch="UniformToFill" />
-                            </Border>
+                            <!-- Rounded ImageBrush, not an <Image>: ClipToBounds clips to the square box, so the
+                                 art's corners poked past RadiusLarge (same rule as DownloadView's covers). -->
+                            <Grid Height="170">
+                                <Border Background="{StaticResource SurfaceCardHoverBrush}" CornerRadius="{DynamicResource RadiusLarge}" />
+                                <Border
+                                    x:Name="DetailCoverArt"
+                                    CornerRadius="{DynamicResource RadiusLarge}"
+                                    RenderOptions.BitmapScalingMode="Fant">
+                                    <Border.Background>
+                                        <ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill" />
+                                    </Border.Background>
+                                </Border>
+                            </Grid>
                             <TextBlock
                                 Margin="{DynamicResource SpaceTop12}"
                                 FontSize="{DynamicResource FontSizeSubtitle}"
