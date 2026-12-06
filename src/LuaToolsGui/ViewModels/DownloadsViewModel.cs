@@ -299,7 +299,9 @@ public sealed partial class DownloadsViewModel : ObservableObject, IDisposable
     {
         try
         {
-            if (!string.IsNullOrWhiteSpace(path))
+            // Fully qualified only: the shell resolves a relative path against System32 (ShellOpenStartInfo),
+            // not against the directory the Exists checks below used.
+            if (!string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path))
             {
                 if (File.Exists(path)) { SteamService.RevealInExplorer(path); return; }
                 if (Directory.Exists(path)) { SteamService.OpenUrl(path); return; }

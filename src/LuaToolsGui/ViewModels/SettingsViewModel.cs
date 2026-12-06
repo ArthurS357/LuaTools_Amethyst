@@ -590,7 +590,7 @@ public partial class SettingsViewModel : ObservableObject
     {
         string dir = _settings.EffectiveSaveBackupFolder;
         System.IO.Directory.CreateDirectory(dir);
-        Process.Start(new ProcessStartInfo(dir) { UseShellExecute = true });
+        Process.Start(SteamService.ShellOpenStartInfo(dir));
     }
 
     // ── Custom save folders (per appid) ─────────────────────────────
@@ -644,16 +644,16 @@ public partial class SettingsViewModel : ObservableObject
     {
         string? path = _steam.EffectivePath;
         if (path is not null && System.IO.Directory.Exists(path))
-            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+            Process.Start(SteamService.ShellOpenStartInfo(path));
     }
 
     [RelayCommand]
     private void OpenWebsite() =>
-        Process.Start(new ProcessStartInfo(AppConfig.ApiBaseUrl) { UseShellExecute = true });
+        Process.Start(SteamService.ShellOpenStartInfo(AppConfig.ApiBaseUrl));
 
     [RelayCommand]
     private void OpenHubcap() =>
-        Process.Start(new ProcessStartInfo(AppConfig.HubcapBaseUrl) { UseShellExecute = true });
+        Process.Start(SteamService.ShellOpenStartInfo(AppConfig.HubcapBaseUrl));
 
     [RelayCommand]
     private void SignOut() => _auth.SignOut();

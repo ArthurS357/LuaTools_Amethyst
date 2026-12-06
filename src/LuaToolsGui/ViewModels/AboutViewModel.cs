@@ -90,9 +90,12 @@ public partial class AboutViewModel(MainViewModel main, UpdateService updates, T
         CheckResult = Resources.Strings.About_Check_Checking;
         try
         {
-            await updates.CheckAndStageAsync();
-            CheckResult = updates.HasStagedUpdate
-                ? Resources.Strings.About_Check_Found
+            // The service swallows per-repo failures (startup must never throw on them), so "nothing staged"
+            // alone used to read as "up to date" even offline. Failed is the offline/refused case.
+            var result = await updates.CheckAndStageAsync();
+            // A staged update wins: an integrity refusal clears it, so one still here is safe to apply.
+            CheckResult = updates.HasStagedUpdate ? Resources.Strings.About_Check_Found
+                : result == UpdateCheckResult.Failed ? Resources.Strings.About_Check_Failed
                 : Resources.Strings.About_Check_UpToDate;
         }
         catch (Exception ex)
@@ -123,7 +126,7 @@ public partial class AboutViewModel(MainViewModel main, UpdateService updates, T
         if (string.IsNullOrWhiteSpace(target)) return;
         try
         {
-            Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
+            Process.Start(SteamService.ShellOpenStartInfo(target));
         }
         catch (Exception ex)
         {

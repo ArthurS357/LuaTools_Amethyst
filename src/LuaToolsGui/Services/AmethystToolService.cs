@@ -460,7 +460,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             string zipPath = Path.Combine(tmp, "amethysttool.zip");
             bool servedByMirror = _cachedLatestServedByMirror; // set by the FetchLatestAsync above
 
-            // Fail-closed: for pinned v1.7.0, only the compiled SHA-256 passes; for other releases, a
+            // Fail-closed: for pinned v1.8.0, only the compiled SHA-256 passes; for other releases, a
             // well-formed digest that GitHub itself served is mandatory. Decided before the download, so a
             // refused release costs no bytes. See ResolveExpectedDigest and AssetIntegrity.
             string? expectedDigest = ResolveExpectedDigest(latest.TagName, asset, servedByMirror);
@@ -580,7 +580,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     /// The SHA-256 digest this release asset must match, or <see langword="null"/> to refuse it.
     /// For the pinned <see cref="AppConfig.AmethystToolPinnedTag"/> / <see cref="AppConfig.AmethystToolPinnedAssetName"/>,
     /// the compiled-in constant ALWAYS wins over whatever digest the release JSON reported. The tag is
-    /// compared without its <c>v</c> prefix, so a mirror re-tagging the release "1.7.0" still hits the pin.
+    /// compared without its <c>v</c> prefix, so a mirror re-tagging the release "1.8.0" still hits the pin.
     /// Any other release takes the digest GitHub published — but only when GitHub itself served the JSON.
     /// When <paramref name="servedByMirror"/>, that digest is the mirror's word about bytes the mirror may
     /// also be serving, so it vouches for nothing and the release is refused.

@@ -632,8 +632,7 @@ public class HttpServerService : IHostedService
 
         try
         {
-            System.Diagnostics.Process.Start(
-                new System.Diagnostics.ProcessStartInfo(parsed.AbsoluteUri) { UseShellExecute = true });
+            System.Diagnostics.Process.Start(SteamService.ShellOpenStartInfo(parsed.AbsoluteUri));
             return (200, Json(new { success = true }));
         }
         catch (Exception ex)

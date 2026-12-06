@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.10.0");
+        AppVersion.Current.Should().Be("1.10.1");
     }
 
     [Fact]
@@ -53,6 +53,25 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_10_1_entry_names_what_that_release_was_about()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.10.1");
+        entry.Released.Should().Be("2026-12-05");
+        entry.Summary.Should().ContainEquivalentOf("Internal build");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("AmethystTool v1.8.0");       // engine pairing
+        text.Should().ContainEquivalentOf("48280C00");                  // compiled-in pin
+        text.Should().ContainEquivalentOf("sandbox");                   // v1.8.0 lua sandbox
+        text.Should().ContainEquivalentOf("[cloud]");                   // never written
+        text.Should().ContainEquivalentOf("[[inject]]");                // never written
+        text.Should().ContainEquivalentOf("Clear Content Cache");       // kept fallback
+        text.Should().ContainEquivalentOf("own folder");                // upstream WorkingDirectory fix
+        text.Should().ContainEquivalentOf("reports a failure");         // upstream UpdateCheckResult fix
+        text.Should().ContainEquivalentOf("No new network request");    // fork policy
     }
 
     [Fact]

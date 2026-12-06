@@ -102,11 +102,22 @@ public class SteamService(SettingsService settings)
 
     /// <summary>Open a store/steam URL or file path with the shell (browser, Steam client, Explorer).</summary>
     public static void OpenUrl(string url) =>
-        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        Process.Start(ShellOpenStartInfo(url));
 
-    /// <summary>Open Explorer with the given file selected.</summary>
+    // A child started without WorkingDirectory inherits ours, which is the Velopack install folder. A
+    // steam:// URL launches steam.exe when Steam is closed, and Steam holds that directory for as long as it
+    // runs, so the updater and the uninstaller cannot replace or remove the folder (upstream e2f3c79).
+    internal static ProcessStartInfo ShellOpenStartInfo(string url) =>
+        new(url) { UseShellExecute = true, WorkingDirectory = Environment.SystemDirectory };
+
+    /// <summary>steam.exe started from its own folder, never from ours. See <see cref="ShellOpenStartInfo"/>.</summary>
+    internal static ProcessStartInfo SteamStartInfo(string exe, string steamRoot) =>
+        new(exe) { UseShellExecute = true, WorkingDirectory = steamRoot };
+
+    /// <summary>Open Explorer with the given file selected. A new explorer.exe (no shell running, or folders in a
+    /// separate process) must not hold our folder either, so it gets the same neutral working directory.</summary>
     public static void RevealInExplorer(string filePath) =>
-        Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{filePath}\"") { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{filePath}\"") { UseShellExecute = true, WorkingDirectory = Environment.SystemDirectory });
 
     /// <summary>Open Explorer inside the given folder, which the caller has checked exists. Always quoted:
     /// Explorer treats a comma as a separator, and a Windows path can't contain a quote.</summary>
@@ -205,7 +216,7 @@ public class SteamService(SettingsService settings)
         try
         {
             bool wasRunning = IsSteamRunning();
-            using var started = Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });
+            using var started = Process.Start(SteamStartInfo(exe, path));
             // Recorded only AFTER the launch held: a poke at an already-running Steam, or a stub that dies
             // at once, is not a Steam this app owns. The tray "Exit" closes Steam only for one it started.
             if (!wasRunning && started is not null && !started.WaitForExit(500)) LaunchedPid = started.Id;

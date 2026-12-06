@@ -78,7 +78,7 @@ public class AuthService
 
     /// <summary>Test seam for the browser launch.</summary>
     internal Action<string> OpenBrowser { get; set; } =
-        url => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        url => Process.Start(SteamService.ShellOpenStartInfo(url));
 
     public string? DisplayName { get; private set; }
     public string? Email { get; private set; }

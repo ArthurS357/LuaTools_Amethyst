@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.10.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.0)** · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.10.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.0)** · The `main` branch is **1.10.1** (2026-12-05), an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -325,9 +325,15 @@ Three things about it are worth knowing before you press it:
   `AmethystTool-backup-<timestamp>\` inside your Steam folder *before* the replacement is written. The
   Mode page tells you which folder. That includes `amethysttool.toml`: reinstalling replaces the config,
   and your previous one is in that folder.
-- **An unverifiable release is refused, not installed.** The SHA-256 GitHub publishes for the asset is
-  required; if it is missing or does not match, the install stops. There is no pinned-hash fallback here
-  (unlike Steamless) and no setting to turn the check off.
+- **An unverifiable release is refused, not installed.** The pinned `v1.8.0` archive
+  (`AmethystTool-v1.8.0.zip`) must match the SHA-256 compiled into the app
+  (`48280c0002c6f9c2163660d80ca285003e34ee23c5f83e1289e903b3a3ce4b8a`), whatever the release metadata says;
+  any other release needs the SHA-256 GitHub itself publishes for the asset (a digest served by a mirror is
+  refused). If it is missing or does not match, the install stops. There is no setting to turn the check off.
+- **The engine's Lua sandbox (v1.8.0).** AmethystTool v1.8.0 loads only `base`, `coroutine`, `table`,
+  `string`, `math` and `utf8`; `os`, `io`, `package`, `debug`, `require`, `load`, `dofile` and `loadfile`
+  are gone, and so are `[cloud]` and `[[inject]]` from its default build. The lua this app generates uses
+  only `addappid` and `setManifestid`, and the app never writes either section into `amethysttool.toml`.
 
 ### Uninstalling a plugin or a Mode
 

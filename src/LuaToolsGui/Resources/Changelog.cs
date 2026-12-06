@@ -29,6 +29,16 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.10.1", "2026-12-05",
+            "Internal build: pairs with the AmethystTool v1.8.0 engine, pinned to its SHA-256, and brings two fixes from upstream: Steam no longer holds the app folder open, and a failed update check says so.",
+            [
+                "AmethystTool v1.8.0 installs only when the archive matches the compiled-in SHA-256 48280C00...A3CE4B8A, whatever digest the release metadata claims; digests supplied by a mirror outside the pin are still refused before download, and the tools folder is still replaced as a whole.",
+                "AmethystTool v1.8.0 runs lua in a sandbox without os, io, package, debug, require, load, dofile or loadfile. The lua this app generates uses only addappid and setManifestid, and a test now keeps it that way.",
+                "The app never writes [cloud] or [[inject]] into amethysttool.toml (v1.8.0 dropped both); it edits only the Denuvo Mode and [shadow] switches. Clear Content Cache (AppInfo) stays in Settings as the emergency fallback.",
+                "Steam and every link or folder the app opens start from their own folder instead of the app's, so Steam no longer keeps the install folder open and an update or uninstall can replace it.",
+                "Check for updates on the About page reports a failure when no update source could be reached, instead of saying you are on the latest version.",
+                "No new network request.",
+            ]),
         new("1.10.0", "2026-12-04",
             "Public release: everything from the 1.9.1 to 1.9.5 internal builds (offline packages, keyboard-first navigation, AmethystTool v1.7.0) plus a final polish of the title bar, the Add page and the manifest backup settings.",
             [

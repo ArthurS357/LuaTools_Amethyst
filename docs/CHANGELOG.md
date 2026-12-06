@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.10.1 — 2026-12-05 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.10.0` publica (que segue como `Latest`). Pareia com o motor `AmethystTool v1.8.0` e traz os 2 fixes do upstream triados em 2026-12-05. Nenhuma request de rede nova, nenhuma URL nova alem da release oficial `v1.8.0` do `AmethystTool`, nenhum pacote NuGet novo.
+
+### AmethystTool v1.8.0
+
+- `AppConfig.AmethystToolPinnedTag = "v1.8.0"`, `AmethystToolPinnedAssetName = "AmethystTool-v1.8.0.zip"` e `AmethystToolPinnedSha256 = 48280c00...a3ce4b8a` (oficial `48280C0002C6F9C2163660D80CA285003E34EE23C5F83E1289E903B3A3CE4B8A`, conferido no digest da release via `gh api` e recalculado sobre o `.zip` baixado). URL: `https://github.com/ArthurS357/BetterSteamTools-Amethyst/releases/download/v1.8.0/AmethystTool-v1.8.0.zip` (1.359.206 bytes). Mesmo layout da `v1.7.0` (`AmethystTool.dll`, `dwmapi.dll`, `xinput1_4.dll`, `amethysttool.toml`, `tools/version_pin.exe`, `tools/pattern_migrate.exe` + documentacao). `ResolveExpectedDigest`, `GithubProxy.CameFromMirror` e a troca atomica de `tools/` inalterados.
+- Sandbox Lua da `v1.8.0` (so `base`, `coroutine`, `table`, `string`, `math`, `utf8`): auditados os pontos que geram ou editam `.lua`. O unico gerador e `SteamLocalPackageExporter.BuildLua` (cabecalho `--`, `addappid`, `setManifestid`); `LuaInstaller` e `LuaEditor` so comentam/descomentam linhas; `ManifestBackupStore`/`DepotDownloaderService` nao emitem codigo Lua. Nenhuma chamada a `os.*`, `io.*`, `package.*`, `debug.*`, `require(`, `load(`, `dofile(` ou `loadfile(`, nada a corrigir. Linhas carregadas de um backup so `.lua` (`CarriedLines`) sao conteudo do usuario e passam como estao.
+- `[cloud]` e `[[inject]]`: a GUI so edita `[compatibility] denuvo_aliases` e `[shadow] record`/`auto_migrate`; nenhuma escrita, controle, texto ou chave de `.resx` de CloudRedirect/injecao em `src/`. Botao "Limpar Cache de Conteudo (AppInfo)" intacto.
+
+### Fixes do upstream (`madoiscool/LuaTools` `e2f3c79`)
+
+- `WorkingDirectory`: `SteamService.SteamStartInfo` inicia o `steam.exe` na pasta da Steam e `ShellOpenStartInfo` abre URLs/pastas com `Environment.SystemDirectory`; antes o filho herdava a pasta de instalacao do Velopack e a Steam a mantinha aberta, travando update e desinstalacao.
+- `UpdateCheckResult` (`NotInstalled`/`UpToDate`/`Ready`/`Failed`): `UpdateService.CheckAndStageAsync` devolve o resultado e o About mostra `About_Check_Failed` quando nenhum repositorio respondeu, em vez de "voce esta na versao mais recente".
+
+### Testes
+
+- `/csharp-review`: Approve (0 CRITICAL/HIGH). MEDIA corrigida na causa: `AmethystToolConfig.SetBool` lanca `ArgumentOutOfRangeException` para qualquer secao alem de `compatibility`/`shadow` (a varredura de texto nao pegava `[{section}]` montado em runtime). BAIXAS corrigidas: caso de backup so `.lua` com linhas carregadas, regex do sandbox pega `_G.os`, `require "x"` e `load[[...]]`, e `SteamService.RevealInExplorer` tambem usa `WorkingDirectory = Environment.SystemDirectory` (saiu da lista de excecoes). Mantidas: `NotInstalled` exibido como atualizado no About (a string `About_Check_Disabled` fala de `AppUpdateRepos` e nao serve para build de `dotnet run`/zip; pede chave nova nos 30 `.resx`) e o sentinela `index < 0` de `StageFirstAsync`.
+- Novos: `AmethystEngine180SandboxTests` (guarda do regex de APIs removidas, saida de `BuildLua` so com chamadas do motor, linhas carregadas preservadas, `SetBool` recusando `cloud`/`inject`, nenhum `[cloud]`/`[[inject]]` em `src/`), `UpstreamPortTests` e `The_1_10_1_entry_names_what_that_release_was_about`. Total 3.682 (3.665 antes desta rodada, ja com o port do upstream). Testes de pin em `AmethystEngine170Tests` movidos para `v1.8.0` (release futura de exemplo passa a ser `v1.9.0`).
+
 ## 1.10.0 — 2026-12-04 (release publica, `Latest`)
 
 Release publica que sucede a `v1.9.0`: consolida as builds internas `1.9.1`–`1.9.5` e fecha a auditoria pre-release do redesign do painel de detalhes, do backup de manifests e da aba Adicionar. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.

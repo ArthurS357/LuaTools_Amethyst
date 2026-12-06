@@ -65,7 +65,7 @@ public partial class SourceRowViewModel : ObservableObject
     private void OpenDiscord()
     {
         if (DiscordUrl is not null)
-            Process.Start(new ProcessStartInfo(DiscordUrl) { UseShellExecute = true });
+            Process.Start(SteamService.ShellOpenStartInfo(DiscordUrl));
     }
 }
 
@@ -200,9 +200,26 @@ public partial class DownloadViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowFeatured))]
+    [NotifyPropertyChangedFor(nameof(HasSearchText))]
+    [NotifyPropertyChangedFor(nameof(ShowImportPanel))]
     private string _searchText = "";
     [ObservableProperty] private bool _isSearching;
-    [ObservableProperty] private bool _isResultsOpen;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowImportPanel))]
+    private bool _isResultsOpen;
+
+    /// <summary>Drives the search box's clear (×) button, like Manage, Depots and Fixes.</summary>
+    public bool HasSearchText => !string.IsNullOrEmpty(SearchText);
+
+    /// <summary>The "already have the files?" drop zone steps aside while a search shows results (online or
+    /// offline), so the results get the whole card; it comes back as soon as the search is cleared or empty, and
+    /// whenever a drop/paste has a result line to show.</summary>
+    public bool ShowImportPanel =>
+        string.IsNullOrWhiteSpace(SearchText) || (!IsResultsOpen && !HasLocalResults) || Drop.HasResult;
+
+    [RelayCommand]
+    private void ClearSearch() => SearchText = "";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasDetails))]
@@ -417,6 +434,11 @@ public partial class DownloadViewModel : ObservableObject
         _depotInfo = depotInfo;
         _hardware = hardware;
         Drop = drop;
+        // A paste (Ctrl+V) during a search reports in the drop zone: bring it back for the result line.
+        Drop.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(DropInstallViewModel.HasResult)) OnPropertyChanged(nameof(ShowImportPanel));
+        };
         _cache = cache;
         _queue = queue;
         _jobs = jobs;
@@ -456,6 +478,10 @@ public partial class DownloadViewModel : ObservableObject
     partial void OnSearchTextChanged(string value)
     {
         if (_suppressSearch) return;
+
+        // A new search retires the last drop/paste result, or it would keep the drop zone up under the results
+        // for the rest of the session (ShowImportPanel). A paste made after typing still brings it back.
+        if (!string.IsNullOrWhiteSpace(value)) Drop.ResultText = null;
 
         ResetResults();
         Details = null;
@@ -531,7 +557,7 @@ public partial class DownloadViewModel : ObservableObject
             if (cts.Token.IsCancellationRequested) return;
             LocalResults.Clear();
             foreach (var h in hits) LocalResults.Add(new LocalPackageRowViewModel(this, h));
-            OnPropertyChanged(nameof(HasLocalResults));
+            NotifyLocalResultsChanged();
         }
         catch (OperationCanceledException) { /* superseded by newer input */ }
         finally
@@ -541,12 +567,18 @@ public partial class DownloadViewModel : ObservableObject
         }
     }
 
+    private void NotifyLocalResultsChanged()
+    {
+        OnPropertyChanged(nameof(HasLocalResults));
+        OnPropertyChanged(nameof(ShowImportPanel));
+    }
+
     private void ClearLocalResults()
     {
         _localCts?.Cancel();
         _localCts = null;
         LocalResults.Clear();
-        OnPropertyChanged(nameof(HasLocalResults));
+        NotifyLocalResultsChanged();
         LocalStatus = null;
         LocalFailed = false;
     }
