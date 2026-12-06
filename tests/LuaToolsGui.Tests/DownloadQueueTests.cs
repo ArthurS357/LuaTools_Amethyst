@@ -566,6 +566,10 @@ public sealed class DownloadQueueTests : IDisposable
 
         var item = queue.Enqueue(Job("manifest:730", download: async (_, _, ct) =>
         {
+            // Callbacks run newest first: the delay below cancels the job, then this stalls whoever called
+            // Cancel(). That is the window a loaded CI runner hit by chance, letting the job's own cancel
+            // path record "Cancelled." before StopAsync had marked the item.
+            ct.Register(() => Thread.Sleep(250));
             started.TrySetResult();
             await Task.Delay(Timeout, ct);
             return Staged("never.zip");

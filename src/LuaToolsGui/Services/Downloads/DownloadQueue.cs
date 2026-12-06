@@ -105,21 +105,16 @@ public sealed class DownloadQueue : IHostedService
             return Task.CompletedTask;
         }
 
-        List<DownloadItem> active = [];
-        await OnDispatcher(() => active = Items.Where(i => i.IsActive).ToList());
-
-        foreach (var item in active)
-        {
-            try { item.Cts.Cancel(); } catch (ObjectDisposedException) { /* already disposed */ }
-        }
-
+        // One dispatcher turn, and each item is marked BEFORE its token is cancelled. Cancelling from outside
+        // let the job's own cancel path reach the dispatcher first and record "Cancelled." for a download the
+        // app closing had interrupted; once the item is no longer active, Finish leaves it alone.
         await OnDispatcher(() =>
         {
-            foreach (var item in active)
+            foreach (var item in Items.Where(i => i.IsActive).ToList())
             {
-                if (!item.IsActive) continue;
                 item.Message ??= Resources.Strings.Downloads_Err_Interrupted;
                 item.Status = DownloadStatus.Cancelled;
+                try { item.Cts.Cancel(); } catch (ObjectDisposedException) { /* already disposed */ }
                 History.Insert(0, new DownloadHistoryEntry(
                     DownloadHistoryEntry.From(item, DownloadStatus.Cancelled)));
                 item.SettleCompletion(null);
