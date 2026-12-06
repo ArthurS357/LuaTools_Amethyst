@@ -102,6 +102,40 @@ public class LuaManifestValidatorTests
         result.Reason.Should().Contain("http_");
     }
 
+    // ── AmethystTool v1.8.1: manifest-code callbacks and the network live only in stplug-in\manifest.lua ──
+
+    [Theory]
+    [InlineData("function fetch_manifest_code(gid) return nil end", "fetch_manifest_code")]
+    [InlineData("function fetch_manifest_code_ex(app_id, depot_id, gid) return nil end", "fetch_manifest_code_ex")]
+    [InlineData("fetch_manifest_code = function(gid) end", "fetch_manifest_code")]
+    [InlineData("local code = fetch_manifest_code_ex(480, 481, \"1\")", "fetch_manifest_code_ex")]
+    [InlineData("FETCH_MANIFEST_CODE(1)", "fetch_manifest_code")]
+    [InlineData("--[[x]] fetch_manifest_code_ex(1, 2, 3)", "fetch_manifest_code_ex")]
+    public void Rejects_manifest_code_callbacks_that_v181_honours_only_in_manifest_lua(string line, string named)
+    {
+        var result = LuaManifestValidator.Screen($"addappid(480)\n{line}");
+
+        result.Rejected.Should().BeTrue(line);
+        result.Reason.Should().Contain($"'{named}'");
+    }
+
+    [Fact]
+    public void Names_that_only_contain_a_manifest_code_callback_and_its_mentions_in_comments_are_accepted()
+    {
+        const string lua = """
+            -- fetch_manifest_code(gid) lives in manifest.lua, not here
+            addappid(480)
+            addtoken(480, "1234")
+            seteticketurl("https://example.com/eticket")
+            my_fetch_manifest_code_cache(1)
+            fetch_manifest_codes(1)
+            --[[ fetch_manifest_code_ex(app_id, depot_id, gid) ]]
+            setManifestid(481, "7028871210043332028", 0)
+            """;
+
+        LuaManifestValidator.Screen(lua).Rejected.Should().BeFalse();
+    }
+
     [Theory]
     [InlineData("os.time()")]
     [InlineData("local t = os . date(\"%Y\")")]

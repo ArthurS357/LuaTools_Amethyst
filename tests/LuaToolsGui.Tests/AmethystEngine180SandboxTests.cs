@@ -10,8 +10,9 @@ namespace LuaToolsGui.Tests;
 /// <summary>
 /// AmethystTool v1.8.0 contract. Its Lua sandbox loads only base, coroutine, table, string, math and utf8:
 /// a script that touches os, io, package, debug, require, load, dofile or loadfile fails in the engine, so no
-/// lua the GUI writes may use them. And v1.8.0's default build has no [cloud] or [[inject]], so the GUI must
-/// never write those sections into amethysttool.toml.
+/// lua the GUI writes may use them. The GUI never writes [cloud] or [[inject]] into amethysttool.toml (v1.8.1
+/// ships [cloud] disabled and no [[inject]]). v1.8.1 keeps the sandbox and gives the network and the
+/// manifest-code callbacks only to the user's own stplug-in\manifest.lua, which the GUI never touches.
 /// </summary>
 public sealed partial class AmethystEngine180SandboxTests
 {
@@ -79,6 +80,31 @@ public sealed partial class AmethystEngine180SandboxTests
         kept.Should().BePositive();
         lines[..kept].Should().OnlyContain(l => EngineLine().IsMatch(l) && !RemovedApi().IsMatch(l));
         lines[(kept + 1)..].Should().Equal(carried, "the user's own lines are carried as they were, never rewritten");
+    }
+
+    [Fact]
+    public void Manifest_lua_the_v181_engine_trusts_is_never_parsed_or_listed_as_a_game()
+    {
+        // v1.8.1 gives http_get/http_post and fetch_manifest_code* only to stplug-in\manifest.lua. Every write
+        // path names its file <appid>.lua from the numeric appid, and every scan skips other names, so that
+        // file stays the user's: it is never listed, backed up, replaced or removed as a game.
+        LuaInstaller.AppIdFromFileName("manifest.lua").Should().BeNull();
+        LuaInstaller.AppIdFromFileName("MANIFEST.LUA").Should().BeNull();
+        LuaInstaller.AppIdFromFileName("manifest.zip").Should().BeNull();
+
+        string dir = Path.Combine(Path.GetTempPath(), "luatools-v181-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            File.WriteAllText(Path.Combine(dir, "manifest.lua"), "function fetch_manifest_code(gid) return nil end\n");
+            File.WriteAllText(Path.Combine(dir, "480.lua"), "addappid(480)\n");
+
+            LuaInstaller.EnumerateInstalled(dir).Select(static g => g.AppId).Should().Equal(480L);
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
     }
 
     private static string RepoRoot()

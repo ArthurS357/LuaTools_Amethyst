@@ -47,13 +47,15 @@ internal static partial class LuaManifestValidator
         "package.loadlib", "package.cpath", "package.path",
         "debug.getinfo", "debug.sethook", "debug.setupvalue",
         "collectgarbage", "_G", "_ENV", "getfenv", "setfenv",
-        // AmethystTool v1.8.0 still exposes these two to every lua it runs inside steam.exe, with any URL.
-        // Only its own manifest.lua uses them; a manifest this app installs never does.
+        // AmethystTool v1.8.1 gives these only to stplug-in\manifest.lua, the user's own file, which this app
+        // never writes (every install is <appid>.lua). A pack that names them is either written for an older
+        // engine that let every lua reach the network, or is trying to register a manifest-code callback
+        // (ignored outside manifest.lua since v1.8.1). Neither belongs in a manifest this app installs.
         // A denylist, not a sandbox: a name built at run time (_G/_ENV are refused for that reason) is the engine's to stop.
-        "http_get", "http_post",
+        "http_get", "http_post", "fetch_manifest_code", "fetch_manifest_code_ex",
     ];
 
-    /// <summary>Any index into a library the AmethystTool v1.8.0 sandbox does not open (<c>os</c>, <c>io</c>,
+    /// <summary>Any index into a library the AmethystTool sandbox (v1.8.0 and later) does not open (<c>os</c>, <c>io</c>,
     /// <c>package</c>, <c>debug</c>), and the loaders it nils out, called without parentheses
     /// (<c>load"x"</c>, <c>load[[x]]</c>). The denylist above names the dangerous members; this catches the rest
     /// (<c>os.time</c>, <c>io.close</c>, <c>package.loaded</c>), which fail in the engine anyway. A name that only ends

@@ -24,7 +24,7 @@ using Xunit;
 namespace LuaToolsGui.Tests;
 
 /// <summary>
-/// AmethystTool v1.7.0 engine integration: compiled v1.8.0 SHA-256 pin (originally v1.7.0), UpdateAvailable/HasModeUpdate badge,
+/// AmethystTool v1.7.0 engine integration: compiled v1.8.1 SHA-256 pin (originally v1.7.0), UpdateAvailable/HasModeUpdate badge,
 /// ClearAppInfo emergency fallback, live [shadow] record &amp; auto_migrate switches over CompiledBaml + update
 /// preservation, and hardened tools/ extraction (anti-Zip-Slip &amp; anti-symlink). All runs stay in %TEMP%
 /// with HTTP and Steam process control stubbed.
@@ -33,7 +33,7 @@ namespace LuaToolsGui.Tests;
 public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
 {
     private const string OfficialPinnedSha256Upper =
-        "48280C0002C6F9C2163660D80CA285003E34EE23C5F83E1289E903B3A3CE4B8A";
+        "79B47DE93F7D783EC6904B29AB8B05D0A2F55E350E0954A3ADB7B9C92A368ADB";
 
     private readonly string _root =
         Path.Combine(Path.GetTempPath(), "luatools-amethyst-170-tests", Guid.NewGuid().ToString("N"));
@@ -163,30 +163,30 @@ public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
     // ── Frente 1: Pin SHA-256 v1.7.0, fail-closed e badge HasModeUpdate ──
 
     [Fact]
-    public void AppConfig_pins_v180_release_tag_asset_and_official_sha256()
+    public void AppConfig_pins_v181_release_tag_asset_and_official_sha256()
     {
-        AppConfig.AmethystToolPinnedTag.Should().Be("v1.8.0");
-        AppConfig.AmethystToolPinnedAssetName.Should().Be("AmethystTool-v1.8.0.zip");
+        AppConfig.AmethystToolPinnedTag.Should().Be("v1.8.1");
+        AppConfig.AmethystToolPinnedAssetName.Should().Be("AmethystTool-v1.8.1.zip");
         AppConfig.AmethystToolPinnedSha256.Should().BeEquivalentTo(OfficialPinnedSha256Upper);
         AssetIntegrity.ParseDigest(AppConfig.AmethystToolPinnedSha256)
             .Should().Be(OfficialPinnedSha256Upper.ToLowerInvariant());
 
         GithubProxy.IsAssetUrlForRepo(
-            AssetUrl("v1.8.0", "AmethystTool-v1.8.0.zip"),
+            AssetUrl("v1.8.1", "AmethystTool-v1.8.1.zip"),
             AppConfig.AmethystToolOwner,
             AppConfig.AmethystToolRepo).Should().BeTrue();
     }
 
     [Theory]
-    [InlineData("v1.8.0", "AmethystTool-v1.8.0.zip", null)]
-    [InlineData("v1.8.0", "AmethystTool-v1.8.0.zip", "")]
-    [InlineData("v1.8.0", "AmethystTool-v1.8.0.zip", "sha256:" + OfficialPinnedSha256Upper)]
-    [InlineData("v1.8.0", "AmethystTool-v1.8.0.zip", "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")]
-    [InlineData("v1.8.1", "AmethystTool-v1.8.0.zip", "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")]
-    [InlineData("1.8.0", "AmethystTool-1.8.0.zip", "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc")]
-    [InlineData("V1.8.0", "amethysttool-1.8.0.zip", null)]
-    [InlineData(" v1.8.0 ", "AmethystTool.zip", "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd")]
-    public void ResolveExpectedDigest_enforces_pinned_v180_hash_over_any_metadata_digest(
+    [InlineData("v1.8.1", "AmethystTool-v1.8.1.zip", null)]
+    [InlineData("v1.8.1", "AmethystTool-v1.8.1.zip", "")]
+    [InlineData("v1.8.1", "AmethystTool-v1.8.1.zip", "sha256:" + OfficialPinnedSha256Upper)]
+    [InlineData("v1.8.1", "AmethystTool-v1.8.1.zip", "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")]
+    [InlineData("v1.8.2", "AmethystTool-v1.8.1.zip", "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")]
+    [InlineData("1.8.1", "AmethystTool-1.8.1.zip", "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc")]
+    [InlineData("V1.8.1", "amethysttool-1.8.1.zip", null)]
+    [InlineData(" v1.8.1 ", "AmethystTool.zip", "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd")]
+    public void ResolveExpectedDigest_enforces_pinned_v181_hash_over_any_metadata_digest(
         string tag, string assetName, string? reportedDigest)
     {
         var asset = new GithubAsset { Name = assetName, Digest = reportedDigest };
@@ -223,8 +223,9 @@ public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
     }
 
     [Theory]
-    [InlineData("v1.8.0", "AmethystTool-v1.8.0.zip", true)]
-    [InlineData("1.8.0", "AmethystTool-1.8.0.zip", true)]
+    [InlineData("v1.8.1", "AmethystTool-v1.8.1.zip", true)]
+    [InlineData("1.8.1", "AmethystTool-1.8.1.zip", true)]
+    [InlineData("v1.8.0", "AmethystTool-v1.8.0.zip", false)]
     [InlineData("v1.7.1", "AmethystTool-v1.7.1.zip", false)]
     public void ResolveExpectedDigest_from_a_mirror_accepts_only_the_compiled_pin(
         string tag, string assetName, bool pinned)
@@ -298,20 +299,20 @@ public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
     }
 
     [Fact]
-    public async Task InstallAsync_for_v180_refuses_tampered_bytes_even_with_forged_json_digest_and_cleans_temp()
+    public async Task InstallAsync_for_v181_refuses_tampered_bytes_even_with_forged_json_digest_and_cleans_temp()
     {
         byte[] tamperedZip = BuildZipBytes(z =>
         {
             foreach (string name in AmethystToolPlan.PayloadFiles) AddZipEntry(z, name, "tampered");
             AddZipEntry(z, @"tools\version_pin.exe", "tampered-cli");
         });
-        string assetUrl = AssetUrl("v1.8.0", AppConfig.AmethystToolPinnedAssetName);
+        string assetUrl = AssetUrl("v1.8.1", AppConfig.AmethystToolPinnedAssetName);
 
         var handler = new StubReleaseHandler
         {
             Release = new GithubRelease
             {
-                TagName = "v1.8.0",
+                TagName = "v1.8.1",
                 Assets =
                 [
                     new GithubAsset
@@ -339,19 +340,19 @@ public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
     }
 
     [Fact]
-    public async Task Status_detects_v160_to_v180_update_and_clears_ExtensionsViewModel_badge_when_v180_lands()
+    public async Task Status_detects_v160_to_v181_update_and_clears_ExtensionsViewModel_badge_when_v181_lands()
     {
         var handler = new StubReleaseHandler
         {
             Release = new GithubRelease
             {
-                TagName = "v1.8.0",
+                TagName = "v1.8.1",
                 Assets =
                 [
                     new GithubAsset
                     {
                         Name = AppConfig.AmethystToolPinnedAssetName,
-                        DownloadUrl = AssetUrl("v1.8.0", AppConfig.AmethystToolPinnedAssetName),
+                        DownloadUrl = AssetUrl("v1.8.1", AppConfig.AmethystToolPinnedAssetName),
                         Digest = "sha256:" + AppConfig.AmethystToolPinnedSha256,
                     },
                 ],
@@ -368,13 +369,13 @@ public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
 
         pending.Installed.Should().BeTrue();
         pending.InstalledTag.Should().Be("v1.6.0");
-        pending.LatestTag.Should().Be("v1.8.0");
+        pending.LatestTag.Should().Be("v1.8.1");
         pending.UpdateAvailable.Should().BeTrue();
         ext.HasModeUpdate.Should().BeTrue();
         ext.HasAnyUpdate.Should().BeTrue();
 
-        // Completing the update to v1.8.0 (installed manifest now records v1.8.0) clears the badge right away.
-        WriteInstalledManifest(env.StateDir, "v1.8.0");
+        // Completing the update to v1.8.1 (installed manifest now records v1.8.1) clears the badge right away.
+        WriteInstalledManifest(env.StateDir, "v1.8.1");
         var updated = await env.Amethyst.GetStatusAsync(force: true);
         host.On(_ => Flush());
 
@@ -602,6 +603,9 @@ public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
             AddZipEntry(z, prefix + "tools" + sep + "version_pin.exe", "vp-1.7");
             AddZipEntry(z, prefix + "tools" + sep + "pattern_migrate.exe", "pm-1.7");
             AddZipEntry(z, prefix + "tools" + sep + "stray_helper.exe", "ignored");
+            // Neither may land anywhere: only PayloadFiles leave the staging root, and stplug-in is never a target.
+            AddZipEntry(z, prefix + "manifest.lua", "-- planted at the root");
+            AddZipEntry(z, prefix + "config" + sep + "stplug-in" + sep + "manifest.lua", "-- planted in stplug-in");
         });
 
         string url = AssetUrl("v1.7.1", "AmethystTool-v1.7.1.zip");
@@ -633,10 +637,17 @@ public sealed class AmethystEngine170Tests(ThemeHost host) : IDisposable
             },
         };
         var env = CreateEnv(handler, notice);
+        // v1.8.1 reads the user's own stplug-in\manifest.lua (the only lua it gives http_get and
+        // fetch_manifest_code*); the release zip carries none, so an install or update must leave it byte for byte.
+        string manifestLua = Path.Combine(env.SteamRoot, "config", "stplug-in", "manifest.lua");
+        byte[] userManifest = Encoding.UTF8.GetBytes("function fetch_manifest_code(gid)\n  return nil\nend\n");
+        await File.WriteAllBytesAsync(manifestLua, userManifest);
 
         var (ok, error) = await env.Amethyst.InstallAsync(progress: null);
 
         ok.Should().BeTrue(error);
+        (await File.ReadAllBytesAsync(manifestLua)).Should().Equal(userManifest);
+        Directory.GetFiles(Path.GetDirectoryName(manifestLua)!).Should().ContainSingle();
         Directory.EnumerateFiles(env.SteamRoot).Select(Path.GetFileName)
             .Should().BeEquivalentTo(AmethystToolPlan.PayloadFiles);
         Directory.Exists(Path.Combine(env.SteamRoot, AmethystToolPlan.ToolsDirectory)).Should().BeFalse();

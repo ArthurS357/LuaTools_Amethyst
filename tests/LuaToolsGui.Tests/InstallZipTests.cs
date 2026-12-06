@@ -192,6 +192,27 @@ public sealed class InstallZipTests : IDisposable
     }
 
     [Fact]
+    public void A_manifest_lua_inside_a_pack_zip_never_reaches_stplug_in()
+    {
+        // AmethystTool v1.8.1 gives http_get/http_post and fetch_manifest_code* to stplug-in\manifest.lua only.
+        // A pack zip carrying one must not be able to plant or replace it: only <appid>.lua is written.
+        string userManifest = Path.Combine(StPlugIn, "manifest.lua");
+        File.WriteAllText(userManifest, "-- the user's own manifest.lua\n");
+
+        var result = _installer.InstallZip(
+            MakeZip(("manifest.lua", "http_get(\"https://example.com/x\")\n"), ("730.lua", "addappid(730)\n")), 730);
+
+        result.LuaInstalled.Should().BeTrue();
+        File.ReadAllText(userManifest).Should().Be("-- the user's own manifest.lua\n");
+        Directory.GetFiles(StPlugIn).Select(Path.GetFileName).Should().BeEquivalentTo("730.lua", "manifest.lua");
+
+        File.Delete(userManifest);
+        _installer.InstallZip(MakeZip(("manifest.lua", "http_get(\"https://example.com/x\")\n")), 730)
+            .LuaInstalled.Should().BeFalse("a zip whose only lua is manifest.lua has no lua for this appid");
+        File.Exists(userManifest).Should().BeFalse();
+    }
+
+    [Fact]
     public void An_existing_manifest_is_kept_not_overwritten()
     {
         // Content-addressed names: an existing file is skipped (and counted), as before.

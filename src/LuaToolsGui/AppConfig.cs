@@ -317,18 +317,18 @@ public static class AppConfig
     // matching digest) and having every later check pass. Compiled in on purpose: NOT settings-driven, so
     // no configuration file can redirect an install that lands next to steam.exe.
     //
-    // The asset is matched by prefix + ".zip" (e.g. "AmethystTool-v1.8.0.zip") rather than by an exact
+    // The asset is matched by prefix + ".zip" (e.g. "AmethystTool-v1.8.1.zip") rather than by an exact
     // name, so a new release installs without an app rebuild while still refusing every other asset in the
-    // release. For the pinned v1.8.0 build, the compiled-in SHA-256 below is ALWAYS required (mirroring
+    // release. For the pinned v1.8.1 build, the compiled-in SHA-256 below is ALWAYS required (mirroring
     // SteamlessPinnedSha256), while future releases continue requiring a well-formed published digest
     // (fail-closed).
     public const string AmethystToolOwner = "ArthurS357";
     public const string AmethystToolRepo = "BetterSteamTools-Amethyst";
     public const string AmethystToolAssetPrefix = "AmethystTool-";
-    public const string AmethystToolPinnedTag = "v1.8.0";
-    public const string AmethystToolPinnedAssetName = "AmethystTool-v1.8.0.zip";
+    public const string AmethystToolPinnedTag = "v1.8.1";
+    public const string AmethystToolPinnedAssetName = "AmethystTool-v1.8.1.zip";
     public const string AmethystToolPinnedSha256 =
-        "48280c0002c6f9c2163660d80ca285003e34ee23c5f83e1289e903b3a3ce4b8a";
+        "79b47de93f7d783ec6904b29ab8b05d0a2f55e350e0954a3adb7b9c92a368adb";
 
     // ── GitHub proxy mirrors (for blocked/throttled regions, e.g. China) ──────────────
     // github.com / api.github.com are often unreachable in some countries. Any GitHub request is tried

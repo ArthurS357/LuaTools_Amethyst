@@ -325,15 +325,19 @@ Three things about it are worth knowing before you press it:
   `AmethystTool-backup-<timestamp>\` inside your Steam folder *before* the replacement is written. The
   Mode page tells you which folder. That includes `amethysttool.toml`: reinstalling replaces the config,
   and your previous one is in that folder.
-- **An unverifiable release is refused, not installed.** The pinned `v1.8.0` archive
-  (`AmethystTool-v1.8.0.zip`) must match the SHA-256 compiled into the app
-  (`48280c0002c6f9c2163660d80ca285003e34ee23c5f83e1289e903b3a3ce4b8a`), whatever the release metadata says;
+- **An unverifiable release is refused, not installed.** The pinned `v1.8.1` archive
+  (`AmethystTool-v1.8.1.zip`) must match the SHA-256 compiled into the app
+  (`79b47de93f7d783ec6904b29ab8b05d0a2f55e350e0954a3adb7b9c92a368adb`), whatever the release metadata says;
   any other release needs the SHA-256 GitHub itself publishes for the asset (a digest served by a mirror is
   refused). If it is missing or does not match, the install stops. There is no setting to turn the check off.
-- **The engine's Lua sandbox (v1.8.0).** AmethystTool v1.8.0 loads only `base`, `coroutine`, `table`,
+- **The engine's Lua sandbox (v1.8.1).** AmethystTool v1.8.1 loads only `base`, `coroutine`, `table`,
   `string`, `math` and `utf8`; `os`, `io`, `package`, `debug`, `require`, `load`, `dofile` and `loadfile`
-  are gone, and so are `[cloud]` and `[[inject]]` from its default build. The lua this app generates uses
-  only `addappid` and `setManifestid`, and the app never writes either section into `amethysttool.toml`.
+  are gone. `http_get`, `http_post`, `fetch_manifest_code` and `fetch_manifest_code_ex` exist only for your
+  own `config\stplug-in\manifest.lua`; a game's `<appid>.lua` sees `nil`, reaches another file's global only
+  as `_G.name`, and calls a `string` extension as `string.x(s)`, not `s:x()`. The lua this app generates uses
+  only `addappid` and `setManifestid`, the manifest screen refuses any lua that names those four functions,
+  and the app never lists, replaces or removes `manifest.lua`. Its default `amethysttool.toml` ships
+  `[cloud]` disabled and no `[[inject]]`; the app never writes either section.
 
 ### Uninstalling a plugin or a Mode
 

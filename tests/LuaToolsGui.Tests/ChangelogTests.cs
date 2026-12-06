@@ -59,14 +59,17 @@ public class ChangelogTests
     public void The_1_10_1_entry_names_what_that_release_was_about()
     {
         var entry = Changelog.Entries.Single(e => e.Version == "1.10.1");
-        entry.Released.Should().Be("2026-12-05");
+        entry.Released.Should().Be("2026-12-06");
         entry.Summary.Should().ContainEquivalentOf("Internal build");
         string text = string.Join(" ", entry.Highlights);
 
-        text.Should().ContainEquivalentOf("AmethystTool v1.8.0");       // engine pairing
-        text.Should().ContainEquivalentOf("48280C00");                  // compiled-in pin
-        text.Should().ContainEquivalentOf("sandbox");                   // v1.8.0 lua sandbox
+        text.Should().ContainEquivalentOf("AmethystTool v1.8.1");       // engine pairing
+        text.Should().ContainEquivalentOf("79B47DE9");                  // compiled-in pin
+        text.Should().NotContainEquivalentOf("v1.8.0");                 // superseded pin
+        text.Should().ContainEquivalentOf("sandbox");                   // v1.8.1 lua sandbox
         text.Should().ContainEquivalentOf("http_get");                  // manifest screen refuses engine network calls
+        text.Should().ContainEquivalentOf("fetch_manifest_code_ex");    // v1.8.1 manifest.lua-only callbacks
+        text.Should().ContainEquivalentOf("manifest.lua");              // the user's file is never touched
         text.Should().ContainEquivalentOf("[cloud]");                   // never written
         text.Should().ContainEquivalentOf("[[inject]]");                // never written
         text.Should().ContainEquivalentOf("Clear Content Cache");       // kept fallback
