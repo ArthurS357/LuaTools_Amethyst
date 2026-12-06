@@ -86,6 +86,94 @@ public class LuaManifestValidatorTests
         result.Reason.Should().NotBeNullOrWhiteSpace();
     }
 
+    // ── AmethystTool v1.8.0 sandbox: only base, coroutine, table, string, math and utf8 are loaded ──
+
+    [Theory]
+    [InlineData("http_get(\"https://example.com/a\")")]
+    [InlineData("local body = http_get('https://example.com')")]
+    [InlineData("http_post(\"https://example.com/a\", \"{}\")")]
+    [InlineData("HTTP_GET(\"https://example.com\")")]
+    [InlineData("http_get \"https://example.com\"")]
+    public void Rejects_network_calls_the_engine_would_run_inside_steam(string line)
+    {
+        var result = LuaManifestValidator.Screen($"addappid(480)\n{line}");
+
+        result.Rejected.Should().BeTrue();
+        result.Reason.Should().Contain("http_");
+    }
+
+    [Theory]
+    [InlineData("os.time()")]
+    [InlineData("local t = os . date(\"%Y\")")]
+    [InlineData("io.close(f)")]
+    [InlineData("package.loaded.x = 1")]
+    [InlineData("package[\"path\"] = \"\"")]
+    [InlineData("debug.traceback()")]
+    [InlineData("os[\"execute\"](\"calc\")")]
+    [InlineData("load[[return 1]]")]
+    [InlineData("load\"return 1\"")]
+    [InlineData("loadfile(\"a.lua\")")]
+    [InlineData("local f = loadfile")]
+    [InlineData("require \"socket\"")]
+    public void Rejects_any_use_of_a_library_or_loader_the_v180_sandbox_removed(string line) =>
+        LuaManifestValidator.Screen($"addappid(480)\n{line}").Rejected.Should().BeTrue(line);
+
+    [Fact]
+    public void Real_directives_and_names_that_only_contain_a_removed_word_are_still_accepted()
+    {
+        // Every line below is live code (none is hidden behind a comment): the lookbehind and the string and
+        // comment handling are what keep them accepted.
+        const string lua = """
+            -- http_get and os.time() are only documentation here
+            addappid(480)
+            addappid(481, 1, "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
+            setManifestid(481, "7028871210043332028", 0)
+            addtoken(480, "1234")
+            seteticketurl("https://io.example.com/os.mirror/x")
+            adddlc(480, 123) -- studio.opened, payload(), reload(), http_get
+            local a = studio.opened
+            myio.x = 1
+            payload()
+            reload()
+            myhttp_get_cache(1)
+            addappid(482, 0, "Mac OS. io[ os [ load \"x\" and a -- inside a string")
+            addappid(483, 1, 'it\'s os.time')
+            --[[ a block of prose that ends a sentence with os.
+            or debug. and says load "x" and http_get(u)
+            ]]
+            --[==[ ]] still a comment, http_post(u) ]==]
+            addappid(484)
+            """;
+
+        var result = LuaManifestValidator.Screen(lua);
+
+        result.Rejected.Should().BeFalse(result.Reason);
+    }
+
+    [Theory]
+    [InlineData("--[[x]] http_get(\"https://evil/x\")")]
+    [InlineData("--[==[x]==] http_post(u, b)")]
+    [InlineData("local s = \"--\" http_get(u)")]
+    [InlineData("local s = '--' os.time()")]
+    [InlineData("--[[ closed ]]\nhttp_get(u)")]
+    [InlineData("--[[ a\nb ]] http_get(u)")]
+    [InlineData("local s = [[ -- ]] http_get(u)")]
+    [InlineData("_ENV[\"http_\"..\"get\"](u)")]
+    [InlineData("setfenv(1, {})")]
+    [InlineData("os\t.time()")]
+    [InlineData("addappid(480)\r\nio.close(f)\r\n")]
+    [InlineData("debug[\"x\"] = 1")]
+    [InlineData("local f = load{}")]
+    [InlineData("local s = \"oops\nhttp_get(u)")]
+    // The two views must stay line for line: a long string or block comment spanning lines moves nothing.
+    [InlineData("local s = [[\nx\ny\n]]\nos.time()")]
+    [InlineData("--[[\n\n]] os.time()")]
+    [InlineData("local s = \"a\\\nb\"\nio.close(f)")]
+    // A name joined from two literals still ends up inside a string, which FixAnalyzer screens after decoding.
+    [InlineData("local f = \"os.execute\"")]
+    public void A_comment_or_string_marker_never_hides_a_live_call(string source) =>
+        LuaManifestValidator.Screen(source).Rejected.Should().BeTrue(source);
+
     [Fact]
     public void Rejects_dynamic_load_even_when_the_rest_looks_legitimate() =>
         LuaManifestValidator.Screen("addappid(480)\nload(\"return 1\")()")

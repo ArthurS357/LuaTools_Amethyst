@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace LuaToolsGui.Services;
@@ -45,8 +46,22 @@ internal static partial class LuaManifestValidator
         "loadstring", "loadfile", "dofile", "require", "rawset", "rawget", "setmetatable", "getmetatable",
         "package.loadlib", "package.cpath", "package.path",
         "debug.getinfo", "debug.sethook", "debug.setupvalue",
-        "collectgarbage", "_G",
+        "collectgarbage", "_G", "_ENV", "getfenv", "setfenv",
+        // AmethystTool v1.8.0 still exposes these two to every lua it runs inside steam.exe, with any URL.
+        // Only its own manifest.lua uses them; a manifest this app installs never does.
+        // A denylist, not a sandbox: a name built at run time (_G/_ENV are refused for that reason) is the engine's to stop.
+        "http_get", "http_post",
     ];
+
+    /// <summary>Any index into a library the AmethystTool v1.8.0 sandbox does not open (<c>os</c>, <c>io</c>,
+    /// <c>package</c>, <c>debug</c>), and the loaders it nils out, called without parentheses
+    /// (<c>load"x"</c>, <c>load[[x]]</c>). The denylist above names the dangerous members; this catches the rest
+    /// (<c>os.time</c>, <c>io.close</c>, <c>package.loaded</c>), which fail in the engine anyway. A name that only ends
+    /// in one (<c>studio.opened</c>, <c>myio.x</c>) does not match.</summary>
+    [GeneratedRegex(
+        @"(?<![\w:])(?:(?<lib>os|io|package|debug)\s*[.\[]|(?<fn>load)\s*[""'\[{])",
+        RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
+    private static partial Regex RemovedApiRegex();
 
     /// <summary>The directives a real manifest lua is made of.</summary>
     [GeneratedRegex(
@@ -67,11 +82,15 @@ internal static partial class LuaManifestValidator
 
         try
         {
-            foreach (string rawLine in lua.Split('\n'))
+            // Both views have the comments removed (a denylisted name in one is inert, and flagging it would
+            // reject files over their own documentation). `code` keeps string contents: FixAnalyzer's
+            // deobfuscator joins "os" .. ".execute" into one literal, so the names must still be found inside
+            // one. `blank` empties them, for the library regex, so a URL or a title is not an `io.` or `os.`.
+            string[] codeLines = Strip(lua, blankStrings: false).Split('\n');
+            string[] blankLines = Strip(lua, blankStrings: true).Split('\n');
+            for (int i = 0; i < codeLines.Length; i++)
             {
-                // Strip line comments before matching. A denylisted name after "--" is inert, and flagging
-                // it would reject files over their own documentation.
-                string line = StripComment(rawLine).Trim();
+                string line = codeLines[i].Trim();
                 if (line.Length == 0) continue;
 
                 foreach (string forbidden in ForbiddenCalls)
@@ -84,6 +103,11 @@ internal static partial class LuaManifestValidator
                 if (DynamicLoadRegex().IsMatch(line))
                     return LuaScreenResult.Reject("contains dynamic code loading");
 
+                if (RemovedApiRegex().Match(blankLines[i].Trim()) is { Success: true } removed)
+                    return LuaScreenResult.Reject(
+                        $"uses '{(removed.Groups["lib"].Success ? removed.Groups["lib"].Value : removed.Groups["fn"].Value)}', " +
+                        "which the AmethystTool sandbox removed");
+
                 if (!KnownDirectiveRegex().IsMatch(line)) unrecognized++;
             }
         }
@@ -95,13 +119,94 @@ internal static partial class LuaManifestValidator
         return LuaScreenResult.Accept(unrecognized);
     }
 
-    /// <summary>Everything before the first <c>--</c>. Long-form <c>--[[ ]]</c> comments start with <c>--</c>
-    /// too, so their opening line is cut here as well; a denylisted call on a later line of such a block is
-    /// still rejected, which errs toward safety.</summary>
-    private static string StripComment(string line)
+    /// <summary>
+    /// The code of <paramref name="lua"/> as the interpreter would see it: <c>--</c> line comments and
+    /// <c>--[==[ ]==]</c> block comments removed and, with <paramref name="blankStrings"/>, the contents of
+    /// <c>"…"</c>, <c>'…'</c> and <c>[[…]]</c> strings emptied (the quotes stay, so <c>load"x"</c> still reads as
+    /// a call). Both views keep the same line breaks, so line N of one is line N of the other. A <c>--</c> inside a string is not a
+    /// comment and a block comment can end mid-line, which cutting at the first <c>--</c> got wrong:
+    /// <c>--[[x]] http_get(u)</c> hid a live call. An unterminated string ends at its line, and an unterminated
+    /// block comment runs to the end, as in the engine. Line breaks are kept.
+    /// </summary>
+    internal static string Strip(string lua, bool blankStrings)
     {
-        int marker = line.IndexOf("--", StringComparison.Ordinal);
-        return marker >= 0 ? line[..marker] : line;
+        var sb = new StringBuilder(lua.Length);
+        int i = 0, n = lua.Length;
+        while (i < n)
+        {
+            char c = lua[i];
+            if (c == '-' && i + 1 < n && lua[i + 1] == '-')
+            {
+                i += 2;
+                if (LongBracketLevel(lua, i) is var level and >= 0)
+                {
+                    int stop = SkipLongBracket(lua, i, level);
+                    AppendBreaks(sb, lua, i, stop);
+                    i = stop;
+                }
+                else
+                    while (i < n && lua[i] != '\n') i++;
+            }
+            else if (c is '"' or '\'')
+            {
+                sb.Append(c);
+                i++;
+                while (i < n && lua[i] != c && lua[i] != '\n')
+                {
+                    int len = lua[i] == '\\' && i + 1 < n ? 2 : 1;
+                    for (int k = i; k < i + len; k++)
+                        if (!blankStrings || lua[k] == '\n') sb.Append(lua[k]);
+                    i += len;
+                }
+                if (i < n && lua[i] == c) { sb.Append(c); i++; }
+            }
+            else if (c == '[' && LongBracketLevel(lua, i) is var open and >= 0)
+            {
+                int stop = SkipLongBracket(lua, i, open);
+                if (blankStrings)
+                {
+                    sb.Append("\"\"");
+                    AppendBreaks(sb, lua, i, stop);
+                }
+                else
+                {
+                    sb.Append(lua, i, stop - i);
+                }
+                i = stop;
+            }
+            else
+            {
+                sb.Append(c);
+                i++;
+            }
+        }
+        return sb.ToString();
+    }
+
+    /// <summary>The level (number of <c>=</c>) of a long bracket opening at <paramref name="at"/>
+    /// (<c>[[</c>, <c>[=[</c>…), or -1.</summary>
+    private static int LongBracketLevel(string s, int at)
+    {
+        if (at >= s.Length || s[at] != '[') return -1;
+        int j = at + 1;
+        while (j < s.Length && s[j] == '=') j++;
+        return j < s.Length && s[j] == '[' ? j - at - 1 : -1;
+    }
+
+    /// <summary>Index just past the closing bracket of the long bracket opening at <paramref name="at"/>, or the
+    /// end of the text.</summary>
+    private static int SkipLongBracket(string s, int at, int level)
+    {
+        string close = "]" + new string('=', level) + "]";
+        int end = s.IndexOf(close, at + level + 2, StringComparison.Ordinal);
+        return end < 0 ? s.Length : end + close.Length;
+    }
+
+    /// <summary>Only the line breaks of <c>s[from..to]</c>, so what replaces it keeps the line numbers.</summary>
+    private static void AppendBreaks(StringBuilder sb, string s, int from, int to)
+    {
+        for (int k = from; k < to; k++)
+            if (s[k] == '\n') sb.Append('\n');
     }
 
     /// <summary>Case-insensitive match of <paramref name="identifier"/> as a whole token, so

@@ -66,6 +66,7 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("AmethystTool v1.8.0");       // engine pairing
         text.Should().ContainEquivalentOf("48280C00");                  // compiled-in pin
         text.Should().ContainEquivalentOf("sandbox");                   // v1.8.0 lua sandbox
+        text.Should().ContainEquivalentOf("http_get");                  // manifest screen refuses engine network calls
         text.Should().ContainEquivalentOf("[cloud]");                   // never written
         text.Should().ContainEquivalentOf("[[inject]]");                // never written
         text.Should().ContainEquivalentOf("Clear Content Cache");       // kept fallback

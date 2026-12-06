@@ -34,6 +34,7 @@ public static class Changelog
             [
                 "AmethystTool v1.8.0 installs only when the archive matches the compiled-in SHA-256 48280C00...A3CE4B8A, whatever digest the release metadata claims; digests supplied by a mirror outside the pin are still refused before download, and the tools folder is still replaced as a whole.",
                 "AmethystTool v1.8.0 runs lua in a sandbox without os, io, package, debug, require, load, dofile or loadfile. The lua this app generates uses only addappid and setManifestid, and a test now keeps it that way.",
+                "The manifest screen now also refuses any lua that calls http_get or http_post (v1.8.0 still lets every lua run them inside Steam) or reaches into os, io, package, debug, load or loadstring, on install, backup and restore. Comments and the text inside strings no longer count, and a comment or string marker can no longer hide a call.",
                 "The app never writes [cloud] or [[inject]] into amethysttool.toml (v1.8.0 dropped both); it edits only the Denuvo Mode and [shadow] switches. Clear Content Cache (AppInfo) stays in Settings as the emergency fallback.",
                 "Steam and every link or folder the app opens start from their own folder instead of the app's, so Steam no longer keeps the install folder open and an update or uninstall can replace it.",
                 "Check for updates on the About page reports a failure when no update source could be reached, instead of saying you are on the latest version.",
