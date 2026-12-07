@@ -1050,4 +1050,57 @@ SHA-256 {3}
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Απενεργοποιημένο από προεπιλογή</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>ΑΠΟΘΗΚΕΥΣΕΙΣ</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Δεν υπάρχουν ακόμη προσαρμοσμένοι φάκελοι.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>ΚΑΤΑΣΤΑΣΗ AMETHYSTTOOL</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>Κατάσταση AmethystTool &amp; Steam</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Ελέγχει τοπικά την έκδοση Steam, τα αρχεία του AmethystTool v1.8.1 στο tools/ και τον ριζικό φάκελο του Steam, καθώς και τα πρόσφατα αρχεία καταγραφής (100% εκτός σύνδεσης).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Έλεγχος κατάστασης τώρα</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Σάρωση…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Προβολή τελευταίου αποτελέσματος</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Εμφάνιση αναδυόμενου παραθύρου κατά την εκκίνηση ακόμα και όταν όλα είναι υγιή</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Απενεργοποιημένο από προεπιλογή. Οι ειδοποιήσεις ανοίγουν αυτόματα όταν εντοπίζεται ενημέρωση του Steam ή σφάλμα μηχανής.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Δεν έχει σαρωθεί ακόμα</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Σάρωση…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Υγιές</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Το Steam ενημερώθηκε — συνιστάται έλεγχος</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Απαιτείται προσοχή</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Εντοπίστηκε σφάλμα</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Τελευταίος έλεγχος: δεν εκτελέστηκε σε αυτή τη συνεδρία</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Τελευταίος έλεγχος: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Ο τοπικός έλεγχος υγείας ολοκληρώθηκε</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Διαγνωστικά εκτός σύνδεσης για Steam και AmethystTool v1.8.1</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Όλα φαίνονται υγιή. Η έκδοση Steam, τα αρχεία του AmethystTool και τα πρόσφατα αρχεία καταγραφής δεν δείχνουν προβλήματα.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Όλα φαίνονται υγιή. Αποθηκεύτηκε τοπική γραμμή βάσης για αυτήν την έκδοση Steam ώστε να εντοπίζονται αυτόματα μελλοντικές ενημερώσεις της Valve.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Τα εκτελέσιμα του Steam άλλαξαν από την τελευταία υγιή σάρωση ({0} → {1}). Αν αποτύχουν hooks ή λήψεις, ελέγξτε αν χρειάζεται επανεπικύρωση το AmethystTool.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>Εντοπίστηκαν ένα ή περισσότερα κρίσιμα προβλήματα. Ελέγξτε τις λεπτομέρειες παρακάτω πριν εκκινήσετε παιχνίδια μέσω Steam.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Έκδοση Steam (steam.exe &amp; steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Δεν βρέθηκε ο φάκελος εγκατάστασης του Steam.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Λείπει απαραίτητο αρχείο του Steam: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>Η έκδοση {0} ταιριάζει με την τοπική γραμμή βάσης.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Η έκδοση {0} καταγράφηκε ως τοπική υγιής γραμμή βάσης.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Το Steam άλλαξε από {0} σε {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Ελέγχθηκε η έκδοση {0} (η γραμμή βάσης δεν αποθηκεύτηκε επειδή απέτυχε άλλος έλεγχος).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Ακεραιότητα AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Τα αρχεία στον φάκελο του Steam και τα εργαλεία συντήρησης ({0}) υπάρχουν και είναι άθικτα.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Ελλείποντα ή κατεστραμμένα αρχεία μηχανής: {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Δεν είναι δυνατός ο έλεγχος αρχείων μηχανής χωρίς έγκυρο φάκελο Steam.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Πρόσφατα αρχεία καταγραφής μηχανής</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>Δεν βρέθηκαν πρόσφατα αρχεία καταγραφής του AmethystTool.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Ελέγχθηκαν {0} αρχείο(α) καταγραφής από την τελευταία συνεδρία — κανένα σφάλμα hook, υπογραφής ή Lua sandbox.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Βρέθηκαν {0} κρίσιμο(α) σφάλμα(τα) hook/υπογραφής σε {1} αρχείο(α) καταγραφής.</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Βρέθηκαν {0} αποκλεισμός(οί) Lua sandbox σε {1} αρχείο(α) καταγραφής.</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Βρέθηκαν {0} κρίσιμα σφάλματα και {1} αποκλεισμοί Lua sandbox σε {2} αρχείο(α) καταγραφής.</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Επιβεβαίωση τρέχουσας έκδοσης</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>Μετάβαση στο AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Άνοιγμα Συντήρησης</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Νέα σάρωση</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Εντάξει</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>Η τρέχουσα έκδοση Steam αποθηκεύτηκε ως νέα υγιής γραμμή βάσης.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της γραμμής βάσης Steam. Ελέγξτε τη ρύθμιση του Steam.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Ορισμένοι τοπικοί έλεγχοι υγείας απαιτούν την προσοχή σας.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η ολοκλήρωση του ελέγχου υγείας: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Δεν ήταν δυνατός ο έλεγχος του {0} αυτήν τη στιγμή επειδή χρησιμοποιείται από το Steam ή άλλη διεργασία.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>Το AmethystTool είναι ανενεργό — ένα άλλο backend καταλαμβάνει τη θύρα proxy του Steam.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>Το AmethystTool δεν είναι εγκατεστημένο στο Steam.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Δεν ήταν δυνατή η ανάγνωση αρχείων της μηχανής όσο βρίσκονται σε χρήση: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Τα βασικά αρχεία του AmethystTool υπάρχουν, αλλά λείπουν εργαλεία συντήρησης από το tools/: {0}</value></data>
 </root>

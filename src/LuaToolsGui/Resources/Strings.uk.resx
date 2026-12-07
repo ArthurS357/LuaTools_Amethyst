@@ -1050,4 +1050,57 @@ SHA-256 {3}
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Типово вимкнено</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>ЗБЕРЕЖЕННЯ</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Власних тек поки немає.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>СТАН AMETHYSTTOOL</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>Стан AmethystTool і Steam</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Локально перевіряє збірку Steam, файли AmethystTool v1.8.1 у tools/ та корені Steam, а також останні журнали рушія (100% офлайн).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Перевірити зараз</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Перевірка…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Переглянути останній звіт</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Показувати вікно під час запуску, навіть якщо все гаразд</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Вимкнено за замовчуванням. Сповіщення все одно відкриваються автоматично при оновленні Steam або збої рушія.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Ще не перевірялося</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Перевірка…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Справний</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam оновлено — рекомендовано перевірку</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Потребує уваги</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Виявлено збій</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Остання перевірка: ще не запускалася в цьому сеансі</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Остання перевірка: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Локальну перевірку завершено</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Офлайн-діагностика Steam і AmethystTool v1.8.1</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Усе гаразд. Збірка Steam, файли AmethystTool і недавні журнали не мають ознак збою.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Усе гаразд. Локальний еталон збережено для цієї збірки Steam, щоб автоматично виявляти майбутні оновлення Valve.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Бінарні файли Steam змінилися після останньої успішної перевірки ({0} → {1}). Якщо хуки або завантаження не працюють, перевірте AmethystTool.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>Виявлено одну або кілька критичних помилок. Перегляньте деталі нижче перед запуском ігор через Steam.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Збірка Steam (steam.exe і steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Не вдалося знайти теку встановлення Steam.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Відсутній обов’язковий файл Steam: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>Збірка {0} збігається з локальним еталоном.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Збірку {0} збережено як локальний справний еталон.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam змінився з {0} на {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Збірку {0} перевірено (еталон не збережено, бо інша перевірка не пройшла).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Цілісність AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Файли в корені Steam та інструменти обслуговування ({0}) наявні й неушкоджені.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Відсутні або пошкоджені файли рушія: {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Неможливо перевірити файли рушія без дійсної теки Steam.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Останні журнали рушія</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>Останніх файлів журналу AmethystTool не знайдено.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Перевірено {0} файл(ів) журналу останнього сеансу — збоїв хуків, сигнатур чи пісочниці Lua не виявлено.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Знайдено {0} критичних помилок хуків/сигнатур у {1} файлі(ах) журналу.</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Знайдено {0} блокувань пісочниці Lua у {1} файлі(ах) журналу.</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Знайдено {0} критичних помилок і {1} блокувань пісочниці Lua у {2} файлі(ах) журналу.</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Підтвердити поточну збірку</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>Перейти до AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Відкрити Обслуговування</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Перевірити знову</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Зрозуміло</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>Поточну збірку Steam збережено як новий справний еталон.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Не вдалося зберегти еталон Steam. Перевірте налаштування Steam.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Деякі локальні перевірки стану потребують вашої уваги.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Не вдалося завершити перевірку стану: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Не вдалося перевірити {0} зараз, оскільки файл використовується Steam або іншим процесом.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool неактивний — слот проксі Steam зайнятий іншим бекендом.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool не встановлено у Steam.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Не вдалося прочитати файли рушія під час використання: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Файли AmethystTool наявні, але в tools/ відсутні утиліти обслуговування: {0}</value></data>
 </root>

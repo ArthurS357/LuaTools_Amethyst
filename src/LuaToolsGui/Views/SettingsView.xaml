@@ -237,7 +237,8 @@
 
             <!-- ══ TAB 3: Backup & Maintenance ══ -->
             <StackPanel x:Name="BackupMaintenancePanel" Visibility="{Binding IsBackupMaintenanceCategory, Converter={StaticResource BoolToVis}}">
-                <local:SettingsManifestBackupSection x:Name="ManifestBackupSection" Margin="{DynamicResource SpaceTop8}" />
+                <local:SettingsHealthScanSection x:Name="HealthScanSection" Margin="{DynamicResource SpaceTop8}" />
+                <local:SettingsManifestBackupSection x:Name="ManifestBackupSection" Margin="{DynamicResource SpaceTop24}" />
                 <local:SettingsBackupsSection x:Name="BackupsSection" />
             </StackPanel>
 

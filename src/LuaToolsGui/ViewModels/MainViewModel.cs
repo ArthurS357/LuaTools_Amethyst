@@ -58,6 +58,9 @@ public partial class MainViewModel : ObservableObject
     /// <summary>Owner of the Mode/Plugin update dots; the Extensions sidebar dot reads it.</summary>
     public ExtensionsViewModel Extensions { get; }
 
+    /// <summary>Local AmethystTool × Steam health scanner state and completion pop-up VM.</summary>
+    public HealthScanViewModel HealthScan { get; }
+
     /// <summary>
     /// A newer build of THIS app is downloaded and waiting (About dot). Set by
     /// <see cref="UpdateService.UpdateReady"/>, so it only ever shows what an existing check found: the
@@ -74,13 +77,15 @@ public partial class MainViewModel : ObservableObject
         ExtensionsViewModel.WithUpdate(Resources.Strings.Nav_Extensions, Extensions.HasAnyUpdate);
 
     public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding,
-        SettingsService? settings = null, ExtensionsViewModel? extensions = null, UpdateService? updates = null)
+        SettingsService? settings = null, ExtensionsViewModel? extensions = null, UpdateService? updates = null,
+        HealthScanViewModel? healthScan = null)
     {
         _auth = auth;
         _steam = steam;
         _settings = settings;
         _isSidebarCollapsed = settings?.SidebarCollapsed ?? false;
         Onboarding = onboarding;
+        HealthScan = healthScan ?? new HealthScanViewModel();
         _auth.AuthStateChanged += () => IsGuest = _auth.IsGuest;
 
         Extensions = extensions ?? new ExtensionsViewModel();

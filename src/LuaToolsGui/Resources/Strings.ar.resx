@@ -1076,4 +1076,57 @@ SHA-256 {3}
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>متوقف افتراضيًا</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>ملفات الحفظ</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>لا توجد مجلدات مخصصة بعد.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>حالة AMETHYSTTOOL</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>صحة AmethystTool وSteam</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>يفحص إصدار Steam المحلي وسلامة ملفات AmethystTool v1.8.1 في tools/ ومجلد Steam وسجلات المحرك الحديثة (دون اتصال بالإنترنت 100%).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>فحص الحالة الآن</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>جارٍ الفحص…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>عرض آخر نتيجة</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>إظهار النافذة عند بدء التشغيل حتى لو كان كل شيء سليماً</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>معطل افتراضياً. ستظل التنبيهات تفتح تلقائياً عند اكتشاف تحديث لـ Steam أو عطل في المحرك.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>لم يتم الفحص بعد</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>جارٍ الفحص…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>سليم</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>تم تحديث Steam — يُنصح بالمراجعة</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>يتطلب انتباهاً</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>تم اكتشاف عطل</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>آخر فحص: لم يُشغّل بعد في هذه الجلسة</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>آخر فحص: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>اكتمل فحص الحالة المحلي</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>تشخيص دون اتصال لـ Steam وAmethystTool v1.8.1</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>يبدو كل شيء سليماً. إصدار Steam وملفات AmethystTool والسجلات الحديثة لا تُظهر أي أعطال.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>يبدو كل شيء سليماً. تم حفظ خط الأساس المحلي لإصدار Steam هذا لاكتشاف تحديثات Valve المستقبلية تلقائياً.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>تغيرت ملفات Steam التنفيذية منذ آخر فحص سليم ({0} → {1}). إذا تعطل الربط أو التنزيل، تحقق مما إذا كان AmethystTool بحاجة لإعادة التحقق.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>تم اكتشاف مشكلة حرجة واحدة أو أكثر. راجع التفاصيل أدناه قبل تشغيل الألعاب عبر Steam.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>إصدار Steam (steam.exe وsteamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>تعذر العثور على مجلد تثبيت Steam.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>ملف Steam أساسي مفقود: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>الإصدار {0} يطابق خط الأساس المحلي.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>تم تسجيل الإصدار {0} كخط أساس محلي سليم.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>تغير Steam من {0} إلى {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>تم فحص الإصدار {0} (لم يُحفظ خط الأساس بعد بسبب فشل فحص آخر).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>سلامة AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>ملفات مجلد Steam وأدوات الصيانة ({0}) موجودة وسليمة.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>ملفات محرك مفقودة أو تالفة: {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>لا يمكن فحص ملفات المحرك دون مجلد Steam صالح.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>سجلات المحرك الحديثة</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>لم يتم العثور على ملفات سجل حديثة لـ AmethystTool.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>تم فحص {0} ملف(ات) سجل من أحدث جلسة — لا أخطاء في الـ hook أو التوقيع أو بيئة Lua المعزولة.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>تم العثور على {0} خطأ(أخطاء) حرج في الـ hook/التوقيع عبر {1} ملف(ات) سجل.</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>تم العثور على {0} حظر(ات) لبيئة Lua المعزولة عبر {1} ملف(ات) سجل.</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>تم العثور على {0} خطأ حرج و{1} حظر لبيئة Lua المعزولة عبر {2} ملف(ات) سجل.</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>تأكيد الإصدار الحالي</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>الانتقال إلى AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>فتح الصيانة</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>إعادة الفحص</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>حسناً</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>تم حفظ إصدار Steam الحالي كخط أساس سليم جديد.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>تعذر حفظ خط أساس Steam. تحقق من إعداد مجلد Steam.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>تتطلب بعض فحوصات السلامة المحلية انتباهك.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>تعذّر إكمال فحص السلامة: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>تعذّر فحص {0} حاليًا لأن Steam أو عملية أخرى تستخدمه.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>أداة AmethystTool غير نشطة — هناك واجهة خلفية أخرى تشغل فتحة وكيل Steam.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>أداة AmethystTool غير مثبتة في Steam.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>تعذّر قراءة ملفات المحرك أثناء الاستخدام: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>ملفات AmethystTool الأساسية موجودة، لكن أدوات الصيانة في tools/ مفقودة: {0}</value></data>
 </root>

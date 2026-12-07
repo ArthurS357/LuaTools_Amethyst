@@ -1,0 +1,359 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.HealthScanOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:svc="clr-namespace:LuaToolsGui.Services"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:HealthScanViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <Style x:Key="HealthCheckCardStyle" TargetType="Border">
+            <Setter Property="Padding" Value="{DynamicResource SpaceAll12}" />
+            <Setter Property="Background" Value="{StaticResource SurfaceGhostBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusMedium}" />
+        </Style>
+
+        <Style x:Key="OverallStatusIconStyle" TargetType="ui:SymbolIcon">
+            <Setter Property="Symbol" Value="ShieldCheckmark24" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding OverallStatus}" Value="{x:Static svc:HealthOverallStatus.Healthy}">
+                    <Setter Property="Symbol" Value="CheckmarkCircle24" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding OverallStatus}" Value="{x:Static svc:HealthOverallStatus.SteamUpdated}">
+                    <Setter Property="Symbol" Value="Warning24" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding OverallStatus}" Value="{x:Static svc:HealthOverallStatus.Attention}">
+                    <Setter Property="Symbol" Value="Warning24" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding OverallStatus}" Value="{x:Static svc:HealthOverallStatus.Critical}">
+                    <Setter Property="Symbol" Value="ErrorCircle24" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CheckStateIconBaseStyle" TargetType="ui:SymbolIcon">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSubtitle}" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Symbol" Value="CheckmarkCircle24" />
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Scrim + centered dark modal reporting the local AmethystTool x Steam health scan -->
+    <Grid x:Name="Root" Background="{StaticResource ScrimBrush}">
+        <Border
+            x:Name="Backdrop"
+            Background="Transparent"
+            MouseLeftButtonUp="Scrim_Click" />
+        <Border
+            x:Name="DialogCard"
+            MaxWidth="620"
+            MaxHeight="640"
+            Margin="{DynamicResource SpaceAll24}"
+            Padding="{DynamicResource SpaceAll24}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
+            Background="{StaticResource SurfaceOverlayBrush}"
+            BorderBrush="{StaticResource BorderDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource RadiusLarge}"
+            KeyboardNavigation.ControlTabNavigation="Cycle"
+            KeyboardNavigation.DirectionalNavigation="Cycle"
+            KeyboardNavigation.TabNavigation="Cycle">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="40"
+                        Height="40"
+                        VerticalAlignment="Top"
+                        Background="{StaticResource AccentTintBrush}"
+                        CornerRadius="{DynamicResource RadiusMedium}">
+                        <ui:SymbolIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="{DynamicResource FontSizeTitle}"
+                            Foreground="{Binding OverallStatusBrushKey, Converter={StaticResource ResourceKeyToBrush}}"
+                            Style="{StaticResource OverallStatusIconStyle}" />
+                    </Border>
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Center">
+                        <WrapPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                VerticalAlignment="Center"
+                                Foreground="{StaticResource TextPrimaryBrush}"
+                                Style="{StaticResource TextSubtitle}"
+                                Text="{x:Static res:Strings.Health_Popup_Title}"
+                                TextWrapping="Wrap" />
+                            <Border
+                                x:Name="PopupStatusPill"
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{Binding OverallStatusLabel}"
+                                BorderBrush="{Binding OverallStatusBrushKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                Style="{StaticResource StatusPillStyle}">
+                                <TextBlock
+                                    AutomationProperties.LiveSetting="Polite"
+                                    Foreground="{Binding OverallStatusBrushKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                    Text="{Binding OverallStatusLabel}" />
+                            </Border>
+                        </WrapPanel>
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Health_Popup_Subtitle}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding LastScanLabel}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ui:Button
+                        x:Name="CloseIconButton"
+                        Grid.Column="2"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Top"
+                        AutomationProperties.Name="{x:Static res:Strings.Saves_Close}"
+                        Command="{Binding CloseOverlayCommand}"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTip="{x:Static res:Strings.Saves_Close}" />
+                </Grid>
+
+                <Border
+                    Grid.Row="1"
+                    Margin="{DynamicResource SpaceTop16}"
+                    Style="{StaticResource RowDividerStyle}" />
+
+                <!-- Summary + 3 local checks -->
+                <ScrollViewer
+                    Grid.Row="2"
+                    Margin="{DynamicResource SpaceTop12}"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="{DynamicResource SpaceBottom12}"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Style="{StaticResource TextBody}"
+                            Text="{Binding OverallSummaryText}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding OverallSummaryText, Converter={StaticResource NullToCollapsed}}" />
+
+                        <!-- Check 1: Steam build -->
+                        <Border x:Name="SteamCheckCard" Style="{StaticResource HealthCheckCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon Foreground="{Binding SteamBrushKey, Converter={StaticResource ResourceKeyToBrush}}">
+                                    <ui:SymbolIcon.Style>
+                                        <Style BasedOn="{StaticResource CheckStateIconBaseStyle}" TargetType="ui:SymbolIcon">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SteamState}" Value="{x:Static svc:HealthCheckState.Warning}">
+                                                    <Setter Property="Symbol" Value="Warning24" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding SteamState}" Value="{x:Static svc:HealthCheckState.Critical}">
+                                                    <Setter Property="Symbol" Value="ErrorCircle24" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                    <TextBlock
+                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{x:Static res:Strings.Health_Check_Steam_Title}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop4}"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{Binding SteamCheck.Summary}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop4}"
+                                        Foreground="{StaticResource TextDimBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{Binding SteamCheck.Detail}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{Binding SteamCheck.Detail, Converter={StaticResource NullToCollapsed}}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Check 2: AmethystTool payload + tools/ -->
+                        <Border
+                            x:Name="EngineCheckCard"
+                            Margin="{DynamicResource SpaceTop8}"
+                            Style="{StaticResource HealthCheckCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon Foreground="{Binding EngineBrushKey, Converter={StaticResource ResourceKeyToBrush}}">
+                                    <ui:SymbolIcon.Style>
+                                        <Style BasedOn="{StaticResource CheckStateIconBaseStyle}" TargetType="ui:SymbolIcon">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding EngineState}" Value="{x:Static svc:HealthCheckState.Warning}">
+                                                    <Setter Property="Symbol" Value="Warning24" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding EngineState}" Value="{x:Static svc:HealthCheckState.Critical}">
+                                                    <Setter Property="Symbol" Value="ErrorCircle24" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                    <TextBlock
+                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{x:Static res:Strings.Health_Check_Engine_Title}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop4}"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{Binding EngineCheck.Summary}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop4}"
+                                        Foreground="{StaticResource TextDimBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{Binding EngineCheck.Detail}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{Binding EngineCheck.Detail, Converter={StaticResource NullToCollapsed}}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Check 3: Recent engine logs -->
+                        <Border
+                            x:Name="LogsCheckCard"
+                            Margin="{DynamicResource SpaceTop8}"
+                            Style="{StaticResource HealthCheckCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon Foreground="{Binding LogsBrushKey, Converter={StaticResource ResourceKeyToBrush}}">
+                                    <ui:SymbolIcon.Style>
+                                        <Style BasedOn="{StaticResource CheckStateIconBaseStyle}" TargetType="ui:SymbolIcon">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding LogsState}" Value="{x:Static svc:HealthCheckState.Warning}">
+                                                    <Setter Property="Symbol" Value="Warning24" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding LogsState}" Value="{x:Static svc:HealthCheckState.Critical}">
+                                                    <Setter Property="Symbol" Value="ErrorCircle24" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:SymbolIcon.Style>
+                                </ui:SymbolIcon>
+                                <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                    <TextBlock
+                                        Foreground="{StaticResource TextPrimaryBrush}"
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{x:Static res:Strings.Health_Check_Logs_Title}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop4}"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{Binding LogsCheck.Summary}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop4}"
+                                        FontFamily="Consolas"
+                                        Foreground="{StaticResource TextDimBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{Binding LogsCheck.Detail}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{Binding LogsCheck.Detail, Converter={StaticResource NullToCollapsed}}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border
+                    Grid.Row="3"
+                    Margin="{DynamicResource SpaceTop16}"
+                    Style="{StaticResource RowDividerStyle}" />
+
+                <!-- Contextual footer actions -->
+                <WrapPanel
+                    Grid.Row="4"
+                    Margin="{DynamicResource SpaceTop12}"
+                    HorizontalAlignment="Right">
+                    <ui:Button
+                        x:Name="AcceptBaselineButton"
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        Appearance="Secondary"
+                        Command="{Binding AcceptSteamBaselineCommand}"
+                        Content="{x:Static res:Strings.Health_Action_AcceptBaseline}"
+                        Icon="{ui:SymbolIcon CheckmarkCircle24}"
+                        IsVisibleChanged="ActionButton_IsVisibleChanged"
+                        Visibility="{Binding ShowAcceptSteamBaseline, Converter={StaticResource BoolToVis}}" />
+                    <ui:Button
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        Appearance="Caution"
+                        Command="{Binding GoToReinstallEngineCommand}"
+                        Content="{x:Static res:Strings.Health_Action_ReinstallEngine}"
+                        Icon="{ui:SymbolIcon ShieldTask24}"
+                        Visibility="{Binding ShowReinstallAction, Converter={StaticResource BoolToVis}}" />
+                    <ui:Button
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        Appearance="Secondary"
+                        Command="{Binding GoToMaintenanceCommand}"
+                        Content="{x:Static res:Strings.Health_Action_GoToMaintenance}"
+                        Icon="{ui:SymbolIcon Wrench24}"
+                        Visibility="{Binding ShowMaintenanceAction, Converter={StaticResource BoolToVis}}" />
+                    <ui:Button
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        Appearance="Secondary"
+                        Command="{Binding RunManualScanCommand}"
+                        Content="{x:Static res:Strings.Health_Action_Rescan}"
+                        Icon="{ui:SymbolIcon ArrowSync24}" />
+                    <ui:Button
+                        x:Name="CloseHealthOverlayButton"
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        Appearance="Primary"
+                        AutomationProperties.Name="{x:Static res:Strings.Health_Action_Close}"
+                        Command="{Binding CloseOverlayCommand}"
+                        Content="{x:Static res:Strings.Health_Action_Close}" />
+                </WrapPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

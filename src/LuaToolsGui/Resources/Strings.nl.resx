@@ -1050,4 +1050,57 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Standaard uit</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>OPGESLAGEN SPELLEN</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Nog geen aangepaste mappen.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL-STATUS</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>Status van AmethystTool &amp; Steam</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Controleert lokaal je Steam-build, AmethystTool v1.8.1-bestanden in tools/ en de Steam-hoofdmap en recente engine-logs (100% offline).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Status nu controleren</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Bezig met scannen…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Laatste resultaat bekijken</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Pop-up bij opstarten tonen, ook als alles gezond is</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Standaard uitgeschakeld. Meldingen openen automatisch bij een Steam-update of engine-fout.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Nog niet gescand</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Bezig met scannen…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Gezond</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam bijgewerkt — controle aanbevolen</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Aandacht vereist</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Fout gedetecteerd</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Laatste controle: nog niet uitgevoerd in deze sessie</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Laatste controle: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Lokale statusscan voltooid</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnose voor Steam en AmethystTool v1.8.1</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Alles ziet er gezond uit. Steam-build, AmethystTool-bestanden en recente logs tonen geen problemen.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Alles ziet er gezond uit. Lokale basislijn opgeslagen voor deze Steam-build om toekomstige Valve-updates automatisch te herkennen.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Steam-bestanden zijn gewijzigd sinds de laatste gezonde scan ({0} → {1}). Als hooks of downloads falen, controleer of AmethystTool opnieuw gevalideerd moet worden.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>Een of meer kritieke problemen gedetecteerd. Bekijk de details hieronder voordat je spellen via Steam start.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Steam-build (steam.exe &amp; steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Steam-installatiemap kon niet worden gevonden.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Vereist Steam-bestand ontbreekt: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>Build {0} komt overeen met je lokale basislijn.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Build {0} opgeslagen als lokale gezonde basislijn.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam is gewijzigd van {0} naar {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Build {0} gecontroleerd (basislijn nog niet opgeslagen omdat een andere controle mislukte).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integriteit van AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Bestanden in de Steam-map en onderhoudshulpprogramma's ({0}) zijn aanwezig en intact.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Ontbrekend(e) of beschadigd(e) engine-bestand(en): {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Kan engine-bestanden niet controleren zonder geldige Steam-map.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Recente engine-logs</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>Geen recente AmethystTool-logbestanden gevonden.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} logbestand(en) van de laatste sessie gecontroleerd — geen hook-, handtekening- of Lua-sandboxfouten.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{0} kritieke hook-/handtekeningfout(en) gevonden in {1} logbestand(en).</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{0} Lua-sandboxblokkade(n) gevonden in {1} logbestand(en).</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{0} kritieke fout(en) en {1} Lua-sandboxblokkade(n) gevonden in {2} logbestand(en).</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Huidige build bevestigen</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>Ga naar AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Onderhoud openen</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Opnieuw scannen</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Begrepen</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>Huidige Steam-build opgeslagen als nieuwe gezonde basislijn.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Kan de Steam-basislijn niet opslaan. Controleer of Steam is ingesteld.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Enkele lokale statuscontroles vereisen je aandacht.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Kan de statuscontrole niet voltooien: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Kan {0} nu niet controleren omdat Steam of een ander proces dit bestand gebruikt.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool is inactief — een andere backend gebruikt de Steam-proxysleuf.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool is niet geïnstalleerd in Steam.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kan engine-bestand(en) in gebruik niet lezen: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool-payload is aanwezig, maar onderhoudstools in tools/ ontbreken: {0}</value></data>
 </root>

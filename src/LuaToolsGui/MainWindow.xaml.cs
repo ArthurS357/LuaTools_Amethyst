@@ -17,6 +17,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     private readonly TrayService _tray;
     private readonly IServiceProvider _services;
     private IInputElement? _shortcutsReturnFocus;
+    private IInputElement? _healthReturnFocus;
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings,
         SteamService steam)
@@ -60,7 +61,14 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         RootNavigation.Navigated += (_, e) => CurrentPage = e.Page as DependencyObject;
         viewModel.CanOpenKeyboardShortcuts = () => !HasBlockingModalOtherThanShortcuts(viewModel);
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
-        Closed += (_, _) => viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        viewModel.HealthScan.PropertyChanged += OnHealthScanPropertyChanged;
+        viewModel.HealthScan.ScanStarting += OnHealthScanStarting;
+        Closed += (_, _) =>
+        {
+            viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+            viewModel.HealthScan.PropertyChanged -= OnHealthScanPropertyChanged;
+            viewModel.HealthScan.ScanStarting -= OnHealthScanStarting;
+        };
         PreviewKeyDown += (_, e) =>
         {
             if (HandlePreviewKeyDown(e.Key, Keyboard.Modifiers, e.IsRepeat)) e.Handled = true;
@@ -141,6 +149,44 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
             ShortcutsHelpButton.Focus();
     }
 
+    private void OnHealthScanStarting(object? sender, EventArgs e)
+    {
+        if (DataContext is MainViewModel vm && !vm.HealthScan.IsOverlayOpen)
+            _healthReturnFocus ??= Keyboard.FocusedElement;
+    }
+
+    private void OnHealthScanPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (DataContext is not MainViewModel vm)
+            return;
+
+        if (e.PropertyName == nameof(HealthScanViewModel.IsScanning)
+            && !vm.HealthScan.IsScanning
+            && !vm.HealthScan.IsOverlayOpen)
+        {
+            _healthReturnFocus = null;
+            return;
+        }
+
+        if (e.PropertyName != nameof(HealthScanViewModel.IsOverlayOpen))
+            return;
+
+        if (vm.HealthScan.IsOverlayOpen)
+        {
+            _healthReturnFocus ??= Keyboard.FocusedElement ?? RootNavigation;
+            Motion.AnimateEntrance(HealthOverlay.Dialog, fromY: 12, duration: Motion.ViewTransitionDuration);
+            Dispatcher.BeginInvoke(() => HealthOverlay.CloseHealthOverlayButton.Focus(), DispatcherPriority.Input);
+            return;
+        }
+
+        IInputElement? returnTarget = _healthReturnFocus;
+        _healthReturnFocus = null;
+        if (returnTarget is UIElement { IsVisible: true, Focusable: true, IsEnabled: true } target)
+            target.Focus();
+        else if (RootNavigation.IsVisible)
+            RootNavigation.Focus();
+    }
+
     // ── Keyboard shortcuts ──────────────────────────────────────────
 
     // A held key repeats: one action per press, not a flicker that rewrites settings.json or bounces tabs.
@@ -163,10 +209,21 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 
         if (modifiers == ModifierKeys.None)
         {
-            // Esc / F1 close the shortcuts guide first; a dialog window or onboarding above it keeps the key.
-            if ((key is Key.Escape or Key.F1) && vm.IsKeyboardShortcutsOpen)
+            // HealthOverlay sits above ShortcutsOverlay in Z-order; a dialog window or onboarding above it keeps the key.
+            if (key == Key.Escape && vm.HealthScan.IsOverlayOpen)
             {
                 if (System.Windows.Interop.ComponentDispatcher.IsThreadModal || vm.Onboarding is { IsOpen: true })
+                    return false;
+                vm.HealthScan.CloseOverlayCommand.Execute(null);
+                return true;
+            }
+
+            // Esc / F1 close the shortcuts guide next (never behind HealthOverlay); modal/onboarding above it keeps the key.
+            if ((key is Key.Escape or Key.F1) && vm.IsKeyboardShortcutsOpen)
+            {
+                if (System.Windows.Interop.ComponentDispatcher.IsThreadModal
+                    || vm.Onboarding is { IsOpen: true }
+                    || vm.HealthScan.IsOverlayOpen)
                     return false;
                 vm.CloseKeyboardShortcutsCommand.Execute(null);
                 return true;
@@ -231,10 +288,14 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     /// Navigated: WPF-UI keeps its content presenter internal.</summary>
     private DependencyObject? CurrentPage { get; set; }
 
+    internal bool HasAnyOpenInPageOverlay() =>
+        HasOpenOverlay(CurrentPage, TryFindResource("ScrimBrush"), TryFindResource("ScrimSoftBrush"));
+
     private bool HasBlockingModalOtherThanShortcuts(MainViewModel vm) =>
         System.Windows.Interop.ComponentDispatcher.IsThreadModal
         || vm.Onboarding is { IsOpen: true }
-        || HasOpenOverlay(CurrentPage, TryFindResource("ScrimBrush"), TryFindResource("ScrimSoftBrush"));
+        || vm.HealthScan.IsOverlayOpen
+        || HasAnyOpenInPageOverlay();
 
     private bool ShortcutsBlocked(MainViewModel vm) =>
         vm.IsKeyboardShortcutsOpen || HasBlockingModalOtherThanShortcuts(vm);

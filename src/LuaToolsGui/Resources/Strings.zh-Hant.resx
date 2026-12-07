@@ -1050,4 +1050,57 @@ SHA-256 {3}
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>預設關閉</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>存檔</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>尚無自訂資料夾。</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL 健康狀態</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool 與 Steam 健康狀態</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>純本機檢查目前 Steam 版本、tools/ 與 Steam 根目錄中的 AmethystTool v1.8.1 檔案完整性及近期引擎記錄（100% 離線）。</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>立即檢查健康狀態</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>掃描中…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>檢視上次結果</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>即使狀態正常也在啟動時顯示彈窗</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>預設關閉。偵測到 Steam 更新或引擎故障時仍會自動開啟警示。</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>尚未掃描</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>掃描中…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>正常</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam 已更新 — 建議檢查</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>需要注意</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>偵測到故障</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>上次檢查：本次工作階段尚未執行</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>上次檢查：{0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>本機健康掃描已完成</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam 與 AmethystTool v1.8.1 離線診斷</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>一切正常。Steam 版本、AmethystTool 檔案與近期記錄均未發現異常。</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>一切正常。已儲存此 Steam 版本的本機基準，未來 Valve 更新將自動偵測。</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>自上次健康掃描以來，Steam 二進位檔案已變更（{0} → {1}）。若 Hook 或下載異常，請確認是否需要重新驗證或遷移。</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>偵測到一項或多項重大問題。透過 Steam 啟動遊戲前，請先檢視下方詳細資訊。</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Steam 版本（steam.exe 與 steamclient64.dll）</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>找不到 Steam 安裝資料夾。</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>缺少必要的 Steam 檔案：{0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>版本 {0} 符合您的本機基準。</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>已將版本 {0} 記錄為本機健康基準。</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam 已從 {0} 變更為 {1}。</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>已檢查版本 {0}（因另一項檢查失敗，尚未儲存基準）。</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 完整性</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steam 根目錄檔案與維護工具（{0}）皆存在且完整。</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>缺少或已損毀的引擎檔案：{0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>沒有有效的 Steam 資料夾，無法檢查引擎檔案。</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>近期引擎記錄</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>找不到近期的 AmethystTool 記錄檔。</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>已檢查最近工作階段的 {0} 個記錄檔 — 無 Hook、特徵碼或 Lua 沙盒錯誤。</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>在 {1} 個記錄檔中發現 {0} 個嚴重的 Hook/特徵碼錯誤。</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>在 {1} 個記錄檔中發現 {0} 次 Lua 沙盒封鎖。</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>在 {2} 個記錄檔中發現 {0} 個嚴重錯誤與 {1} 次 Lua 沙盒封鎖。</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>確認目前版本</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>前往 AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>開啟維護頁面</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>重新掃描</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>知道了</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>已將目前 Steam 版本儲存為新的健康基準。</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>無法儲存 Steam 基準，請確認 Steam 已正確設定。</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>部分本機健康檢查需要您的留意。</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>無法完成健康掃描：{0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>因為 Steam 或其他程序正在使用，目前無法檢查 {0}。</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool 目前未啟用 — 另一個後端正在佔用 Steam 代理插槽。</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>Steam 中尚未安裝 AmethystTool。</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>無法讀取使用中的引擎檔案：{0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool 主檔案存在，但 tools/ 中缺少維護工具：{0}</value></data>
 </root>

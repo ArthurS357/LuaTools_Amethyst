@@ -33,6 +33,11 @@ public class AppSettings
     // settings.json written before 1.8.3, which reads as "not dismissed" (banner shown), so no migration.
     public bool? FixesOrphanBannerDismissed { get; set; }
 
+    // Local AmethystTool x Steam health scan (1.10.2): show the completion pop-up on startup even when
+    // every check is healthy. Nullable so "never set" (→ default OFF, pop up only on Steam updates or
+    // failures to avoid alert fatigue) is distinguishable from an explicit choice.
+    public bool? HealthScanShowPopupWhenHealthy { get; set; }
+
     // Manage-page results-per-page. 0 = "All" (single infinite scroll). Nullable so "never set"
     // (→ default 24) is distinguishable from an explicit choice.
     public int? ManagePageSize { get; set; }
@@ -645,6 +650,16 @@ public sealed class SettingsService
         set { _settings.FixesOrphanBannerDismissed = value ? true : null; Save(); }
     }
 
+    /// <summary>
+    /// Whether the startup background health scan opens its completion pop-up even when everything is
+    /// healthy (default OFF — pops up automatically only on Steam updates or detected failures).
+    /// </summary>
+    public bool HealthScanShowPopupWhenHealthy
+    {
+        get => _settings.HealthScanShowPopupWhenHealthy ?? false;
+        set { _settings.HealthScanShowPopupWhenHealthy = value ? true : null; Save(); }
+    }
+
     private void Load()
     {
         // Prefer the primary file; fall back to the last-good .bak. Crucially, NEVER silently reset a
@@ -734,7 +749,8 @@ public sealed class SettingsService
             && _settings.GithubDownloadMirrors is null
             && _settings.GithubApiMirrors is null
             && _settings.DnsMode is null
-            && _settings.FixesOrphanBannerDismissed is null;
+            && _settings.FixesOrphanBannerDismissed is null
+            && _settings.HealthScanShowPopupWhenHealthy is null;
         if (empty)
         {
             foreach (string p in new[] { _filePath, _bakPath, _tmpPath })

@@ -39,6 +39,8 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("SettingsAccountSection")]
     [InlineData("SettingsHubcapSection")]
     [InlineData("SettingsNetworkSection")]
+    [InlineData("SettingsHealthScanSection")]
+    [InlineData("HealthScanOverlay")]
     [InlineData("AddLocalPackagesSection")]
     [InlineData("AddSpotlightCard")]
     [InlineData("AddSourcesSection")]
@@ -77,6 +79,8 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("SettingsAccountSection.xaml")]
     [InlineData("SettingsHubcapSection.xaml")]
     [InlineData("SettingsNetworkSection.xaml")]
+    [InlineData("SettingsHealthScanSection.xaml")]
+    [InlineData("HealthScanOverlay.xaml")]
     public void No_page_file_creeps_back_to_800_lines(string file) =>
         File.ReadAllLines(Path.Combine(ViewsDir(), file)).Length.Should().BeLessThan(800);
 
@@ -117,6 +121,8 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.SettingsAccountSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsHubcapSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsNetworkSection().Should().NotBeNull();
+            new LuaToolsGui.Views.SettingsHealthScanSection().Should().NotBeNull();
+            new LuaToolsGui.Views.HealthScanOverlay().Should().NotBeNull();
             new LuaToolsGui.Views.AddLocalPackagesSection().Should().NotBeNull();
             new LuaToolsGui.Views.AddSpotlightCard().Should().NotBeNull();
             new LuaToolsGui.Views.AddSourcesSection().Should().NotBeNull();

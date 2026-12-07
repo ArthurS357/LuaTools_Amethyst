@@ -1085,4 +1085,57 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Off by default</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>SAVES</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>No custom folders yet.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL HEALTH</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool &amp; Steam health</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Checks your local Steam build, AmethystTool v1.8.1 files in tools/ and the Steam root, and recent engine logs (100% offline).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Check health now</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>View last result</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Show pop-up on startup even when healthy</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Off by default. Alerts still open automatically when a Steam update or engine failure is detected.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Not scanned yet</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Healthy</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam updated — check recommended</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Failure detected</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Last check: not run yet in this session</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Last check: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Local health scan completed</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnostics for Steam and AmethystTool v1.8.1</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Everything looks healthy. Steam build, AmethystTool files and recent logs show no signs of breakage.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Everything looks healthy. Local baseline saved for this Steam build so future Valve updates are detected automatically.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Steam binaries changed since your last healthy scan ({0} → {1}). If hooks or downloads misbehave, confirm whether AmethystTool needs a re-check or auto-migration.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>One or more critical issues were detected. Review the details below before launching games through Steam.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Steam build (steam.exe &amp; steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Steam installation folder could not be found.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Missing required Steam binary: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>Build {0} matches your local baseline.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Build {0} recorded as the local healthy baseline.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam changed from {0} to {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Build {0} inspected (baseline not saved yet because another check failed).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 integrity</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Payload in Steam root and maintenance tools ({0}) are present and intact.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Missing or corrupted engine file(s): {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Cannot inspect engine files without a valid Steam folder.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Recent engine logs</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>No recent AmethystTool log files were found.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Inspected {0} log file(s) from the latest session — no hook, signature or Lua sandbox failures.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Found {0} critical hook/signature error(s) across {1} log file(s).</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Found {0} Lua sandbox block(s) across {1} log file(s).</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Found {0} critical error(s) and {1} Lua sandbox block(s) across {2} log file(s).</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Confirm current build</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>Go to AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Open Maintenance</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Scan again</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Got it</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>Current Steam build saved as the new healthy baseline.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Could not save the Steam baseline. Check that Steam is configured.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Some local health checks require your attention.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Could not complete the health scan: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Could not inspect {0} right now because Steam or another process is using it.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool is inactive — another backend holds the Steam proxy slot.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool is not installed in Steam.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Could not read engine file(s) while in use: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool payload is present, but maintenance CLIs in tools/ are missing: {0}</value></data>
 </root>

@@ -1050,4 +1050,57 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Dezactivat implicit</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>SALVĂRI</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Încă nu există foldere personalizate.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>STAREA AMETHYSTTOOL</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>Starea AmethystTool și Steam</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Verifică local versiunea Steam, integritatea fișierelor AmethystTool v1.8.1 din tools/ și rădăcina Steam și jurnalele recente ale motorului (100% offline).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Verifică starea acum</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Se scanează…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Vezi ultimul rezultat</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Afișează fereastra la pornire chiar și când totul este sănătos</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Dezactivat implicit. Alertele se deschid în continuare automat când este detectată o actualizare Steam sau o eroare a motorului.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Nescanat încă</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Se scanează…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Sănătos</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam actualizat — verificare recomandată</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Necesită atenție</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Eroare detectată</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Ultima verificare: nerulată în această sesiune</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Ultima verificare: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Scanarea locală de stare a fost finalizată</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnosticare offline pentru Steam și AmethystTool v1.8.1</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Totul pare sănătos. Versiunea Steam, fișierele AmethystTool și jurnalele recente nu arată semne de defecțiune.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Totul pare sănătos. Baza de referință locală a fost salvată pentru această versiune Steam pentru a detecta automat viitoarele actualizări Valve.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Binarele Steam s-au schimbat de la ultima scanare sănătoasă ({0} → {1}). Dacă hook-urile sau descărcările eșuează, verifică dacă AmethystTool necesită revalidare.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>Au fost detectate una sau mai multe probleme critice. Consultă detaliile de mai jos înainte de a lansa jocuri prin Steam.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Versiune Steam (steam.exe și steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Folderul de instalare Steam nu a putut fi găsit.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Lipsește un fișier binar Steam necesar: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>Versiunea {0} corespunde bazei de referință locale.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Versiunea {0} a fost înregistrată ca bază de referință locală sănătoasă.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam s-a schimbat de la {0} la {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Versiunea {0} inspectată (baza nu a fost salvată deoarece o altă verificare a eșuat).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritatea AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Fișierele din rădăcina Steam și instrumentele de mentenanță ({0}) sunt prezente și intacte.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Fișiere ale motorului lipsă sau corupte: {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Nu se pot inspecta fișierele motorului fără un folder Steam valid.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Jurnale recente ale motorului</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>Nu s-au găsit fișiere jurnal recente AmethystTool.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>S-au inspectat {0} fișier(e) jurnal din ultima sesiune — fără erori de hook, semnătură sau sandbox Lua.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>S-au găsit {0} erori critice de hook/semnătură în {1} fișier(e) jurnal.</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>S-au găsit {0} blocări ale sandbox-ului Lua în {1} fișier(e) jurnal.</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>S-au găsit {0} erori critice și {1} blocări ale sandbox-ului Lua în {2} fișier(e) jurnal.</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Confirmă versiunea curentă</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>Mergi la AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Deschide Mentenanță</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Scanează din nou</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Am înțeles</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>Versiunea curentă Steam a fost salvată ca noua bază de referință sănătoasă.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Nu s-a putut salva baza de referință Steam. Verifică dacă Steam este configurat.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Unele verificări locale de sănătate necesită atenția ta.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Nu s-a putut finaliza scanarea de sănătate: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Nu s-a putut inspecta {0} acum deoarece Steam sau un alt proces îl folosește.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool este inactiv — un alt backend ocupă slotul proxy Steam.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool nu este instalat în Steam.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Nu s-au putut citi fișierele motorului cât timp sunt utilizate: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Fișierele AmethystTool sunt prezente, dar lipsesc instrumentele de mentenanță din tools/: {0}</value></data>
 </root>

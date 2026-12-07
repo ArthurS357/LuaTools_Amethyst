@@ -138,6 +138,20 @@ public sealed class PersistenceTests : IDisposable
         settings.FastFetch.Should().BeFalse();
         settings.PluginAutoUpdate.Should().BeFalse(
             "swapping a DLL next to steam.exe and restarting Steam, unattended and unprompted, is opt-in");
+        settings.HealthScanShowPopupWhenHealthy.Should().BeFalse(
+            "the startup health scan pops up silently only on alerts unless opted in");
+    }
+
+    [Fact]
+    public void Health_scan_popup_preference_round_trips_and_clears_cleanly()
+    {
+        var settings = new SettingsService(_dir) { HealthScanShowPopupWhenHealthy = true };
+        new SettingsService(_dir).HealthScanShowPopupWhenHealthy.Should().BeTrue();
+        File.Exists(SettingsFile).Should().BeTrue();
+
+        settings.HealthScanShowPopupWhenHealthy = false;
+        new SettingsService(_dir).HealthScanShowPopupWhenHealthy.Should().BeFalse();
+        File.Exists(SettingsFile).Should().BeFalse("clearing the sole setting leaves no settings file behind");
     }
 
     [Fact]

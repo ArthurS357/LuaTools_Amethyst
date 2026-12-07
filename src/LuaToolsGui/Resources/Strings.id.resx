@@ -1050,4 +1050,57 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Nonaktif secara default</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>SAVE</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Belum ada folder khusus.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>KESEHATAN AMETHYSTTOOL</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>Kesehatan AmethystTool &amp; Steam</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Memeriksa build Steam lokal, integritas file AmethystTool v1.8.1 di tools/ dan direktori utama Steam, serta log mesin terbaru (100% luring).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Periksa kesehatan sekarang</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Memindai…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Lihat hasil terakhir</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Tampilkan pop-up saat mulai meskipun semuanya sehat</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Mati secara bawaan. Peringatan tetap terbuka otomatis saat pembaruan Steam atau kegagalan mesin terdeteksi.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Belum dipindai</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Memindai…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Sehat</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam diperbarui — disarankan cek</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Perlu perhatian</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Kegagalan terdeteksi</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Pemeriksaan terakhir: belum dijalankan di sesi ini</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Pemeriksaan terakhir: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Pemindaian kesehatan lokal selesai</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnostik luring untuk Steam dan AmethystTool v1.8.1</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Semuanya terlihat sehat. Build Steam, file AmethystTool, dan log terbaru tidak menunjukkan tanda kerusakan.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Semuanya terlihat sehat. Baseline lokal disimpan untuk build Steam ini agar pembaruan Valve mendatang terdeteksi otomatis.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Biner Steam berubah sejak pemindaian sehat terakhir ({0} → {1}). Jika hook atau unduhan bermasalah, periksa apakah AmethystTool perlu validasi ulang.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>Satu atau lebih masalah kritis terdeteksi. Tinjau detail di bawah sebelum menjalankan game melalui Steam.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Build Steam (steam.exe &amp; steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Folder instalasi Steam tidak dapat ditemukan.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Biner Steam wajib hilang: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>Build {0} cocok dengan baseline lokal Anda.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Build {0} dicatat sebagai baseline sehat lokal.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam berubah dari {0} ke {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Build {0} diperiksa (baseline belum disimpan karena pemeriksaan lain gagal).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritas AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>File di direktori utama Steam dan alat pemeliharaan ({0}) tersedia dan utuh.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>File mesin hilang atau rusak: {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Tidak dapat memeriksa file mesin tanpa folder Steam yang valid.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Log mesin terbaru</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>Tidak ada file log AmethystTool terbaru yang ditemukan.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} file log dari sesi terbaru diperiksa — tidak ada kegagalan hook, tanda tangan, atau sandbox Lua.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Ditemukan {0} kesalahan kritis hook/tanda tangan pada {1} file log.</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Ditemukan {0} pemblokiran sandbox Lua pada {1} file log.</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Ditemukan {0} kesalahan kritis dan {1} pemblokiran sandbox Lua pada {2} file log.</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Konfirmasi build saat ini</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>Buka AmethystTool</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Buka Pemeliharaan</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Pindai lagi</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Mengerti</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>Build Steam saat ini disimpan sebagai baseline sehat baru.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Tidak dapat menyimpan baseline Steam. Pastikan Steam sudah dikonfigurasi.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Beberapa pemeriksaan kesehatan lokal memerlukan perhatian Anda.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Tidak dapat menyelesaikan pemindaian kesehatan: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Tidak dapat memeriksa {0} saat ini karena Steam atau proses lain sedang menggunakannya.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool tidak aktif — backend lain memegang slot proxy Steam.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool tidak terpasang di Steam.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Tidak dapat membaca file engine saat sedang digunakan: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Payload AmethystTool ada, tetapi alat pemeliharaan di tools/ tidak ditemukan: {0}</value></data>
 </root>

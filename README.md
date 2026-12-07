@@ -632,6 +632,11 @@ In the 1.10.2 internal build (`main`, no release yet):
   rows with their App ID.
 - **FastFetch stays off** unless you turn it on: a `luatools://` install fetches the manifest for that install only
   and no longer saves FastFetch as on, and the first-run *Apply recommended settings* no longer turns it on.
+- **Local health scan (`AmethystTool` × Steam)** — 100% offline diagnostics checking `steam.exe` and `steamclient64.dll`
+  against a local `health-baseline.json` baseline, `AmethystTool v1.8.1` payload and `tools/` binaries
+  (`version_pin.exe`, `pattern_migrate.exe`), and recent engine logs for hook, signature, or Lua sandbox failures. Runs
+  in the background on startup (popping up on alerts, or always if opted in) and on demand via *Check health now* in
+  *Settings → Backup & Maintenance*.
 
 ## Configuration
 

@@ -61,9 +61,10 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
 
     private string EffectiveStateDir => StateDirectoryOverride ?? StateDir;
     private string EffectiveManifestPath => Path.Combine(EffectiveStateDir, "installed.json");
-    private string EffectiveToolsDir => Path.Combine(EffectiveStateDir, AmethystToolPlan.ToolsDirectory);
+    internal string EffectiveToolsDir => Path.Combine(EffectiveStateDir, AmethystToolPlan.ToolsDirectory);
 
     private string? SteamDir => steam.EffectivePath;
+    internal ActiveBackend ActiveBackend => unlocker.ActiveBackend;
 
     private GithubRelease? _cachedLatest;
 

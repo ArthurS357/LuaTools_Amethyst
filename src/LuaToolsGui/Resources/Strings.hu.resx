@@ -1050,4 +1050,57 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Alapértelmezés szerint ki</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>MENTÉSEK</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Még nincsenek egyéni mappák.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL ÁLLAPOT</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool és Steam állapota</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Helyileg ellenőrzi a Steam buildet, az AmethystTool v1.8.1 fájljait a tools/ és a Steam gyökérmappájában, valamint a friss naplókat (100% offline).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Állapot ellenőrzése most</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Vizsgálat…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Utolsó eredmény megtekintése</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Felugró ablak megjelenítése indításkor akkor is, ha minden rendben van</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Alapértelmezés szerint ki van kapcsolva. Steam-frissítés vagy motorhiba esetén továbbra is automatikusan megnyílik.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Még nem ellenőrzött</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Vizsgálat…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Egészséges</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>A Steam frissült — ellenőrzés javasolt</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Figyelmet igényel</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Hiba észlelve</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Utolsó ellenőrzés: még nem futott ebben a munkamenetben</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Utolsó ellenőrzés: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Helyi állapotvizsgálat kész</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnosztika a Steamhez és az AmethystTool v1.8.1-hez</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Minden rendben van. A Steam build, az AmethystTool fájlok és a friss naplók nem mutatnak hibát.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Minden rendben van. A helyi alapvonal elmentve ehhez a Steam buildhez a későbbi Valve-frissítések automatikus észleléséhez.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>A Steam binárisai megváltoztak az utolsó egészséges vizsgálat óta ({0} → {1}). Ha a hookok vagy letöltések hibáznak, ellenőrizze az AmethystTool érvényességét.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>Egy vagy több kritikus hiba észlelve. Tekintse át az alábbi részleteket, mielőtt játékot indít a Steamen.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Steam build (steam.exe és steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>A Steam telepítési mappája nem található.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Hiányzó kötelező Steam bináris: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>A(z) {0} build megegyezik a helyi alapvonallal.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>A(z) {0} build rögzítve lett helyi egészséges alapvonalként.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>A Steam megváltozott: {0} → {1}.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>A(z) {0} build ellenőrizve (az alapvonal még nem menthető, mert egy másik ellenőrzés sikertelen volt).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 integritás</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>A Steam gyökerében lévő fájlok és a karbantartó eszközök ({0}) megvannak és épek.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Hiányzó vagy sérült motorfájl(ok): {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Érvényes Steam mappa nélkül a motorfájlok nem ellenőrizhetők.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Friss motornaplók</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>Nem találhatók friss AmethystTool naplófájlok.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>A legutóbbi munkamenet {0} naplófájlja ellenőrizve — nincs hook-, aláírás- vagy Lua-homokozó hiba.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{0} kritikus hook-/aláíráshiba található {1} naplófájlban.</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{0} Lua-homokozó tiltás található {1} naplófájlban.</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{0} kritikus hiba és {1} Lua-homokozó tiltás található {2} naplófájlban.</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Jelenlegi build megerősítése</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>Ugrás az AmethystToolhoz</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Karbantartás megnyitása</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Újravizsgálat</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Értettem</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>A jelenlegi Steam build elmentve új egészséges alapvonalként.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Nem sikerült menteni a Steam alapvonalat. Ellenőrizze a Steam beállítását.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Néhány helyi állapotellenőrzés figyelmet igényel.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Nem sikerült befejezni az állapotellenőrzést: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>A(z) {0} jelenleg nem ellenőrizhető, mert a Steam vagy egy másik folyamat használja.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>Az AmethystTool inaktív — egy másik háttérmotor foglalja el a Steam proxy helyét.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>Az AmethystTool nincs telepítve a Steam mappájába.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>A használatban lévő motorfájl(ok) nem olvashatók: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Az AmethystTool fájljai megvannak, de hiányoznak a tools/ karbantartó eszközei: {0}</value></data>
 </root>

@@ -40,7 +40,7 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
 
     private sealed record Page(
         SettingsView View, SettingsViewModel Settings, BackupCleanupViewModel Backups, ManifestBackupViewModel Manifest,
-        SettingsService Store);
+        HealthScanViewModel HealthScan, SettingsService Store);
 
     private Page Build(Action<SettingsService>? seed = null)
     {
@@ -60,7 +60,19 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
         var installer = new LuaInstaller(steam, store, cache, new LuaVault(() => steam.StPlugInDir, Path.Combine(_root, "vault")));
         var manifest = new ManifestBackupViewModel(store, new ManifestBackupService(
             store, steam, installer, new SteamAppListCache(Path.Combine(_root, "applist.json"), handler), toast));
-        return new Page(new SettingsView(settings, backups, manifest), settings, backups, manifest, store);
+        var manifests = new InstallManifestService(Path.Combine(_root, "manifests"));
+        var gh = new GithubProxy(handler);
+        var unlocker = new UnlockerService(steam, store, cache, gh, new DownloadNotice(), manifests);
+        var removal = new PluginRemovalService(steam, manifests, unlocker);
+        var amethyst = new AmethystToolService(steam, gh, new DownloadNotice(), manifests, removal, unlocker)
+        {
+            StateDirectoryOverride = Path.Combine(_root, "amethyst-state"),
+        };
+        var healthScan = new HealthScanViewModel(
+            new AmethystHealthScanService(steam, amethyst, manifests, Path.Combine(_root, "health-state")),
+            store,
+            toast);
+        return new Page(new SettingsView(settings, backups, manifest, healthScan), settings, backups, manifest, healthScan, store);
     }
 
     [Fact]
@@ -136,14 +148,16 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
                 HasButtonFor(page.View, page.Settings.OverrideSteamFolderCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Settings.ChangeSaveBackupFolderCommand).Should().BeTrue();
 
-                // Tab 3: Backup & Maintenance — Manifest Backup + Backups + Clear AppInfo
+                // Tab 3: Backup & Maintenance — Health Scan + Manifest Backup + Backups + Clear AppInfo
                 page.View.TabBackupMaintenance.IsChecked = true;
                 window.UpdateLayout();
                 Flush();
                 page.Settings.SelectedCategory.Should().Be(SettingsCategory.BackupMaintenance);
                 page.View.BackupMaintenancePanel.IsVisible.Should().BeTrue();
+                page.View.HealthScanSection.ActualHeight.Should().BeGreaterThan(0);
                 page.View.ManifestBackupSection.ActualHeight.Should().BeGreaterThan(0);
                 page.View.BackupsSection.ActualHeight.Should().BeGreaterThan(0);
+                HasButtonFor(page.View, page.HealthScan.RunManualScanCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Manifest.BackupAllCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Manifest.VerifyCommand).Should().BeTrue();
                 HasButtonFor(page.View, page.Manifest.CancelRunCommand).Should().BeTrue();
@@ -674,6 +688,10 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
     [InlineData("Views/SettingsNetworkSection.xaml", 1068)]
     [InlineData("Views/SettingsSteamSection.xaml", 560)]
     [InlineData("Views/SettingsSteamSection.xaml", 1068)]
+    [InlineData("Views/SettingsHealthScanSection.xaml", 560)]
+    [InlineData("Views/SettingsHealthScanSection.xaml", 1068)]
+    [InlineData("Views/HealthScanOverlay.xaml", 560)]
+    [InlineData("Views/HealthScanOverlay.xaml", 1068)]
     [InlineData("Views/SettingsView.xaml", 560)]
     [InlineData("Views/SettingsView.xaml", 1068)]
     public void The_redesigned_settings_sections_load_from_compiled_BAML_at_both_widths(string view, int width) =>

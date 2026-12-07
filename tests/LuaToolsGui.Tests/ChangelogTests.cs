@@ -72,6 +72,9 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("Apply recommended settings"); // onboarding no longer turns it on
         text.Should().ContainEquivalentOf("DNS fallback");
         text.Should().ContainEquivalentOf("custom save folder");
+        text.Should().ContainEquivalentOf("Local health scan");         // AmethystTool × Steam offline check
+        text.Should().ContainEquivalentOf("health-baseline.json");      // local baseline
+        text.Should().ContainEquivalentOf("Check health now");          // manual trigger
         text.Should().ContainEquivalentOf("No new network request");    // fork policy
     }
 

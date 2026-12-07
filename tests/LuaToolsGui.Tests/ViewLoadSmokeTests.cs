@@ -30,6 +30,8 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("SettingsAccountSection")]
     [InlineData("SettingsHubcapSection")]
     [InlineData("SettingsNetworkSection")]
+    [InlineData("SettingsHealthScanSection")]
+    [InlineData("HealthScanOverlay")]
     [InlineData("FixesView")]
     [InlineData("FixesDetailFlyout")]
     [InlineData("FixesMakeFixOverlay")]

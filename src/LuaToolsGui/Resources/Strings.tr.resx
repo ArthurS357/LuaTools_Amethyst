@@ -1050,4 +1050,57 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Varsayılan olarak kapalı</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>KAYITLAR</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Henüz özel klasör yok.</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL SAĞLIĞI</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool ve Steam sağlığı</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Yerel Steam sürümünü, tools/ ve Steam kök dizinindeki AmethystTool v1.8.1 dosyalarını ve son motor günlüklerini denetler (%100 çevrimdışı).</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Sağlığı şimdi denetle</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>Taranıyor…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Son sonucu görüntüle</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>Sağlıklı olduğunda bile başlangıçta pencereyi göster</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>Varsayılan olarak kapalıdır. Steam güncellemesi veya motor hatası algılandığında uyarı yine otomatik açılır.</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>Henüz taranmadı</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>Taranıyor…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>Sağlıklı</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam güncellendi — kontrol önerilir</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>Dikkat gerekiyor</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>Hata algılandı</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>Son kontrol: bu oturumda henüz çalıştırılmadı</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>Son kontrol: {0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>Yerel sağlık taraması tamamlandı</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam ve AmethystTool v1.8.1 için çevrimdışı tanılama</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>Her şey sağlıklı görünüyor. Steam sürümü, AmethystTool dosyaları ve son günlüklerde bozulma belirtisi yok.</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Her şey sağlıklı görünüyor. Gelecekteki Valve güncellemelerini otomatik algılamak için bu Steam sürümünün yerel referansı kaydedildi.</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Son sağlıklı taramadan bu yana Steam ikili dosyaları değişti ({0} → {1}). Hook veya indirmeler bozulursa AmethystTool’un yeniden doğrulanması gerekip gerekmediğini kontrol edin.</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>Bir veya daha fazla kritik sorun algılandı. Steam üzerinden oyun başlatmadan önce aşağıdaki ayrıntıları inceleyin.</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Steam sürümü (steam.exe ve steamclient64.dll)</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Steam kurulum klasörü bulunamadı.</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>Gerekli Steam ikili dosyası eksik: {0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>Sürüm {0} yerel referansınızla eşleşiyor.</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Sürüm {0} yerel sağlıklı referans olarak kaydedildi.</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam {0} sürümünden {1} sürümüne değişti.</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Sürüm {0} incelendi (başka bir denetim başarısız olduğu için referans henüz kaydedilmedi).</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 bütünlüğü</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steam kök dizinindeki dosyalar ve bakım araçları ({0}) mevcut ve sağlam.</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Eksik veya bozuk motor dosyaları: {0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Geçerli bir Steam klasörü olmadan motor dosyaları incelenemez.</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Son motor günlükleri</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>Yakın tarihli AmethystTool günlük dosyası bulunamadı.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Son oturuma ait {0} günlük dosyası incelendi — hook, imza veya Lua sandbox hatası yok.</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{1} günlük dosyasında {0} kritik hook/imza hatası bulundu.</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{1} günlük dosyasında {0} Lua sandbox engellemesi bulundu.</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{2} günlük dosyasında {0} kritik hata ve {1} Lua sandbox engellemesi bulundu.</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>Mevcut sürümü onayla</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>AmethystTool’a git</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>Bakımı aç</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>Tekrar tara</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>Anladım</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>Mevcut Steam sürümü yeni sağlıklı referans olarak kaydedildi.</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Steam referansı kaydedilemedi. Steam’in yapılandırıldığından emin olun.</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>Bazı yerel sağlık denetimleri dikkatinizi gerektiriyor.</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>Sağlık taraması tamamlanamadı: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Steam veya başka bir işlem tarafından kullanıldığı için {0} şu anda incelenemedi.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool etkin değil — Steam proxy yuvasını başka bir arka uç kullanıyor.</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool, Steam içinde yüklü değil.</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kullanımda olan motor dosya(ları) okunamadı: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool dosyaları mevcut ancak tools/ içindeki bakım araçları eksik: {0}</value></data>
 </root>

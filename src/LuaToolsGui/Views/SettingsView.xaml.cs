@@ -12,10 +12,12 @@ public partial class SettingsView : UserControl
     private readonly SettingsViewModel _vm;
     private readonly BackupCleanupViewModel _backups;
 
-    public SettingsView(SettingsViewModel viewModel, BackupCleanupViewModel backups, ManifestBackupViewModel manifestBackup)
+    public SettingsView(SettingsViewModel viewModel, BackupCleanupViewModel backups, ManifestBackupViewModel manifestBackup,
+        HealthScanViewModel healthScan)
     {
         InitializeComponent();
         DataContext = viewModel;
+        HealthScanSection.DataContext = healthScan;
         BackupsSection.DataContext = backups;
         ManifestBackupSection.DataContext = manifestBackup;
         _vm = viewModel;

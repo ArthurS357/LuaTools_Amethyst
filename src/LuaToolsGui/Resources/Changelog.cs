@@ -30,8 +30,10 @@ public static class Changelog
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
         new("1.10.2", "2026-12-06",
-            "Internal build: redesigns the General and Install & Network settings and keeps FastFetch off unless you turn it on.",
+            "Internal build: adds an offline local health scan (AmethystTool × Steam), redesigns General and Install & Network settings, and keeps FastFetch off unless you turn it on.",
             [
+                "Local health scan (100% offline): checks steam.exe and steamclient64.dll against your saved local baseline in health-baseline.json, verifies AmethystTool v1.8.1 payload and tools/ binaries (version_pin.exe, pattern_migrate.exe), and scans recent engine logs for hook, signature or Lua sandbox failures.",
+                "Runs in the background on startup (opening the completion pop-up automatically when Steam updates or a failure is found, or always when enabled in Maintenance) and on demand via Check health now in Settings → Backup & Maintenance.",
                 "Hubcap card: a status pill (Active, Expiring soon, Expired or No key configured), the days left, the exact expiry date and today's quota (used / limit) with its bar, above Refresh, Replace key and Clear. A replacement key is checked before it is saved, and the old one keeps working until then.",
                 "Account card: your Discord avatar with an accent ring and a session dot, your name and e-mail, a Discord · Connected badge and Sign out; as a guest, one Sign in with Discord button and the /login code box.",
                 "Language shows the active code (PT-BR, EN...) as a badge and each option with its native name and code; Start with Windows and Minimize to tray get their own icon rows.",

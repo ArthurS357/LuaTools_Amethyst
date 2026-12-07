@@ -140,6 +140,7 @@ public partial class App : Application
                 services.AddSingleton<ModeRemovalService>();
                 services.AddSingleton<PluginInstallerService>();
                 services.AddSingleton<AmethystToolService>();
+                services.AddSingleton<AmethystHealthScanService>();
                 services.AddTransient<DropInstallViewModel>(); // one per page (Home, Add)
                 services.AddSingleton<AuthService>();
                 services.AddSingleton<LuaToolsApiClient>();
@@ -183,6 +184,7 @@ public partial class App : Application
                 services.AddSingleton<ExtensionsViewModel>();
                 services.AddSingleton<AboutViewModel>();
                 services.AddSingleton<OnboardingViewModel>();
+                services.AddSingleton<HealthScanViewModel>();
                 services.AddSingleton<MainViewModel>();
                 // Pages resolved by NavigationView via the DI service provider.
                 services.AddSingleton<HomeView>();
@@ -289,6 +291,55 @@ public partial class App : Application
                 await amethyst.GetStatusAsync();
         }
         catch (Exception ex) { AppLog.Log($"startup: AmethystTool status warm-up failed: {ex.GetType().Name}: {ex.Message}"); }
+    }
+
+    /// <summary>
+    /// Runs the 100% offline local health scan (Steam build × AmethystTool v1.8.1 × engine logs) in the
+    /// background after the startup Steam flow settles, never racing Steam shutdown/relaunch or overlapping
+    /// onboarding, Startup Guard prompts, or open in-page modals.
+    /// </summary>
+    private async Task RunStartupHealthScanAsync(
+        MainWindow window,
+        MainViewModel main,
+        HealthScanViewModel healthScan,
+        Task startupSteamFlow)
+    {
+        try
+        {
+            await startupSteamFlow;
+
+            var cache = _host.Services.GetRequiredService<CacheService>();
+            bool isBlocked() =>
+                main.Onboarding.IsOpen
+                || main.IsKeyboardShortcutsOpen
+                || System.Windows.Interop.ComponentDispatcher.IsThreadModal
+                || !cache.OnboardingComplete
+                || window.HasAnyOpenInPageOverlay();
+
+            // Wait until first-run onboarding completes before scanning so fresh installs do not
+            // store a pre-onboarding report; re-scan quietly once onboarding finishes.
+            if (main.Onboarding.IsOpen || !cache.OnboardingComplete)
+            {
+                void OnOnboardingChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+                {
+                    if (e.PropertyName == nameof(OnboardingViewModel.IsOpen)
+                        && !main.Onboarding.IsOpen
+                        && cache.OnboardingComplete)
+                    {
+                        main.Onboarding.PropertyChanged -= OnOnboardingChanged;
+                        _ = healthScan.RunStartupScanAsync(isBlocked);
+                    }
+                }
+                main.Onboarding.PropertyChanged += OnOnboardingChanged;
+                return;
+            }
+
+            await healthScan.RunStartupScanAsync(isBlocked);
+        }
+        catch (Exception ex)
+        {
+            AppLog.Log($"startup: local health scan failed: {ex.GetType().Name}: {ex.Message}");
+        }
     }
 
     /// <summary>Set by OnStartup to <see cref="RunUpdateFlowAsync"/> so non-UI callers (e.g. the
@@ -1261,6 +1312,18 @@ public partial class App : Application
         });
         home.NavigateToAbout = () => Dispatcher.Invoke(window.NavigateToAbout);
 
+        var healthScanVm = _host.Services.GetRequiredService<HealthScanViewModel>();
+        healthScanVm.NavigateToMaintenance = () => Dispatcher.Invoke(() =>
+        {
+            settingsVm.SelectedCategory = SettingsCategory.BackupMaintenance;
+            window.NavigateToSettings();
+        });
+        healthScanVm.NavigateToReinstallEngine = () => Dispatcher.Invoke(() =>
+        {
+            extensionsVm.SelectedTab = ExtensionsTab.Mode;
+            window.NavigateToExtensions();
+        });
+
         // Onboarding finished applying its actions → refresh the Home dashboard tiles (mode + plugin status).
         main.Onboarding.RefreshHome = () => Dispatcher.Invoke(() => home.LoadAsync());
 
@@ -1320,7 +1383,10 @@ public partial class App : Application
             // Stop Steam, run setup if there is any, then offer Steam back. Deliberately NOT awaited: the
             // stop has a ten-second grace period, and blocking startup on it would delay the protocol
             // handler and the update flow below behind a window the user can already see and click.
-            _ = RunStartupSteamFlowAsync(window, main);
+            Task startupSteamFlow = RunStartupSteamFlowAsync(window, main);
+
+            // Background 100% offline local health scan (runs once the Steam flow settles).
+            _ = RunStartupHealthScanAsync(window, main, healthScanVm, startupSteamFlow);
         }
 
         if (url is not null)

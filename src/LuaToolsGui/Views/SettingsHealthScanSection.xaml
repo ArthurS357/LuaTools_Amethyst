@@ -1,0 +1,143 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.SettingsHealthScanSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:HealthScanViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- Settings → Backup & Maintenance: local AmethystTool × Steam health scan card and startup pop-up toggle. -->
+    <StackPanel>
+        <StackPanel Margin="{DynamicResource SpaceBottom8}" Orientation="Horizontal">
+            <ui:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="{DynamicResource FontSizeBody}"
+                Foreground="{StaticResource AccentBrush}"
+                Symbol="ShieldTask24" />
+            <TextBlock
+                Margin="{DynamicResource SpaceLeft8}"
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TextMutedBrush}"
+                Style="{StaticResource TextBody}"
+                Text="{x:Static res:Strings.Health_Section_Title}" />
+        </StackPanel>
+
+        <Border
+            x:Name="HealthCard"
+            Padding="{DynamicResource SpaceNone}"
+            Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <Grid Margin="{DynamicResource SpaceAll16}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border VerticalAlignment="Top" Style="{StaticResource RowIconTileStyle}">
+                        <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="ShieldCheckmark24" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                        <WrapPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TextBodyStrong}"
+                                Text="{x:Static res:Strings.Health_Card_Title}"
+                                TextWrapping="Wrap" />
+                            <Border
+                                x:Name="HealthStatusPill"
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{Binding OverallStatusLabel}"
+                                BorderBrush="{Binding OverallStatusBrushKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                Style="{StaticResource StatusPillStyle}">
+                                <TextBlock
+                                    x:Name="HealthStatusText"
+                                    AutomationProperties.LiveSetting="Polite"
+                                    Foreground="{Binding OverallStatusBrushKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                    Text="{Binding OverallStatusLabel}" />
+                            </Border>
+                        </WrapPanel>
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Health_Card_Subtitle}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            x:Name="HealthLastScanText"
+                            Margin="{DynamicResource SpaceTop8}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding LastScanLabel}"
+                            TextWrapping="Wrap" />
+                        <WrapPanel Margin="{DynamicResource SpaceTop12}">
+                            <ui:Button
+                                x:Name="ScanHealthNowButton"
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                Appearance="Primary"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Health_Card_Subtitle}"
+                                Command="{Binding RunManualScanCommand}"
+                                Content="{Binding ScanButtonText}"
+                                Icon="{ui:SymbolIcon ShieldTask24}" />
+                            <ui:ProgressRing
+                                Width="16"
+                                Height="16"
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Static res:Strings.Health_Status_Scanning}"
+                                IsIndeterminate="{Binding IsScanning}"
+                                Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                x:Name="ViewLastHealthReportButton"
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                Appearance="Secondary"
+                                Command="{Binding OpenLastReportCommand}"
+                                Content="{x:Static res:Strings.Health_Btn_ViewLast}"
+                                Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+
+                <Border Style="{StaticResource RowDividerStyle}" />
+
+                <Grid Margin="{DynamicResource SpaceAll16}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource RowIconTileStyle}">
+                        <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="ShieldTask24" />
+                    </Border>
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Center">
+                        <TextBlock
+                            Style="{StaticResource TextBodyStrong}"
+                            Text="{x:Static res:Strings.Health_Toggle_ShowOnHealthy}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Health_Toggle_ShowOnHealthy_Hint}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ui:ToggleSwitch
+                        x:Name="ShowPopupOnHealthyToggle"
+                        Grid.Column="2"
+                        Margin="{DynamicResource SpaceLeft12}"
+                        VerticalAlignment="Center"
+                        AutomationProperties.HelpText="{x:Static res:Strings.Health_Toggle_ShowOnHealthy_Hint}"
+                        AutomationProperties.Name="{x:Static res:Strings.Health_Toggle_ShowOnHealthy}"
+                        IsChecked="{Binding ShowPopupWhenHealthyOnStartup, Mode=TwoWay}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

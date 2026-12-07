@@ -1050,4 +1050,57 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>既定でオフ</value></data>
   <data name="Settings_Section_Saves" xml:space="preserve"><value>セーブ</value></data>
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>カスタムフォルダーはまだありません。</value></data>
+  <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL の健全性</value></data>
+  <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool と Steam の健全性</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>ローカルの Steam ビルド、tools/ および Steam ルート内の AmethystTool v1.8.1 ファイル、最近のエンジンログを検査します（100% オフライン）。</value></data>
+  <data name="Health_Btn_ScanNow" xml:space="preserve"><value>今すぐチェック</value></data>
+  <data name="Health_Btn_Scanning" xml:space="preserve"><value>スキャン中…</value></data>
+  <data name="Health_Btn_ViewLast" xml:space="preserve"><value>前回の結果を表示</value></data>
+  <data name="Health_Toggle_ShowOnHealthy" xml:space="preserve"><value>正常時でも起動時にポップアップを表示する</value></data>
+  <data name="Health_Toggle_ShowOnHealthy_Hint" xml:space="preserve"><value>既定ではオフです。Steam の更新またはエンジンの障害を検出した場合は自動で表示されます。</value></data>
+  <data name="Health_Status_NotScanned" xml:space="preserve"><value>未スキャン</value></data>
+  <data name="Health_Status_Scanning" xml:space="preserve"><value>スキャン中…</value></data>
+  <data name="Health_Status_Healthy" xml:space="preserve"><value>正常</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam が更新されました — 確認を推奨</value></data>
+  <data name="Health_Status_Attention" xml:space="preserve"><value>注意が必要</value></data>
+  <data name="Health_Status_Critical" xml:space="preserve"><value>障害を検出</value></data>
+  <data name="Health_LastScan_Never" xml:space="preserve"><value>最終チェック：このセッションでは未実行</value></data>
+  <data name="Health_LastScan_At" xml:space="preserve"><value>最終チェック：{0}</value></data>
+  <data name="Health_Popup_Title" xml:space="preserve"><value>ローカル健全性スキャン完了</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam と AmethystTool v1.8.1 のオフライン診断</value></data>
+  <data name="Health_Summary_Healthy" xml:space="preserve"><value>すべて正常です。Steam ビルド、AmethystTool ファイル、最近のログに異常はありません。</value></data>
+  <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>すべて正常です。今後の Valve 更新を自動検出するため、この Steam ビルドのローカルベースラインを保存しました。</value></data>
+  <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>前回の正常なスキャン以降、Steam バイナリが変更されました（{0} → {1}）。フックやダウンロードに不具合がある場合は再検証を確認してください。</value></data>
+  <data name="Health_Summary_Critical" xml:space="preserve"><value>1 つ以上の重大な問題が検出されました。Steam からゲームを起動する前に下の詳細を確認してください。</value></data>
+  <data name="Health_Check_Steam_Title" xml:space="preserve"><value>Steam ビルド（steam.exe と steamclient64.dll）</value></data>
+  <data name="Health_Check_Steam_NoPath" xml:space="preserve"><value>Steam のインストールフォルダーが見つかりません。</value></data>
+  <data name="Health_Check_Steam_Missing" xml:space="preserve"><value>必要な Steam バイナリが不足しています：{0}</value></data>
+  <data name="Health_Check_Steam_Healthy" xml:space="preserve"><value>ビルド {0} はローカルベースラインと一致しています。</value></data>
+  <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>ビルド {0} をローカルの正常ベースラインとして記録しました。</value></data>
+  <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam が {0} から {1} に変更されました。</value></data>
+  <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>ビルド {0} を検査しました（別のチェックが失敗したためベースラインは未保存）。</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 の整合性</value></data>
+  <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steam ルートのファイルとメンテナンスツール（{0}）が存在し、破損していません。</value></data>
+  <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>不足または破損したエンジンファイル：{0}</value></data>
+  <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>有効な Steam フォルダーがないためエンジンファイルを検査できません。</value></data>
+  <data name="Health_Check_Logs_Title" xml:space="preserve"><value>最近のエンジンログ</value></data>
+  <data name="Health_Check_Logs_None" xml:space="preserve"><value>最近の AmethystTool ログファイルが見つかりません。</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>最新セッションの {0} 件のログファイルを検査しました — フック、署名、Lua サンドボックスのエラーはありません。</value></data>
+  <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{1} 件のログファイルで {0} 件の重大なフック/署名エラーが見つかりました。</value></data>
+  <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{1} 件のログファイルで {0} 件の Lua サンドボックスブロックが見つかりました。</value></data>
+  <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{2} 件のログファイルで {0} 件の重大なエラーと {1} 件の Lua サンドボックスブロックが見つかりました。</value></data>
+  <data name="Health_Action_AcceptBaseline" xml:space="preserve"><value>現在のビルドを確認</value></data>
+  <data name="Health_Action_ReinstallEngine" xml:space="preserve"><value>AmethystTool へ移動</value></data>
+  <data name="Health_Action_GoToMaintenance" xml:space="preserve"><value>メンテナンスを開く</value></data>
+  <data name="Health_Action_Rescan" xml:space="preserve"><value>再スキャン</value></data>
+  <data name="Health_Action_Close" xml:space="preserve"><value>了解</value></data>
+  <data name="Health_Baseline_Confirmed" xml:space="preserve"><value>現在の Steam ビルドを新しい正常ベースラインとして保存しました。</value></data>
+  <data name="Health_Baseline_Failed" xml:space="preserve"><value>Steam ベースラインを保存できませんでした。Steam の設定を確認してください。</value></data>
+  <data name="Health_Summary_Attention" xml:space="preserve"><value>一部のローカル健全性チェックで注意が必要です。</value></data>
+  <data name="Health_Scan_Failed" xml:space="preserve"><value>健全性スキャンを完了できませんでした: {0}</value></data>
+  <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Steam または他のプロセスが使用中のため、現在 {0} を検査できませんでした。</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool は無効です — 別のバックエンドが Steam プロキシ スロットを使用しています。</value></data>
+  <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool は Steam にインストールされていません。</value></data>
+  <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>使用中のエンジンファイルを読み取れませんでした: {0}</value></data>
+  <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool の主要ファイルは存在しますが、tools/ 内のメンテナンス CLI が不足しています: {0}</value></data>
 </root>
