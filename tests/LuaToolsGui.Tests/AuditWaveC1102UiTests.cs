@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -8,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using AwesomeAssertions;
+using LuaToolsGui.Models;
 using LuaToolsGui.Resources;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
@@ -17,7 +19,7 @@ using Xunit;
 namespace LuaToolsGui.Tests;
 
 /// <summary>
-/// 1.10.2 pre-release audit, wave C (UX/A11y): the Manage tile as a real Button with named sibling actions, the
+/// 1.10.2 pre-release audit, wave C (UX/A11y), plus the 1.10.3 card-grid geometry: the Manage tile as a real Button with named sibling actions, the
 /// in-window modal focus contract, AA text on the surfaces it is really drawn on, pager columns, wrapping headers
 /// and banners, the five dialogs (solid surface, Esc, scrolling list, live regions on text) and the Home/Onboarding
 /// leftovers. Markup is read from the COMPILED BAML wherever a page can load without its view model.
@@ -71,6 +73,156 @@ public sealed class AuditWaveC1102UiTests(ThemeHost host)
         {
             host.On(_ => window?.Close());
         }
+    }
+
+    // ── 1.10.3: card grids (Manage, Depots, Fixes) ──────────────────
+
+    // WPF-UI's implicit Button style does not stretch: a card Button that does not say so shrinks to its title.
+    [Theory]
+    [InlineData("ManageView", "TileScroller", 760)]
+    [InlineData("ManageView", "TileScroller", 1280)]
+    [InlineData("BuildsView", "GameGrid", 760)]
+    [InlineData("BuildsView", "GameGrid", 1280)]
+    [InlineData("FixesView", "GameScroller", 760)]
+    [InlineData("FixesView", "GameScroller", 1280)]
+    public void Grid_cards_fill_their_tile_and_share_one_size_whatever_the_title(string view, string grid, double width)
+    {
+        WithCards(view, grid, width, cards =>
+        {
+            foreach (var (tile, card) in cards)
+            {
+                var bounds = BoundsIn(card, tile);
+                bounds.Left.Should().BeApproximately(0, 0.5);
+                bounds.Top.Should().BeApproximately(0, 0.5);
+                bounds.Width.Should().BeApproximately(248, 0.5, "the three grids share one card width");
+                bounds.Width.Should().BeApproximately(tile.ActualWidth, 0.5, "no empty strip beside the card");
+                bounds.Height.Should().BeApproximately(tile.ActualHeight, 0.5);
+
+                Cover(card).ActualHeight.Should().BeApproximately(108, 0.5, "the three grids share one cover height");
+                foreach (var text in Visual(card).OfType<TextBlock>().Where(t => t.IsVisible))
+                    BoundsIn(text, card).Bottom.Should().BeLessThanOrEqualTo(card.ActualHeight - 1, $"'{text.Text}' is cut");
+            }
+        });
+    }
+
+    [Theory]
+    [InlineData("ManageView", "TileScroller", 760)]
+    [InlineData("ManageView", "TileScroller", 1280)]
+    [InlineData("BuildsView", "GameGrid", 760)]
+    [InlineData("BuildsView", "GameGrid", 1280)]
+    public void Grid_card_actions_stay_inside_the_cover(string view, string grid, double width)
+    {
+        WithCards(view, grid, width, cards =>
+        {
+            foreach (var (tile, card) in cards)
+            {
+                var actions = Visual(tile).OfType<Wpf.Ui.Controls.Button>().ToList();
+                actions.Should().HaveCount(view == "ManageView" ? 2 : 1);
+                var cover = BoundsIn(Cover(card), tile);
+                foreach (var action in actions)
+                {
+                    action.ActualWidth.Should().BeGreaterThanOrEqualTo(24, "WCAG 2.5.8 target size");
+                    action.ActualHeight.Should().BeGreaterThanOrEqualTo(24, "WCAG 2.5.8 target size");
+                    cover.Contains(BoundsIn(action, tile)).Should().BeTrue($"{action.Name} must not leak off the art");
+                }
+            }
+        });
+    }
+
+    [Fact]
+    public void Manage_tile_actions_are_symmetric_and_stay_inside_while_selected()
+    {
+        WithCards("ManageView", "TileScroller", 760, cards =>
+        {
+            var (tile, card) = cards[0];
+            ((LuaTileViewModel)tile.DataContext).IsSelected = true;
+            Pump();
+
+            var select = Named<Wpf.Ui.Controls.Button>(tile, "TileSelectButton");
+            var remove = Named<Wpf.Ui.Controls.Button>(tile, "TileRemoveButton");
+            select.Opacity.Should().Be(1, "a selected tile keeps its check visible");
+
+            var bounds = BoundsIn(card, tile);
+            var left = BoundsIn(select, tile);
+            var right = BoundsIn(remove, tile);
+            bounds.Contains(left).Should().BeTrue();
+            bounds.Contains(right).Should().BeTrue();
+            (left.Left - bounds.Left).Should().BeApproximately(bounds.Right - right.Right, 0.5);
+            left.Top.Should().BeApproximately(right.Top, 0.5);
+        });
+    }
+
+    // Same contract as the Manage tile: focus anywhere in the card reveals its action, not only on the action itself.
+    [Fact]
+    public void Depots_card_reveals_remove_when_keyboard_focus_is_anywhere_inside_it()
+    {
+        WithCards("BuildsView", "GameGrid", 760, cards =>
+        {
+            var first = Named<Wpf.Ui.Controls.Button>(cards[0].Tile, "RemoveGameButton");
+            var second = Named<Wpf.Ui.Controls.Button>(cards[1].Tile, "RemoveGameButton");
+            first.Opacity.Should().Be(0, "hidden until hover or keyboard focus");
+
+            cards[0].Card.Focus().Should().BeTrue();
+            Pump();
+            first.Opacity.Should().Be(1, "the card button has the focus");
+            second.Opacity.Should().Be(0);
+
+            first.Focus().Should().BeTrue();
+            Pump();
+            first.Opacity.Should().Be(1, "it stays while the focus is on it");
+
+            cards[1].Card.Focus().Should().BeTrue();
+            Pump();
+            first.Opacity.Should().Be(0, "focus left the card");
+            second.Opacity.Should().Be(1);
+        });
+    }
+
+    // Worst case of the Depots card: saved builds only, a preset count and a 7-digit AppID, in every language.
+    [Fact]
+    public void Depots_card_shows_its_badges_and_app_id_whole_in_every_language()
+    {
+        var cultures = Directory.GetFiles(Path.Combine(AppDir(), "Resources"), "Strings.*.resx")
+            .Select(f => Path.GetFileNameWithoutExtension(f)["Strings.".Length..])
+            .Prepend("en").ToList();
+        cultures.Should().HaveCount(30);
+
+        var cut = new List<string>();
+        foreach (string culture in cultures)
+        {
+            WithCards("BuildsView", "GameGrid", 760, cards =>
+            {
+                var (tile, card) = cards[0];
+                AutomationProperties.GetName(card).Should().Be("007", "the card announces the game");
+
+                var texts = Visual(card).OfType<TextBlock>().Where(t => t.IsVisible && t.Text != "007").ToList();
+                texts.Should().HaveCount(3, "saved-builds badge, preset count and AppID");
+                var remove = BoundsIn(Named<Wpf.Ui.Controls.Button>(tile, "RemoveGameButton"), tile);
+                foreach (var text in texts)
+                {
+                    var whole = new TextBlock
+                    {
+                        Text = text.Text,
+                        FontFamily = text.FontFamily,
+                        FontSize = text.FontSize,
+                        FontWeight = text.FontWeight,
+                        TextWrapping = TextWrapping.Wrap,
+                    };
+                    whole.Measure(new Size(text.ActualWidth + 0.5, double.PositiveInfinity));
+                    if (whole.DesiredSize.Height > text.ActualHeight + 0.5)
+                        cut.Add($"{culture}: {text.Text}");
+
+                    var bounds = BoundsIn(text, tile);
+                    bounds.Bottom.Should().BeLessThanOrEqualTo(tile.ActualHeight - 1, $"{culture}: '{text.Text}'");
+                    bounds.IntersectsWith(remove).Should().BeFalse($"{culture}: '{text.Text}' under Remove");
+                }
+            }, culture, item =>
+            {
+                item.SavedBuildsOnly = true;
+                item.VariantCount = 3;
+            });
+        }
+        cut.Should().BeEmpty("a status or an AppID that ends in an ellipsis says nothing");
     }
 
     // ── UX-C2: in-window modal focus ────────────────────────────────
@@ -442,6 +594,68 @@ public sealed class AuditWaveC1102UiTests(ThemeHost host)
     }
 
     // ── helpers ─────────────────────────────────────────────────────
+
+    /// <summary>Lays out a short-titled and a long-titled item of a view's grid template side by side.</summary>
+    private void WithCards(string view, string grid, double width, Action<List<(FrameworkElement Tile, Button Card)>> assert,
+        string? culture = null, Action<LuaTileViewModel>? arrange = null)
+    {
+        Window? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var previous = CultureInfo.CurrentUICulture;
+                if (culture is not null) CultureInfo.CurrentUICulture = new CultureInfo(culture);
+                try
+                {
+                    var page = CompiledBaml.LoadView($"Views/{view}.xaml");
+                    var scroller = Logical(page).OfType<ItemsControl>().Single(i => i.Name == grid);
+                    var items = new[]
+                    {
+                        CardItem(view, 1245620, "007"),
+                        CardItem(view, 2, "Assassin's Creed Black Flag Resynced"),
+                    };
+                    if (arrange is not null) arrange((LuaTileViewModel)items[0]);
+                    var list = new ItemsControl
+                    {
+                        ItemTemplate = scroller.ItemTemplate,
+                        ItemsPanel = new ItemsPanelTemplate(new FrameworkElementFactory(typeof(WrapPanel))),
+                        ItemsSource = items,
+                    };
+                    window = Offscreen(list, width, 640);
+                    window.Show();
+                    Pump();
+
+                    assert([.. Enumerable.Range(0, 2).Select(i =>
+                    {
+                        var container = list.ItemContainerGenerator.ContainerFromIndex(i);
+                        var tile = (FrameworkElement)VisualTreeHelper.GetChild(container, 0);
+                        // Fixes: the template root IS the card. Manage/Depots: a Grid holding it beside the actions.
+                        var card = tile as Button ?? Visual(tile).OfType<Button>().First(b => b is not Wpf.Ui.Controls.Button);
+                        return (tile, card);
+                    })]);
+                }
+                finally
+                {
+                    CultureInfo.CurrentUICulture = previous;
+                }
+            });
+        }
+        finally
+        {
+            host.On(_ => window?.Close());
+        }
+    }
+
+    private static object CardItem(string view, long appId, string name) => view == "FixesView"
+        ? new FixGameCardVm(new DenuvoGameListing { AppId = $"{appId}", Name = name, FixCount = 1 })
+        : new LuaTileViewModel(appId, $"{appId}.lua", DateTime.UtcNow, name, false);
+
+    private static Border Cover(Button card) =>
+        Visual(card).OfType<Border>().First(b => b.Background is ImageBrush);
+
+    private static Rect BoundsIn(FrameworkElement element, Visual ancestor) =>
+        element.TransformToAncestor(ancestor).TransformBounds(new Rect(element.RenderSize));
 
     private static IEnumerable<DependencyObject> Logical(DependencyObject root)
     {

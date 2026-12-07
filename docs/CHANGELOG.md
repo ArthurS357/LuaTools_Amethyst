@@ -25,7 +25,8 @@ Build interna sobre a `v1.10.0` publica (que segue como `Latest`). Fecha os ulti
 - Janelas estreitas: toolbar do Manage, cabecalho de depots, fontes do Add, linhas de download e colunas da lista de backups.
 - `Ctrl+K` no detalhe de Builds foca a busca de depots (`Esc` limpa o texto antes de voltar a lista); a pagina Extensoes responde a `F5` / `Ctrl+R`.
 - Nomes de acessibilidade nos campos que faltavam; versao na Home e fonte ativa no Plugin usam `HelpText` para o valor continuar sendo lido.
-- Tetos `DesignFoundationTests`: `0 / 50 / 0` (antes `1 / 52 / 2`).
+- Cartoes em grade padronizados no modelo de Fixes: em Manage e Builds o cartao passa a preencher o bloco inteiro (antes encolhia ate a largura do titulo, deixando uma faixa vazia no hover e na selecao e colunas irregulares), e os botoes Selecionar e Remover ficam dentro da capa. Largura 248 e capa 108 nas tres telas. Em Builds, a contagem de presets passa para os selos da capa, o aviso de builds salvos quebra em duas linhas e o cartao anuncia o nome do jogo ao leitor de tela. O botao Remover de Builds aparece com o foco de teclado em qualquer ponto do cartao, como em Manage.
+- Tetos `DesignFoundationTests`: `0 / 40 / 0` (antes `1 / 52 / 2`).
 
 ### Textos
 

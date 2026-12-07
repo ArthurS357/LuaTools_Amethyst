@@ -196,15 +196,18 @@
                         <DataTemplate>
                             <Grid
                                 x:Name="CardRoot"
-                                Width="260"
-                                Height="220"
+                                Width="248"
+                                Height="216"
                                 Margin="{DynamicResource SpaceAll8}"
                                 themes:Motion.EnableSmoothHover="True"
                                 DataContextChanged="GameRow_DataContextChanged"
                                 Loaded="GameRow_Loaded">
                             <Button
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
+                                AutomationProperties.Name="{Binding Name}"
                                 Background="{StaticResource SurfaceCardBrush}"
                                 BorderBrush="{StaticResource BorderDefaultBrush}"
                                 BorderThickness="1"
@@ -223,18 +226,18 @@
                                             <StackPanel>
                                                 <!-- Cover + high-contrast status badges -->
                                                 <Border
-                                                    Height="116"
+                                                    Height="108"
                                                     Margin="{DynamicResource SpaceAll4}"
                                                     Background="{StaticResource SurfaceCardHoverBrush}"
                                                     CornerRadius="{DynamicResource RadiusMedium}">
                                                     <Grid>
-                                                        <Border CornerRadius="{DynamicResource RadiusMedium}">
+                                                        <Border CornerRadius="{DynamicResource RadiusMedium}" RenderOptions.BitmapScalingMode="Fant">
                                                             <Border.Background>
                                                                 <ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill" />
                                                             </Border.Background>
                                                         </Border>
                                                         <StackPanel
-                                                            Margin="{DynamicResource SpaceAll4}"
+                                                            Margin="{DynamicResource SpaceAll8}"
                                                             HorizontalAlignment="Left"
                                                             VerticalAlignment="Bottom"
                                                             Orientation="Vertical">
@@ -265,7 +268,21 @@
                                                                     FontWeight="SemiBold"
                                                                     Foreground="{StaticResource WarningSoftBrush}"
                                                                     Text="{x:Static res:Strings.Builds_SavedBuildsNoLua}"
-                                                                    TextTrimming="CharacterEllipsis" />
+                                                                    TextTrimming="CharacterEllipsis"
+                                                                    TextWrapping="Wrap" />
+                                                            </Border>
+                                                            <Border
+                                                                Margin="{DynamicResource SpaceTop4}"
+                                                                Padding="{DynamicResource SpaceAll4}"
+                                                                HorizontalAlignment="Left"
+                                                                Background="{StaticResource ScrimPanelBrush}"
+                                                                CornerRadius="{DynamicResource RadiusSmall}"
+                                                                Visibility="{Binding HasPresetsCount, Converter={StaticResource BoolToVis}}">
+                                                                <TextBlock
+                                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                                    FontWeight="SemiBold"
+                                                                    Foreground="{StaticResource AccentSoftBrush}"
+                                                                    Text="{Binding PresetsCountLabel}" />
                                                             </Border>
                                                         </StackPanel>
                                                     </Grid>
@@ -280,32 +297,13 @@
                                                         Text="{Binding Name}"
                                                         TextTrimming="CharacterEllipsis"
                                                         TextWrapping="Wrap" />
-                                                    <Grid Margin="{DynamicResource SpaceTop4}">
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="Auto" />
-                                                        </Grid.ColumnDefinitions>
-                                                        <TextBlock
-                                                            VerticalAlignment="Center"
-                                                            Foreground="{StaticResource TextDimBrush}"
-                                                            Style="{StaticResource TextCaption}"
-                                                            Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}"
-                                                            TextTrimming="CharacterEllipsis"
-                                                            TextWrapping="NoWrap" />
-                                                        <Border
-                                                            Grid.Column="1"
-                                                            Margin="{DynamicResource SpaceLeft8}"
-                                                            Padding="{DynamicResource SpaceAll4}"
-                                                            Background="{StaticResource SurfaceInsetBrush}"
-                                                            CornerRadius="{DynamicResource RadiusSmall}"
-                                                            Visibility="{Binding HasPresetsCount, Converter={StaticResource BoolToVis}}">
-                                                            <TextBlock
-                                                                FontSize="{DynamicResource FontSizeCaption}"
-                                                                FontWeight="SemiBold"
-                                                                Foreground="{StaticResource AccentSoftBrush}"
-                                                                Text="{Binding PresetsCountLabel}" />
-                                                        </Border>
-                                                    </Grid>
+                                                    <TextBlock
+                                                        Margin="{DynamicResource SpaceTop4}"
+                                                        Foreground="{StaticResource TextDimBrush}"
+                                                        Style="{StaticResource TextCaption}"
+                                                        Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}"
+                                                        TextTrimming="CharacterEllipsis"
+                                                        TextWrapping="NoWrap" />
                                                 </StackPanel>
                                             </StackPanel>
                                         </Border>
@@ -347,9 +345,9 @@
                                             <DataTrigger Binding="{Binding IsMouseOver, ElementName=CardRoot}" Value="True">
                                                 <Setter Property="Opacity" Value="1" />
                                             </DataTrigger>
-                                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=CardRoot}" Value="True">
                                                 <Setter Property="Opacity" Value="1" />
-                                            </Trigger>
+                                            </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </ui:Button.Style>

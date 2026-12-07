@@ -279,11 +279,12 @@ public class DesignFoundationTests(ThemeHost host)
     /// 1 / 52 / 2 after ManageDetailFlyout actions moved into a 4-icon bar + collapsed Expander and swapped two Margin="0,0,0,8" for SpaceBottom8.
     /// 0 / 50 / 0 in 1.10.3: Manage's loading/empty states moved to the shared styles and every cover became a
     /// rounded ImageBrush, so no literal FontSize or CornerRadius is left.
+    /// 0 / 40 / 0 after the Manage grid tile moved onto the Spacing tokens shared with the Depots and Fixes cards.
     /// What is left on purpose: Margin/Padding mostly in ManageView / ManageDetailFlyout / SettingsView plus root/dialog spacing.
     /// They never go up; lower them when one of those goes.
     /// </summary>
     private const int FontSizeCeiling = 0;
-    private const int MarginPaddingCeiling = 50;
+    private const int MarginPaddingCeiling = 40;
     private const int CornerRadiusCeiling = 0;
 
     private static readonly (string Name, Regex Pattern, int Ceiling)[] Literals =
