@@ -29,6 +29,21 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.10.5", "2026-12-07",
+            "Public release: everything since 1.10.0 (the 1.10.1 to 1.10.3 internal builds): the AmethystTool v1.8.1 engine, a redesigned Add page and Settings, an offline health scan, and a security, performance and accessibility pass.",
+            [
+                "AmethystTool v1.8.1 is pinned to its SHA-256 79B47DE9...2A368ADB. Update the engine on the Extensions page. Its lua sandbox has no os, io, package, debug, require, load, dofile or loadfile, and only your own manifest.lua gets http_get, http_post and the fetch_manifest_code callbacks.",
+                "The manifest screen refuses any lua that names those four engine functions or reaches for os, io, package, debug, load or loadstring, also when a comment, an escaped line break or a split call tries to hide it.",
+                "Add page redesign: a top sellers spotlight, ‹ › pagers, a search box that shows the detected mode (App ID, Steam link or game name), and badges for games already installed or in your offline vault.",
+                "Settings redesign: Hubcap and Discord cards on General, option cards for DNS fallback and manifest backup mode, separate Steam and Saves cards, and one row per action in Backup & Maintenance.",
+                "FastFetch is off unless you turn it on: first-run setup no longer enables it, and a luatools://install link downloads that one game without changing your setting. If an earlier version already turned it on, it stays on until you switch it off in Settings.",
+                "Offline health scan: checks Steam's binaries, the AmethystTool files and recent engine logs on startup and on demand, with nothing sent anywhere.",
+                "Security: loopback-only plugin bridge, a size limit and JSON checks on the local API, stricter mirror and zip handling, bounded luatools:// App IDs, better masking in logs, and no plain text Hubcap key left in settings.json.bak.",
+                "Faster and steadier: Restart Steam no longer freezes the window, hidden spinners stop animating, and fewer files are hashed in Builds.",
+                "Accessibility and layout: keyboard and screen reader support for game tiles and dialogs, 4.5:1 text contrast in all four palettes, narrow windows that wrap instead of clipping, uniform cards in Manage and Depots, and a tidier Depots game header.",
+                "Steam no longer keeps the app's install folder open, a failed update check says so, and the interface text drops long dashes in every language.",
+                "No new network request.",
+            ]),
         new("1.10.3", "2026-12-07",
             "Internal build: closes the last gaps of the security, performance and accessibility audit, and cleans up the punctuation of the interface and release notes in every language.",
             [
@@ -65,7 +80,7 @@ public static class Changelog
                 "AmethystTool v1.8.1 installs only when the archive matches the compiled-in SHA-256 79B47DE9...2A368ADB, whatever digest the release metadata claims; digests supplied by a mirror outside the pin are still refused before download, and the tools folder is still replaced as a whole.",
                 "AmethystTool v1.8.1 runs lua in a sandbox without os, io, package, debug, require, load, dofile or loadfile. The lua this app generates uses only addappid and setManifestid, and a test now keeps it that way.",
                 "AmethystTool v1.8.1 gives http_get, http_post and the fetch_manifest_code callbacks only to your own manifest.lua in stplug-in. The app never lists, backs up, replaces or removes that file, and an engine update leaves it as it was.",
-                "The manifest screen now also refuses any lua that calls http_get, http_post, fetch_manifest_code or fetch_manifest_code_ex (only manifest.lua may use them) or reaches into os, io, package, debug, load or loadstring, on install, backup and restore. Comments and the text inside strings no longer count, and a comment or string marker can no longer hide a call.",
+                "The manifest screen now also refuses any lua that calls http_get, http_post, fetch_manifest_code or fetch_manifest_code_ex (only manifest.lua may use them) or reaches into os, io, package, debug, load or loadstring, on install, backup and restore. Comments no longer count, and a comment or string marker can no longer hide a call.",
                 "The app never writes [cloud] or [[inject]] into amethysttool.toml (v1.8.1 ships [cloud] disabled and no [[inject]]); it edits only the Denuvo Mode and [shadow] switches. Clear Content Cache (AppInfo) stays in Settings as the emergency fallback.",
                 "Steam and every link or folder the app opens start from their own folder instead of the app's, so Steam no longer keeps the install folder open and an update or uninstall can replace it.",
                 "Check for updates on the About page reports a failure when no update source could be reached, instead of saying you are on the latest version.",

@@ -225,6 +225,96 @@ public sealed class AuditWaveC1102UiTests(ThemeHost host)
         cut.Should().BeEmpty("a status or an AppID that ends in an ellipsis says nothing");
     }
 
+    // ── 1.10.3: Depots detail header ────────────────────────────────
+
+    // 524 is the page width left at the 760 minimum window. The latest-build pill used to own a column of its own,
+    // and the buttons' left margin indented whatever wrapped.
+    [Fact]
+    public void Depots_header_wraps_flush_with_the_title_and_cuts_nothing_in_every_language()
+    {
+        var cultures = Directory.GetFiles(Path.Combine(AppDir(), "Resources"), "Strings.*.resx")
+            .Select(f => Path.GetFileNameWithoutExtension(f)["Strings.".Length..])
+            .Prepend("en").ToList();
+        cultures.Should().HaveCount(30);
+
+        foreach (string culture in cultures)
+        {
+            Window? window = null;
+            try
+            {
+                host.On(_ =>
+                {
+                    var previous = CultureInfo.CurrentUICulture;
+                    CultureInfo.CurrentUICulture = new CultureInfo(culture);
+                    try
+                    {
+                        var game = new LuaTileViewModel(1245620, "1245620.lua", DateTime.UtcNow,
+                            "Assassin's Creed Black Flag Resynced", false)
+                        { SavedBuildsOnly = true };
+                        string latest = string.Format(Strings.Builds_LatestBuild, "19876543");
+                        var pane = CompiledBaml.LoadView("Views/BuildsDetailPane.xaml");
+                        pane.Width = 524;
+                        pane.DataContext = new
+                        {
+                            ActiveGame = game,
+                            LatestBuildLabel = latest,
+                            CanOpenActiveGameFolder = true,
+                            HasQuickActionFeedback = false,
+                        };
+                        window = Offscreen(pane, 700, 640);
+                        window.Show();
+                        Pump();
+
+                        var title = Visual(pane).OfType<TextBlock>().Single(t => t.Text == game.Name);
+                        var copy = Named<Wpf.Ui.Controls.Button>(pane, "CopyAppIdButton");
+                        var open = Named<Wpf.Ui.Controls.Button>(pane, "OpenGameFolderButton");
+                        var row = (WrapPanel)VisualTreeHelper.GetParent(copy);
+                        var column = (FrameworkElement)VisualTreeHelper.GetParent(row);
+                        var pill = Visual(pane).OfType<TextBlock>().Single(t => t.Text == latest);
+                        double left = BoundsIn(title, pane).Left;
+
+                        var items = row.Children.Cast<FrameworkElement>().Select(c => BoundsIn(c, pane)).ToList();
+                        BoundsIn(open, pane).Top.Should().BeGreaterThan(BoundsIn(copy, pane).Top,
+                            $"{culture}: the header is meant to wrap at this width");
+                        for (int i = 0; i < items.Count; i++)
+                        {
+                            bool startsLine = i == 0 || items[i].Top >= items[i - 1].Bottom;
+                            if (!startsLine) continue;
+                            items[i].Left.Should().BeApproximately(left, 1, $"{culture}: a wrapped line is flush left");
+                            if (i > 0)
+                                (items[i].Top - items.Take(i).Max(b => b.Bottom)).Should()
+                                    .BeGreaterThanOrEqualTo(6, $"{culture}: wrapped lines need air");
+                        }
+
+                        var pillBox = BoundsIn((FrameworkElement)VisualTreeHelper.GetParent(pill), pane);
+                        pillBox.Left.Should().BeApproximately(left, 1, culture);
+                        pillBox.Top.Should().BeGreaterThanOrEqualTo(items.Max(b => b.Bottom) + 4,
+                            $"{culture}: the pill has a line of its own");
+
+                        double right = BoundsIn(column, pane).Right;
+                        right.Should().BeLessThanOrEqualTo(pane.ActualWidth);
+                        items.Append(pillBox).Should().OnlyContain(b => b.Right <= right + 0.5, $"{culture}: nothing is cut");
+                        // Bounds read RenderSize: a child wider than its slot keeps it and is only clipped.
+                        var warning = Visual(pane).OfType<TextBlock>().Single(t => t.Text == Strings.Builds_SavedBuildsNoLua);
+                        row.Children.Cast<FrameworkElement>()
+                            .Concat(new FrameworkElement[] { warning, pill }.SelectMany(t =>
+                                new[] { t, (FrameworkElement)VisualTreeHelper.GetParent(t) }))
+                            .Where(e => LayoutInformation.GetLayoutClip(e) is not null)
+                            .Should().BeEmpty($"{culture}: nothing is clipped");
+                    }
+                    finally
+                    {
+                        CultureInfo.CurrentUICulture = previous;
+                    }
+                });
+            }
+            finally
+            {
+                host.On(_ => window?.Close());
+            }
+        }
+    }
+
     // ── UX-C2: in-window modal focus ────────────────────────────────
 
     [Fact]

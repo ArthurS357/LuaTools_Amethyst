@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.10.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.0)** · The `main` branch is **1.10.3** (2026-12-07), an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.10.5](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.5)** (2026-12-07) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -617,15 +617,13 @@ Public in 1.10.0 (built in the 1.9.1–1.9.5 internal builds), working without H
 - **Coverage** (1.9.5): Verify also reports the installed games with no backup, and one button generates their
   packages with Generate local package.
 
-In the 1.10.1 internal build (`main`, no release yet):
+Public in 1.10.5 (built in the 1.10.1 to 1.10.3 internal builds):
 
+- **AmethystTool v1.8.1** pinned to its SHA-256, with a stricter manifest screen to match (see [AmethystTool](#amethysttool)).
 - **Add page redesign**: a spotlight of the top sellers, ‹ › pagers on the featured strips, and an *Installed* /
   *In offline vault* badge on cards, results and the game card, read from your own `stplug-in` and vault only. The
   search box holds its × and the detected mode (App ID, Steam link or game name); results copy their App ID in one
   click and open the store page in Steam; offline packages show a cached cover and a *complete* / *lua only* badge.
-
-In the 1.10.2 internal build (`main`, no release yet):
-
 - **Settings redesign**: the General tab shows the Hubcap key as a card (status, days left, expiry date, daily quota,
   Refresh / Replace key / Clear) next to the Discord account card and a language picker with its code. Install &
   Network gets icon rows, a card picker for DNS fallback, separate Steam and Saves cards, and custom save folders as
@@ -633,7 +631,8 @@ In the 1.10.2 internal build (`main`, no release yet):
   source folders with an *Open* button, and every action (back up, verify, export / import, *Clear Content Cache
   (AppInfo)*, backup cleanup) as one row with its buttons on the right (under the text in a narrow window).
 - **FastFetch stays off** unless you turn it on: a `luatools://` install fetches the manifest for that install only
-  and no longer saves FastFetch as on, and the first-run *Apply recommended settings* no longer turns it on.
+  and no longer saves FastFetch as on, and the first-run *Apply recommended settings* no longer turns it on. If an
+  earlier version already turned it on, it stays on until you switch it off in Settings.
 - **Local health scan (`AmethystTool` × Steam)**: 100% offline diagnostics checking `steam.exe` and `steamclient64.dll`
   against a local `health-baseline.json` baseline, `AmethystTool v1.8.1` payload and `tools/` binaries
   (`version_pin.exe`, `pattern_migrate.exe`), and recent engine logs for hook, signature, or Lua sandbox failures. Runs
@@ -647,15 +646,14 @@ In the 1.10.2 internal build (`main`, no release yet):
   hidden progress rings stop animating. Accessibility: Manage tiles are keyboard/Narrator buttons, dialogs and
   flyouts keep focus inside and give it back, Esc closes every dialog, text keeps 4.5:1 contrast in all four
   palettes, and long titles, banners and the pager no longer clip or overlap in a narrow window.
-
-In the 1.10.3 internal build (`main`, no release yet):
-
 - **Audit gaps closed.** Security: `luatools://` App IDs are bounded, logs mask more forms of your user folder plus the
   local API token and decryption keys, helper processes start from their full Windows path, and repairing the local
-  API's URL reservation first removes an old one open to Everyone. Performance: fewer file hashes in Builds and in the
-  health scan. Interface: narrow windows no longer clip the Manage toolbar, depot header, Add sources or download
+  API's URL reservation first removes an old one open to Everyone. Performance: fewer file hashes in Builds.
+  Interface: narrow windows no longer clip the Manage toolbar, depot header, Add sources or download
   rows, `Ctrl+K` searches depots on a build page, `F5` checks for updates on Extensions, and more controls are named
   for screen readers.
+- **Cards and headers.** Manage and Depots grid cards have one uniform width, matching Fixes, and the game header on a
+  Depots page wraps flush with the title.
 
 ## Configuration
 

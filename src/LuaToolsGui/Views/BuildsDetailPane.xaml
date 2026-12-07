@@ -267,7 +267,6 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <Border
@@ -294,15 +293,17 @@
                         Text="{Binding Name}"
                         TextTrimming="CharacterEllipsis"
                         TextWrapping="NoWrap" />
+                    <!-- Right/bottom gaps only: a wrapped line starts flush with the title and never touches the one above. -->
                     <WrapPanel Margin="{DynamicResource SpaceTop4}" Orientation="Horizontal">
                         <TextBlock
+                            Margin="{DynamicResource SpaceWrapGap8}"
                             VerticalAlignment="Center"
                             Foreground="{StaticResource TextMutedBrush}"
                             Style="{StaticResource TextCaption}"
                             Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
                         <ui:Button
                             x:Name="CopyAppIdButton"
-                            Margin="{DynamicResource SpaceLeft8}"
+                            Margin="{DynamicResource SpaceWrapGap8}"
                             AutomationProperties.Name="{x:Static res:Strings.Manage_Action_CopyAppId}"
                             Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
                             CommandParameter="{Binding}"
@@ -311,7 +312,7 @@
                             ToolTip="{x:Static res:Strings.Manage_Action_CopyAppId}" />
                         <ui:Button
                             x:Name="OpenGameFolderButton"
-                            Margin="{DynamicResource SpaceLeft8}"
+                            Margin="{DynamicResource SpaceWrapGap8}"
                             AutomationProperties.Name="{x:Static res:Strings.Manage_Action_OpenGameFolder}"
                             Command="{Binding DataContext.OpenGameFolderCommand, ElementName=Root}"
                             CommandParameter="{Binding}"
@@ -340,7 +341,7 @@
                         </TextBlock.Style>
                     </TextBlock>
                     <Border
-                        Margin="{DynamicResource SpaceTop8}"
+                        Margin="{DynamicResource SpaceTop4}"
                         Padding="{DynamicResource SpaceAll4}"
                         HorizontalAlignment="Left"
                         Background="{StaticResource WarningInsetBrush}"
@@ -352,24 +353,25 @@
                             FontSize="{DynamicResource FontSizeCaption}"
                             FontWeight="SemiBold"
                             Foreground="{StaticResource WarningSoftBrush}"
-                            Text="{x:Static res:Strings.Builds_SavedBuildsNoLua}" />
+                            Text="{x:Static res:Strings.Builds_SavedBuildsNoLua}"
+                            TextWrapping="Wrap" />
+                    </Border>
+                    <!-- On its own line: a third column left the title and buttons almost nothing at the minimum width. -->
+                    <Border
+                        Margin="{DynamicResource SpaceTop4}"
+                        Padding="{DynamicResource SpaceAll8}"
+                        HorizontalAlignment="Left"
+                        Background="{StaticResource SurfaceInsetBrush}"
+                        CornerRadius="{DynamicResource RadiusSmall}"
+                        Visibility="{Binding DataContext.LatestBuildLabel, ElementName=Root, Converter={StaticResource NullToCollapsed}}">
+                        <TextBlock
+                            FontSize="{DynamicResource FontSizeCaption}"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource AccentSoftBrush}"
+                            Text="{Binding DataContext.LatestBuildLabel, ElementName=Root}"
+                            TextWrapping="Wrap" />
                     </Border>
                 </StackPanel>
-
-                <Border
-                    Grid.Column="2"
-                    Margin="{DynamicResource SpaceLeft12}"
-                    Padding="{DynamicResource SpaceAll8}"
-                    VerticalAlignment="Top"
-                    Background="{StaticResource SurfaceInsetBrush}"
-                    CornerRadius="{DynamicResource RadiusSmall}"
-                    Visibility="{Binding LatestBuildLabel, Converter={StaticResource NullToCollapsed}}">
-                    <TextBlock
-                        FontSize="{DynamicResource FontSizeCaption}"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource AccentSoftBrush}"
-                        Text="{Binding LatestBuildLabel}" />
-                </Border>
             </Grid>
         </Border>
 

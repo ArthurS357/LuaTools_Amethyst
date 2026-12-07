@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.10.3");
+        AppVersion.Current.Should().Be("1.10.5");
     }
 
     [Fact]
@@ -53,6 +53,29 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_10_5_entry_is_the_public_release_that_consolidates_1_10_1_to_1_10_3()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.10.5");
+        entry.Released.Should().Be("2026-12-07");
+        entry.Summary.Should().ContainEquivalentOf("Public release");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("AmethystTool v1.8.1");       // engine pairing
+        text.Should().ContainEquivalentOf("79B47DE9");                  // compiled-in pin
+        text.Should().ContainEquivalentOf("manifest screen refuses");   // validator hardening
+        text.Should().ContainEquivalentOf("Add page redesign");
+        text.Should().ContainEquivalentOf("Settings redesign");
+        text.Should().ContainEquivalentOf("FastFetch is off unless you turn it on");
+        text.Should().ContainEquivalentOf("luatools://install");        // one download, setting untouched
+        text.Should().ContainEquivalentOf("stays on until you switch it off"); // upgraders keep a saved "on"
+        text.Should().ContainEquivalentOf("Offline health scan");
+        text.Should().ContainEquivalentOf("loopback-only");             // audit: security
+        text.Should().ContainEquivalentOf("4.5:1");                     // audit: accessibility
+        text.Should().ContainEquivalentOf("Depots game header");        // cards and header polish
+        text.Should().ContainEquivalentOf("No new network request");    // fork policy
     }
 
     [Fact]

@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.10.5 · 2026-12-07 (release publica, `Latest`)
+
+Release publica que sucede a `v1.10.0`: consolida as builds internas `1.10.1`, `1.10.2` e `1.10.3` (detalhadas abaixo). Nao existe `1.10.4`. Nenhuma request de rede nova, nenhum pacote NuGet novo; a unica URL de download que muda e a do pacote oficial do `AmethystTool v1.8.1`.
+
+### Destaques consolidados
+
+- **Motor:** `AmethystTool v1.8.1` pinado por SHA-256 compilado (`79B47DE9...2A368ADB`). O sandbox Lua do motor nao tem `os`, `io`, `package`, `debug`, `require`, `load`, `dofile` nem `loadfile`; `http_get`, `http_post` e `fetch_manifest_code(_ex)` existem so no `manifest.lua` do usuario (1.10.1).
+- **Triagem de manifests:** `LuaManifestValidator` recusa essas quatro funcoes e o acesso a `os`, `io`, `package`, `debug`, `load`/`loadstring`, `_G`, `_ENV`, `getfenv` e `setfenv`, mesmo escondido por comentario, string ou chamada quebrada em linhas. E uma lista de recusa, nao um sandbox (1.10.1, 1.10.2).
+- **Aba Adicionar:** spotlight dos mais vendidos, paginadores, busca com modo detectado e selos `Instalado` / `No cofre offline` (1.10.1).
+- **Configuracoes:** redesign de Geral, Instalacao e Rede e Backup e Manutencao (1.10.2).
+- **FastFetch estritamente manual:** o onboarding nao o liga, e um link `luatools://install` baixa so aquela instalacao sem gravar a configuracao (1.10.2). Quem ja o tinha ligado por uma versao anterior continua com ele ligado ate desligar nas Configuracoes.
+- **Scan de saude local:** verificacao offline de Steam, arquivos do `AmethystTool` e logs do motor, no inicio e sob demanda (1.10.2).
+- **Auditoria de seguranca, performance e acessibilidade:** ondas A, B e C (1.10.2) e gaps finais (1.10.3).
+- **Visual:** tetos `DesignFoundationTests` em `0 / 40 / 0`, cartoes em grade padronizados em Gerenciar, Depots e Correcoes, cabecalho do jogo no detalhe de Depots reorganizado e travessoes removidos dos textos de usuario (1.10.3).
+- **Upstream:** a Steam nao mantem mais a pasta do app aberta e uma verificacao de update que falha avisa a falha (1.10.1).
+
+### Atualizando a partir da 1.10.0
+
+- O motor instalado so muda quando o usuario atualiza o `AmethystTool` na pagina Extensoes.
+- O FastFetch gravado como ligado pela `1.10.0` (onboarding recomendado ou link `luatools://`) nao e desfeito: confira nas Configuracoes.
+- Scripts proprios em `stplug-in` que usem as APIs removidas pelo sandbox da `v1.8.1` deixam de funcionar no motor. Global de outro arquivo so via `_G.nome`; extensao de `string` so como `string.x(s)`. O `_G.nome` vale so para arquivos colocados a mao em `stplug-in`: a triagem do app recusa `_G` na instalacao, no backup e na restauracao.
+
 ## 1.10.3 · 2026-12-07 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.10.0` publica (que segue como `Latest`). Fecha os ultimos gaps da auditoria de seguranca, performance e acessibilidade e limpa a pontuacao dos textos voltados ao usuario. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.
@@ -26,6 +48,7 @@ Build interna sobre a `v1.10.0` publica (que segue como `Latest`). Fecha os ulti
 - `Ctrl+K` no detalhe de Builds foca a busca de depots (`Esc` limpa o texto antes de voltar a lista); a pagina Extensoes responde a `F5` / `Ctrl+R`.
 - Nomes de acessibilidade nos campos que faltavam; versao na Home e fonte ativa no Plugin usam `HelpText` para o valor continuar sendo lido.
 - Cartoes em grade padronizados no modelo de Fixes: em Manage e Builds o cartao passa a preencher o bloco inteiro (antes encolhia ate a largura do titulo, deixando uma faixa vazia no hover e na selecao e colunas irregulares), e os botoes Selecionar e Remover ficam dentro da capa. Largura 248 e capa 108 nas tres telas. Em Builds, a contagem de presets passa para os selos da capa, o aviso de builds salvos quebra em duas linhas e o cartao anuncia o nome do jogo ao leitor de tela. O botao Remover de Builds aparece com o foco de teclado em qualquer ponto do cartao, como em Manage.
+- Cabecalho do jogo no detalhe de Builds: a linha que quebra comeca rente ao titulo (antes recuava 8 px) e tem folga vertical; a pilula "Build mais recente no Steam" passa para uma linha propria abaixo dos botoes, em qualquer largura, devolvendo a coluna central.
 - Tetos `DesignFoundationTests`: `0 / 40 / 0` (antes `1 / 52 / 2`).
 
 ### Textos
@@ -141,7 +164,7 @@ Build interna sobre a `v1.10.0` publica (que segue como `Latest`). Pareia com o 
 - Redesign da aba Adicionar: `HomeAddAndPanelsUiTests.Discovery.cs` (classificacao App ID / link / nome, `PageTarget` dos pagers, status local que acompanha uma instalacao nova, ciclo do spotlight, copia de App ID com toast e area de transferencia ocupada, estado sem resultados e volta da dropzone, spotlight e pagers em 548 e 1068 px via `CompiledBaml`, caixa unificada com `×` e chip dentro da borda e linhas enriquecidas na `DownloadView` real, selos completo / so .lua) e `ManifestPackageExchangeTests.The_in_vault_badge_counts_only_the_users_own_vault_not_the_custom_source`; `ViewSplitTests` e `ViewLoadSmokeTests` cobrem os 3 controles extraidos. Total 3.769 (3.728 + 41). Tetos `DesignFoundationTests` 1 / 52 / 2 inalterados.
 - `/csharp-review` do redesign: Approve (0 CRITICAL/HIGH/MEDIUM). 4 BAIXAS corrigidas: instalacao concluida durante a releitura do status nao e mais sobrescrita (`_installedDuringScan`), o pager com foco de teclado passa o foco ao irmao antes de se desabilitar na ponta, o selo "No cofre offline" conta so o cofre do usuario (a fonte custom segue com o selo "Custom") e o texto do changelog sobre quando o status e relido.
 
-## 1.10.0 · 2026-12-04 (release publica, `Latest`)
+## 1.10.0 · 2026-12-04 (release publica)
 
 Release publica que sucede a `v1.9.0`: consolida as builds internas `1.9.1`–`1.9.5` e fecha a auditoria pre-release do redesign do painel de detalhes, do backup de manifests e da aba Adicionar. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.
 
