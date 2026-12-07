@@ -1022,4 +1022,15 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Paylaşmak için manifest-index.json'u (anahtarsız) dışa aktarın veya başka klasörden doğrulanmış .zip paketlerini içe aktarın.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Kayıtlar, yedekleme ve araçlar</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Ekle sekmesinde .zip, .lua veya .manifest dosyalarını yapıştır</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>Çevrimdışı kasada</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Yeni</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam bağlantısı</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Oyun adı</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Otomatik algılanır: App ID, Steam/SteamDB bağlantısı veya oyun adı</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>tam (lua + manifestler)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Oyun bulunamadı</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Yazımı kontrol edin, bir App ID veya Steam/SteamDB bağlantısı yapıştırın ya da aşağıdan .zip/.lua içe aktarın (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Bu oyunu seç</value></data>
 </root>

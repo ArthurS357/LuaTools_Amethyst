@@ -233,7 +233,8 @@ public class DownloadsPageTests
     [Fact]
     public void The_add_page_shows_no_second_progress_bar_for_a_queued_source()
     {
-        string xaml = Source("Views", "DownloadView.xaml");
+        // 1.10.1 moved the source rows into AddSourcesSection: the page is both files.
+        string xaml = Source("Views", "DownloadView.xaml") + Source("Views", "AddSourcesSection.xaml");
 
         // Once the queue owned the bytes this bar could only be indeterminate, so it was a second and
         // emptier copy of the row on the Downloads page. It is replaced by a "Queued" line plus a link.

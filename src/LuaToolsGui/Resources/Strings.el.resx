@@ -1022,4 +1022,15 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Εξάγετε το manifest-index.json (χωρίς κλειδιά) για κοινοποίηση ή εισαγάγετε επαληθευμένα πακέτα .zip από άλλον φάκελο.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Αποθηκεύσεις, αντίγραφα και εργαλεία</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Επικόλληση αρχείων .zip, .lua ή .manifest στην καρτέλα Προσθήκη</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>Στο offline θησαυροφυλάκιο</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Νέο</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Σύνδεσμος Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Όνομα παιχνιδιού</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Εντοπίζεται αυτόματα: App ID, σύνδεσμος Steam/SteamDB ή όνομα παιχνιδιού</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>πλήρες (lua + manifests)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Δεν βρέθηκαν παιχνίδια</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Ελέγξτε την ορθογραφία, επικολλήστε ένα App ID ή έναν σύνδεσμο Steam/SteamDB, ή εισαγάγετε ένα .zip/.lua παρακάτω (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Επιλογή αυτού του παιχνιδιού</value></data>
 </root>

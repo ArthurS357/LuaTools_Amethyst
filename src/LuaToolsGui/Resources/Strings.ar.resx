@@ -1048,4 +1048,15 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>صدّر manifest-index.json (بدون مفاتيح) للمشاركة، أو استورد حزم .zip متحققاً منها من مجلد آخر.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>الحفظ والنسخ الاحتياطي والأدوات</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>لصق ملفات ‎.zip‎ أو ‎.lua‎ أو ‎.manifest‎ في علامة التبويب إضافة</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>في الخزنة دون اتصال</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>جديد</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>رابط Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>اسم اللعبة</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>يُكتشف تلقائيًا: App ID أو رابط Steam/SteamDB أو اسم لعبة</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>الأفضل #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>كامل (lua + ملفات manifest)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>لم يتم العثور على ألعاب</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>تحقق من الإملاء، أو الصق App ID أو رابط Steam/SteamDB، أو استورد ملف .zip/.lua أدناه (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>اختر هذه اللعبة</value></data>
 </root>

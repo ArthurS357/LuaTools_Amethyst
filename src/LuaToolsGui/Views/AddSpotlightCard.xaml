@@ -1,0 +1,130 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.AddSpotlightCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:DownloadViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- 1.10.1 spotlight: top sellers #1..#5 as one widescreen card. Capsule art (‹ › on it cycle the five), rank,
+         local status, App ID pill (copies) and a primary "Select this game" that loads it exactly like a card click.
+         The inner content binds the spotlit FeaturedItem; commands reach the page view model through the control. -->
+    <Border x:Name="SpotlightCard" Style="{StaticResource CardStyle}">
+        <Grid x:Name="SpotlightContent" DataContext="{Binding Spotlight}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Rounded capsule: the art is a rounded ImageBrush (a child Image is never clipped to CornerRadius)
+                 and the stroke is drawn on top with the same radius. -->
+            <Grid
+                x:Name="SpotlightCover"
+                Width="264"
+                Height="102"
+                VerticalAlignment="Center">
+                <Border Background="{StaticResource SurfaceInsetBrush}" CornerRadius="{DynamicResource RadiusMedium}" />
+                <ui:SymbolIcon
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="{DynamicResource FontSizeHeader}"
+                    Foreground="{StaticResource TextDimBrush}"
+                    Symbol="Games24" />
+                <Border CornerRadius="{DynamicResource RadiusMedium}" RenderOptions.BitmapScalingMode="Fant">
+                    <Border.Background>
+                        <ImageBrush ImageSource="{Binding CoverImage}" Stretch="UniformToFill" />
+                    </Border.Background>
+                </Border>
+                <Border
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource RadiusMedium}"
+                    IsHitTestVisible="False" />
+                <ui:Button
+                    x:Name="SpotlightPrevButton"
+                    Margin="{DynamicResource SpaceAll4}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Background="{StaticResource SurfaceOverlayBrush}"
+                    Command="{Binding DataContext.PreviousSpotlightCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    Icon="{ui:SymbolIcon ChevronLeft24}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="{x:Static res:Strings.Pager_Prev}"
+                    Visibility="{Binding DataContext.CanCycleSpotlight, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVis}}" />
+                <ui:Button
+                    x:Name="SpotlightNextButton"
+                    Margin="{DynamicResource SpaceAll4}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Background="{StaticResource SurfaceOverlayBrush}"
+                    Command="{Binding DataContext.NextSpotlightCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    Icon="{ui:SymbolIcon ChevronRight24}"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTip="{x:Static res:Strings.Pager_Next}"
+                    Visibility="{Binding DataContext.CanCycleSpotlight, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVis}}" />
+            </Grid>
+
+            <StackPanel
+                Grid.Column="1"
+                Margin="{DynamicResource SpaceLeft16}"
+                VerticalAlignment="Center">
+                <WrapPanel>
+                    <Border
+                        x:Name="SpotlightRankBadge"
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        Background="{StaticResource AccentTintStrongBrush}"
+                        BorderBrush="{StaticResource AccentOutlineBrush}"
+                        Style="{StaticResource BadgePillStyle}"
+                        TextElement.Foreground="{StaticResource AccentBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon
+                                VerticalAlignment="Center"
+                                FontSize="{DynamicResource FontSizeCaption}"
+                                Foreground="{StaticResource AccentBrush}"
+                                Symbol="ArrowTrending24" />
+                            <TextBlock
+                                Margin="{DynamicResource SpaceLeft4}"
+                                AutomationProperties.LiveSetting="Polite"
+                                Text="{Binding DataContext.SpotlightRankText, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Margin="{DynamicResource SpaceWrapGap8}" Style="{StaticResource OwnershipBadgeStyle}">
+                        <TextBlock Text="{Binding OwnershipLabel}" />
+                    </Border>
+                    <ui:Button
+                        x:Name="SpotlightAppIdPill"
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        AutomationProperties.HelpText="{Binding AppIdText}"
+                        Command="{Binding DataContext.CopyAppIdCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        CommandParameter="{Binding AppId}"
+                        Content="{Binding AppIdText}"
+                        Style="{StaticResource AppIdPillStyle}" />
+                </WrapPanel>
+                <TextBlock
+                    x:Name="SpotlightTitle"
+                    MaxHeight="56"
+                    Foreground="{StaticResource TextPrimaryBrush}"
+                    Style="{StaticResource TextTitle}"
+                    Text="{Binding Name}"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="Wrap"
+                    ToolTip="{Binding Name}" />
+                <ui:Button
+                    x:Name="SpotlightSelectButton"
+                    Margin="{DynamicResource SpaceTop8}"
+                    Appearance="Primary"
+                    AutomationProperties.HelpText="{Binding Name}"
+                    AutomationProperties.Name="{x:Static res:Strings.Add_SelectGame}"
+                    Command="{Binding DataContext.SelectFeaturedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    CommandParameter="{Binding}"
+                    Content="{x:Static res:Strings.Add_SelectGame}"
+                    Icon="{ui:SymbolIcon Add24}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

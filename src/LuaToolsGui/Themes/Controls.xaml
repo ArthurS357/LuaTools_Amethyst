@@ -267,6 +267,38 @@
         <Setter Property="TextElement.FontSize" Value="{DynamicResource FontSizeCaption}" />
     </Style>
 
+    <!-- Status pill ("Installed", "complete"): success tint, caption text, never focusable. -->
+    <Style x:Key="BadgePillStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SuccessTintBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SuccessTintStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusSmall}" />
+        <Setter Property="Padding" Value="{DynamicResource SpaceAll4}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SuccessTextBrush}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- A game tile's local status (Add page, 1.10.1): binds GameTileItem.Ownership/HasOwnership. Installed is the
+         success pill; "in the offline vault" switches to the info tint so the two never read alike. -->
+    <Style
+        x:Key="OwnershipBadgeStyle"
+        BasedOn="{StaticResource BadgePillStyle}"
+        TargetType="Border">
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding HasOwnership}" Value="True">
+                <Setter Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Ownership}" Value="InVault">
+                <Setter Property="Background" Value="{DynamicResource InfoTintBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource InfoOutlineBrush}" />
+                <Setter Property="TextElement.Foreground" Value="{DynamicResource InfoBrush}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <!-- "Update available" dot (Extensions sub-tabs). Colour only, so its host also says it in its name. -->
     <Style x:Key="UpdateDotStyle" TargetType="Ellipse">
         <Setter Property="Width" Value="8" />

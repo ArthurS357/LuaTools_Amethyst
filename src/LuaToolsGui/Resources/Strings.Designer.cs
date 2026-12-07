@@ -1021,6 +1021,17 @@ public static class Strings
     public static string Add_Local_Install => Get(nameof(Add_Local_Install));
     public static string Add_Local_Installed => Get(nameof(Add_Local_Installed));
     public static string Add_Local_Failed => Get(nameof(Add_Local_Failed));
+    public static string Add_Badge_InVault => Get(nameof(Add_Badge_InVault));
+    public static string Add_Badge_New => Get(nameof(Add_Badge_New));
+    public static string Add_Mode_AppId => Get(nameof(Add_Mode_AppId));
+    public static string Add_Mode_Link => Get(nameof(Add_Mode_Link));
+    public static string Add_Mode_Name => Get(nameof(Add_Mode_Name));
+    public static string Add_Mode_Tip => Get(nameof(Add_Mode_Tip));
+    public static string Add_Spotlight_Rank => Get(nameof(Add_Spotlight_Rank));
+    public static string Add_Local_Kind_Complete => Get(nameof(Add_Local_Kind_Complete));
+    public static string Add_NoResults_Title => Get(nameof(Add_NoResults_Title));
+    public static string Add_NoResults_Hint => Get(nameof(Add_NoResults_Hint));
+    public static string Add_SelectGame => Get(nameof(Add_SelectGame));
     public static string Settings_ManifestBackup_RowLibrary_Title => Get(nameof(Settings_ManifestBackup_RowLibrary_Title));
     public static string Settings_ManifestBackup_RowLibrary_Desc => Get(nameof(Settings_ManifestBackup_RowLibrary_Desc));
     public static string Settings_ManifestBackup_RowAudit_Title => Get(nameof(Settings_ManifestBackup_RowAudit_Title));

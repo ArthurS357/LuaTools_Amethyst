@@ -39,8 +39,8 @@ public enum LocalPackageOrigin
 }
 
 /// <summary>A package the Add page can install without the network. <see cref="LuaOnly"/> is false when unknown
-/// (a loose zip with no metadata).</summary>
-public sealed record LocalPackageHit(long AppId, string Name, LocalPackageOrigin Origin, bool LuaOnly);
+/// (a loose zip with no metadata); <see cref="KindKnown"/> is false exactly then, so nothing calls it complete.</summary>
+public sealed record LocalPackageHit(long AppId, string Name, LocalPackageOrigin Origin, bool LuaOnly, bool KindKnown = true);
 
 /// <summary>What a folder import did, per game.</summary>
 public enum ManifestImportOutcome
@@ -273,7 +273,7 @@ public static class ManifestPackageExchange
             if (ManifestBackupStore.IsLink(zip.FullName)) continue;
             if (ManifestBackupStore.TryParseAppDir(Path.GetFileNameWithoutExtension(zip.Name)) is { } id && seen.Add(id))
                 hits.Add(new LocalPackageHit(id, nameOf(id) ?? id.ToString(CultureInfo.InvariantCulture),
-                    LocalPackageOrigin.CustomSource, LuaOnly: false));
+                    LocalPackageOrigin.CustomSource, LuaOnly: false, KindKnown: false));
         }
         return hits;
     }

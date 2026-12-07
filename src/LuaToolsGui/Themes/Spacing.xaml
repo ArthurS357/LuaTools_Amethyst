@@ -36,13 +36,18 @@
     <Thickness x:Key="SpaceLeft12">12,0,0,0</Thickness>
     <Thickness x:Key="SpaceLeft16">16,0,0,0</Thickness>
 
-    <!-- ── Right (gap before a fixed neighbour: the title bar's caption buttons, 1.10.0) ── -->
+    <!-- ── Right (gap before a fixed neighbour: the title bar's caption buttons, 1.10.0;
+         the Add page's in-box search adornments and offline rows, 1.10.1) ── -->
+    <Thickness x:Key="SpaceRight4">0,0,4,0</Thickness>
     <Thickness x:Key="SpaceRight12">0,0,12,0</Thickness>
 
     <!-- ── Bottom (opens a stack) / None (rows pad themselves) ────────────────────── -->
     <Thickness x:Key="SpaceBottom8">0,0,0,8</Thickness>
     <Thickness x:Key="SpaceBottom12">0,0,0,12</Thickness>
     <Thickness x:Key="SpaceNone">0</Thickness>
+
+    <!-- ── Wrap gap (a WrapPanel child: room to its right AND below, so a wrapped line never touches, 1.10.1) ── -->
+    <Thickness x:Key="SpaceWrapGap8">0,0,8,8</Thickness>
 
     <!-- ── Corners ────────────────────────────────────────────────────────────────── -->
     <CornerRadius x:Key="RadiusSmall">4</CornerRadius>    <!-- chips, badges, inputs -->

@@ -1022,4 +1022,15 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportáld a manifest-index.json fájlt (kulcsok nélkül) megosztáshoz, vagy importálj ellenőrzött .zip csomagokat másik mappából.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Mentések, biztonsági másolat és eszközök</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>.zip, .lua vagy .manifest fájlok beillesztése a Hozzáadás lapon</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>Offline tárolóban</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Új</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam-link</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Játék neve</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Automatikusan felismerve: App ID, Steam/SteamDB-link vagy játéknév</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>teljes (lua + manifestek)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Nem található játék</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Ellenőrizd a helyesírást, illessz be egy App ID-t vagy Steam/SteamDB-linket, vagy importálj lent egy .zip/.lua fájlt (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Játék kiválasztása</value></data>
 </root>

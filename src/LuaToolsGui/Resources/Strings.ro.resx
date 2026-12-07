@@ -1022,4 +1022,15 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportă manifest-index.json (fără chei) pentru partajare sau importă pachete .zip verificate dintr-un alt folder.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Salvări, backup și instrumente</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Lipește fișiere .zip, .lua sau .manifest în fila Adaugă</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>În seiful offline</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Nou</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Link Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Numele jocului</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Detectat automat: un App ID, un link Steam/SteamDB sau un nume de joc</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>complet (lua + manifeste)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Nu s-au găsit jocuri</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Verifică ortografia, lipește un App ID sau un link Steam/SteamDB ori importă mai jos un .zip/.lua (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Selectează acest joc</value></data>
 </root>

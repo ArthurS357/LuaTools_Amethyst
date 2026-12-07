@@ -1042,4 +1042,15 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>导出 manifest-index.json（不含密钥）以便共享，或从其他文件夹导入已验证的 .zip 包。</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>存档、备份与工具</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>在“添加”标签页粘贴 .zip、.lua 或 .manifest 文件</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>在离线保管库中</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>新</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam 链接</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>游戏名称</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>自动识别：App ID、Steam/SteamDB 链接或游戏名称</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>第 {0} 名</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>完整（lua + 清单）</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>未找到游戏</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>请检查拼写，粘贴 App ID 或 Steam/SteamDB 链接，或在下方导入 .zip/.lua（Ctrl+V）。</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>选择此游戏</value></data>
 </root>

@@ -169,6 +169,10 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
         StampNow(dest);
     }
 
+    /// <summary>Appids with a lua in stplug-in (a directory listing, no file read). Call off the UI thread.</summary>
+    public HashSet<long> InstalledAppIds() =>
+        steam.StPlugInDir is { } dir ? [.. EnumerateInstalled(dir).Select(static e => e.AppId)] : [];
+
     /// <summary>Path of the already-installed &lt;appid&gt;.lua in stplug-in, or null.</summary>
     public string? ReadInstalledLua(long appId)
     {

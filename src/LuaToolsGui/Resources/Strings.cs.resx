@@ -1022,4 +1022,15 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exportujte manifest-index.json (bez klíčů) ke sdílení nebo importujte ověřené .zip balíčky z jiné složky.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Uložené hry, záloha a nástroje</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Vložit soubory .zip, .lua nebo .manifest na kartě Přidat</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>V offline trezoru</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Nové</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Odkaz Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Název hry</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Rozpoznáno automaticky: App ID, odkaz Steam/SteamDB nebo název hry</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>kompletní (lua + manifesty)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Nebyly nalezeny žádné hry</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Zkontrolujte pravopis, vložte App ID nebo odkaz Steam/SteamDB, nebo níže importujte .zip/.lua (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Vybrat tuto hru</value></data>
 </root>

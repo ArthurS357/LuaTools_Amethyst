@@ -74,30 +74,16 @@ public record DiffRow(string Title, string Meta, bool IsDlc, bool IsShared, stri
 
 /// <summary>A featured-game card on the Add page (Steam top-sellers / new-releases strips). Clicking it
 /// loads that appid's details just like picking a search result.</summary>
-public partial class FeaturedItem(long appId, string name, string? image) : ObservableObject
+public partial class FeaturedItem(long appId, string name, string? image) : GameTileItem(appId, name)
 {
-    public long AppId { get; } = appId;
-    public string Name { get; } = name;
     public string? Image { get; } = image;
-
-    [ObservableProperty] private ImageSource? _coverImage;
-
-    /// <summary>Set by the first cover resolution: Loaded and DataContextChanged both fire for one realization.</summary>
-    internal bool CoverRequested { get; set; }
 }
 
 /// <summary>One search-autocomplete entry backed by <see cref="CoverCache"/> decoded bitmaps.</summary>
-public partial class SearchResultItem(SteamSearchResult result) : ObservableObject
+public partial class SearchResultItem(SteamSearchResult result) : GameTileItem(result.AppId, result.Name)
 {
     public SteamSearchResult Result { get; } = result;
-    public long AppId => Result.AppId;
-    public string Name => Result.Name;
     public string? Icon => Result.Icon;
-
-    [ObservableProperty] private ImageSource? _coverImage;
-
-    /// <summary>Set by the first cover resolution: Loaded and DataContextChanged both fire for one realization.</summary>
-    internal bool CoverRequested { get; set; }
 }
 
 /// <summary>An offline package on the Add page (local backup or custom source), installable in one click.</summary>
@@ -107,6 +93,17 @@ public sealed partial class LocalPackageRowViewModel(DownloadViewModel parent, L
     public long AppId => Hit.AppId;
     public string Name => Hit.Name;
     public bool LuaOnly => Hit.LuaOnly;
+
+    /// <summary>Lua + manifests, as the package's own metadata says. A loose zip says nothing, so it is never
+    /// labelled complete (<see cref="LocalPackageHit.KindKnown"/>).</summary>
+    public bool IsComplete => Hit.KindKnown && !Hit.LuaOnly;
+
+    public string? KindLabel => LuaOnly ? Resources.Strings.Add_Local_Kind_LuaOnly
+        : IsComplete ? Resources.Strings.Add_Local_Kind_Complete
+        : null;
+
+    /// <summary>Thumbnail from the local cover cache only (<see cref="DownloadViewModel.ResolveLocalCoverAsync"/>).</summary>
+    [ObservableProperty] private ImageSource? _coverImage;
 
     public string OriginLabel => Hit.Origin == LocalPackageOrigin.LocalBackup
         ? Resources.Strings.Add_Local_Badge_Backup
@@ -202,8 +199,15 @@ public partial class DownloadViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowFeatured))]
     [NotifyPropertyChangedFor(nameof(HasSearchText))]
     [NotifyPropertyChangedFor(nameof(ShowImportPanel))]
+    [NotifyPropertyChangedFor(nameof(SearchMode))]
+    [NotifyPropertyChangedFor(nameof(HasSearchMode))]
+    [NotifyPropertyChangedFor(nameof(SearchModeLabel))]
+    [NotifyPropertyChangedFor(nameof(ShowNoResults))]
     private string _searchText = "";
-    [ObservableProperty] private bool _isSearching;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowNoResults))]
+    private bool _isSearching;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowImportPanel))]
@@ -213,10 +217,11 @@ public partial class DownloadViewModel : ObservableObject
     public bool HasSearchText => !string.IsNullOrEmpty(SearchText);
 
     /// <summary>The "already have the files?" drop zone steps aside while a search shows results (online or
-    /// offline), so the results get the whole card; it comes back as soon as the search is cleared or empty, and
-    /// whenever a drop/paste has a result line to show.</summary>
+    /// offline) or a game is selected, so they get the whole card; it comes back as soon as the search is cleared,
+    /// finds nothing (the empty state points at it), and whenever a drop/paste has a result line to show.</summary>
     public bool ShowImportPanel =>
-        string.IsNullOrWhiteSpace(SearchText) || (!IsResultsOpen && !HasLocalResults) || Drop.HasResult;
+        Drop.HasResult
+        || (!HasDetails && (string.IsNullOrWhiteSpace(SearchText) || (!IsResultsOpen && !HasLocalResults)));
 
     [RelayCommand]
     private void ClearSearch() => SearchText = "";
@@ -224,6 +229,8 @@ public partial class DownloadViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasDetails))]
     [NotifyPropertyChangedFor(nameof(ShowFeatured))]
+    [NotifyPropertyChangedFor(nameof(ShowImportPanel))]
+    [NotifyPropertyChangedFor(nameof(ShowNoResults))]
     [NotifyCanExecuteChangedFor(nameof(FetchCommand))]
     private GameDetails? _details;
 
@@ -232,6 +239,7 @@ public partial class DownloadViewModel : ObservableObject
     partial void OnDetailsChanged(GameDetails? value)
     {
         DetailsCoverImage = null;
+        DetailsOwnership = value is null ? LocalOwnership.None : OwnershipOf(value.AppId);
         if (value is not null)
             _ = ResolveDetailsCoverAsync(value);
     }
@@ -443,6 +451,8 @@ public partial class DownloadViewModel : ObservableObject
         _queue = queue;
         _jobs = jobs;
         _fastFetch = settings.FastFetch;
+        // Singleton for the app's lifetime, like the installer: the subscription never needs undoing.
+        _installer.Installed += OnLuaInstalled;
     }
 
     /// <summary>
@@ -483,6 +493,7 @@ public partial class DownloadViewModel : ObservableObject
         // for the rest of the session (ShowImportPanel). A paste made after typing still brings it back.
         if (!string.IsNullOrWhiteSpace(value)) Drop.ResultText = null;
 
+        SearchSettled = false;
         ResetResults();
         Details = null;
 
@@ -524,8 +535,10 @@ public partial class DownloadViewModel : ObservableObject
 
             SearchResults.Clear();
             foreach (var r in results)
-                if (!_hardware.IsBlacklisted(r.AppId)) SearchResults.Add(new SearchResultItem(r)); // hide Steam hardware
+                if (!_hardware.IsBlacklisted(r.AppId)) // hide Steam hardware
+                    SearchResults.Add(new SearchResultItem(r) { Ownership = OwnershipOf(r.AppId) });
             IsResultsOpen = SearchResults.Count > 0;
+            SearchSettled = true;
         }
         catch (OperationCanceledException) { /* superseded by newer input */ }
         catch (ApiException ex) { Error = ex.Message; }
@@ -558,6 +571,8 @@ public partial class DownloadViewModel : ObservableObject
             LocalResults.Clear();
             foreach (var h in hits) LocalResults.Add(new LocalPackageRowViewModel(this, h));
             NotifyLocalResultsChanged();
+            // No token: cts is disposed below; a row cleared meanwhile is dropped by the relevance check instead.
+            foreach (var row in LocalResults) _ = ResolveLocalCoverAsync(row);
         }
         catch (OperationCanceledException) { /* superseded by newer input */ }
         finally
@@ -571,6 +586,7 @@ public partial class DownloadViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(HasLocalResults));
         OnPropertyChanged(nameof(ShowImportPanel));
+        OnPropertyChanged(nameof(ShowNoResults));
     }
 
     private void ClearLocalResults()
@@ -763,6 +779,8 @@ public partial class DownloadViewModel : ObservableObject
         OnPropertyChanged(nameof(HasTopSellers));
         OnPropertyChanged(nameof(HasNewReleases));
         OnPropertyChanged(nameof(ShowFeatured));
+        NotifySpotlightChanged();
+        await RefreshOwnershipAsync();
     }
 
     [RelayCommand]

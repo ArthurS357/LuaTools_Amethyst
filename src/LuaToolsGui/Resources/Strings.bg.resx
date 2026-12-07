@@ -1022,4 +1022,15 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Експортирайте manifest-index.json (без ключове) за споделяне или импортирайте проверени .zip пакети от друга папка.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Записи, архиви и инструменти</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Поставяне на файлове .zip, .lua или .manifest в раздела „Добавяне“</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>В офлайн хранилището</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Ново</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Връзка към Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Име на играта</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Разпознава се автоматично: App ID, връзка към Steam/SteamDB или име на игра</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Топ #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>пълен (lua + манифести)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Няма намерени игри</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Проверете изписването, поставете App ID или връзка към Steam/SteamDB, или импортирайте .zip/.lua по-долу (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Избери тази игра</value></data>
 </root>

@@ -1057,4 +1057,15 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Export manifest-index.json (no keys) for sharing, or import verified .zip packages from another folder.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Saves, backup &amp; tools</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Paste .zip, .lua or .manifest files on the Add tab</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>In offline vault</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>New</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam link</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Game name</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Detected automatically: an App ID, a Steam/SteamDB link or a game name</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>complete (lua + manifests)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>No games found</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Check the spelling, paste an App ID or a Steam/SteamDB link, or import a .zip/.lua below (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Select this game</value></data>
 </root>

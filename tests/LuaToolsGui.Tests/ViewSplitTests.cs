@@ -37,6 +37,9 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
     [InlineData("AddLocalPackagesSection")]
+    [InlineData("AddSpotlightCard")]
+    [InlineData("AddSourcesSection")]
+    [InlineData("AddResultBanners")]
     public void The_split_controls_sit_in_the_scanned_views_folder(string name)
     {
         var scanned = Directory.GetFiles(ViewsDir(), "*.xaml").Select(Path.GetFileNameWithoutExtension);
@@ -50,6 +53,9 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("DownloadView.xaml")]
     [InlineData("AddDlcSection.xaml")]
     [InlineData("AddOverwriteOverlay.xaml")]
+    [InlineData("AddSpotlightCard.xaml")]
+    [InlineData("AddSourcesSection.xaml")]
+    [InlineData("AddLocalPackagesSection.xaml")]
     [InlineData("ManageView.xaml")]
     [InlineData("BuildsView.xaml")]
     [InlineData("BuildsDetailPane.xaml")]
@@ -102,6 +108,9 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.SettingsBackupsSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsManifestBackupSection().Should().NotBeNull();
             new LuaToolsGui.Views.AddLocalPackagesSection().Should().NotBeNull();
+            new LuaToolsGui.Views.AddSpotlightCard().Should().NotBeNull();
+            new LuaToolsGui.Views.AddSourcesSection().Should().NotBeNull();
+            new LuaToolsGui.Views.AddResultBanners().Should().NotBeNull();
         });
     }
 }

@@ -1022,4 +1022,15 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Экспортируйте manifest-index.json (без ключей) для обмена или импортируйте проверенные .zip-пакеты из другой папки.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Сохранения, копии и инструменты</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Вставить файлы .zip, .lua или .manifest на вкладке «Добавить»</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>В офлайн-хранилище</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Новое</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Ссылка Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Название игры</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Определяется автоматически: App ID, ссылка Steam/SteamDB или название игры</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Топ-{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>полный (lua + манифесты)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Игры не найдены</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Проверьте написание, вставьте App ID или ссылку Steam/SteamDB либо импортируйте .zip/.lua ниже (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Выбрать эту игру</value></data>
 </root>

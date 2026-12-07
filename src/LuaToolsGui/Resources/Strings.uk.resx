@@ -1022,4 +1022,15 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Експортуйте manifest-index.json (без ключів) для обміну або імпортуйте перевірені .zip-пакети з іншої теки.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Збереження, копії та інструменти</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Вставити файли .zip, .lua або .manifest на вкладці «Додати»</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>В офлайн-сховищі</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Нове</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Посилання Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Назва гри</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Визначається автоматично: App ID, посилання Steam/SteamDB або назва гри</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Топ-{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>повний (lua + маніфести)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Ігор не знайдено</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Перевірте написання, вставте App ID або посилання Steam/SteamDB чи імпортуйте .zip/.lua нижче (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Вибрати цю гру</value></data>
 </root>

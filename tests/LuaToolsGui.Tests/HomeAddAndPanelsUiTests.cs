@@ -28,7 +28,7 @@ namespace LuaToolsGui.Tests;
 /// Plugin, About, and Mode panels.
 /// </summary>
 [Collection(ThemeHostCollection.Name)]
-public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
+public sealed partial class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
 {
     private readonly string _root = Path.Combine(
         Path.GetTempPath(), "luatools-home-add-panels-tests", Guid.NewGuid().ToString("N"));
@@ -632,7 +632,7 @@ public sealed class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposable
                 var clear = Named<Wpf.Ui.Controls.Button>(view, "ClearSearchButton");
                 var search = Named<Wpf.Ui.Controls.TextBox>(view, "SearchBox");
                 var importPanel = Named<StackPanel>(view, "ImportPanel");
-                search.ClearButtonEnabled.Should().BeFalse("one clear affordance: the × button beside the box");
+                search.ClearButtonEnabled.Should().BeFalse("one clear affordance: our × inside the box's right edge");
                 clear.IsVisible.Should().BeTrue();
                 System.Windows.Automation.AutomationProperties.GetName(clear).Should().Be(Resources.Strings.Common_ClearSearch);
 

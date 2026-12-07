@@ -1022,4 +1022,15 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>共有用に manifest-index.json（キーなし）をエクスポートするか、別フォルダーの検証済み .zip パッケージをインポートします。</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>セーブ・バックアップとツール</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>［追加］タブで .zip / .lua / .manifest ファイルを貼り付け</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>オフライン保管庫にあり</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>新規</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam リンク</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>ゲーム名</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>入力内容から自動判定: App ID、Steam/SteamDB リンク、またはゲーム名</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>第{0}位</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>完全 (lua + マニフェスト)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>ゲームが見つかりません</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>綴りを確認するか、App ID または Steam/SteamDB リンクを貼り付けるか、下で .zip/.lua をインポートしてください (Ctrl+V)。</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>このゲームを選択</value></data>
 </root>

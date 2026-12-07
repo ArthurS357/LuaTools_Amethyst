@@ -202,7 +202,9 @@ public sealed class ManifestPackageExchangeTests : IDisposable
         File.WriteAllText(Path.Combine(source, "notes.zip"), "x");
 
         ManifestPackageExchange.ListCustomSource(source, id => id == 480 ? "Spacewar" : null)
-            .Should().ContainSingle().Which.Should().Be(new LocalPackageHit(480, "Spacewar", LocalPackageOrigin.CustomSource, false));
+            .Should().ContainSingle().Which.Should().Be(
+                new LocalPackageHit(480, "Spacewar", LocalPackageOrigin.CustomSource, LuaOnly: false, KindKnown: false),
+                "a loose zip carries no metadata, so the Add page must not call it complete");
     }
 
     [Fact]
@@ -279,6 +281,24 @@ public sealed class ManifestPackageExchangeTests : IDisposable
 
         result.Failure.Should().Be(ManifestBackupRestoreFailure.VerificationFailed);
         Directory.GetFiles(Path.Combine(steamRoot, "config", "stplug-in")).Should().BeEmpty();
+    }
+
+    [Fact]
+    public void The_in_vault_badge_counts_only_the_users_own_vault_not_the_custom_source()
+    {
+        string source = NewDir("source");
+        Backup(source, 1245620, complete: true, name: "Shared Quest"); // in both
+        Backup(source, 888001, complete: true, name: "Source Only");
+        ManifestPackageExchange.ExportIndex(source);
+        Backup(_vault, 1245620, complete: true, name: "Shared Quest");
+        Backup(_vault, 777001, complete: false, name: "Vault Only");
+        var (settings, service, _) = CreateService();
+        settings.ManifestBackupFolder = _vault;
+        settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        settings.CustomSourceDirectory = source;
+
+        service.SearchLocalPackages("888001").Should().ContainSingle("the source package is still installable");
+        service.LocalPackageAppIds().Should().BeEquivalentTo([1245620L, 777001L]);
     }
 
     [Fact]

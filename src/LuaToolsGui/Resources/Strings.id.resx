@@ -1022,4 +1022,15 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Ekspor manifest-index.json (tanpa kunci) untuk dibagikan, atau impor paket .zip terverifikasi dari folder lain.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Save, cadangan &amp; alat</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Tempel file .zip, .lua, atau .manifest di tab Tambah</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>Di brankas offline</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Baru</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Tautan Steam</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Nama game</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Terdeteksi otomatis: App ID, tautan Steam/SteamDB, atau nama game</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>lengkap (lua + manifest)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Game tidak ditemukan</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Periksa ejaan, tempel App ID atau tautan Steam/SteamDB, atau impor .zip/.lua di bawah (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Pilih game ini</value></data>
 </root>

@@ -1022,4 +1022,15 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Eksporter manifest-index.json (uten nøkler) for deling, eller importer verifiserte .zip-pakker fra en annen mappe.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Lagrede spill, sikkerhetskopi og verktøy</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Lim inn .zip-, .lua- eller .manifest-filer på Legg til-fanen</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>I offline-arkivet</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Ny</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App-ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam-lenke</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Spillnavn</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Gjenkjennes automatisk: en App-ID, en Steam/SteamDB-lenke eller et spillnavn</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Topp #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>komplett (lua + manifester)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Fant ingen spill</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Sjekk stavemåten, lim inn en App-ID eller en Steam/SteamDB-lenke, eller importer en .zip/.lua nedenfor (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Velg dette spillet</value></data>
 </root>

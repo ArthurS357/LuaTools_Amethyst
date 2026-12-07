@@ -52,6 +52,24 @@
                 <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
             </Style>
 
+            <!-- App ID pill (Add page, 1.10.1): the id as text, one click copies it. An IconButtonStyle, so its accessible
+                 name is its ToolTip ("Copy App ID") and the id itself goes in HelpText at the call site. -->
+            <Style
+                x:Key="AppIdPillStyle"
+                BasedOn="{StaticResource IconButtonStyle}"
+                TargetType="ui:Button">
+                <Setter Property="Padding" Value="{DynamicResource SpaceAll4}" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="24" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="ToolTip" Value="{x:Static res:Strings.Manage_Action_CopyAppId}" />
+            </Style>
+
             <!-- Sidebar "update available" dot (Extensions, About), hosted in NavigationViewItem.InfoBadge so the icon
                  column never moves (the position comes from that slot and the trigger below). BasedOn WPF-UI's dot style
                  for Focusable/IsTabStop False: InfoBadge is a Control, and without it the dot is an invisible tab stop.

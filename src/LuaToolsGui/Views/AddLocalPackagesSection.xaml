@@ -51,7 +51,8 @@
                 <ItemsControl.Template>
                     <ControlTemplate TargetType="ItemsControl">
                         <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto">
-                            <ItemsPresenter />
+                            <!-- Room on the right so Install never sits against a scrollbar (this list's or the page's). -->
+                            <ItemsPresenter Margin="{DynamicResource SpaceRight12}" />
                         </ScrollViewer>
                     </ControlTemplate>
                 </ItemsControl.Template>
@@ -62,7 +63,10 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
+                        <!-- 1.10.1: cover (local cache only) · name over its metadata pills · Install. Two lines, so the
+                             name keeps its width at 760 px and the pills wrap instead of squeezing it. -->
                         <Border
+                            x:Name="LocalRow"
                             Margin="{DynamicResource SpaceBottom8}"
                             Padding="{DynamicResource SpaceAll8}"
                             Background="{StaticResource SurfaceGhostBrush}"
@@ -71,53 +75,72 @@
                             CornerRadius="{DynamicResource RadiusMedium}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock
-                                    VerticalAlignment="Center"
-                                    Style="{StaticResource TextBody}"
-                                    Text="{Binding Name}"
-                                    TextTrimming="CharacterEllipsis"
-                                    ToolTip="{Binding Name}" />
-                                <TextBlock
-                                    Grid.Column="1"
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    VerticalAlignment="Center"
-                                    Foreground="{StaticResource TextDimBrush}"
-                                    Style="{StaticResource TextCaption}"
-                                    Text="{Binding AppId}" />
-                                <Border
-                                    Grid.Column="2"
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    Padding="{DynamicResource SpaceAll4}"
-                                    VerticalAlignment="Center"
-                                    Background="{StaticResource AccentTintBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}">
-                                    <TextBlock
+                                <Grid
+                                    Width="72"
+                                    Height="34"
+                                    VerticalAlignment="Center">
+                                    <Border Background="{StaticResource SurfaceInsetBrush}" CornerRadius="{DynamicResource RadiusSmall}" />
+                                    <ui:SymbolIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="{DynamicResource FontSizeBody}"
                                         Foreground="{StaticResource AccentBrush}"
-                                        Style="{StaticResource TextCaption}"
-                                        Text="{Binding OriginLabel}" />
-                                </Border>
-                                <Border
-                                    Grid.Column="3"
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    Padding="{DynamicResource SpaceAll4}"
-                                    VerticalAlignment="Center"
-                                    Background="{StaticResource SurfaceTintBrush}"
-                                    CornerRadius="{DynamicResource RadiusSmall}"
-                                    Visibility="{Binding LuaOnly, Converter={StaticResource BoolToVis}}">
+                                        Symbol="Archive24" />
+                                    <Border CornerRadius="{DynamicResource RadiusSmall}" RenderOptions.BitmapScalingMode="Fant">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="{Binding CoverImage}" Stretch="UniformToFill" />
+                                        </Border.Background>
+                                    </Border>
+                                </Grid>
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center">
                                     <TextBlock
-                                        Foreground="{StaticResource TextDimBrush}"
-                                        Style="{StaticResource TextCaption}"
-                                        Text="{x:Static res:Strings.Add_Local_Kind_LuaOnly}" />
-                                </Border>
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{Binding Name}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTip="{Binding Name}" />
+                                    <WrapPanel Margin="{DynamicResource SpaceTop4}">
+                                        <Border Margin="{DynamicResource SpaceRight4}" Style="{StaticResource ShortcutHintStyle}">
+                                            <TextBlock Text="{Binding AppId}" />
+                                        </Border>
+                                        <Border
+                                            Margin="{DynamicResource SpaceRight4}"
+                                            Background="{StaticResource AccentTintBrush}"
+                                            BorderBrush="{StaticResource AccentOutlineBrush}"
+                                            Style="{StaticResource BadgePillStyle}"
+                                            TextElement.Foreground="{StaticResource AccentBrush}">
+                                            <TextBlock Text="{Binding OriginLabel}" />
+                                        </Border>
+                                        <!-- Kind: "complete (lua + manifests)" in the success tint, "lua only" neutral;
+                                             a loose zip says neither (KindLabel is null). -->
+                                        <Border
+                                            x:Name="KindBadge"
+                                            Visibility="{Binding KindLabel, Converter={StaticResource NullToCollapsed}}">
+                                            <Border.Style>
+                                                <Style BasedOn="{StaticResource BadgePillStyle}" TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding LuaOnly}" Value="True">
+                                                            <Setter Property="Background" Value="{StaticResource SurfaceTintBrush}" />
+                                                            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+                                                            <Setter Property="TextElement.Foreground" Value="{StaticResource TextDimBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding KindLabel}" />
+                                        </Border>
+                                    </WrapPanel>
+                                </StackPanel>
                                 <ui:Button
-                                    Grid.Column="4"
-                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Grid.Column="2"
+                                    Margin="{DynamicResource SpaceLeft12}"
+                                    VerticalAlignment="Center"
                                     AutomationProperties.HelpText="{Binding Name}"
                                     Appearance="Primary"
                                     Command="{Binding InstallCommand}"

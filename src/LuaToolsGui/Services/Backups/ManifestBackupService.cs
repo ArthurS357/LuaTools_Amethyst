@@ -472,6 +472,11 @@ public sealed class ManifestBackupService : IDisposable
     public IReadOnlyList<LocalPackageHit> SearchLocalPackages(string query) =>
         ManifestPackageExchange.Search(LocalCatalog(), query);
 
+    /// <summary>Every appid your own vault holds (custom-source packages keep their "Custom" origin badge instead).
+    /// Touches disk: call off the UI thread.</summary>
+    public HashSet<long> LocalPackageAppIds() =>
+        [.. LocalCatalog().Where(static h => h.Origin == LocalPackageOrigin.LocalBackup).Select(static h => h.AppId)];
+
     /// <summary>Both listings, cached briefly so typing does not re-read a synced folder per keystroke.</summary>
     /// <remarks>ponytail: 60 s TTL + explicit invalidation; watch the folders if staleness ever matters.</remarks>
     private List<LocalPackageHit> LocalCatalog()

@@ -1022,4 +1022,15 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Exporteer manifest-index.json (zonder sleutels) om te delen of importeer geverifieerde .zip-pakketten uit een andere map.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Spelopslag, back-up en hulpmiddelen</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>.zip-, .lua- of .manifest-bestanden plakken op het tabblad Toevoegen</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>In offline-kluis</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Nieuw</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App-ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam-link</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Gamenaam</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Automatisch herkend: een App-ID, een Steam/SteamDB-link of een gamenaam</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>compleet (lua + manifests)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Geen games gevonden</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Controleer de spelling, plak een App-ID of een Steam/SteamDB-link, of importeer hieronder een .zip/.lua (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Deze game selecteren</value></data>
 </root>

@@ -617,6 +617,13 @@ Public in 1.10.0 (built in the 1.9.1–1.9.5 internal builds), working without H
 - **Coverage** — 1.9.5: Verify also reports the installed games with no backup, and one button generates their
   packages with Generate local package.
 
+In the 1.10.1 internal build (`main`, no release yet):
+
+- **Add page redesign** — a spotlight of the top sellers, ‹ › pagers on the featured strips, and an *Installed* /
+  *In offline vault* badge on cards, results and the game card, read from your own `stplug-in` and vault only. The
+  search box holds its × and the detected mode (App ID, Steam link or game name); results copy their App ID in one
+  click and open the store page in Steam; offline packages show a cached cover and a *complete* / *lua only* badge.
+
 ## Configuration
 
 Settings live in `%AppData%\LuaToolsAmethyst\settings.json`. Most are managed from the Settings page; the

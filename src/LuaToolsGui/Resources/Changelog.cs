@@ -30,7 +30,7 @@ public static class Changelog
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
         new("1.10.1", "2026-12-06",
-            "Internal build: pairs with the AmethystTool v1.8.1 engine, pinned to its SHA-256, and brings two fixes from upstream: Steam no longer holds the app folder open, and a failed update check says so.",
+            "Internal build: pairs with the AmethystTool v1.8.1 engine, pinned to its SHA-256, brings two fixes from upstream (Steam no longer holds the app folder open, and a failed update check says so) and redesigns the Add page.",
             [
                 "AmethystTool v1.8.1 installs only when the archive matches the compiled-in SHA-256 79B47DE9...2A368ADB, whatever digest the release metadata claims; digests supplied by a mirror outside the pin are still refused before download, and the tools folder is still replaced as a whole.",
                 "AmethystTool v1.8.1 runs lua in a sandbox without os, io, package, debug, require, load, dofile or loadfile. The lua this app generates uses only addappid and setManifestid, and a test now keeps it that way.",
@@ -39,6 +39,9 @@ public static class Changelog
                 "The app never writes [cloud] or [[inject]] into amethysttool.toml (v1.8.1 ships [cloud] disabled and no [[inject]]); it edits only the Denuvo Mode and [shadow] switches. Clear Content Cache (AppInfo) stays in Settings as the emergency fallback.",
                 "Steam and every link or folder the app opens start from their own folder instead of the app's, so Steam no longer keeps the install folder open and an update or uninstall can replace it.",
                 "Check for updates on the About page reports a failure when no update source could be reached, instead of saying you are on the latest version.",
+                "Add page: a spotlight of the top sellers, ‹ › pagers that scroll the strips smoothly, and cards, results and the game card that show whether a game is already installed or in your offline vault, read from your own disk.",
+                "Add search: the × and the detected mode (App ID, Steam link or game name) sit inside the box, each result copies its App ID in one click and opens its store page in Steam, and a search with no match offers the drop zone again.",
+                "Offline packages show their cover from the local cache and say whether the package is complete (lua + manifests) or lua only; Install keeps clear of the scrollbar.",
                 "No new network request.",
             ]),
         new("1.10.0", "2026-12-04",

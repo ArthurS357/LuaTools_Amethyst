@@ -1022,4 +1022,15 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Settings_ManifestBackup_RowExchange_Desc" xml:space="preserve"><value>Vie manifest-index.json (ilman avaimia) jakamista varten tai tuo vahvistetut .zip-paketit toisesta kansiosta.</value></data>
   <data name="Manage_ToolsSection_Header" xml:space="preserve"><value>Tallennukset, varmuuskopiot ja työkalut</value></data>
   <data name="Shortcuts_Desc_Paste" xml:space="preserve"><value>Liitä .zip-, .lua- tai .manifest-tiedostoja Lisää-välilehdellä</value></data>
+  <data name="Add_Badge_InVault" xml:space="preserve"><value>Offline-holvissa</value></data>
+  <data name="Add_Badge_New" xml:space="preserve"><value>Uusi</value></data>
+  <data name="Add_Mode_AppId" xml:space="preserve"><value>App ID</value></data>
+  <data name="Add_Mode_Link" xml:space="preserve"><value>Steam-linkki</value></data>
+  <data name="Add_Mode_Name" xml:space="preserve"><value>Pelin nimi</value></data>
+  <data name="Add_Mode_Tip" xml:space="preserve"><value>Tunnistetaan automaattisesti: App ID, Steam/SteamDB-linkki tai pelin nimi</value></data>
+  <data name="Add_Spotlight_Rank" xml:space="preserve"><value>Top #{0}</value></data>
+  <data name="Add_Local_Kind_Complete" xml:space="preserve"><value>täydellinen (lua + manifestit)</value></data>
+  <data name="Add_NoResults_Title" xml:space="preserve"><value>Pelejä ei löytynyt</value></data>
+  <data name="Add_NoResults_Hint" xml:space="preserve"><value>Tarkista kirjoitusasu, liitä App ID tai Steam/SteamDB-linkki tai tuo .zip/.lua alta (Ctrl+V).</value></data>
+  <data name="Add_SelectGame" xml:space="preserve"><value>Valitse tämä peli</value></data>
 </root>

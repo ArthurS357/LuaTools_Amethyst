@@ -7,6 +7,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 using static LuaToolsGui.Views.VisualTreeHelpers;
@@ -37,20 +38,33 @@ public partial class DownloadView : UserControl, ISearchFocusable
         _viewModel.SyncFastFetch();
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        _importPanelShown = _viewModel.ShowImportPanel;
+        // Installed / in the offline vault badges: a fresh local snapshot each time the page appears.
+        _ = _viewModel.RefreshOwnershipAsync();
         Motion.AnimateEntrance(ContentHost, fromY: 8, duration: Motion.ViewTransitionDuration);
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e) =>
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
 
+    /// <summary>ShowImportPanel is re-raised on every keystroke: only a hidden → shown change animates.</summary>
+    private bool _importPanelShown = true;
+
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (!IsLoaded) return;
 
-        if (e.PropertyName == nameof(DownloadViewModel.HasDetails) && _viewModel.HasDetails)
+        if (e.PropertyName == nameof(DownloadViewModel.ShowImportPanel))
+        {
+            bool shown = _viewModel.ShowImportPanel;
+            if (shown && !_importPanelShown)
+                Motion.AnimateEntrance(ImportPanel, fromY: -8, duration: Motion.ModeSwitchDuration);
+            _importPanelShown = shown;
+        }
+        else if (e.PropertyName == nameof(DownloadViewModel.HasDetails) && _viewModel.HasDetails)
             Motion.AnimateEntrance(DetailsCard, fromY: 8, duration: Motion.ModeSwitchDuration);
         else if (e.PropertyName == nameof(DownloadViewModel.HasSources) && _viewModel.HasSources)
-            Motion.AnimateEntrance(SourcesList, fromY: 8, duration: Motion.ModeSwitchDuration);
+            Motion.AnimateEntrance(SourcesSectionHost.SourcesList, fromY: 8, duration: Motion.ModeSwitchDuration);
         else if (e.PropertyName == nameof(DownloadViewModel.HasDlcInfo) && _viewModel.HasDlcInfo)
             Motion.AnimateEntrance(DlcSectionHost, fromY: 8, duration: Motion.ModeSwitchDuration);
         else if (e.PropertyName == nameof(DownloadViewModel.IsConfirmingOverwrite) && _viewModel.IsConfirmingOverwrite)
@@ -239,4 +253,68 @@ public partial class DownloadView : UserControl, ISearchFocusable
     /// <summary>Wheel up (delta &gt; 0) scrolls left, so it needs room on the left; wheel down needs room on the right.</summary>
     internal static bool CanScrollHorizontally(double offset, double scrollableWidth, int delta) =>
         delta > 0 ? offset > 0 : delta < 0 && offset < scrollableWidth;
+
+    // ── Strip paging (‹ › in each strip header; the scrollbar itself is hidden) ──
+
+    private static readonly TimeSpan PageScrollDuration = TimeSpan.FromMilliseconds(240);
+
+    /// <summary>Drives a strip's ScrollViewer from an animation (HorizontalOffset itself is read-only).</summary>
+    private static readonly DependencyProperty AnimatedHorizontalOffsetProperty = DependencyProperty.RegisterAttached(
+        "AnimatedHorizontalOffset", typeof(double), typeof(DownloadView),
+        new PropertyMetadata(0d, static (d, e) => ((ScrollViewer)d).ScrollToHorizontalOffset((double)e.NewValue)));
+
+    /// <summary>One viewport to the left (direction &lt; 0) or right, clamped to the strip.</summary>
+    internal static double PageTarget(double offset, double viewportWidth, double scrollableWidth, int direction) =>
+        Math.Clamp(offset + Math.Sign(direction) * Math.Max(viewportWidth, 0), 0, Math.Max(scrollableWidth, 0));
+
+    private void FeaturedPrev_Click(object sender, RoutedEventArgs e) => PageStrip(sender, -1);
+
+    private void FeaturedNext_Click(object sender, RoutedEventArgs e) => PageStrip(sender, +1);
+
+    private static void PageStrip(object sender, int direction)
+    {
+        if ((sender as FrameworkElement)?.Tag is not DependencyObject list || FindDescendant<ScrollViewer>(list) is not { } sv)
+            return;
+
+        double target = PageTarget(sv.HorizontalOffset, sv.ViewportWidth, sv.ScrollableWidth, direction);
+        if (!Motion.AreAnimationsEnabled)
+        {
+            sv.BeginAnimation(AnimatedHorizontalOffsetProperty, null);
+            sv.ScrollToHorizontalOffset(target);
+            return;
+        }
+        // HoldEnd on purpose: Stop (or clearing the clock) would fall back to the base value 0 and jump home.
+        sv.BeginAnimation(AnimatedHorizontalOffsetProperty, new DoubleAnimation(sv.HorizontalOffset, target, PageScrollDuration)
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+        });
+    }
+
+    /// <summary>‹ is off at the start of a strip, › at its end (and both when nothing overflows).</summary>
+    private void FeaturedStrip_ScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        if (e.OriginalSource is not ScrollViewer sv) return;
+        var (prev, next) = ReferenceEquals(sender, TopSellersList)
+            ? (TopSellersPrevButton, TopSellersNextButton)
+            : (NewReleasesPrevButton, NewReleasesNextButton);
+        bool canPrev = CanScrollHorizontally(sv.HorizontalOffset, sv.ScrollableWidth, +1);
+        bool canNext = CanScrollHorizontally(sv.HorizontalOffset, sv.ScrollableWidth, -1);
+        // Disabling the focused pager would drop keyboard focus: hand it to its sibling first.
+        if (!canNext && next.IsKeyboardFocused && canPrev) prev.Focus();
+        if (!canPrev && prev.IsKeyboardFocused && canNext) next.Focus();
+        prev.IsEnabled = canPrev;
+        next.IsEnabled = canNext;
+    }
+
+    // ── Search box adornments (mode chip + ×, inside the box) ──
+
+    private Thickness? _searchBoxPadding;
+
+    /// <summary>Keep typed text clear of the in-box chip and ×: the box's right padding follows their width.</summary>
+    private void SearchAdornments_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        var basePadding = _searchBoxPadding ??= SearchBox.Padding;
+        SearchBox.Padding = new Thickness(basePadding.Left, basePadding.Top,
+            basePadding.Right + SearchAdornments.ActualWidth + SearchAdornments.Margin.Right, basePadding.Bottom);
+    }
 }
