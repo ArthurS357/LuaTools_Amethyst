@@ -14,7 +14,8 @@
     ExtendsContentIntoTitleBar="True"
     ResizeMode="NoResize"
     SizeToContent="Height"
-    WindowBackdropType="Mica"
+    Background="{DynamicResource SurfaceBaseBrush}"
+    WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
@@ -123,7 +124,7 @@
                         Height="14"
                         Margin="{DynamicResource SpaceAll4}"
                         VerticalAlignment="Center"
-                        IsIndeterminate="True"
+                        IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}"
                         Visibility="{Binding IsInspecting, Converter={StaticResource BoolToVis}}" />
                     <TextBlock
                         VerticalAlignment="Center"
@@ -148,13 +149,14 @@
                     <Border
                         Margin="{DynamicResource SpaceTop8}"
                         Padding="{DynamicResource SpaceAll12}"
-                        AutomationProperties.LiveSetting="Polite"
                         Background="{StaticResource WarningTintBrush}"
                         BorderBrush="{StaticResource WarningOutlineBrush}"
                         BorderThickness="1"
                         CornerRadius="{DynamicResource RadiusMedium}"
                         Visibility="{Binding GameFilesNotice, Converter={StaticResource NullToCollapsed}}">
+                        <!-- LiveSetting on the TextBlock: a Border has no UIA name, so Narrator had nothing to announce. -->
                         <TextBlock
+                            AutomationProperties.LiveSetting="Polite"
                             Foreground="{StaticResource TextSecondaryBrush}"
                             Style="{StaticResource TextCaption}"
                             Text="{Binding GameFilesNotice}"
@@ -311,6 +313,7 @@
                         CornerRadius="{DynamicResource RadiusMedium}"
                         Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsed}}">
                         <TextBlock
+                            AutomationProperties.LiveSetting="Assertive"
                             Foreground="{StaticResource DangerBrush}"
                             Style="{StaticResource TextCaption}"
                             Text="{Binding ErrorMessage}" />
@@ -328,7 +331,7 @@
                     VerticalAlignment="Center"
                     Orientation="Horizontal"
                     Visibility="{Binding IsRemoving, Converter={StaticResource BoolToVis}}">
-                    <ui:ProgressRing Width="16" Height="16" IsIndeterminate="True" />
+                    <ui:ProgressRing Width="16" Height="16" IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}" />
                     <TextBlock
                         Margin="{DynamicResource SpaceLeft8}"
                         VerticalAlignment="Center"

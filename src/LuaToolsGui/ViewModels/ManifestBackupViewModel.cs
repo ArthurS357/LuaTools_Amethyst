@@ -97,6 +97,34 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
         _backups.InvalidateCatalog();
     }
 
+    /// <summary>A mode card's click (Settings → Backup &amp; Maintenance): same path as the old ComboBox selection.</summary>
+    [RelayCommand]
+    private void SelectMode(ManifestBackupModeOption? option)
+    {
+        if (option is not null && !IsRunning) SelectedMode = option;
+    }
+
+    /// <summary>"Open" beside the vault or the custom source: Explorer on that folder, read-only. Checked on
+    /// click, never in CanExecute (an offline synced drive must not stall the UI thread for a button state).</summary>
+    [RelayCommand(CanExecute = nameof(HasPath))]
+    private void OpenPath(string? path)
+    {
+        // Fully qualified only: the shell resolves a relative path against System32 (ShellOpenStartInfo), not
+        // against the directory Exists checked. A missing folder (unplugged drive) opens nothing.
+        if (string.IsNullOrEmpty(path) || !System.IO.Path.IsPathFullyQualified(path) || !System.IO.Directory.Exists(path))
+            return;
+        try
+        {
+            System.Diagnostics.Process.Start(SteamService.ShellOpenStartInfo(path))?.Dispose();
+        }
+        catch (System.ComponentModel.Win32Exception ex)
+        {
+            AppLog.Log($"Settings: open folder failed: {ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
+    private bool HasPath(string? path) => !string.IsNullOrEmpty(path);
+
     private bool CanBrowse() => !IsRunning;
 
     [RelayCommand(CanExecute = nameof(CanBrowse))]

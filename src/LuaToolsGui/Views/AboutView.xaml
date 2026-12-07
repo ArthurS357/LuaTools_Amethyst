@@ -285,16 +285,18 @@
                                         <ItemsControl Margin="{DynamicResource SpaceTop8}" ItemsSource="{Binding Highlights}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Margin="{DynamicResource SpaceTop4}" Orientation="Horizontal">
+                                                    <DockPanel Margin="{DynamicResource SpaceTop4}">
                                                         <TextBlock
+                                                            DockPanel.Dock="Left"
                                                             Foreground="{StaticResource AccentSoftBrush}"
                                                             Text="•" />
                                                         <TextBlock
                                                             Margin="{DynamicResource SpaceLeft8}"
                                                             Foreground="{StaticResource TextMutedBrush}"
                                                             Style="{StaticResource TextBody}"
-                                                            Text="{Binding}" />
-                                                    </StackPanel>
+                                                            Text="{Binding}"
+                                                            TextWrapping="Wrap" />
+                                                    </DockPanel>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>

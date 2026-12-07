@@ -248,11 +248,59 @@ public class SteamService(SettingsService settings)
     /// <summary>
     /// Kill any running steam.exe and relaunch it from the effective path. lua changes only take
     /// effect after a Steam restart. Returns false if Steam can't be located/launched.
+    /// Every restart (app button, store-page bridge, post-install on Fixes) shares one gate: a second one while
+    /// the first is still stopping Steam would launch Steam twice or kill the instance the first just started.
+    /// A request made while one runs is skipped and returns false (not restarted by this call).
     /// </summary>
     public bool RestartSteam()
     {
+        if (Interlocked.Exchange(ref _restartInFlight, 1) == 1)
+        {
+            AppLog.Log("Steam restart skipped: another restart is still running");
+            return false;
+        }
+        try
+        {
+            return StopAndStartSteam();
+        }
+        finally
+        {
+            Volatile.Write(ref _restartInFlight, 0);
+        }
+    }
+
+    private bool StopAndStartSteam()
+    {
         StopSteam();
         return StartSteam();
+    }
+
+    private int _restartInFlight;
+
+    /// <summary>Test seam: what <see cref="RestartSteamAsync"/> runs in place of <see cref="RestartSteam"/>.</summary>
+    internal Func<bool>? RestartOverride { get; set; }
+
+    /// <summary>
+    /// <see cref="RestartSteam"/> off the calling thread. Stopping Steam waits for it to exit, which on the UI
+    /// thread froze the window for seconds. A request made while one is still running is dropped and returns
+    /// null (one restart is already under way); otherwise whether Steam was relaunched. Never throws.
+    /// </summary>
+    public async Task<bool?> RestartSteamAsync()
+    {
+        if (Interlocked.Exchange(ref _restartInFlight, 1) == 1) return null;
+        try
+        {
+            return await Task.Run(RestartOverride ?? StopAndStartSteam); // the gate is already held here
+        }
+        catch (Exception ex)
+        {
+            AppLog.Log($"Steam restart failed: {ex.GetType().Name}: {ex.Message}");
+            return false;
+        }
+        finally
+        {
+            Volatile.Write(ref _restartInFlight, 0);
+        }
     }
 
     /// <summary>

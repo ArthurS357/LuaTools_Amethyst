@@ -60,7 +60,7 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
 
             // What comes out of this zip is EXECUTED, and the bytes can arrive from a third-party mirror
             // (GithubProxy falls back to public proxies in blocked regions), so nothing runs unverified.
-            string? expected = ResolveExpectedDigest(asset);
+            string? expected = ResolveExpectedDigest(asset, GithubProxy.CameFromMirror(res));
             if (expected is null) return null; // still fail-closed — see ResolveExpectedDigest
 
             Directory.CreateDirectory(ToolDir);
@@ -219,13 +219,15 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
     /// </para>
     ///
     /// <para>
-    /// Any other asset must carry a well-formed published digest; absent or malformed means refuse.
+    /// Any other asset must carry a well-formed published digest; absent or malformed means refuse. So does one
+    /// from JSON an API mirror served (<paramref name="servedByMirror"/>): the same rule as
+    /// <see cref="AmethystToolService.ResolveExpectedDigest"/>, since this zip is executed too.
     /// </para>
     /// </summary>
-    internal static string? ResolveExpectedDigest(GithubAsset asset) =>
+    internal static string? ResolveExpectedDigest(GithubAsset asset, bool servedByMirror = false) =>
         asset.Name.Equals(AppConfig.SteamlessPinnedAssetName, StringComparison.OrdinalIgnoreCase)
             ? AssetIntegrity.ParseDigest(AppConfig.SteamlessPinnedSha256)
-            : AssetIntegrity.ParseDigest(asset.Digest);
+            : servedByMirror ? null : AssetIntegrity.ParseDigest(asset.Digest);
 
     private static async Task RunCliAsync(string cliPath, string exePath, CancellationToken ct)
     {

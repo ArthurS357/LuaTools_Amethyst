@@ -176,7 +176,7 @@
                         Width="14"
                         Height="14"
                         VerticalAlignment="Center"
-                        IsIndeterminate="True" />
+                        IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}" />
                     <TextBlock
                         Margin="{DynamicResource SpaceLeft8}"
                         VerticalAlignment="Center"
@@ -213,21 +213,16 @@
                 </vwp:VirtualizingItemsControl.ItemsPanel>
                 <vwp:VirtualizingItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border
+                        <!-- The tile body is a real Button (keyboard + UIA); Select/Remove are siblings, never nested. -->
+                        <Grid
                             x:Name="TileRoot"
                             Width="248"
                             Height="208"
                             Margin="0,0,12,12"
                             themes:Motion.EnableSmoothHover="True"
-                            Background="{StaticResource SurfaceCardBrush}"
-                            BorderBrush="{StaticResource BorderDefaultBrush}"
-                            BorderThickness="1"
-                            Cursor="Hand"
-                            CornerRadius="{DynamicResource RadiusLarge}"
                             DataContextChanged="Tile_DataContextChanged"
-                            Loaded="Tile_Loaded"
-                            MouseLeftButtonUp="Tile_Click">
-                        <Border.ContextMenu>
+                            Loaded="Tile_Loaded">
+                        <Grid.ContextMenu>
                             <ContextMenu>
                                 <MenuItem
                                     Command="{Binding PlacementTarget.Tag.PlayCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
@@ -300,12 +295,33 @@
                                     Header="{x:Static res:Strings.Manage_RemoveGame}"
                                     Icon="{ui:SymbolIcon Delete24}" />
                             </ContextMenu>
-                        </Border.ContextMenu>
+                        </Grid.ContextMenu>
                         <!-- Tag carries the page VM so the ContextMenu (outside the visual tree) can reach its commands. -->
-                        <Border.Tag>
+                        <Grid.Tag>
                             <Binding ElementName="Root" Path="DataContext" />
-                        </Border.Tag>
-                        <Grid>
+                        </Grid.Tag>
+                        <Button
+                            x:Name="TileButton"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            AutomationProperties.Name="{Binding Name}"
+                            Background="{StaticResource SurfaceCardBrush}"
+                            BorderBrush="{StaticResource BorderDefaultBrush}"
+                            BorderThickness="1"
+                            Click="Tile_Click"
+                            Cursor="Hand"
+                            FocusVisualStyle="{StaticResource DefaultControlFocusVisualStyle}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="{DynamicResource RadiusLarge}">
+                                        <ContentPresenter />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
                         <StackPanel>
                             <!-- Cover (with a hover delete button) -->
                             <Border
@@ -354,53 +370,6 @@
                                             Foreground="White"
                                             Symbol="Save24" />
                                     </Border>
-                                    <!-- Selection toggle: matches the delete button; shows on hover or while selected -->
-                                    <ui:Button
-                                        Margin="6,6,0,0"
-                                        Padding="6"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Top"
-                                        Click="ToggleSelect_Click"
-                                        Icon="{ui:SymbolIcon Checkmark24}"
-                                        ToolTip="{x:Static res:Strings.Manage_Select}">
-                                        <ui:Button.Style>
-                                            <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
-                                                <Setter Property="Opacity" Value="0" />
-                                                <Setter Property="Background" Value="{StaticResource ScrimPanelBrush}" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=TileRoot}" Value="True">
-                                                        <Setter Property="Opacity" Value="1" />
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                        <Setter Property="Opacity" Value="1" />
-                                                        <Setter Property="Background" Value="{StaticResource SuccessScrimBrush}" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </ui:Button.Style>
-                                    </ui:Button>
-                                    <ui:Button
-                                        Margin="0,6,6,0"
-                                        Padding="6"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Top"
-                                        Background="{StaticResource DangerScrimBrush}"
-                                        Command="{Binding DataContext.DeleteCommand, ElementName=Root}"
-                                        CommandParameter="{Binding}"
-                                        Icon="{ui:SymbolIcon Delete24}"
-                                        ToolTip="{x:Static res:Strings.Manage_RemoveGame}">
-                                        <ui:Button.Style>
-                                            <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
-                                                <Setter Property="Opacity" Value="0" />
-                                                <Style.Triggers>
-                                                    <!-- Reveal on tile hover -->
-                                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=TileRoot}" Value="True">
-                                                        <Setter Property="Opacity" Value="1" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </ui:Button.Style>
-                                    </ui:Button>
                                 </Grid>
                             </Border>
                             <!-- Info -->
@@ -420,11 +389,12 @@
                                 <TextBlock
                                     Margin="{DynamicResource SpaceTop4}"
                                     FontSize="{DynamicResource FontSizeCaption}"
-                                    Foreground="{StaticResource TextDisabledBrush}"
+                                    Foreground="{StaticResource TextDimBrush}"
                                     Text="{Binding AddedReleaseLabel}"
                                     TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </StackPanel>
+                        </Button>
                         <Border
                             x:Name="HoverOverlay"
                             BorderBrush="{StaticResource BorderStrongBrush}"
@@ -432,8 +402,63 @@
                             CornerRadius="{DynamicResource RadiusLarge}"
                             IsHitTestVisible="False"
                             Opacity="0" />
-                        </Grid>
-                    </Border>
+                        <!-- Selection toggle: shows on hover, keyboard focus inside the tile, or while selected -->
+                        <ui:Button
+                            x:Name="TileSelectButton"
+                            Margin="6,6,0,0"
+                            Padding="6"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            AutomationProperties.Name="{x:Static res:Strings.Manage_Select}"
+                            Click="ToggleSelect_Click"
+                            Icon="{ui:SymbolIcon Checkmark24}"
+                            ToolTip="{x:Static res:Strings.Manage_Select}">
+                            <ui:Button.Style>
+                                <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
+                                    <Setter Property="Opacity" Value="0" />
+                                    <Setter Property="Background" Value="{StaticResource ScrimPanelBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMouseOver, ElementName=TileRoot}" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=TileRoot}" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                            <Setter Property="Background" Value="{StaticResource SuccessScrimBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                        <ui:Button
+                            x:Name="TileRemoveButton"
+                            Margin="0,6,6,0"
+                            Padding="6"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            AutomationProperties.Name="{x:Static res:Strings.Manage_RemoveGame}"
+                            Background="{StaticResource DangerScrimBrush}"
+                            Command="{Binding DataContext.DeleteCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Icon="{ui:SymbolIcon Delete24}"
+                            ToolTip="{x:Static res:Strings.Manage_RemoveGame}">
+                            <ui:Button.Style>
+                                <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
+                                    <Setter Property="Opacity" Value="0" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMouseOver, ElementName=TileRoot}" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=TileRoot}" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                    </Grid>
                 </DataTemplate>
             </vwp:VirtualizingItemsControl.ItemTemplate>
         </vwp:VirtualizingItemsControl>
@@ -453,7 +478,7 @@
             <ui:ProgressRing
                 Width="20"
                 Height="20"
-                IsIndeterminate="True" />
+                IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}" />
             <TextBlock
                 Margin="{DynamicResource SpaceLeft12}"
                 VerticalAlignment="Center"
@@ -524,17 +549,22 @@
             </StackPanel>
         </Border>
 
-        <!-- Pager bar: page numbers centered across the full width (so they sit under the grid's middle),
-             with results-per-page overlaid at the right. Shown once tiles are present. -->
+        <!-- Pager bar: page numbers centered in the remaining width, results-per-page in its own Auto column at
+             the right (separate columns, so the two never overlap on a narrow window). Shown once tiles are present. -->
         <Grid
             Grid.Row="4"
             Margin="0,12,0,2"
             Visibility="{Binding ShowItems, Converter={StaticResource BoolToVis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
             <!-- Centered group: ‹ prev | page numbers (fixed-width zone) | › next. The numbers live in a
-                 fixed-width column so ‹/› never move — you can rapid-click them without re-aiming — and
-                 the whole group is centered on the bar (independent of the right-side dropdown). -->
+                 fixed-width column so ‹/› never move — you can rapid-click them without re-aiming. -->
             <Grid
+                x:Name="PagerGroup"
+                Grid.Column="0"
                 HorizontalAlignment="Center"
                 Visibility="{Binding ShowPager, Converter={StaticResource BoolToVis}}">
                 <Grid.ColumnDefinitions>
@@ -623,8 +653,10 @@
                     ToolTip="{x:Static res:Strings.Pager_Next}" />
             </Grid>
 
-            <!-- Right: results-per-page (overlaid at the right edge, doesn't shift the centered pager) -->
+            <!-- Right: results-per-page -->
             <StackPanel
+                x:Name="PageSizeGroup"
+                Grid.Column="1"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Center"
                 Orientation="Horizontal">

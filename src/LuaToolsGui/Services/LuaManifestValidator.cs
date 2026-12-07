@@ -75,6 +75,13 @@ internal static partial class LuaManifestValidator
     [GeneratedRegex(@"\b(load|pcall|xpcall|dofile)\s*\(", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex DynamicLoadRegex();
 
+    /// <summary>A library the sandbox does not open, or the <c>load</c> it nils out, named on its own rather than
+    /// indexed: <c>local o = os</c> then <c>o.execute(...)</c> never spells <c>os.</c>. Case-sensitive, like Lua
+    /// (<c>OS</c> is some other variable); a field or method of that name (<c>t.os</c>, <c>t:load</c>) is not it.
+    /// Run on the view with strings emptied, so a title or URL saying "os" is not a reference.</summary>
+    [GeneratedRegex(@"(?<![\w.:])(?<lib>os|io|package|debug|load)\b", RegexOptions.None, matchTimeoutMilliseconds: 250)]
+    private static partial Regex BareLibraryRegex();
+
     /// <summary>Screen lua source. Never throws — a screening failure must not become an install crash.</summary>
     public static LuaScreenResult Screen(string lua)
     {
@@ -88,8 +95,10 @@ internal static partial class LuaManifestValidator
             // reject files over their own documentation). `code` keeps string contents: FixAnalyzer's
             // deobfuscator joins "os" .. ".execute" into one literal, so the names must still be found inside
             // one. `blank` empties them, for the library regex, so a URL or a title is not an `io.` or `os.`.
-            string[] codeLines = Strip(lua, blankStrings: false).Split('\n');
-            string[] blankLines = Strip(lua, blankStrings: true).Split('\n');
+            string code = Strip(lua, blankStrings: false);
+            string blank = Strip(lua, blankStrings: true);
+            string[] codeLines = code.Split('\n');
+            string[] blankLines = blank.Split('\n');
             for (int i = 0; i < codeLines.Length; i++)
             {
                 string line = codeLines[i].Trim();
@@ -112,6 +121,17 @@ internal static partial class LuaManifestValidator
 
                 if (!KnownDirectiveRegex().IsMatch(line)) unrecognized++;
             }
+
+            // The same rules over the whole text: Lua lets a line break sit between `os` and `.execute`, or
+            // between `load` and `(`, which no single line shows. Then a library named on its own (an alias).
+            if (DynamicLoadRegex().IsMatch(code))
+                return LuaScreenResult.Reject("contains dynamic code loading");
+            Match lib = RemovedApiRegex().Match(blank);
+            if (!lib.Success) lib = BareLibraryRegex().Match(blank);
+            if (lib.Success)
+                return LuaScreenResult.Reject(
+                    $"uses '{(lib.Groups["lib"].Success ? lib.Groups["lib"].Value : lib.Groups["fn"].Value)}', " +
+                    "which the AmethystTool sandbox removed");
         }
         catch (RegexMatchTimeoutException)
         {
@@ -128,7 +148,10 @@ internal static partial class LuaManifestValidator
     /// a call). Both views keep the same line breaks, so line N of one is line N of the other. A <c>--</c> inside a string is not a
     /// comment and a block comment can end mid-line, which cutting at the first <c>--</c> got wrong:
     /// <c>--[[x]] http_get(u)</c> hid a live call. An unterminated string ends at its line, and an unterminated
-    /// block comment runs to the end, as in the engine. Line breaks are kept.
+    /// block comment runs to the end, as in the engine. Line breaks are kept. Inside a quoted string a backslash
+    /// before a line break (<c>\&lt;CR&gt;&lt;LF&gt;</c> included) and <c>\z</c> (which skips the whitespace and line
+    /// breaks after it) continue the string, as in Lua: ending the string at that line made a quote on the next
+    /// line read as an opening one, which hid the code after it.
     /// </summary>
     internal static string Strip(string lua, bool blankStrings)
     {
@@ -143,6 +166,8 @@ internal static partial class LuaManifestValidator
                 if (LongBracketLevel(lua, i) is var level and >= 0)
                 {
                     int stop = SkipLongBracket(lua, i, level);
+                    // A comment is whitespace to Lua: without the space, do--[[x]]http_get() read as "dohttp_get".
+                    sb.Append(' ');
                     AppendBreaks(sb, lua, i, stop);
                     i = stop;
                 }
@@ -155,7 +180,7 @@ internal static partial class LuaManifestValidator
                 i++;
                 while (i < n && lua[i] != c && lua[i] != '\n')
                 {
-                    int len = lua[i] == '\\' && i + 1 < n ? 2 : 1;
+                    int len = lua[i] == '\\' && i + 1 < n ? EscapeLength(lua, i) : 1;
                     for (int k = i; k < i + len; k++)
                         if (!blankStrings || lua[k] == '\n') sb.Append(lua[k]);
                     i += len;
@@ -183,6 +208,20 @@ internal static partial class LuaManifestValidator
             }
         }
         return sb.ToString();
+    }
+
+    /// <summary>How many characters the escape whose backslash is at <paramref name="at"/> spans: the backslash
+    /// and one more, plus the second half of a two-character line break (<c>\r\n</c> or <c>\n\r</c>), or
+    /// <c>\z</c> plus all the whitespace after it.</summary>
+    private static int EscapeLength(string s, int at)
+    {
+        char next = s[at + 1];
+        if (next is '\r' or '\n')
+            return at + 2 < s.Length && s[at + 2] is '\r' or '\n' && s[at + 2] != next ? 3 : 2;
+        if (next != 'z') return 2;
+        int j = at + 2;
+        while (j < s.Length && char.IsWhiteSpace(s[j])) j++;
+        return j - at;
     }
 
     /// <summary>The level (number of <c>=</c>) of a long bracket opening at <paramref name="at"/>

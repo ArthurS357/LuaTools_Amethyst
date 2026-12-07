@@ -104,11 +104,12 @@ internal static partial class LuaCodeValidator
 
         try
         {
-            foreach (string rawLine in lua.Split('\n'))
+            // The manifest screen's own comment and string handling: a denylisted name in a comment is inert, and
+            // flagging it would reject a file over its own documentation. Cutting each line at its first "--" got
+            // a "--" inside a string wrong, and missed block comments ending mid-line.
+            foreach (string rawLine in LuaManifestValidator.Strip(lua, blankStrings: false).Split('\n'))
             {
-                // Same comment handling as the manifest screen: a denylisted name after "--" is inert, and
-                // flagging it would reject a file over its own documentation.
-                string line = StripComment(rawLine).Trim();
+                string line = rawLine.Trim();
                 if (line.Length == 0) continue;
 
                 foreach (string forbidden in ForbiddenCalls)
@@ -149,12 +150,6 @@ internal static partial class LuaCodeValidator
         // Each match is at least 2 characters (\d) and at most 4 (\xNN); charge the minimum so the ratio
         // cannot be inflated by the estimate itself.
         return significant > 0 && (double)(escapes * 2) / significant >= MinEscapeRatio;
-    }
-
-    private static string StripComment(string line)
-    {
-        int marker = line.IndexOf("--", StringComparison.Ordinal);
-        return marker >= 0 ? line[..marker] : line;
     }
 
     /// <summary>Case-insensitive whole-token match, so <c>io.popen</c> does not match inside

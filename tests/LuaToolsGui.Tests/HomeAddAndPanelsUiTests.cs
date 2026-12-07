@@ -1926,8 +1926,10 @@ public sealed partial class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposabl
                     }
                 }
 
-                // 1.10.0 audit: each row's description keeps the row's width (actions wrap BELOW it). With the actions
-                // in an Auto column the description was squeezed to ~150 px at 560 px.
+                // 1.10.0 audit: with the actions in an Auto column the description was squeezed to ~150 px at 560 px.
+                // 1.10.2 (SettingsRowActionsStyle): below 720 px the actions drop UNDER the text, which keeps the row's
+                // width; from 720 px they sit beside it and the description still keeps well over a third of the row.
+                double minShare = backupSection.ActualWidth >= 720 ? 0.45 : 0.8;
                 foreach (string desc in new[]
                          {
                              Resources.Strings.Settings_ManifestBackup_RowLibrary_Desc,
@@ -1936,7 +1938,7 @@ public sealed partial class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposabl
                          })
                 {
                     var tb = AllDescendants<TextBlock>(backupSection).Single(t => t.Text == desc);
-                    tb.ActualWidth.Should().BeGreaterThan(backupSection.ActualWidth * 0.8,
+                    tb.ActualWidth.Should().BeGreaterThan(backupSection.ActualWidth * minShare,
                         $"the description '{desc}' must not be squeezed by its buttons at {width} px ({cultureName})");
                 }
 

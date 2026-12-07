@@ -170,6 +170,9 @@ public static class AppUpdateSources
             repo = repo[..^4];
 
         if (owner.Length == 0 || repo.Length == 0) return false;
+        // GitHub names never carry a percent-escape. Accepting one lets "madoiscool%2FLuaTools"-style spellings
+        // compare unequal to the blocklisted name here and be decoded into it by whoever builds the request.
+        if (owner.Contains('%') || repo.Contains('%')) return false;
 
         ownerRepo = $"{owner}/{repo}";
         return true;

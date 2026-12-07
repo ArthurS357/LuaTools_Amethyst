@@ -197,8 +197,15 @@ public class GithubProxy
     /// <summary>
     /// Download a (GitHub) URL to a file, trying direct then mirrors, streaming with progress. Throws if
     /// every candidate fails. Use for release-asset binaries (.dll/.exe/.zip).
+    ///
+    /// <para>
+    /// A 404 from GitHub itself ends it: the asset does not exist, and a mirror that serves something under
+    /// that name anyway is serving bytes GitHub never published. With <paramref name="allowMirrors"/> false only
+    /// GitHub is asked, for a caller whose digest came from a mirror and so cannot vouch for a mirror's bytes.
+    /// </para>
     /// </summary>
-    public async Task DownloadAsync(string url, string destPath, IProgress<double?>? progress, CancellationToken ct = default)
+    public async Task DownloadAsync(string url, string destPath, IProgress<double?>? progress, CancellationToken ct = default,
+        bool allowMirrors = true)
     {
         // Refuse before a single byte is fetched. Every caller passes an asset URL taken from release
         // metadata, and that metadata is not always first-party — see IsTrustedDownloadUrl.
@@ -208,12 +215,14 @@ public class GithubProxy
                 "restricted to GitHub-owned hosts.");
 
         Exception? last = null;
-        foreach (var candidate in Candidates(url))
+        foreach (var candidate in allowMirrors ? Candidates(url) : [url])
         {
             try
             {
                 using var res = await LuaToolsApiClient.SendCheckingRedirectsAsync(
                     _http, new Uri(candidate), HeadersBudget, ct, DownloadHeaders);
+                if (candidate == url && res.StatusCode == System.Net.HttpStatusCode.NotFound)
+                    throw new AssetNotFoundException($"GitHub has no such asset: {Redact(url)} (404).");
                 res.EnsureSuccessStatusCode();
 
                 long? total = res.Content.Headers.ContentLength;
@@ -235,6 +244,10 @@ public class GithubProxy
             {
                 throw;
             }
+            catch (AssetNotFoundException)
+            {
+                throw; // not a reachability problem: no mirror is asked
+            }
             catch (Exception ex)
             {
                 last = ex;
@@ -250,15 +263,18 @@ public class GithubProxy
     /// every asset whose bytes are executed, or placed where another program will load them.
     /// </summary>
     public Task DownloadAssetAsync(string url, string owner, string repo, string destPath,
-        IProgress<double?>? progress, CancellationToken ct = default)
+        IProgress<double?>? progress, CancellationToken ct = default, bool allowMirrors = true)
     {
         if (!IsAssetUrlForRepo(url, owner, repo))
             throw new HttpRequestException(
                 $"Refusing to download {Redact(url)}: the release metadata pointed somewhere other than " +
                 $"{owner}/{repo}'s own release assets.");
 
-        return DownloadAsync(url, destPath, progress, ct);
+        return DownloadAsync(url, destPath, progress, ct, allowMirrors);
     }
+
+    /// <summary>GitHub answered 404 for the asset itself: a mirror is never asked (see <see cref="DownloadAsync"/>).</summary>
+    public sealed class AssetNotFoundException(string message) : HttpRequestException(message);
 
     /// <summary>Scheme + host only, for error text. A rejected URL is attacker-influenced, so its path and
     /// query don't belong in a message that may be logged or shown.</summary>

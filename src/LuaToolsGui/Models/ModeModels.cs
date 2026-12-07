@@ -70,6 +70,15 @@ public sealed class GithubRelease
     // (which can be identical across tags created at once), so sort by this to find the latest.
     [JsonPropertyName("published_at")] public DateTimeOffset? PublishedAt { get; init; }
     [JsonPropertyName("assets")] public List<GithubAsset> Assets { get; init; } = [];
+
+    /// <summary>Set after parsing when an API mirror served this JSON (<see cref="Services.GithubProxy.CameFromMirror"/>):
+    /// every digest in it is then the mirror's word, which must not vouch for a mirror's bytes too.</summary>
+    [JsonIgnore] public bool ServedByMirror { get; init; }
+
+    /// <summary>This release as received through <paramref name="servedByMirror"/> (a copy: the DTO stays a snapshot).</summary>
+    public GithubRelease WithServedByMirror(bool servedByMirror) => servedByMirror == ServedByMirror
+        ? this
+        : new() { TagName = TagName, PublishedAt = PublishedAt, Assets = Assets, ServedByMirror = servedByMirror };
 }
 
 public sealed class GithubAsset

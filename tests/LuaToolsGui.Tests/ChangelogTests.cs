@@ -75,6 +75,19 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("Local health scan");         // AmethystTool × Steam offline check
         text.Should().ContainEquivalentOf("health-baseline.json");      // local baseline
         text.Should().ContainEquivalentOf("Check health now");          // manual trigger
+        text.Should().ContainEquivalentOf("Backup & Maintenance");      // tab redesign
+        text.Should().ContainEquivalentOf("Clear Content Cache (AppInfo)"); // emergency fallback stays
+        // Pre-release audit (waves A, B, C)
+        text.Should().ContainEquivalentOf("System32 netsh");            // SEC-H1
+        text.Should().ContainEquivalentOf("loopback DevTools socket");  // SEC-H2
+        text.Should().ContainEquivalentOf(@"\z");                       // SEC-H3
+        text.Should().ContainEquivalentOf("GitHub 404 is final");       // SEC-H4
+        text.Should().ContainEquivalentOf("64 KB (413)");               // SEC-M4
+        text.Should().ContainEquivalentOf("settings.json.bak");         // SEC-M2
+        text.Should().ContainEquivalentOf("off the UI thread");         // PERF-H1
+        text.Should().ContainEquivalentOf("keep Tab inside");           // UX-C2
+        text.Should().ContainEquivalentOf("4.5:1 contrast");            // UX-H1
+        text.Should().ContainEquivalentOf("no longer overlap");         // UX-H2
         text.Should().ContainEquivalentOf("No new network request");    // fork policy
     }
 

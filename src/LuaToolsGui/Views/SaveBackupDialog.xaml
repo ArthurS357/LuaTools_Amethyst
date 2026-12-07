@@ -13,7 +13,8 @@
     d:DataContext="{d:DesignInstance Type=vm:SaveBackupViewModel}"
     ExtendsContentIntoTitleBar="True"
     ResizeMode="CanResize"
-    WindowBackdropType="Mica"
+    Background="{DynamicResource SurfaceBaseBrush}"
+    WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
@@ -52,10 +53,14 @@
                     Style="{StaticResource TextCaption}"
                     Text="{x:Static res:Strings.Saves_Locations_None}"
                     Visibility="{Binding HasNoLocations, Converter={StaticResource BoolToVis}}" />
-                <ItemsControl
+                <!-- The capped list scrolls instead of silently clipping save folders past the first few. -->
+                <ScrollViewer
+                    x:Name="LocationsScroller"
                     MaxHeight="130"
                     Margin="{DynamicResource SpaceTop4}"
-                    ItemsSource="{Binding Locations}">
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Locations}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <CheckBox
@@ -77,6 +82,7 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                </ScrollViewer>
                 <ui:Button
                     Margin="{DynamicResource SpaceTop8}"
                     HorizontalAlignment="Left"
@@ -163,8 +169,8 @@
                 Grid.Row="2"
                 Margin="{DynamicResource SpaceTop16}"
                 HorizontalAlignment="Right"
-                Click="Close_Click"
-                Content="{x:Static res:Strings.Saves_Close}" />
+                Content="{x:Static res:Strings.Saves_Close}"
+                IsCancel="True" />
         </Grid>
     </Grid>
 </ui:FluentWindow>

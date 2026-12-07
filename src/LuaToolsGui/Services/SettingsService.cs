@@ -510,6 +510,17 @@ public sealed class SettingsService
         _settings.HubcapApiKey = protectedKey;
         if (protectedKey is null) _sessionHubcapKey = stored;
         Save();
+        // Save() copied the PREVIOUS settings.json — the plaintext key — to settings.json.bak. Replace that copy
+        // with the file just written (or drop it), so the key is not left on disk in the clear beside it.
+        try
+        {
+            if (File.Exists(_filePath)) File.Copy(_filePath, _bakPath, overwrite: true);
+            else if (File.Exists(_bakPath)) File.Delete(_bakPath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            SafeLog("Hubcap key migration: could not replace settings.json.bak, which may still hold the old key: " + ex.Message);
+        }
     }
 
     /// <summary>

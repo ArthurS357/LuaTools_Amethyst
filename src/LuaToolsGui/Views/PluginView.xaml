@@ -171,9 +171,10 @@
                             BorderThickness="1"
                             CornerRadius="{DynamicResource RadiusMedium}"
                             Visibility="{Binding ActiveSourceError, Converter={StaticResource NullToCollapsed}}">
-                            <StackPanel Orientation="Horizontal">
+                            <DockPanel>
                                 <ui:SymbolIcon
                                     VerticalAlignment="Top"
+                                    DockPanel.Dock="Left"
                                     FontSize="{DynamicResource FontSizeSubtitle}"
                                     Foreground="{StaticResource DangerBrush}"
                                     Symbol="ErrorCircle24" />
@@ -181,10 +182,11 @@
                                     Margin="{DynamicResource SpaceLeft12}"
                                     VerticalAlignment="Center"
                                     AutomationProperties.LiveSetting="Assertive"
-                                    Foreground="{StaticResource DangerBrush}"
+                                    Foreground="{StaticResource TextPrimaryBrush}"
                                     Style="{StaticResource TextBody}"
-                                    Text="{Binding ActiveSourceError}" />
-                            </StackPanel>
+                                    Text="{Binding ActiveSourceError}"
+                                    TextWrapping="Wrap" />
+                            </DockPanel>
                         </Border>
 
                         <!-- Millennium coexisting info -->
@@ -362,7 +364,7 @@
                                                         <TextBlock
                                                             FontSize="{DynamicResource FontSizeCaption}"
                                                             FontWeight="SemiBold"
-                                                            Foreground="{StaticResource TextMutedBrush}"
+                                                            Foreground="{StaticResource TextSecondaryBrush}"
                                                             Text="{x:Static res:Strings.Plugin_Source_Default}" />
                                                     </Border>
                                                 </WrapPanel>

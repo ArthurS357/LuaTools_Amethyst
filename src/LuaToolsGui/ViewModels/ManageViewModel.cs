@@ -867,7 +867,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
             await RefreshInstallStatesAsync();
         }
 
-        if (result.AnyRemoved) OfferRestartSteam();
+        if (result.AnyRemoved) await OfferRestartSteamAsync();
     }
 
     private void RecountSelection() => SelectedCount = _all.Count(t => t.IsSelected);
@@ -928,7 +928,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         if (failures.Count > 0)
             _toast.Show(Resources.Strings.Manage_RemoveFailed_Title, BuildDeleteManyFailureBody(failures), error: true);
 
-        if (anyRemoved) OfferRestartSteam();
+        if (anyRemoved) await OfferRestartSteamAsync();
     }
 
     private const int MaxBatchCauses = 3;
@@ -969,9 +969,9 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         return reason == GameCleanupMessages.DescribeBlock("", first.BlockReason, culture) ? $"{names}: {reason}" : reason;
     }
 
-    private void OfferRestartSteam()
+    private async Task OfferRestartSteamAsync()
     {
-        if (Ask(BuildsViewModel.RestartSteamRequest) && !_steam.RestartSteam())
+        if (Ask(BuildsViewModel.RestartSteamRequest) && await _steam.RestartSteamAsync() == false)
             _toast.Show(Resources.Strings.Manage_RestartSteam_Title, Resources.Strings.Manage_RestartSteam_Failed, error: true);
     }
 

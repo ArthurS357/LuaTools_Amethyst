@@ -629,7 +629,9 @@ In the 1.10.2 internal build (`main`, no release yet):
 - **Settings redesign** — the General tab shows the Hubcap key as a card (status, days left, expiry date, daily quota,
   Refresh / Replace key / Clear) next to the Discord account card and a language picker with its code. Install &
   Network gets icon rows, a card picker for DNS fallback, separate Steam and Saves cards, and custom save folders as
-  rows with their App ID.
+  rows with their App ID. Backup & Maintenance shows the manifest backup mode as option cards, the vault and custom
+  source folders with an *Open* button, and every action (back up, verify, export / import, *Clear Content Cache
+  (AppInfo)*, backup cleanup) as one row with its buttons on the right (under the text in a narrow window).
 - **FastFetch stays off** unless you turn it on: a `luatools://` install fetches the manifest for that install only
   and no longer saves FastFetch as on, and the first-run *Apply recommended settings* no longer turns it on.
 - **Local health scan (`AmethystTool` × Steam)** — 100% offline diagnostics checking `steam.exe` and `steamclient64.dll`
@@ -637,6 +639,14 @@ In the 1.10.2 internal build (`main`, no release yet):
   (`version_pin.exe`, `pattern_migrate.exe`), and recent engine logs for hook, signature, or Lua sandbox failures. Runs
   in the background on startup (popping up on alerts, or always if opted in) and on demand via *Check health now* in
   *Settings → Backup & Maintenance*.
+- **Pre-release audit** — security: the local API's URL reservation uses the System32 `netsh` with your account SID,
+  the plugin bridge only talks to a loopback DevTools socket, the local API caps request bodies (413) and rejects
+  malformed JSON (400), a GitHub 404 is never retried on a mirror and a mirror's digest never vouches for a mirror's
+  download, fix/manifest zips with alternate data streams, symlinks or oversized entries are refused, and the Hubcap
+  key no longer stays in plain text in `settings.json.bak`. Performance: *Restart Steam* runs off the UI thread and
+  hidden progress rings stop animating. Accessibility: Manage tiles are keyboard/Narrator buttons, dialogs and
+  flyouts keep focus inside and give it back, Esc closes every dialog, text keeps 4.5:1 contrast in all four
+  palettes, and long titles, banners and the pager no longer clip or overlap in a narrow window.
 
 ## Configuration
 

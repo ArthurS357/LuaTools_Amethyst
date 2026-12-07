@@ -9,7 +9,8 @@
     ExtendsContentIntoTitleBar="True"
     ResizeMode="NoResize"
     SizeToContent="Height"
-    WindowBackdropType="Mica"
+    Background="{DynamicResource SurfaceBaseBrush}"
+    WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterOwner">
 

@@ -359,12 +359,19 @@
                     Visibility="{Binding IsListMode, Converter={StaticResource BoolToVis}}" />
             </Grid>
 
-            <!-- Pager bar: centered page numbers + right-aligned results-per-page (including All) -->
+            <!-- Pager bar: page numbers centered in the remaining width + results-per-page (including All) in its own
+                 Auto column, so the two never overlap on a narrow window -->
             <Grid
                 Grid.Row="3"
                 Margin="{DynamicResource SpaceTop12}"
                 Visibility="{Binding ShowItems, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
                 <Grid
+                    x:Name="PagerGroup"
+                    Grid.Column="0"
                     HorizontalAlignment="Center"
                     Visibility="{Binding ShowPager, Converter={StaticResource BoolToVis}}">
                     <Grid.ColumnDefinitions>
@@ -449,6 +456,8 @@
                 </Grid>
 
                 <StackPanel
+                    x:Name="PageSizeGroup"
+                    Grid.Column="1"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Orientation="Horizontal">

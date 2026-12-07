@@ -679,7 +679,148 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
         }
     }
 
+    // ── 1.10.2: Backup & Maintenance redesign ────────────────────────────────
+
+    /// <summary>The actions panel of a SettingsRowActionsStyle row, and the row's title/description column.</summary>
+    private static (FrameworkElement Actions, FrameworkElement Text) RowParts(Grid row)
+    {
+        var style = Application.Current.FindResource("SettingsRowActionsStyle");
+        var actions = row.Children.OfType<FrameworkElement>().Single(c => ReferenceEquals(c.Style, style));
+        var text = row.Children.OfType<StackPanel>().First(c => c.Style is null && Grid.GetColumn(c) == 1 && Grid.GetRow(c) == 0);
+        return (actions, text);
+    }
+
     [Theory]
+    [InlineData(560)]
+    [InlineData(1068)]
+    public void Backup_and_maintenance_tab_mode_cards_folder_rows_and_horizontal_action_rows(int width)
+    {
+        string vault = Path.Combine(_root, "vault", new string('v', 120));
+        string source = Path.Combine(_root, "byos", new string('s', 120));
+        Directory.CreateDirectory(vault);
+        Directory.CreateDirectory(source);
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var page = Build(s =>
+                {
+                    s.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+                    s.ManifestBackupFolder = vault;
+                    s.CustomSourceDirectory = source;
+                });
+                page.Settings.SelectedCategory = SettingsCategory.BackupMaintenance;
+                window = Offscreen(page.View, width, 1400);
+                window.Show();
+                void Settle() { window.UpdateLayout(); Flush(); }
+                Settle();
+
+                var section = page.View.ManifestBackupSection;
+                var content = page.View.ContentHost;
+                bool wide = section.ActualWidth >= 720;
+                (width >= 1068).Should().Be(wide, $"a {width} px window puts the section at {section.ActualWidth} px");
+                page.View.HealthScanSection.HealthCard.IsVisible.Should().BeTrue("the health card stays on top of the tab");
+
+                // Header pill: the active mode, from memory.
+                section.VaultModePillText.Text.Should().Be(page.Manifest.SelectedMode.Display);
+
+                // Mode: one card per option, the saved one checked; a click persists and folds the folder rows away.
+                var cards = VisualAll(section.VaultModePicker).OfType<RadioButton>().ToList();
+                cards.Should().HaveCount(page.Manifest.ModeOptions.Length);
+                cards.Count(c => c.IsChecked == true).Should().Be(1);
+                var off = cards.Single(c => ((ManifestBackupModeOption)c.DataContext).Mode == ManifestBackupMode.Disabled);
+                var folder = cards.Single(c => ((ManifestBackupModeOption)c.DataContext).Mode == ManifestBackupMode.LocalFolder);
+                folder.IsChecked.Should().BeTrue("LocalFolder was saved");
+                System.Windows.Automation.AutomationProperties.GetName(section.VaultModePicker)
+                    .Should().Be(LuaToolsGui.Resources.Strings.Settings_ManifestBackup_Title);
+                foreach (var c in cards)
+                {
+                    System.Windows.Automation.AutomationProperties.GetName(c).Should().NotBeNullOrEmpty();
+                    c.TranslatePoint(new Point(c.ActualWidth, 0), content).X
+                        .Should().BeLessThanOrEqualTo(content.ActualWidth + 1, $"mode card clips at {width} px");
+                }
+                off.Command!.Execute(off.CommandParameter);
+                Settle();
+                page.Store.ManifestBackupMode.Should().Be(ManifestBackupMode.Disabled);
+                off.IsChecked.Should().BeTrue();
+                folder.IsChecked.Should().BeFalse();
+                section.VaultFolderRow.IsVisible.Should().BeFalse("the vault rows follow the mode");
+                section.VaultModePillText.Text.Should().Be(LuaToolsGui.Resources.Strings.Settings_ManifestBackup_Mode_Off);
+                folder.Command!.Execute(folder.CommandParameter);
+                Settle();
+                folder.IsChecked.Should().BeTrue();
+                page.Store.ManifestBackupMode.Should().Be(ManifestBackupMode.LocalFolder);
+                section.VaultFolderRow.IsVisible.Should().BeTrue();
+
+                // Folder and BYOS paths: one trimmed line, the full path in the tooltip; Open only with a path.
+                foreach (var (path, expected) in new[] { (section.VaultFolderPath, vault), (section.CustomSourcePath, source) })
+                {
+                    path.TextTrimming.Should().Be(TextTrimming.CharacterEllipsis);
+                    path.Text.Should().Be(expected);
+                    path.ToolTip.Should().Be(expected);
+                }
+                page.Manifest.OpenPathCommand.CanExecute("").Should().BeFalse();
+                page.Manifest.OpenPathCommand.CanExecute(vault).Should().BeTrue();
+                page.Manifest.OpenPathCommand.Execute("cmd"); // relative: refused before the shell sees it
+                page.Manifest.OpenPathCommand.Execute(Path.Combine(_root, "missing")); // gone: opens nothing
+                var openVault = LogicalAll(section.VaultFolderRow).OfType<Wpf.Ui.Controls.Button>()
+                    .Single(b => ReferenceEquals(b.Command, page.Manifest.OpenPathCommand));
+                openVault.ToolTip.Should().Be(vault, "the full path reaches a keyboard user through the focusable button");
+                System.Windows.Automation.AutomationProperties.GetHelpText(openVault).Should().Be(vault);
+                System.Windows.Automation.AutomationProperties.GetName(section.VaultFolderPath)
+                    .Should().BeEmpty("the path TextBlock is announced by its own text");
+                HasButtonFor(section, page.Manifest.OpenPathCommand).Should().BeTrue();
+                HasButtonFor(section, page.Manifest.BrowseCustomSourceCommand).Should().BeTrue();
+
+                // Every action row: actions beside the text when wide, under it when narrow; nothing clips.
+                Grid[] rows =
+                [
+                    section.VaultFolderRow, section.LibraryRow, section.AuditRow, section.ExchangeRow, section.CustomSourceRow,
+                    page.View.BackupsSection.ClearAppInfoRow, page.View.BackupsSection.BackupsRow,
+                ];
+                foreach (var row in rows)
+                {
+                    var (actions, text) = RowParts(row);
+                    Grid.GetColumn(actions).Should().Be(wide ? 2 : 1, row.Name);
+                    Grid.GetRow(actions).Should().Be(wide ? 0 : 1, row.Name);
+                    if (wide)
+                        actions.TranslatePoint(new Point(0, 0), row).X
+                            .Should().BeGreaterThanOrEqualTo(text.TranslatePoint(new Point(text.ActualWidth, 0), row).X, row.Name);
+                    else
+                        text.ActualWidth.Should().BeGreaterThan(row.ActualWidth * 0.8, $"{row.Name} keeps its text width at {width} px");
+                    foreach (var b in LogicalAll(actions).OfType<Wpf.Ui.Controls.Button>().Where(b => b.IsVisible))
+                        b.TranslatePoint(new Point(b.ActualWidth, 0), content).X
+                            .Should().BeLessThanOrEqualTo(content.ActualWidth + 1, $"{b.Content} clips at {width} px");
+                }
+
+                // Clear AppInfo keeps its contract: Caution, named, tooltip, wired.
+                var clear = LogicalAll(page.View.BackupsSection.ClearAppInfoRow).OfType<Wpf.Ui.Controls.Button>()
+                    .Single(b => ReferenceEquals(b.Command, page.Backups.ClearAppInfoCommand));
+                clear.Appearance.Should().Be(Wpf.Ui.Controls.ControlAppearance.Caution);
+                System.Windows.Automation.AutomationProperties.GetName(clear).Should().Be(LuaToolsGui.Resources.Strings.Settings_Btn_ClearAppInfo);
+                clear.ToolTip.Should().Be(LuaToolsGui.Resources.Strings.Settings_ClearAppInfo_Tooltip);
+                HasButtonFor(page.View.BackupsSection, page.Backups.RefreshCommand).Should().BeTrue();
+                HasButtonFor(page.View.BackupsSection, page.Backups.DeleteOlderThan30DaysCommand).Should().BeTrue();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
+    [Theory]
+    [InlineData("Views/SettingsManifestBackupSection.xaml", 560)]
+    [InlineData("Views/SettingsManifestBackupSection.xaml", 1068)]
+    [InlineData("Views/SettingsBackupsSection.xaml", 560)]
+    [InlineData("Views/SettingsBackupsSection.xaml", 1068)]
     [InlineData("Views/SettingsAccountSection.xaml", 560)]
     [InlineData("Views/SettingsAccountSection.xaml", 1068)]
     [InlineData("Views/SettingsHubcapSection.xaml", 560)]

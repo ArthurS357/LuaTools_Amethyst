@@ -126,7 +126,7 @@
                             Visibility="{Binding HasManifest, Converter={StaticResource BoolToVis}}">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="{StaticResource TextDisabledBrush}" />
+                                    <Setter Property="Foreground" Value="{StaticResource TextDimBrush}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsPinActive}" Value="True">
                                             <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
@@ -556,7 +556,7 @@
                         <ui:ProgressRing
                             Width="16"
                             Height="16"
-                            IsIndeterminate="True" />
+                            IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}" />
                         <TextBlock
                             Margin="{DynamicResource SpaceLeft8}"
                             VerticalAlignment="Center"
@@ -565,6 +565,7 @@
                             Text="{x:Static res:Strings.Manage_LoadingDepotInfo}" />
                     </StackPanel>
                     <TextBlock
+                        AutomationProperties.LiveSetting="Assertive"
                         FontSize="{DynamicResource FontSizeCaption}"
                         Foreground="{StaticResource DangerBrush}"
                         Text="{Binding DepotError}"
@@ -679,6 +680,7 @@
                 Visibility="{Binding IsDepotStripVisible, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                     <TextBlock
+                        AutomationProperties.LiveSetting="Assertive"
                         FontSize="{DynamicResource FontSizeCaption}"
                         Foreground="{StaticResource DangerBrush}"
                         Text="{Binding DepotDownloadError}"

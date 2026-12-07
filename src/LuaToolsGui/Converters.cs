@@ -76,6 +76,20 @@ public class NullToCollapsedConverter : IValueConverter
         throw new NotSupportedException();
 }
 
+/// <summary>True when a width (double) is at least the threshold given as the parameter ("720", invariant).
+/// Drives SettingsRowActionsStyle: a row's actions beside its text when wide, under it when narrow.</summary>
+public sealed class WidthAtLeastConverter : IValueConverter
+{
+    public static readonly WidthAtLeastConverter Instance = new();
+
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is double width && parameter is string p
+        && double.TryParse(p, NumberStyles.Float, CultureInfo.InvariantCulture, out double min) && width >= min;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
 /// <summary>Multi-binding equality: true when all bound values are equal. Used by the pager to mark the
 /// active page button (binds the button's page number + the current page).</summary>
 public class EqualityMultiConverter : IMultiValueConverter

@@ -165,17 +165,8 @@ public class HttpServerService : IHostedService
                 // ElevationGuardTests fails on a `Verb = "runas"` anywhere else; luatools-fork-policy §4
                 // lists this line as the known exception. Do not copy it.
                 //
-                // Reserve for THIS user only. `user=Everyone` handed the reservation to every account on
-                // the machine, including other (possibly less trusted) logins — the app only ever needs to
-                // listen as the user running it.
-                string account = $"{Environment.UserDomainName}\\{Environment.UserName}";
-                var psi = new System.Diagnostics.ProcessStartInfo("netsh", $"http add urlacl url=http://127.0.0.1:{Port}/ user=\"{account}\"")
-                {
-                    Verb = "runas",
-                    UseShellExecute = true,
-                    CreateNoWindow = true,
-                };
-                System.Diagnostics.Process.Start(psi)?.WaitForExit(3000);
+                using (var proc = System.Diagnostics.Process.Start(UrlAclReservation(Port, CurrentUserSid())))
+                    proc?.WaitForExit(3000);
                 _listener.Start();
             }
             catch (Exception ex)
@@ -188,6 +179,30 @@ public class HttpServerService : IHostedService
         _log.LogInformation("HTTP server listening on http://127.0.0.1:6767");
         _ = Task.Run(() => ListenLoop(_appCts.Token), _appCts.Token);
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// The elevated <c>netsh http add urlacl</c> for <paramref name="port"/>, reserved for THIS user only.
+    /// <c>user=Everyone</c> handed the reservation to every account on the machine; a <c>user="DOMAIN\name"</c>
+    /// built from the environment put a name nobody validated inside quotes on an elevated command line.
+    /// An SDDL with the SID (<c>S-1-5-…</c>, digits and dashes only) has nothing to escape. netsh is named by its
+    /// full System32 path and runs from there: a bare "netsh" under ShellExecute is searched for, current
+    /// directory included, and this runs as administrator.
+    /// </summary>
+    internal static System.Diagnostics.ProcessStartInfo UrlAclReservation(int port, string sid)
+    {
+        if (!System.Text.RegularExpressions.Regex.IsMatch(sid, @"^S-1(-\d+)+$"))
+            throw new ArgumentException("Not a SID.", nameof(sid));
+        return new System.Diagnostics.ProcessStartInfo(
+            Path.Combine(Environment.SystemDirectory, "netsh.exe"),
+            $"http add urlacl url=http://127.0.0.1:{port}/ sddl=D:(A;;GX;;;{sid})")
+        { Verb = "runas", UseShellExecute = true, WorkingDirectory = Environment.SystemDirectory, CreateNoWindow = true };
+    }
+
+    private static string CurrentUserSid()
+    {
+        using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+        return identity.User?.Value ?? throw new InvalidOperationException("The current user has no SID.");
     }
 
     public Task StopAsync(CancellationToken cancellationToken)
@@ -264,10 +279,7 @@ public class HttpServerService : IHostedService
         if (!Authorize(req))
         {
             resp.StatusCode = 403;
-            var denied = Encoding.UTF8.GetBytes(JsonErr("Forbidden"));
-            try { await resp.OutputStream.WriteAsync(denied); }
-            catch (HttpListenerException) { /* client hung up before we could answer */ }
-            catch (IOException) { /* same */ }
+            await TryWriteAsync(resp, JsonErr("Forbidden"));
             resp.Close();
             return;
         }
@@ -309,8 +321,17 @@ public class HttpServerService : IHostedService
             };
 
             resp.StatusCode = status;
-            var bytes = Encoding.UTF8.GetBytes(body);
-            await resp.OutputStream.WriteAsync(bytes);
+            await TryWriteAsync(resp, body);
+        }
+        catch (PayloadTooLargeException)
+        {
+            resp.StatusCode = 413;
+            await TryWriteAsync(resp, JsonErr("Request body too large"));
+        }
+        catch (JsonException)
+        {
+            resp.StatusCode = 400;
+            await TryWriteAsync(resp, JsonErr("Invalid JSON"));
         }
         catch (Exception ex)
         {
@@ -318,13 +339,40 @@ public class HttpServerService : IHostedService
             // caller only that the request failed.
             _log.LogWarning(ex, "Unhandled error serving {Method} {Path}", req.HttpMethod, req.Url?.AbsolutePath);
             resp.StatusCode = 500;
-            var body = Encoding.UTF8.GetBytes(JsonErr("Internal error"));
-            await resp.OutputStream.WriteAsync(body);
+            await TryWriteAsync(resp, JsonErr("Internal error"));
         }
         finally
         {
             resp.Close();
         }
+    }
+
+    /// <summary>Most a POST body may carry, in characters. Every route takes a few short fields; the plugin's
+    /// Logger is the largest and is cut at 2,000 characters anyway (<see cref="ForLog"/>).</summary>
+    internal const int MaxBodyChars = 64 * 1024;
+
+    private sealed class PayloadTooLargeException() : Exception("Request body too large");
+
+    /// <summary>The request body, refused (HTTP 413, through <see cref="HandleRequest"/>) past
+    /// <see cref="MaxBodyChars"/>: any local page can POST here, and a body read whole had no ceiling.</summary>
+    private static async Task<string> ReadBodyAsync(HttpListenerRequest req)
+    {
+        if (req.ContentLength64 > MaxBodyChars * 4L) throw new PayloadTooLargeException(); // UTF-8: at most 4 bytes a char
+        using var reader = new StreamReader(req.InputStream, req.ContentEncoding);
+        char[] buf = new char[MaxBodyChars + 1];
+        int read = await reader.ReadBlockAsync(buf, 0, buf.Length);
+        if (read > MaxBodyChars) throw new PayloadTooLargeException();
+        return new string(buf, 0, read);
+    }
+
+    /// <summary>Write the answer, ignoring a client that already hung up: its disconnect must not surface as an
+    /// unobserved fault of the request task.</summary>
+    private static async Task TryWriteAsync(HttpListenerResponse resp, string body)
+    {
+        try { await resp.OutputStream.WriteAsync(Encoding.UTF8.GetBytes(body)); }
+        catch (HttpListenerException) { /* client hung up before we could answer */ }
+        catch (IOException) { /* same */ }
+        catch (ObjectDisposedException) { /* same */ }
     }
 
     /// <summary>Match a "/segment/{appid}" pattern and parse the appid. Parsing here (rather than
@@ -377,10 +425,10 @@ public class HttpServerService : IHostedService
         // The store page passes the game name it already displays, so PluginAddService can skip a
         // lua.tools /details lookup. Best-effort: a missing/blank name just falls back to a fetch.
         string? name = null;
+        string body = await ReadBodyAsync(req);
         try
         {
-            using var reader = new StreamReader(req.InputStream, req.ContentEncoding);
-            var json = JsonSerializer.Deserialize<JsonElement>(await reader.ReadToEndAsync());
+            var json = JsonSerializer.Deserialize<JsonElement>(body);
             if (json.ValueKind == JsonValueKind.Object && json.TryGetProperty("name", out var n))
                 name = n.GetString();
         }
@@ -431,9 +479,7 @@ public class HttpServerService : IHostedService
     /// <summary>Plugin picked a source by name (FastFetch-off path) → download+install it headlessly.</summary>
     private async Task<(int, string)> HandleAddSource(long appId, HttpListenerRequest req)
     {
-        string body;
-        using (var reader = new StreamReader(req.InputStream, req.ContentEncoding))
-            body = await reader.ReadToEndAsync();
+        string body = await ReadBodyAsync(req);
         string source = "";
         try
         {
@@ -469,17 +515,22 @@ public class HttpServerService : IHostedService
         }
     }
 
+    private static string StringOrEmpty(JsonElement value) =>
+        value.ValueKind == JsonValueKind.String ? value.GetString() ?? "" : "";
+
     private async Task<(int, string)> HandleDownload(long appId, HttpListenerRequest req)
     {
-        string body;
-        using (var reader = new StreamReader(req.InputStream, req.ContentEncoding))
-            body = await reader.ReadToEndAsync();
+        string body = await ReadBodyAsync(req);
 
+        // Malformed JSON surfaces as JsonException, answered 400 by HandleRequest; a non-object is the same mistake.
         var json = JsonSerializer.Deserialize<JsonElement>(body);
+        if (json.ValueKind != JsonValueKind.Object)
+            return (400, JsonErr("source is required"));
         // Download is by source NAME (the app's authenticated proxy resolves it). Accept
         // "source" or legacy "apiName".
-        string source = json.TryGetProperty("source", out var s) ? s.GetString() ?? ""
-            : json.TryGetProperty("apiName", out var a) ? a.GetString() ?? "" : "";
+        // A non-string value is a malformed request (400), not a GetString() throw answered 500.
+        string source = json.TryGetProperty("source", out var s) ? StringOrEmpty(s)
+            : json.TryGetProperty("apiName", out var a) ? StringOrEmpty(a) : "";
 
         if (string.IsNullOrWhiteSpace(source))
             return (400, JsonErr("source is required"));
@@ -609,9 +660,7 @@ public class HttpServerService : IHostedService
 
     private async Task<(int, string)> HandleOpenUrl(HttpListenerRequest req)
     {
-        string body;
-        using (var reader = new StreamReader(req.InputStream, req.ContentEncoding))
-            body = await reader.ReadToEndAsync();
+        string body = await ReadBodyAsync(req);
 
         string url = "";
         try
@@ -830,9 +879,7 @@ public class HttpServerService : IHostedService
     /// same AppLog the rest of the bridge uses. Truncated so a runaway logger can't fill the file.</summary>
     private static async Task<(int, string)> HandleLog(HttpListenerRequest req)
     {
-        string body;
-        using (var reader = new StreamReader(req.InputStream, req.ContentEncoding))
-            body = await reader.ReadToEndAsync();
+        string body = await ReadBodyAsync(req);
 
         string message = body;
         try

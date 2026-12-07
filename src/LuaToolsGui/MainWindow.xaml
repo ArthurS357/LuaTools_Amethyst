@@ -289,7 +289,7 @@
                                 <ui:ProgressRing
                                     Width="16"
                                     Height="16"
-                                    IsIndeterminate="True" />
+                                    IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}" />
                                 <TextBlock
                                     Margin="{DynamicResource SpaceLeft8}"
                                     VerticalAlignment="Center"
@@ -298,6 +298,7 @@
                                     Text="{x:Static res:Strings.Nav_WaitingForBrowser}" />
                             </StackPanel>
                             <TextBlock
+                                AutomationProperties.LiveSetting="Assertive"
                                 Margin="{DynamicResource SpaceTop8}"
                                 FontSize="{DynamicResource FontSizeCaption}"
                                 Foreground="{StaticResource DangerBrush}"

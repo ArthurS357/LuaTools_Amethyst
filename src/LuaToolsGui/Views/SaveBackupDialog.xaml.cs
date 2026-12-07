@@ -11,6 +11,5 @@ public partial class SaveBackupDialog : Wpf.Ui.Controls.FluentWindow
         viewModel.Load(appId, gameName);
         DataContext = viewModel;
     }
-
-    private void Close_Click(object sender, System.Windows.RoutedEventArgs e) => Close();
+    // Close is IsCancel (Esc or click → DialogResult = false), so no Click handler is needed.
 }

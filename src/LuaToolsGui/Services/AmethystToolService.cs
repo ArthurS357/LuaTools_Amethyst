@@ -157,8 +157,13 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     /// </para>
     /// </summary>
     public virtual bool IsInstalledLocally() =>
-        AmethystToolPlan.IsInstalled(SteamRootFiles())
+        PayloadPresent()
         && ActiveBackendPolicy.StillOwnsItsFiles(unlocker.ActiveBackend, ActiveBackend.AmethystTool);
+
+    /// <summary>The payload's few files probed by name. Listing the whole Steam root (thousands of entries on
+    /// some installs) to ask about four names was the cost of every status read.</summary>
+    private bool PayloadPresent() =>
+        SteamDir is { } dir && AmethystToolPlan.PayloadFiles.All(name => File.Exists(Path.Combine(dir, name)));
 
     /// <summary>
     /// Whether AmethystTool currently owns the proxy-DLL slot — what the card's ACTIVE badge means.
@@ -220,7 +225,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     /// </summary>
     public virtual bool CanUninstall =>
         removal.HasRecordFor(PluginIds.AmethystTool)
-        || (ReadManifest() is not null && AmethystToolPlan.IsInstalled(SteamRootFiles()));
+        || (ReadManifest() is not null && PayloadPresent());
 
     // ── Denuvo Mode (Aliases) — [compatibility] denuvo_aliases in amethysttool.toml ──────────────
 

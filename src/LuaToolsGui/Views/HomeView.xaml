@@ -33,9 +33,10 @@
                                 BorderThickness="1"
                                 CornerRadius="{DynamicResource RadiusLarge}">
                                 <Grid>
+                                    <!-- CardHover, not Elevated: Muted captions keep 4.5:1 while the overlay is lit. -->
                                     <Border
                                         x:Name="HoverOverlay"
-                                        Background="{StaticResource SurfaceElevatedBrush}"
+                                        Background="{StaticResource SurfaceCardHoverBrush}"
                                         BorderBrush="{StaticResource BorderProminentBrush}"
                                         BorderThickness="1"
                                         CornerRadius="{DynamicResource RadiusLarge}"
@@ -157,7 +158,7 @@
                                     Margin="{DynamicResource SpaceLeft8}"
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSizeCaption}"
-                                    Foreground="{StaticResource TextDimBrush}"
+                                    Foreground="{StaticResource TextMutedBrush}"
                                     Text="{x:Static res:Strings.Home_LuasOnBoard}" />
                             </StackPanel>
                             <TextBlock
@@ -186,7 +187,7 @@
                                     Margin="{DynamicResource SpaceLeft8}"
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSizeCaption}"
-                                    Foreground="{StaticResource TextDimBrush}"
+                                    Foreground="{StaticResource TextMutedBrush}"
                                     Text="{x:Static res:Strings.Downloads_Section_Active}" />
                             </StackPanel>
                             <TextBlock
@@ -208,10 +209,11 @@
                         </StackPanel>
                     </Button>
 
-                    <!-- Store-page plugin status → Plugin (+ inline Install when absent) -->
+                    <!-- Store-page plugin status → Plugin (+ inline Install when absent). Install is a sibling laid over
+                         the card, never a Button nested inside the card Button (unreachable as its own control). -->
+                    <Grid Grid.Row="2" Grid.Column="0">
                     <Button
-                        Grid.Row="2"
-                        Grid.Column="0"
+                        x:Name="PluginCard"
                         AutomationProperties.Name="{x:Static res:Strings.Home_PluginStatus}"
                         Command="{Binding OpenPluginCommand}"
                         Style="{StaticResource CardTileButton}">
@@ -225,7 +227,7 @@
                                     Margin="{DynamicResource SpaceLeft8}"
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSizeCaption}"
-                                    Foreground="{StaticResource TextDimBrush}"
+                                    Foreground="{StaticResource TextMutedBrush}"
                                     Text="{x:Static res:Strings.Home_PluginStatus}" />
                             </StackPanel>
                             <TextBlock
@@ -236,17 +238,25 @@
                                 Foreground="{Binding PluginStatusColor, Converter={StaticResource ResourceKeyToBrush}}"
                                 Text="{Binding PluginStatusText}"
                                 TextTrimming="CharacterEllipsis" />
-                            <ui:Button
+                            <!-- Reserves the room of the Install button laid over the card below -->
+                            <Border
+                                Height="{Binding ElementName=PluginInstallButton, Path=ActualHeight}"
                                 Margin="{DynamicResource SpaceTop12}"
-                                HorizontalAlignment="Left"
-                                Appearance="Primary"
-                                AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_Install}"
-                                Command="{Binding InstallPluginCommand}"
-                                Content="{x:Static res:Strings.Plugin_Btn_Install}"
-                                IsEnabled="{Binding NotInstallingPlugin}"
                                 Visibility="{Binding ShowPluginInstall, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
                     </Button>
+                    <ui:Button
+                        x:Name="PluginInstallButton"
+                        Margin="{DynamicResource SpaceAll16}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
+                        Appearance="Primary"
+                        AutomationProperties.Name="{x:Static res:Strings.Plugin_Btn_Install}"
+                        Command="{Binding InstallPluginCommand}"
+                        Content="{x:Static res:Strings.Plugin_Btn_Install}"
+                        IsEnabled="{Binding NotInstallingPlugin}"
+                        Visibility="{Binding ShowPluginInstall, Converter={StaticResource BoolToVis}}" />
+                    </Grid>
 
                     <!-- Manifest backup vault status → Settings -->
                     <Button
@@ -276,7 +286,7 @@
                                     Margin="{DynamicResource SpaceLeft8}"
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSizeCaption}"
-                                    Foreground="{StaticResource TextDimBrush}"
+                                    Foreground="{StaticResource TextMutedBrush}"
                                     Text="{x:Static res:Strings.Settings_ManifestBackup_Title}" />
                             </StackPanel>
                             <TextBlock

@@ -127,11 +127,11 @@ public sealed class UpstreamPortTests
     }
 
     // ── 3. No other shell launch bypasses the working-directory fix ─────────────────────────────────
-    // Registered exception: the netsh urlacl call (runas, waits at most 3 s). Anything else must go through
-    // ShellOpenStartInfo or set its own WorkingDirectory (explorer.exe /select does, since 1.10.1).
+    // Every launch goes through ShellOpenStartInfo or sets its own WorkingDirectory (explorer.exe /select does,
+    // since 1.10.1; the netsh urlacl call, the one registered exception until 1.10.2, now runs from System32).
 
     [Fact]
-    public void Every_shell_launch_sets_a_working_directory_or_is_a_registered_exception()
+    public void Every_shell_launch_sets_a_working_directory()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "LuaToolsGui.sln"))) dir = dir.Parent;
@@ -147,6 +147,6 @@ public sealed class UpstreamPortTests
             .Select(h => h.File)
             .ToList();
 
-        bare.Should().BeEquivalentTo(["HttpServerService.cs"]);
+        bare.Should().BeEmpty();
     }
 }

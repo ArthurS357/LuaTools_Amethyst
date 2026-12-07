@@ -998,9 +998,11 @@ public partial class App : Application
 
         await _host.StartAsync();
 
-        // Now that settings are readable, switch to the accent the user actually chose.
-        ApplyAccentPalette(Themes.AccentPalette.FromId(
-            _host.Services.GetRequiredService<SettingsService>().AccentColor));
+        // Now that settings are readable, switch to the accent the user actually chose. The default (Amethyst)
+        // was applied above already: applying it twice repainted every accent brush a second time at startup.
+        var chosenAccent = Themes.AccentPalette.FromId(_host.Services.GetRequiredService<SettingsService>().AccentColor);
+        if (!ReferenceEquals(chosenAccent, Themes.AccentPalette.Amethyst))
+            ApplyAccentPalette(chosenAccent);
 
         var main = _host.Services.GetRequiredService<MainViewModel>();
         var settingsVm = _host.Services.GetRequiredService<SettingsViewModel>();

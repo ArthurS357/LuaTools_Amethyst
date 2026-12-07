@@ -440,6 +440,15 @@ public sealed partial class SaveBackupService
                     return new SaveBackupResult(SaveBackupOutcome.Failed);
                 }
 
+                // With no in-place fallback a save held open by the game (or Steam Cloud) fails its rename, and the
+                // files before it would already be replaced: a mix of two moments. Refuse while nothing is touched.
+                // ponytail: check-then-write window; covers the realistic case (the game left running).
+                if (plan.FirstOrDefault(static p => IsHeldOpen(p.Dest)) is { } held)
+                {
+                    AppLog.Log($"save backup: restore of {Path.GetFileName(zipPath)} refused: {Path.GetFileName(held.Dest)} is in use");
+                    return new SaveBackupResult(SaveBackupOutcome.Failed);
+                }
+
                 // Only worth a safety copy when there is something to lose: the locations this restore writes into
                 // (any Steam account counts when the archive touches userdata, as before).
                 var keys = plan.Select(static p => p.Key).ToHashSet(StringComparer.Ordinal);
@@ -462,7 +471,9 @@ public sealed partial class SaveBackupService
                     Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
                     // The validator checked the chain, but a link can appear in between: look again.
                     if (HasLinkBetween(anchor, Path.GetDirectoryName(dest)!)) return new SaveBackupResult(SaveBackupOutcome.Refused);
-                    AtomicFile.Write(dest, tmp => entry.ExtractToFile(tmp, overwrite: true));
+                    // No in-place fallback: a refused rename would otherwise write THROUGH dest, following it
+                    // if it is a link planted after the check above. A held save then fails this restore instead.
+                    AtomicFile.Write(dest, tmp => entry.ExtractToFile(tmp, overwrite: true), inPlaceFallback: false);
                     bytes += entry.Length;
                 }
                 AppLog.Log($"save backup: restored {Path.GetFileName(zipPath)} ({plan.Count} files in {keys.Count} location(s))");
@@ -481,9 +492,24 @@ public sealed partial class SaveBackupService
     /// link may sit on the way down.</summary>
     private sealed record PlanItem(ZipArchiveEntry Entry, string Dest, string Key, string Anchor);
 
+    /// <summary>True when an existing <paramref name="path"/> cannot be opened exclusively (another process holds it).</summary>
+    internal static bool IsHeldOpen(string path)
+    {
+        if (!File.Exists(path)) return false;
+        try
+        {
+            using var probe = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+            return false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return true;
+        }
+    }
+
     /// <summary>Entry names that can never be extracted safely, whatever layout they claim.</summary>
+    // ':' also covers NTFS alternate data streams ("save.dat:evil"), which GetFullPath would not flag.
     private static bool IsUnsafeName(string name) =>
-        // ':' also covers NTFS alternate data streams ("save.dat:evil"), which GetFullPath would not flag.
         FixAnalyzer.IsAbsoluteOrRooted(name) || name.Contains(':');
 
     /// <summary>All-or-nothing check of a <c>saves/&lt;key&gt;/…</c> archive. Each key must be one this game would

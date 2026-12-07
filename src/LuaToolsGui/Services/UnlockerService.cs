@@ -268,12 +268,14 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         // SteamTools: each DLL has its own per-timestamp "st-…" release → resolve each from its own
         // latest. Other modes use a single release.
         string? steamToolsTag = null;
+        bool steamToolsViaMirror = false;
         Func<string, GithubAsset?>? resolveSteamToolsAsset = null;
         if (mode == UnlockerMode.SteamTools)
         {
             var releases = await FetchAllReleasesAsync(def.Owner, def.Repo, null, ct);
             if (releases is null)
                 return ModeInstallResult.Fail(Resources.Strings.Err_GitHubUnreachable);
+            steamToolsViaMirror = releases.Any(static r => r.ServedByMirror);
             resolveSteamToolsAsset = file => LatestAssetFor(releases, file);
             steamToolsTag = releases
                 .Where(r => r.TagName.StartsWith("st", StringComparison.OrdinalIgnoreCase))
@@ -312,7 +314,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
                 // Fixed local name: asset.Name is remote text — "..\..\Release.zip" or "C:\x\Release.zip"
                 // would land outside staging (Path.Combine drops staging for a rooted name). Display only.
                 string zipPath = Path.Combine(staging, "mode.zip");
-                await DownloadToFileAsync(def, asset.DownloadUrl, zipPath, progress, ct);
+                await DownloadToFileAsync(def, asset.DownloadUrl, zipPath, progress, ct, release!.ServedByMirror);
                 pins.Add(AssetIntegrity.OpenPinned(zipPath));
 
                 zipDigest = AssetIntegrity.Sha256OfFile(zipPath);
@@ -328,6 +330,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
             else
             {
                 staged = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                bool digestFromMirror = resolveSteamToolsAsset is not null ? steamToolsViaMirror : release!.ServedByMirror;
                 foreach (string file in def.PlaceFiles)
                 {
                     // SteamTools resolves each DLL from its own latest st* release; others from the one release.
@@ -337,7 +340,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
                     if (asset is null) return ModeInstallResult.Fail(string.Format(Resources.Strings.Unlocker_Err_FileNotInRelease, file));
 
                     string dest = Path.Combine(staging, file);
-                    await DownloadToFileAsync(def, asset.DownloadUrl, dest, progress, ct);
+                    await DownloadToFileAsync(def, asset.DownloadUrl, dest, progress, ct, digestFromMirror);
                     pins.Add(AssetIntegrity.OpenPinned(dest));
 
                     if (!AssetIntegrity.Matches(dest, asset.Digest))
@@ -660,12 +663,14 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
             using var res = await gh.SendAsync(url, ct);
             if (res is null || !res.IsSuccessStatusCode) return null;
             string body = await res.Content.ReadAsStringAsync(ct);
+            bool viaMirror = GithubProxy.CameFromMirror(res);
             if (tag is not null)
             {
                 var one = JsonSerializer.Deserialize<GithubRelease>(body, JsonOpts);
-                return one is null ? null : [one];
+                return one is null ? null : [one.WithServedByMirror(viaMirror)];
             }
-            return JsonSerializer.Deserialize<List<GithubRelease>>(body, JsonOpts);
+            var all = JsonSerializer.Deserialize<List<GithubRelease>>(body, JsonOpts);
+            return all?.ConvertAll(r => r.WithServedByMirror(viaMirror));
         }
         catch
         {
@@ -789,7 +794,8 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
             // Routed via GithubProxy: direct, then mirrors (for blocked/throttled regions).
             using var res = await gh.SendAsync(url, ct);
             if (res is null || !res.IsSuccessStatusCode) return null;
-            var release = JsonSerializer.Deserialize<GithubRelease>(await res.Content.ReadAsStringAsync(ct), JsonOpts);
+            var release = JsonSerializer.Deserialize<GithubRelease>(await res.Content.ReadAsStringAsync(ct), JsonOpts)
+                ?.WithServedByMirror(GithubProxy.CameFromMirror(res));
             if (release is not null) _releaseCache[def.Mode] = (release, DateTime.UtcNow);
             return release;
         }
@@ -833,9 +839,11 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
     // PINNED to the repo the release metadata came from. Every file downloaded here is either loaded by
     // steam.exe or executed, and the metadata carrying the URL can be served by a mirror — see
     // GithubProxy.IsAssetUrlForRepo for why a host check alone is not enough.
+    // When the release JSON (and so the digest checked after the download) came from an API mirror, only GitHub
+    // may serve the bytes: a mirror's digest cannot vouch for a mirror's file.
     private Task DownloadToFileAsync(ModeDefinition def, string url, string destPath,
-        IProgress<double?>? progress, CancellationToken ct) =>
-        gh.DownloadAssetAsync(url, def.Owner, def.Repo, destPath, progress, ct);
+        IProgress<double?>? progress, CancellationToken ct, bool digestFromMirror) =>
+        gh.DownloadAssetAsync(url, def.Owner, def.Repo, destPath, progress, ct, allowMirrors: !digestFromMirror);
 
     // Hashing and digest parsing live in AssetIntegrity — see that type for why verification is
     // fail-closed and why four services having their own copies of it was itself the bug.

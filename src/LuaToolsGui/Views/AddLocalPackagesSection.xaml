@@ -128,7 +128,7 @@
                                                         <DataTrigger Binding="{Binding LuaOnly}" Value="True">
                                                             <Setter Property="Background" Value="{StaticResource SurfaceTintBrush}" />
                                                             <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
-                                                            <Setter Property="TextElement.Foreground" Value="{StaticResource TextDimBrush}" />
+                                                            <Setter Property="TextElement.Foreground" Value="{StaticResource TextMutedBrush}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>

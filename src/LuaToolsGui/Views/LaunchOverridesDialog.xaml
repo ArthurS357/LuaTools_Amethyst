@@ -13,7 +13,8 @@
     d:DataContext="{d:DesignInstance Type=vm:LaunchOverridesViewModel}"
     ExtendsContentIntoTitleBar="True"
     ResizeMode="CanResize"
-    WindowBackdropType="Mica"
+    Background="{DynamicResource SurfaceBaseBrush}"
+    WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
@@ -101,7 +102,7 @@
                 <ui:ProgressRing
                     Width="20"
                     Height="20"
-                    IsIndeterminate="True"
+                    IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}"
                     Visibility="{Binding RestoreAllCommand.IsRunning, Converter={StaticResource BoolToVis}}" />
                 <ui:Button
                     Margin="{DynamicResource SpaceLeft12}"
@@ -111,8 +112,8 @@
                     Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}" />
                 <ui:Button
                     Margin="{DynamicResource SpaceLeft8}"
-                    Click="Close_Click"
-                    Content="{x:Static res:Strings.Saves_Close}" />
+                    Content="{x:Static res:Strings.Saves_Close}"
+                    IsCancel="True" />
             </StackPanel>
         </Grid>
     </Grid>

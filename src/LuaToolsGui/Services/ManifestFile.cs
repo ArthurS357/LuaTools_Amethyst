@@ -350,8 +350,14 @@ internal static class ManifestFile
         catch (CryptographicException) { return false; } // bad padding = wrong key
     }
 
-    /// <summary>A manifest may be zipped; if so the single entry inside is the real thing.</summary>
-    private static byte[] Unwrap(byte[] data)
+    /// <summary>Most a zipped manifest may inflate to. The largest real ones are tens of MB; a few KB of
+    /// zip that inflates to gigabytes is a bomb, and every caller reads this whole into memory.</summary>
+    internal const int MaxUnwrappedBytes = 256 * 1024 * 1024;
+
+    /// <summary>A manifest may be zipped; if so the single entry inside is the real thing. Inflating past
+    /// <see cref="MaxUnwrappedBytes"/> throws <see cref="InvalidDataException"/>, which every caller treats as
+    /// "not a manifest".</summary>
+    internal static byte[] Unwrap(byte[] data, int max = MaxUnwrappedBytes)
     {
         if (data.Length < 2 || data[0] != 'P' || data[1] != 'K') return data;
 
@@ -359,9 +365,7 @@ internal static class ManifestFile
         if (zip.Entries.FirstOrDefault() is not { } entry) return data;
 
         using var s = entry.Open();
-        using var buf = new MemoryStream();
-        s.CopyTo(buf);
-        return buf.ToArray();
+        return FixAnalyzer.ReadBounded(s, max);
     }
 
     /// <summary>Walk the section table and return the first section with this magic.</summary>

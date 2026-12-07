@@ -40,6 +40,9 @@ public class CefInjectorService : IHostedService
     // so no locking is needed. _cdpId hands out unique CDP command ids for response correlation.
     private readonly Dictionary<string, ClientWebSocket> _sockets = new();
     private int _cdpId;
+    // Receive buffer for every CDP read. Same single-task rule as _sockets: evaluates never overlap (see
+    // DrainPendingAsync), so one buffer serves them all instead of a fresh 64 KB array per call, several per tick.
+    private readonly byte[] _receiveBuffer = new byte[65536];
 
     // Per tab id, the calls between pickup and delivery. Same single-task rule as _sockets. Kept across
     // socket evictions: forgetting an in-flight call would run it a second time.
@@ -191,7 +194,7 @@ public class CefInjectorService : IHostedService
                             // meant the icon/popup never appeared there. luatools.js itself gates the per-game
                             // "Add via LuaTools" button to /app/ pages internally, so injecting store-wide is safe.
                             if (IsSteamStoreUrl(tab.Url)
-                                && !string.IsNullOrEmpty(tab.WebSocketDebuggerUrl)
+                                && IsLoopbackCdpWebSocketUrl(tab.WebSocketDebuggerUrl)
                                 && !string.IsNullOrEmpty(tab.Id))
                             {
                                 seen.Add(tab.Id!);
@@ -251,6 +254,19 @@ public class CefInjectorService : IHostedService
         Uri.TryCreate(url, UriKind.Absolute, out var uri)
         && uri.Scheme == Uri.UriSchemeHttps
         && uri.Host.Equals("store.steampowered.com", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether a tab's <c>webSocketDebuggerUrl</c> is Steam's own CDP endpoint: <c>ws://</c>, a loopback host and
+    /// port 8080. The URL comes from the <c>/json</c> answer of whatever holds 127.0.0.1:8080 (a dev server or
+    /// anything else can, see <see cref="CefDebugUrl"/>), and every frame sent to it carries the injected
+    /// script and the bridge's answers: a socket opened wherever that answer pointed would hand them over.
+    /// </summary>
+    internal static bool IsLoopbackCdpWebSocketUrl(string? url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri)
+        && uri.Scheme == "ws"
+        && uri.Port == 8080
+        && (uri.Host == "127.0.0.1" || uri.Host == "[::1]"
+            || uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase));
 
     private Task ProcessSingleTab(string tabId, string wsUrl, CancellationToken ct)
     {
@@ -313,47 +329,49 @@ public class CefInjectorService : IHostedService
         catch (Exception ex) { done.Enqueue(new(id, req.t, e: ex.Message)); }
     }
 
+    /// <summary>Plugin bridge method → loopback route. Built once: it used to be rebuilt on every bridge call.</summary>
+    private static readonly Dictionary<string, (string HttpMethod, string Path)> MethodMap = new()
+    {
+        ["HasLuaToolsForApp"] = ("GET", "/has/{appid}"),
+        ["CheckApisForApp"] = ("POST", "/check-sources/{appid}"),
+        ["StartAddViaLuaToolsFromUrl"] = ("POST", "/download/{appid}"),
+        ["GetAddViaLuaToolsStatus"] = ("GET", "/download-status/{appid}"),
+        ["CancelAddViaLuaTools"] = ("POST", "/cancel/{appid}"),
+        ["DeleteLuaToolsForApp"] = ("POST", "/remove/{appid}"),
+        // Store-page popup's self-contained add pipeline (PluginAddService-backed).
+        // Raw fetch() to these from the page context is blocked as mixed content
+        // (HTTPS store page -> HTTP localhost); route through this CDP bridge instead.
+        ["StartLuaToolsAdd"] = ("POST", "/add/{appid}"),
+        ["GetLuaToolsAddStatus"] = ("GET", "/add-status/{appid}"),
+        ["PickLuaToolsAddSource"] = ("POST", "/add-source/{appid}"),
+        // Menu actions (Settings, Fixes, Restart Steam) — same mixed-content problem, same fix.
+        ["OpenSettings"] = ("POST", "/open/settings"),
+        ["OpenFix"] = ("POST", "/open/fix/{appid}"),
+        ["RestartSteam"] = ("POST", "/restart-steam"),
+        // Open an external URL (Discord link, etc.) and check-for-updates — also route
+        // through the bridge (previously used a dead direct-fetch to a proxy port).
+        ["OpenExternalUrl"] = ("POST", "/open-url"),
+        ["CheckForUpdatesNow"] = ("POST", "/check-updates"),
+        // "Games added since last Steam restart" popup: read the list, then dismiss it.
+        ["ReadLoadedApps"] = ("GET", "/loaded-apps"),
+        ["DismissLoadedApps"] = ("POST", "/loaded-apps"),
+        ["GetApiList"] = ("GET", "/api-list"),
+        ["GetIconDataUrl"] = ("GET", "/icon"),
+        // Local manifest backup: discovery + explicit restore.
+        ["GetBackupIndex"] = ("GET", "/backup/index"),
+        ["GetBackupStatus"] = ("GET", "/backup/status?appid={appid}"),
+        ["InstallFromBackup"] = ("POST", "/backup/install"),
+        // NOTE: "GetGamesDatabase" used to be mapped to "/games-database", a route HttpServerService
+        // has never served. A mapped-but-unrouted name is worse than an unmapped one: it returns a 404
+        // error body the frontend then has to parse, instead of the documented silent no-op. Removed
+        // until (and unless) that route actually exists.
+        ["Logger"] = ("POST", "/log"),
+    };
+
     internal async Task<string> CallBackendMethod(string method, string argsRaw, CancellationToken ct = default)
     {
-        var methodMap = new Dictionary<string, (string HttpMethod, string Path)>
-        {
-            ["HasLuaToolsForApp"] = ("GET", "/has/{appid}"),
-            ["CheckApisForApp"] = ("POST", "/check-sources/{appid}"),
-            ["StartAddViaLuaToolsFromUrl"] = ("POST", "/download/{appid}"),
-            ["GetAddViaLuaToolsStatus"] = ("GET", "/download-status/{appid}"),
-            ["CancelAddViaLuaTools"] = ("POST", "/cancel/{appid}"),
-            ["DeleteLuaToolsForApp"] = ("POST", "/remove/{appid}"),
-            // Store-page popup's self-contained add pipeline (PluginAddService-backed).
-            // Raw fetch() to these from the page context is blocked as mixed content
-            // (HTTPS store page -> HTTP localhost); route through this CDP bridge instead.
-            ["StartLuaToolsAdd"] = ("POST", "/add/{appid}"),
-            ["GetLuaToolsAddStatus"] = ("GET", "/add-status/{appid}"),
-            ["PickLuaToolsAddSource"] = ("POST", "/add-source/{appid}"),
-            // Menu actions (Settings, Fixes, Restart Steam) — same mixed-content problem, same fix.
-            ["OpenSettings"] = ("POST", "/open/settings"),
-            ["OpenFix"] = ("POST", "/open/fix/{appid}"),
-            ["RestartSteam"] = ("POST", "/restart-steam"),
-            // Open an external URL (Discord link, etc.) and check-for-updates — also route
-            // through the bridge (previously used a dead direct-fetch to a proxy port).
-            ["OpenExternalUrl"] = ("POST", "/open-url"),
-            ["CheckForUpdatesNow"] = ("POST", "/check-updates"),
-            // "Games added since last Steam restart" popup: read the list, then dismiss it.
-            ["ReadLoadedApps"] = ("GET", "/loaded-apps"),
-            ["DismissLoadedApps"] = ("POST", "/loaded-apps"),
-            ["GetApiList"] = ("GET", "/api-list"),
-            ["GetIconDataUrl"] = ("GET", "/icon"),
-            // Local manifest backup: discovery + explicit restore.
-            ["GetBackupIndex"] = ("GET", "/backup/index"),
-            ["GetBackupStatus"] = ("GET", "/backup/status?appid={appid}"),
-            ["InstallFromBackup"] = ("POST", "/backup/install"),
-            // NOTE: "GetGamesDatabase" used to be mapped to "/games-database", a route HttpServerService
-            // has never served. A mapped-but-unrouted name is worse than an unmapped one: it returns a 404
-            // error body the frontend then has to parse, instead of the documented silent no-op. Removed
-            // until (and unless) that route actually exists.
-            ["Logger"] = ("POST", "/log"),
-        };
 
-        if (!methodMap.TryGetValue(method, out var mapping))
+        if (!MethodMap.TryGetValue(method, out var mapping))
         {
             AppLog.Log($"unmapped plugin method: {Esc(method)}");
             return """{"success":true}""";
@@ -403,6 +421,10 @@ public class CefInjectorService : IHostedService
             EvictSocket(tabId); // stale (closed/aborted) — drop and reopen below
         }
 
+        // The one place a socket is opened: refuse anything but Steam's loopback CDP here, whatever the caller checked.
+        if (!IsLoopbackCdpWebSocketUrl(wsUrl))
+            throw new InvalidOperationException("CDP socket URL is not Steam's loopback endpoint.");
+
         var ws = new ClientWebSocket();
         await ws.ConnectAsync(new Uri(wsUrl), ct);
         _sockets[tabId] = ws;
@@ -430,7 +452,7 @@ public class CefInjectorService : IHostedService
             var json = JsonSerializer.Serialize(cmd);
             await ws.SendAsync(new ArraySegment<byte>(Encoding.UTF8.GetBytes(json)), WebSocketMessageType.Text, true, ct);
 
-            var buffer = new byte[65536];
+            var buffer = _receiveBuffer;
             using var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, timeoutCts.Token);
 

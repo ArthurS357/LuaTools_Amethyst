@@ -162,14 +162,17 @@
                 </Border>
             </StackPanel>
 
-            <!-- "My games" toggle + tag filter pills (shown once the listing is loaded and non-empty) -->
-            <StackPanel
+            <!-- "My games" toggle + tag filter pills (shown once the listing is loaded and non-empty). A DockPanel, not a
+                 horizontal StackPanel: the StackPanel measured the tag WrapPanel with infinite width, so it never wrapped. -->
+            <DockPanel
+                x:Name="TagFilterBar"
                 Grid.Row="2"
                 Margin="{DynamicResource SpaceTop12}"
-                Orientation="Horizontal"
                 Visibility="{Binding CanFilter, Converter={StaticResource BoolToVis}}">
                 <ToggleButton
                     Margin="{DynamicResource SpaceAll4}"
+                    VerticalAlignment="Top"
+                    DockPanel.Dock="Left"
                     AutomationProperties.Name="{x:Static res:Strings.Fixes_MyGames}"
                     Cursor="Hand"
                     FocusVisualStyle="{StaticResource DefaultControlFocusVisualStyle}"
@@ -253,7 +256,7 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </StackPanel>
+            </DockPanel>
 
             <!-- Loading -->
             <ContentControl
@@ -390,15 +393,21 @@
                     Visibility="{Binding IsListMode, Converter={StaticResource BoolToVis}}" />
             </Grid>
 
-            <!-- Pager bar: page numbers centered across the full width, with results-per-page overlaid at the
-                 right. Shown once game cards are present. -->
+            <!-- Pager bar: page numbers centered in the remaining width, results-per-page in its own Auto column at the
+                 right (separate columns, so the two never overlap on a narrow window). Shown once game cards are present. -->
             <Grid
                 Grid.Row="4"
                 Margin="{DynamicResource SpaceTop12}"
                 Visibility="{Binding ShowItems, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
                 <!-- Centered group: ‹ prev | page numbers (fixed-width zone) | › next. -->
                 <Grid
+                    x:Name="PagerGroup"
+                    Grid.Column="0"
                     HorizontalAlignment="Center"
                     Visibility="{Binding ShowPager, Converter={StaticResource BoolToVis}}">
                     <Grid.ColumnDefinitions>
@@ -486,8 +495,10 @@
                         ToolTip="{x:Static res:Strings.Pager_Next}" />
                 </Grid>
 
-                <!-- Right: results-per-page (overlaid at the right edge, doesn't shift the centered pager) -->
+                <!-- Right: results-per-page -->
                 <StackPanel
+                    x:Name="PageSizeGroup"
+                    Grid.Column="1"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Orientation="Horizontal">

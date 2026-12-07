@@ -159,8 +159,9 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                            <DockPanel VerticalAlignment="Center">
                                 <ui:SymbolIcon
+                                    DockPanel.Dock="Left"
                                     FontSize="{DynamicResource FontSizeSubtitle}"
                                     Foreground="{StaticResource InfoBrush}"
                                     Symbol="Info24" />
@@ -171,7 +172,7 @@
                                     Style="{StaticResource TextBody}"
                                     Text="{Binding LoginRequiredMessage}"
                                     TextWrapping="Wrap" />
-                            </StackPanel>
+                            </DockPanel>
                             <ui:Button
                                 Grid.Column="1"
                                 Margin="{DynamicResource SpaceLeft8}"

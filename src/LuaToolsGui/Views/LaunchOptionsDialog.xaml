@@ -13,7 +13,8 @@
     d:DataContext="{d:DesignInstance Type=vm:LaunchOptionsViewModel}"
     ExtendsContentIntoTitleBar="True"
     ResizeMode="CanResize"
-    WindowBackdropType="Mica"
+    Background="{DynamicResource SurfaceBaseBrush}"
+    WindowBackdropType="None"
     WindowCornerPreference="Round"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
@@ -263,7 +264,7 @@
                     <ui:ProgressRing
                         Width="20"
                         Height="20"
-                        IsIndeterminate="True"
+                        IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}"
                         Visibility="{Binding IsApplying, Converter={StaticResource BoolToVis}}" />
                     <ui:Button
                         Margin="{DynamicResource SpaceLeft12}"
@@ -278,7 +279,8 @@
                     <ui:Button
                         Margin="{DynamicResource SpaceLeft8}"
                         Command="{Binding CancelCommand}"
-                        Content="{x:Static res:Strings.Builds_Action_Cancel}" />
+                        Content="{x:Static res:Strings.Builds_Action_Cancel}"
+                        IsCancel="True" />
                     <ui:Button
                         Margin="{DynamicResource SpaceLeft8}"
                         Appearance="Primary"

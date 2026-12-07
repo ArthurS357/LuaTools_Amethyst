@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.IO;
 using System.Net.Http;
 using System.Text.Json;
@@ -21,7 +20,11 @@ public class SteamAppListCache
 
     private readonly string _cacheFile;
     private readonly HttpClient _http;
-    private readonly ConcurrentDictionary<long, string> _names = new();
+    // Published once, whole: readers see either the empty map or a complete list, never one being filled
+    // (the old concurrent map was filled row by row while GetName read it, and paid a second copy of ~341k
+    // entries for its concurrency). volatile: GetName runs on any thread.
+    private volatile IReadOnlyDictionary<long, string> _names = new Dictionary<long, string>();
+    private readonly Lock _loadGate = new();
     private Task? _loadTask;
 
     public SteamAppListCache() : this(DefaultCacheFile, DnsFallbackHttpHandler.CreateDefault()) { }
@@ -36,8 +39,16 @@ public class SteamAppListCache
 
     public string? GetName(long appid) => _names.TryGetValue(appid, out var n) ? n : null;
 
-    /// <summary>Ensure the name list is loaded (from disk, or downloaded once). Safe to call repeatedly.</summary>
-    public Task EnsureLoadedAsync() => _loadTask ??= LoadAsync();
+    /// <summary>How many names are loaded. For tests.</summary>
+    internal int Count => _names.Count;
+
+    /// <summary>Ensure the name list is loaded (from disk, or downloaded once). Safe to call repeatedly and from
+    /// any thread: the gate makes two first callers share one load instead of each starting their own.</summary>
+    public Task EnsureLoadedAsync()
+    {
+        lock (_loadGate)
+            return _loadTask ??= LoadAsync();
+    }
 
     private async Task LoadAsync()
     {
@@ -49,7 +60,7 @@ public class SteamAppListCache
                 var map = await ReadCacheFileAsync();
                 if (map is { Count: > 0 })
                 {
-                    foreach (var (k, v) in map) _names[k] = v;
+                    _names = map;
                     return;
                 }
             }
@@ -60,27 +71,26 @@ public class SteamAppListCache
         }
 
         // Download fresh: Morrenus first (reliable, includes delisted), then Steam as a fallback.
-        if (await TryDownloadAsync(MorrenusUrl, flatArray: true) ||
-            await TryDownloadAsync(SteamUrl, flatArray: false))
+        if ((await TryDownloadAsync(MorrenusUrl, flatArray: true) ?? await TryDownloadAsync(SteamUrl, flatArray: false))
+            is { } downloaded)
         {
-            await SaveAsync();
+            _names = downloaded;
+            await SaveAsync(downloaded);
             return;
         }
 
         // Both sources failed — fall back to a stale cache if we have one.
         try
         {
-            if (_names.IsEmpty && File.Exists(_cacheFile))
-            {
-                var map = await ReadCacheFileAsync();
-                if (map is not null) foreach (var (k, v) in map) _names[k] = v;
-            }
+            if (File.Exists(_cacheFile) && await ReadCacheFileAsync() is { } stale)
+                _names = stale;
         }
         catch (Exception ex) { AppLog.Log($"SteamAppList: cache read failed: {ex.GetType().Name}: {ex.Message}"); /* give up — names fall back to lua-parsed / appid */ }
     }
 
-    /// <summary>Download one source. Morrenus is a flat [{appid,name}]; Steam nests under applist.apps.</summary>
-    private async Task<bool> TryDownloadAsync(string url, bool flatArray)
+    /// <summary>One source into a fresh map, or null when it failed or held no names. Morrenus is a flat
+    /// [{appid,name}]; Steam nests under applist.apps.</summary>
+    private async Task<Dictionary<long, string>?> TryDownloadAsync(string url, bool flatArray)
     {
         try
         {
@@ -90,23 +100,23 @@ public class SteamAppListCache
                 ? doc.RootElement
                 : doc.RootElement.GetProperty("applist").GetProperty("apps");
 
+            var names = new Dictionary<long, string>();
             foreach (var app in apps.EnumerateArray())
             {
-                // One malformed row is skipped, not fatal: throwing mid-loop used to leave _names half filled,
-                // which also made LoadAsync skip the stale-cache fallback (it only runs when _names is empty).
+                // One malformed row is skipped, not fatal.
                 if (app.ValueKind != JsonValueKind.Object ||
                     !app.TryGetProperty("appid", out var idEl) || idEl.ValueKind != JsonValueKind.Number ||
                     !idEl.TryGetInt64(out long id) ||
                     !app.TryGetProperty("name", out var nameEl) || nameEl.ValueKind != JsonValueKind.String)
                     continue;
                 string? name = nameEl.GetString();
-                if (!string.IsNullOrWhiteSpace(name)) _names[id] = name;
+                if (!string.IsNullOrWhiteSpace(name)) names[id] = name;
             }
-            return !_names.IsEmpty;
+            return names.Count > 0 ? names : null;
         }
         catch
         {
-            return false;
+            return null;
         }
     }
 
@@ -129,9 +139,9 @@ public class SteamAppListCache
     /// a kill mid-write leaves the previous list intact instead of a truncated one (which used to cost the
     /// next launch a full re-download).
     /// </summary>
-    private async Task SaveAsync()
+    private async Task SaveAsync(IReadOnlyDictionary<long, string> names)
     {
-        try { await WriteListAsync(_cacheFile, _names); }
+        try { await WriteListAsync(_cacheFile, names); }
         catch (Exception ex) // best effort, as before: a failed save must not fault the load task
         {
             AppLog.Log($"SteamAppList: cache write failed: {ex.GetType().Name}: {ex.Message}");

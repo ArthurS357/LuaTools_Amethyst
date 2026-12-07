@@ -476,7 +476,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
             ApplyGameFilter(resetPage: false);
         }
 
-        if (result.AnyRemoved) OfferRestartSteam();
+        if (result.AnyRemoved) await OfferRestartSteamAsync();
     }
 
     /// <summary>In-flight load, so concurrent callers JOIN it instead of racing past an empty list.</summary>
@@ -1029,7 +1029,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         RefreshVariants();
         _toast.Show(Resources.Strings.Builds_Title,
             string.Format(Resources.Strings.Builds_Apply_Done, variant.DisplayLabel));
-        OfferRestartSteam();
+        _ = OfferRestartSteamAsync(); // never faults: RestartSteamAsync does not throw
     }
 
     [RelayCommand]
@@ -1113,7 +1113,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
 
         IsEditing = false;
         SaveInPlace();
-        OfferRestartSteam();
+        _ = OfferRestartSteamAsync(); // never faults: RestartSteamAsync does not throw
     }
 
     /// <summary>
@@ -1598,9 +1598,9 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         return $"{mb:0.#} MB";
     }
 
-    private void OfferRestartSteam()
+    private async Task OfferRestartSteamAsync()
     {
-        if (Ask(RestartSteamRequest) && !_steam.RestartSteam())
+        if (Ask(RestartSteamRequest) && await _steam.RestartSteamAsync() == false)
             _toast.Show(Resources.Strings.Manage_RestartSteam_Title, Resources.Strings.Manage_RestartSteam_Failed, error: true);
     }
 

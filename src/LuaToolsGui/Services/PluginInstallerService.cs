@@ -311,7 +311,8 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
         {
             using var res = await gh.SendAsync(source.LatestReleaseApiUrl, ct);
             if (res is null || !res.IsSuccessStatusCode) return null;
-            return JsonSerializer.Deserialize<GithubRelease>(await res.Content.ReadAsStringAsync(ct), JsonOpts);
+            return JsonSerializer.Deserialize<GithubRelease>(await res.Content.ReadAsStringAsync(ct), JsonOpts)
+                ?.WithServedByMirror(GithubProxy.CameFromMirror(res));
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         catch { return null; }
@@ -648,13 +649,16 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
             // repository while fetching metadata from another would refuse the fallback outright, and
             // pinning to the metadata's own claim would be no pin at all.
             string zipPath = Path.Combine(tmp, PluginZipAsset);
-            await gh.DownloadAssetAsync(zipAsset.DownloadUrl, source.Owner, source.Repo, zipPath, progress, ct);
+            // The digests checked below come from that same JSON: when a mirror served it, only GitHub may
+            // serve the bytes, or one party would be vouching for its own payload.
+            bool viaMirror = latest.ServedByMirror;
+            await gh.DownloadAssetAsync(zipAsset.DownloadUrl, source.Owner, source.Repo, zipPath, progress, ct, allowMirrors: !viaMirror);
             pinned.Add(AssetIntegrity.OpenPinned(zipPath));
             var slotDlPaths = new Dictionary<LoaderSlot, string>();
             foreach (var (slot, asset) in slotAssets)
             {
                 string p = Path.Combine(tmp, slot.DllAsset);
-                await gh.DownloadAssetAsync(asset.DownloadUrl, source.Owner, source.Repo, p, progress, ct);
+                await gh.DownloadAssetAsync(asset.DownloadUrl, source.Owner, source.Repo, p, progress, ct, allowMirrors: !viaMirror);
                 pinned.Add(AssetIntegrity.OpenPinned(p));
                 slotDlPaths[slot] = p;
             }

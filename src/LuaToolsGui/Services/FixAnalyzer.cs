@@ -46,6 +46,12 @@ public enum FixFindingKind
 
     /// <summary>Informational: the archive contains executable code (normal for a game fix).</summary>
     ExecutableContent,
+
+    /// <summary>An entry name holds a <c>:</c>, which on NTFS names an alternate data stream of another file.</summary>
+    AlternateDataStream,
+
+    /// <summary>An entry carries the Unix symbolic-link mode (<c>S_IFLNK</c>).</summary>
+    SymbolicLink,
 }
 
 /// <summary>
@@ -210,6 +216,21 @@ public static partial class FixAnalyzer
                     continue; // its destination is meaningless; don't also report an escape
                 }
 
+                // "fix.dll:payload" extracts into a hidden stream of fix.dll, which no listing shows.
+                if (name.Contains(':'))
+                {
+                    findings.Add(new(FixFindingKind.AlternateDataStream, true,
+                        "entry name contains ':', which would write a hidden NTFS data stream", name));
+                    continue;
+                }
+
+                if (IsUnixSymlink(entry))
+                {
+                    findings.Add(new(FixFindingKind.SymbolicLink, true,
+                        "entry is a symbolic link (symlink), which could point outside the target folder", name));
+                    continue;
+                }
+
                 // Containment and duplicate-destination only mean anything when entries are extracted BY
                 // PATH. With no destination root the caller flattens them to fixed names, so both checks
                 // are skipped as inapplicable rather than guessed at.
@@ -347,8 +368,10 @@ public static partial class FixAnalyzer
 
         try
         {
+            // The header's length is the archive's claim; the inflated stream is what it actually holds.
             using var stream = entry.Open();
-            using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+            byte[] bytes = ReadBounded(stream, MaxLuaBytes);
+            using var reader = new StreamReader(new MemoryStream(bytes), Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
             return AnalyzeLuaSource(reader.ReadToEnd(), entry.FullName, profile).Findings;
         }
         catch (Exception ex)
@@ -432,6 +455,28 @@ public static partial class FixAnalyzer
     }
 
     // ── Path safety ─────────────────────────────────────────────────────────
+
+    /// <summary>Whether the entry's Unix mode (high 16 bits of the external attributes) is a symbolic link.</summary>
+    internal static bool IsUnixSymlink(ZipArchiveEntry entry) =>
+        (((uint)entry.ExternalAttributes >> 16) & 0xF000) == 0xA000;
+
+    /// <summary>
+    /// All of <paramref name="stream"/>, or <see cref="InvalidDataException"/> once it passes <paramref name="max"/>
+    /// bytes. A zip entry's declared length is the archive's word: reading to the end trusted it.
+    /// </summary>
+    internal static byte[] ReadBounded(Stream stream, int max)
+    {
+        using var buffer = new MemoryStream();
+        byte[] chunk = new byte[81920];
+        int read;
+        while ((read = stream.Read(chunk, 0, chunk.Length)) > 0)
+        {
+            if (buffer.Length + read > max)
+                throw new InvalidDataException($"the content expands beyond {max:N0} bytes");
+            buffer.Write(chunk, 0, read);
+        }
+        return buffer.ToArray();
+    }
 
     /// <summary>True when an entry name is rooted, drive-qualified or a UNC path.</summary>
     internal static bool IsAbsoluteOrRooted(string entryName)

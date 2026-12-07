@@ -30,7 +30,7 @@ public static class Changelog
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
         new("1.10.2", "2026-12-06",
-            "Internal build: adds an offline local health scan (AmethystTool × Steam), redesigns General and Install & Network settings, and keeps FastFetch off unless you turn it on.",
+            "Internal build: adds an offline local health scan (AmethystTool × Steam), redesigns the General, Install & Network and Backup & Maintenance settings, keeps FastFetch off unless you turn it on, and closes a pre-release security, performance and accessibility audit.",
             [
                 "Local health scan (100% offline): checks steam.exe and steamclient64.dll against your saved local baseline in health-baseline.json, verifies AmethystTool v1.8.1 payload and tools/ binaries (version_pin.exe, pattern_migrate.exe), and scans recent engine logs for hook, signature or Lua sandbox failures.",
                 "Runs in the background on startup (opening the completion pop-up automatically when Steam updates or a failure is found, or always when enabled in Maintenance) and on demand via Check health now in Settings → Backup & Maintenance.",
@@ -39,6 +39,11 @@ public static class Changelog
                 "Language shows the active code (PT-BR, EN...) as a badge and each option with its native name and code; Start with Windows and Minimize to tray get their own icon rows.",
                 "FastFetch is off by default and says so. A luatools://install link no longer turns it on for good: it downloads that one game and leaves your setting as it was. The first-run \"Apply recommended settings\" installs AmethystTool and no longer turns FastFetch on.",
                 "Install & Network: DNS fallback (Cloudflare DoH) as three option cards, Steam and Saves in separate cards (the Steam path shows whether it was detected from the registry or set by you), and each custom save folder as a row with its AppID, the trimmed path (full path on hover) and Remove.",
+                "Backup & Maintenance: the manifest backup mode as option cards with the active mode in the header, the vault folder and the custom source with their trimmed path and an Open button, and every action (back up, verify integrity, export index, import folder, Clear Content Cache (AppInfo), backup cleanup) on one row: icon, text, buttons on the right, which drop under the text in a narrow window.",
+                "Security hardening: the local API's URL reservation runs the System32 netsh for your own account SID; the plugin bridge only connects to a loopback DevTools socket on port 8080; the local API refuses a body over 64 KB (413) and malformed JSON (400); a GitHub 404 is final instead of being retried on a mirror, and a digest served by a mirror never vouches for a mirror's download; zips with alternate data streams, symlinks or oversized entries are refused; the Hubcap key no longer stays in plain text in settings.json.bak.",
+                "The manifest screen also catches a call split by an escaped line break or \\z inside a string, and os, io, package, debug or load used anywhere in the file.",
+                "Snappier: Restart Steam runs off the UI thread (one at a time), hidden progress rings stop animating, and the Steam app list loads once under a lock.",
+                "Accessibility: Manage tiles are real buttons (Tab, Enter, Narrator) with Select and Remove shown on keyboard focus; dialogs and flyouts keep Tab inside and give focus back when they close; Esc closes every dialog; text keeps 4.5:1 contrast on its card, hover included, in all four palettes; long titles, banners and translations wrap; the pager and Results per page no longer overlap in a narrow window.",
                 "No new network request.",
             ]),
         new("1.10.1", "2026-12-06",

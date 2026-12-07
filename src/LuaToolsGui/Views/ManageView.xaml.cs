@@ -88,12 +88,10 @@ public partial class ManageView : UserControl, ISearchFocusable, IRefreshableVie
         if (sender is FrameworkElement { DataContext: LuaTileViewModel tile }) _viewModel.ResolveTile(tile);
     }
 
-    // Click a tile → toggle selection while in selection mode, otherwise open the detail flyout.
-    private void Tile_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    // Click (or Enter/Space on) a tile → toggle selection while in selection mode, otherwise open the detail flyout.
+    // Select/Remove are siblings of the tile Button, so their clicks never reach here.
+    private void Tile_Click(object sender, RoutedEventArgs e)
     {
-        // Ignore clicks on a button/checkbox so they don't also trigger the tile action.
-        if (e.OriginalSource is DependencyObject src && FindAncestor<System.Windows.Controls.Primitives.ButtonBase>(src) is not null)
-            return;
         if (sender is not FrameworkElement { DataContext: LuaTileViewModel tile }) return;
 
         if (_viewModel.IsSelecting) tile.IsSelected = !tile.IsSelected;

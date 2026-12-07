@@ -46,6 +46,9 @@
     <Thickness x:Key="SpaceBottom12">0,0,0,12</Thickness>
     <Thickness x:Key="SpaceNone">0</Thickness>
 
+    <!-- ── Under a row's text, on its edge (a Settings row's actions in a narrow window, 1.10.2) ── -->
+    <Thickness x:Key="SpaceLeft12Top8">12,8,0,0</Thickness>
+
     <!-- ── Wrap gap (a WrapPanel child: room to its right AND below, so a wrapped line never touches, 1.10.1) ── -->
     <Thickness x:Key="SpaceWrapGap8">0,0,8,8</Thickness>
 
