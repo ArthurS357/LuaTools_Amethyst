@@ -478,6 +478,7 @@ public class AmethystHealthScanService
 
         lock (_gate)
         {
+            if (Environment.TickCount64 - _acceptedAtTick > AcceptReuseWindowMs) _justAccepted = [];
             DateTimeOffset now = _clock();
             string? steamDir = _steam.EffectivePath;
             HealthBaseline? existingBaseline = ReadBaseline();
@@ -536,6 +537,28 @@ public class AmethystHealthScanService
         }
     }
 
+    /// <summary>Fingerprints from the last accepted baseline, consumed by the scan that follows it (guarded by
+    /// <c>_gate</c>) so the two binaries are not hashed twice in a row.</summary>
+    private (string Path, SteamBinaryFingerprint Fingerprint)[] _justAccepted = [];
+    private long _acceptedAtTick;
+    private const long AcceptReuseWindowMs = 5_000;
+
+    private (FileProbeStatus Status, SteamBinaryFingerprint? Fingerprint) ProbeOrReuse(
+        string path, string fileName, CancellationToken ct)
+    {
+        for (int i = 0; i < _justAccepted.Length; i++)
+        {
+            var (acceptedPath, fingerprint) = _justAccepted[i];
+            if (!acceptedPath.Equals(path, StringComparison.OrdinalIgnoreCase)) continue;
+            _justAccepted = [.. _justAccepted.Where((_, index) => index != i)]; // each entry serves once
+            var info = new FileInfo(path);
+            if (info.Exists && !IsReparsePoint(path) && info.Length == fingerprint.FileSizeBytes
+                && fingerprint.LastWriteUtc == (DateTimeOffset)info.LastWriteTimeUtc)
+                return (FileProbeStatus.Ok, fingerprint);
+        }
+        return ProbeBinaryFingerprint(path, fileName, ct);
+    }
+
     public virtual Task<bool> AcceptCurrentSteamBaselineAsync(CancellationToken ct = default) =>
         Task.Run(() => AcceptCurrentSteamBaseline(ct), ct);
 
@@ -567,6 +590,8 @@ public class AmethystHealthScanService
                 client,
                 _amethyst.InstalledTag);
             bool saved = WriteBaseline(baseline);
+            _justAccepted = saved ? [(exePath, exe), (clientPath, client)] : [];
+            _acceptedAtTick = Environment.TickCount64;
             if (saved)
                 AppLog.Log($"health-scan: accepted current Steam build {AmethystHealthBaselineComparison.FormatBuildLabel(client, exe)} as baseline");
             return saved;
@@ -601,7 +626,7 @@ public class AmethystHealthScanService
         }
 
         string exePath = SteamService.SteamExePathFor(steamDir);
-        var (exeStatus, currentExe) = ProbeBinaryFingerprint(exePath, "steam.exe", ct);
+        var (exeStatus, currentExe) = ProbeOrReuse(exePath, "steam.exe", ct);
         if (exeStatus != FileProbeStatus.Ok || currentExe is null)
         {
             bool locked = exeStatus == FileProbeStatus.Locked;
@@ -617,7 +642,7 @@ public class AmethystHealthScanService
         }
 
         string clientPath = Path.Combine(steamDir, "steamclient64.dll");
-        var (clientStatus, currentClient) = ProbeBinaryFingerprint(clientPath, "steamclient64.dll", ct);
+        var (clientStatus, currentClient) = ProbeOrReuse(clientPath, "steamclient64.dll", ct);
         if (clientStatus != FileProbeStatus.Ok || currentClient is null)
         {
             bool locked = clientStatus == FileProbeStatus.Locked;
@@ -731,7 +756,9 @@ public class AmethystHealthScanService
         {
             string fullPath = Path.Combine(steamDir, fileName);
             bool isToml = fileName.Equals(AmethystToolConfig.FileName, StringComparison.OrdinalIgnoreCase);
-            FileProbeStatus status = ProbeEngineFile(fullPath, out string? actualSha, computeHash: !isToml, validateUtf8: isToml, ct);
+            string? expected = record?.Files.FirstOrDefault(f => f.Name.Equals(fileName, StringComparison.OrdinalIgnoreCase))?.Sha256;
+            bool compare = !isToml && !string.IsNullOrWhiteSpace(expected); // nothing to compare, nothing to hash
+            FileProbeStatus status = ProbeEngineFile(fullPath, out string? actualSha, computeHash: compare, validateUtf8: isToml, ct);
 
             if (status == FileProbeStatus.Locked)
             {
@@ -745,10 +772,7 @@ public class AmethystHealthScanService
                 continue;
             }
 
-            if (actualSha is not null
-                && record?.Files.FirstOrDefault(f => f.Name.Equals(fileName, StringComparison.OrdinalIgnoreCase)) is { Sha256: { } expected }
-                && !string.IsNullOrWhiteSpace(expected)
-                && !actualSha.Equals(expected, StringComparison.OrdinalIgnoreCase))
+            if (actualSha is not null && !actualSha.Equals(expected, StringComparison.OrdinalIgnoreCase))
             {
                 criticalIssues.Add(fileName);
             }
@@ -770,7 +794,11 @@ public class AmethystHealthScanService
             }
 
             string fullPath = Path.Combine(toolsDir, toolName);
-            FileProbeStatus toolStatus = ProbeEngineFile(fullPath, out string? toolSha, computeHash: true, validateUtf8: false, ct);
+            string? expectedToolSha = record?.Files.FirstOrDefault(f =>
+                f.Name.Equals(toolName, StringComparison.OrdinalIgnoreCase)
+                || f.Name.Equals(relName, StringComparison.OrdinalIgnoreCase))?.Sha256;
+            FileProbeStatus toolStatus = ProbeEngineFile(fullPath, out string? toolSha,
+                computeHash: !string.IsNullOrWhiteSpace(expectedToolSha), validateUtf8: false, ct);
             if (toolStatus == FileProbeStatus.Locked)
             {
                 lockedIssues.Add(relName);
@@ -783,12 +811,7 @@ public class AmethystHealthScanService
                 continue;
             }
 
-            if (toolSha is not null
-                && record?.Files.FirstOrDefault(f =>
-                    f.Name.Equals(toolName, StringComparison.OrdinalIgnoreCase)
-                    || f.Name.Equals(relName, StringComparison.OrdinalIgnoreCase)) is { Sha256: { } expectedToolSha }
-                && !string.IsNullOrWhiteSpace(expectedToolSha)
-                && !toolSha.Equals(expectedToolSha, StringComparison.OrdinalIgnoreCase))
+            if (toolSha is not null && !toolSha.Equals(expectedToolSha, StringComparison.OrdinalIgnoreCase))
             {
                 criticalIssues.Add(relName);
             }
@@ -1162,12 +1185,11 @@ public class AmethystHealthScanService
             }
 
             if (totalRead == 0) return [];
-            ReadOnlySpan<byte> slice = tailBytes.AsSpan(0, totalRead);
-            int firstNewline = slice.IndexOf((byte)'\n');
-            if (firstNewline >= 0 && firstNewline < slice.Length - 1)
-                slice = slice[(firstNewline + 1)..];
+            // Skip the partial first line without copying the buffer.
+            int firstNewline = Array.IndexOf(tailBytes, (byte)'\n', 0, totalRead);
+            int start = firstNewline >= 0 && firstNewline < totalRead - 1 ? firstNewline + 1 : 0;
 
-            using var ms = new MemoryStream(slice.ToArray(), writable: false);
+            using var ms = new MemoryStream(tailBytes, start, totalRead - start, writable: false);
             using var tailReader = new StreamReader(ms, Encoding.UTF8, detectEncodingFromByteOrderMarks: false);
             var tailLines = new List<string>();
             while (tailReader.ReadLine() is { } line)

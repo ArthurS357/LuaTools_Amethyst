@@ -67,7 +67,7 @@ internal static partial class LuaManifestValidator
 
     /// <summary>The directives a real manifest lua is made of.</summary>
     [GeneratedRegex(
-        @"^\s*(addappid|setManifestid|adddlc|addlicense|adddepot)\s*\(",
+        @"^\s*(addappid|setManifestid|adddlc|addlicense|adddepot|addtoken|seteticketurl)\s*\(",
         RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex KnownDirectiveRegex();
 

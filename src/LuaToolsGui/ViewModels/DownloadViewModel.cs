@@ -531,10 +531,12 @@ public partial class DownloadViewModel : ObservableObject
     private async Task SearchDebouncedAsync(string query)
     {
         _searchCts?.Cancel();
+        _searchCts?.Dispose();
         var cts = _searchCts = new CancellationTokenSource();
+        var token = cts.Token;
         try
         {
-            await Task.Delay(350, cts.Token);
+            await Task.Delay(350, token);
             if (string.IsNullOrWhiteSpace(query) || query.Length > 100)
             {
                 SearchResults.Clear();
@@ -543,8 +545,8 @@ public partial class DownloadViewModel : ObservableObject
             }
 
             IsSearching = true;
-            var results = await _api.SearchAsync(query.Trim(), cts.Token);
-            if (cts.Token.IsCancellationRequested) return;
+            var results = await _api.SearchAsync(query.Trim(), token);
+            if (token.IsCancellationRequested) return;
 
             SearchResults.Clear();
             foreach (var r in results)
@@ -630,15 +632,22 @@ public partial class DownloadViewModel : ObservableObject
         finally { row.IsInstalling = false; }
     }
 
-    private async Task FetchDetailsDebouncedAsync(string appid)
+    private CancellationToken ReplaceDetailsToken()
     {
         _detailsCts?.Cancel();
+        _detailsCts?.Dispose();
+        _detailsCts = new CancellationTokenSource();
+        return _detailsCts.Token;
+    }
+
+    private async Task FetchDetailsDebouncedAsync(string appid)
+    {
+        var token = ReplaceDetailsToken();
         CancelFetch(); // the source list belongs to the app being replaced
-        var cts = _detailsCts = new CancellationTokenSource();
         try
         {
-            await Task.Delay(400, cts.Token);
-            Details = await _api.GetDetailsAsync(appid, cts.Token);
+            await Task.Delay(400, token);
+            Details = await _api.GetDetailsAsync(appid, token);
             OnPropertyChanged(nameof(GenresText));
         }
         catch (OperationCanceledException) { }
@@ -664,12 +673,11 @@ public partial class DownloadViewModel : ObservableObject
         ClearLocalResults();
         ResetResults();
 
-        _detailsCts?.Cancel();
+        var token = ReplaceDetailsToken();
         CancelFetch(); // the source list belongs to the app being replaced
-        var cts = _detailsCts = new CancellationTokenSource();
         try
         {
-            Details = await _api.GetDetailsAsync(appId.ToString(), cts.Token);
+            Details = await _api.GetDetailsAsync(appId.ToString(), token);
             OnPropertyChanged(nameof(GenresText));
         }
         catch (OperationCanceledException) { }

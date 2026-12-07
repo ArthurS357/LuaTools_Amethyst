@@ -287,6 +287,7 @@ public sealed partial class ManifestBackupTests
         settings.ManifestBackupFolder = _dest;
         WriteLua("addappid(386940)");
         service.Dispose();
+        service.Dispose(); // a second call is a no-op
 
         service.OnInstalled(AppId); // no throw, no task
         var batch = () => service.BackupAllAsync(null, CancellationToken.None);

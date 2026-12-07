@@ -135,6 +135,16 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
         }
     }
 
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            yield return child;
+            foreach (var nested in Descendants(child)) yield return nested;
+        }
+    }
+
     private sealed class RefreshablePage : UserControl, IRefreshableView
     {
         public bool CanRefresh { get; set; } = true;
@@ -839,9 +849,9 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
     [Fact]
     public async Task Refreshable_views_wire_F5_and_Ctrl_R_respect_CanExecute_and_block_under_modals()
     {
-        foreach (var page in new[] { typeof(HomeView), typeof(ManageView), typeof(BuildsView), typeof(FixesView), typeof(DownloadsView) })
+        foreach (var page in new[] { typeof(HomeView), typeof(ManageView), typeof(BuildsView), typeof(FixesView), typeof(DownloadsView), typeof(ExtensionsView) })
             typeof(IRefreshableView).IsAssignableFrom(page).Should().BeTrue($"{page.Name} supports keyboard refresh");
-        foreach (var page in new[] { typeof(DownloadView), typeof(ExtensionsView), typeof(AboutView), typeof(SettingsView) })
+        foreach (var page in new[] { typeof(DownloadView), typeof(AboutView), typeof(SettingsView) })
             typeof(IRefreshableView).IsAssignableFrom(page).Should().BeFalse($"{page.Name} has no page-level refresh");
 
         Directory.CreateDirectory(_root);
@@ -907,6 +917,83 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
 
                 downloadsVm.RefreshCommand.CanExecute(null).Should().BeTrue();
                 homeVm.RefreshStatusCommand.CanExecute(null).Should().BeTrue();
+
+                // Clear filters refilters once, however many filters it resets.
+                manageVm.SelectedType = "Game";
+                manageVm.SelectedGenre = "Action";
+                int refilters = 0;
+                void Count(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+                {
+                    if (e.PropertyName == nameof(ManageViewModel.FilterCountText)) refilters++;
+                }
+                manageVm.PropertyChanged += Count;
+                manageVm.ClearFiltersCommand.Execute(null);
+                manageVm.PropertyChanged -= Count;
+                refilters.Should().Be(1);
+                manageVm.HasActiveFilters.Should().BeFalse();
+
+                // Ctrl+K on a game's build page goes to the depot search, not the hidden grid search.
+                var buildsView = new BuildsView(buildsVm);
+                var buildsWindow = new Window
+                {
+                    Content = buildsView,
+                    Width = 1080,
+                    Height = 720,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                buildsWindow.Show();
+                Pump(buildsWindow);
+                // No dispatcher pump past this point: the page's own load would clear a game that is not on disk.
+                buildsVm.ActiveGame = new LuaTileViewModel(400, "400.lua", DateTime.UnixEpoch, "Portal", nameIsPlaceholder: false);
+                buildsWindow.UpdateLayout();
+                buildsView.FocusSearch();
+                var depotSearch = buildsView.DetailPane.DepotSearchBox;
+                depotSearch.IsFocused.Should().BeTrue();
+
+                // Esc there clears the query and stays on the game; the page is only left once it is empty.
+                depotSearch.Text = "windows";
+                depotSearch.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(depotSearch)!, 0, Key.Escape)
+                {
+                    RoutedEvent = Keyboard.PreviewKeyDownEvent,
+                });
+                depotSearch.Text.Should().BeEmpty();
+                buildsVm.ActiveGame.Should().NotBeNull();
+                buildsVm.ActiveGame = null;
+                buildsWindow.Close();
+
+                // Manage toolbar: beside the search when wide, under it when narrow, and nothing past the edge.
+                foreach (var (width, row) in new[] { (524.0, 1), (900.0, 0) })
+                {
+                    var manageView = new ManageView(manageVm) { Width = width, HorizontalAlignment = HorizontalAlignment.Left };
+                    var layoutWindow = new Window
+                    {
+                        Content = manageView,
+                        Width = 1080,
+                        Height = 720,
+                        WindowStartupLocation = WindowStartupLocation.Manual,
+                        Left = -20000,
+                        Top = -20000,
+                        ShowActivated = false,
+                        ShowInTaskbar = false,
+                    };
+                    layoutWindow.Show();
+                    layoutWindow.UpdateLayout();
+                    layoutWindow.UpdateLayout();
+                    var toolbar = Descendants(manageView).OfType<WrapPanel>()
+                        .First(w => w.Style == (Style)manageView.FindResource("SettingsRowActionsStyle"));
+                    Grid.GetRow(toolbar).Should().Be(row, $"at {width} px");
+                    var controls = Descendants(toolbar.Parent).OfType<Control>()
+                        .Where(c => c is Button or ComboBox or TextBox && c.IsVisible && c.ActualWidth > 0).ToList();
+                    controls.Should().NotBeEmpty();
+                    foreach (var control in controls)
+                        control.TranslatePoint(new Point(control.ActualWidth, 0), manageView).X
+                            .Should().BeLessThanOrEqualTo(width + 0.5, $"{control.GetType().Name} at {width} px");
+                    layoutWindow.Close();
+                }
 
                 // Real DownloadsView wired through IRefreshableView
                 var downloadsView = new DownloadsView(downloadsVm);

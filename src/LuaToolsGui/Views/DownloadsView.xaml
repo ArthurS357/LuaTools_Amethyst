@@ -49,6 +49,10 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
 
                         <!-- Cover. The placeholder fill + icon keeps the row height stable while art loads. -->
                         <Border
@@ -56,7 +60,6 @@
                             Height="43"
                             VerticalAlignment="Top"
                             Background="{DynamicResource SurfaceInsetBrush}"
-                            ClipToBounds="True"
                             CornerRadius="{DynamicResource RadiusMedium}">
                             <Grid>
                                 <ui:SymbolIcon
@@ -65,11 +68,14 @@
                                     FontSize="{DynamicResource FontSizeSubtitle}"
                                     Foreground="{DynamicResource TextDimBrush}"
                                     Symbol="ArrowDownload24" />
-                                <Image
+                                <Border
+                                    CornerRadius="{DynamicResource RadiusMedium}"
                                     RenderOptions.BitmapScalingMode="Fant"
-                                    Source="{Binding CoverImage}"
-                                    Stretch="UniformToFill"
-                                    Visibility="{Binding CoverPath, Converter={StaticResource NullToCollapsed}}" />
+                                    Visibility="{Binding CoverPath, Converter={StaticResource NullToCollapsed}}">
+                                    <Border.Background>
+                                        <ImageBrush ImageSource="{Binding CoverImage}" Stretch="UniformToFill" />
+                                    </Border.Background>
+                                </Border>
                             </Grid>
                         </Border>
 
@@ -205,11 +211,7 @@
                         </StackPanel>
 
                         <!-- Actions. Each button shows only in the states where it means something. -->
-                        <StackPanel
-                            Grid.Column="2"
-                            Margin="{DynamicResource SpaceLeft12}"
-                            VerticalAlignment="Center"
-                            Orientation="Horizontal">
+                        <StackPanel Orientation="Horizontal" Style="{StaticResource SettingsRowActionsStyle}">
                             <ui:Button
                                 AutomationProperties.Name="{x:Static res:Strings.Downloads_Action_Review}"
                                 Command="{Binding DataContext.ReviewCommand, ElementName=Root}"

@@ -63,8 +63,15 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
         viewModel.HealthScan.PropertyChanged += OnHealthScanPropertyChanged;
         viewModel.HealthScan.ScanStarting += OnHealthScanStarting;
+        // A static event: without the removal in Closed it would keep this window alive for the process.
+        System.ComponentModel.PropertyChangedEventHandler onSystemParameters = (_, e) =>
+        {
+            if (e.PropertyName == nameof(SystemParameters.HighContrast))
+                Dispatcher.BeginInvoke(() => ApplyGlass(_settings.EnableGlassmorphism));
+        };
         Closed += (_, _) =>
         {
+            SystemParameters.StaticPropertyChanged -= onSystemParameters;
             viewModel.PropertyChanged -= OnViewModelPropertyChanged;
             viewModel.HealthScan.PropertyChanged -= OnHealthScanPropertyChanged;
             viewModel.HealthScan.ScanStarting -= OnHealthScanStarting;
@@ -77,11 +84,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         // Before the window has a handle: WPF-UI applies the backdrop in OnSourceInitialized, so the first
         // frame is already the right one. Re-run when Windows toggles high contrast, which turns glass off.
         ApplyGlass(_settings.EnableGlassmorphism);
-        SystemParameters.StaticPropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(SystemParameters.HighContrast))
-                Dispatcher.BeginInvoke(() => ApplyGlass(_settings.EnableGlassmorphism));
-        };
+        SystemParameters.StaticPropertyChanged += onSystemParameters;
 
         Loaded += async (_, _) =>
         {

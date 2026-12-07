@@ -1058,7 +1058,9 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     private void StartCoverPrefetch(IReadOnlyList<LuaTileViewModel> tiles)
     {
         _prefetchCts?.Cancel();
-        var cts = _prefetchCts = new CancellationTokenSource();
+        _prefetchCts?.Dispose();
+        _prefetchCts = new CancellationTokenSource();
+        var token = _prefetchCts.Token; // captured: .Token throws once the source is replaced and disposed
         var appids = tiles.Select(t => t.AppId).ToList();
         PrefetchTask = Task.Run(async () =>
         {
@@ -1067,7 +1069,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
                 // 1. Priority: warm cover images + names for the whole library (CDN-first, fast).
                 await Parallel.ForEachAsync(
                     appids,
-                    new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cts.Token },
+                    new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = token },
                     async (appid, _) =>
                     {
                         try { await LuaTileViewModel.ResolveCoverFileAsync(appid, _appInfo, _covers); }
@@ -1080,15 +1082,15 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
                 var lastUi = DateTime.MinValue;
                 await _appInfo.BackfillFullDetailsAsync(appids, onProgress: () =>
                 {
-                    if (cts.Token.IsCancellationRequested) return;
+                    if (token.IsCancellationRequested) return;
                     if (DateTime.UtcNow - lastUi < TimeSpan.FromSeconds(2)) return;
                     lastUi = DateTime.UtcNow;
                     OnUi(() => { PopulateFilterOptions(); RefreshPendingCount(); });
-                }, cts.Token);
+                }, token);
 
                 // Final refresh once backfill completes (dropdowns + counts + re-apply current filters).
                 // resetPage:false so a user who's paged away isn't yanked back to page 1.
-                if (!cts.Token.IsCancellationRequested)
+                if (!token.IsCancellationRequested)
                     OnUi(() => { PopulateFilterOptions(); ApplyFilter(resetPage: false); });
             }
             catch (OperationCanceledException) { /* superseded by a newer load */ }
@@ -1127,6 +1129,7 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     /// their current page; the page is still clamped into range below.</param>
     private void ApplyFilter(bool resetPage = true)
     {
+        if (_batchingFilters) return;
         string q = SearchText.Trim();
         bool hasQuery = !string.IsNullOrEmpty(q);
         bool filtersActive = HasActiveFilters;
@@ -1227,14 +1230,21 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     [RelayCommand]
     private void ClearFilters()
     {
-        SelectedType = AnyOption;
-        SelectedGenre = AnyOption;
-        SelectedYear = AnyOption;
-        SelectedPrice = AnyOption;
-        SelectedContent = AnyOption;
+        _batchingFilters = true;
+        try
+        {
+            SelectedType = AnyOption;
+            SelectedGenre = AnyOption;
+            SelectedYear = AnyOption;
+            SelectedPrice = AnyOption;
+            SelectedContent = AnyOption;
+        }
+        finally { _batchingFilters = false; }
         OnPropertyChanged(nameof(HasActiveFilters));
         ApplyFilter();
     }
+
+    private bool _batchingFilters;
 
     [RelayCommand]
     private void ToggleFilterPanel() => IsFilterPanelOpen = !IsFilterPanelOpen;

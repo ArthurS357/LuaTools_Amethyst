@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Ai un cod? Rulează /login pe Discord și introdu-l aici.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Revendică</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Codul a expirat — rulează /login din nou.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Codul a expirat. Rulează /login din nou.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Cod nevalid sau necunoscut.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Eroare de server — încearcă din nou.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Eroare de server. Încearcă din nou.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Finalizează asocierea contului</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Ești autentificat cu un cont Discord temporar. Autentifică-te pe lua.tools, apoi rulează din nou /login și introdu codul pentru a-ți asocia contul complet.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Închide</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} cereri astăzi</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} astăzi · expiră la {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Aceasta nu pare o cheie validă.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Cheia nu a putut fi verificată — poate fi invalidă, expirată sau Hubcap este indisponibil.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Cheia nu a putut fi verificată: poate fi invalidă, expirată sau Hubcap este indisponibil.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Reîmprospătare</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Limbă</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Alege limba de afișare a aplicației. Se aplică după repornire.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Vezi detalii</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Se verifică Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam detectat · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam nu a fost găsit — setează-i locația în Setări.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam nu a fost găsit. Setează-i locația în Setări.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Navigare ca invitat</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Conectat</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Conectat ca {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Confidențialitate</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Starea Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend activ</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Schimbă backendul folosit pentru deblocarea jocurilor adăugate cu LuaTools — doar unul activ la un moment dat.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Schimbă backendul folosit pentru deblocarea jocurilor adăugate cu LuaTools, doar unul activ la un moment dat.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Caută actualizări</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ACTIV</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>RECOMANDAT</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam va fi închis pentru a putea fi modificate fișierele sale, apoi repornit automat. Toate jocurile sau descărcările în curs se vor opri.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Anulează</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Închide Steam și continuă</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Bunul și vechiul SteamTools — făcut de chinezi, iubit de întreaga lume. Deblocatorul care a pornit întregul trend (GreenLuma nu există, șșș). ⚠️ NU FUNCȚIONEAZĂ ÎN PREZENT, FOLOSEȘTE BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Bunul și vechiul SteamTools: făcut de chinezi, iubit de întreaga lume. Deblocatorul care a pornit întregul trend (GreenLuma nu există, șșș). ⚠️ NU FUNCȚIONEAZĂ ÎN PREZENT, FOLOSEȘTE BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>Remake de la zero al SteamTools. Mai bun decât SteamTools în aproape toate privințele.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>Versiune nightly a BetterSteamTools (OST) din cel mai recent cod sursă. Cele mai noi remedieri, dar poate fi mai puțin stabilă.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Comută la acesta</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Dezinstalează</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Elimini {0}?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Fișierele puse de acest mod lângă steam.exe sunt mutate într-un folder de rezervă din folderul Steam, nu șterse. Un fișier de care altă instalare încă are nevoie rămâne pe loc. Steam este închis și nu este redeschis în locul tău — deschide-l când ești pregătit.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Fișierele puse de acest mod lângă steam.exe sunt mutate într-un folder de rezervă din folderul Steam, nu șterse. Un fișier de care altă instalare încă are nevoie rămâne pe loc. Steam este închis și nu este redeschis în locul tău. Deschide-l când ești pregătit.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>LuaTools nu are nicio înregistrare de instalare pentru acest mod, deci nu poate dovedi care fișiere de lângă steam.exe îi aparțin. Reinstalează-l din aplicație pentru a crea una sau șterge fișierele manual.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Mod eliminat</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Reinstalezi {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Comuți la {0}?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mod actualizat</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} este instalat — Steam repornește.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} este instalat. Steam repornește.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} este instalat. Pornește Steam pentru a-l folosi.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Instalare eșuată</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Ceva nu a mers bine.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Răsfoiește fișiere…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>Alege fișiere .lua / .manifest / .zip</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Toate fișierele|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Nimic de instalat — trage fișiere .lua, .manifest sau .zip.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Nimic de instalat: trage fișiere .lua, .manifest sau .zip.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Înlocuiești „{0}”?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Nicio modificare de depozit/DLC — același conținut.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Nicio modificare de depozit/DLC: același conținut.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Nu s-a instalat nimic (anulat sau nume de fișiere nerecunoscute).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest(e)</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} instalat(e) în Steam.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fișier(e) au eșuat — închide Steam și încearcă din nou.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fișier(e) au eșuat. Închide Steam și încearcă din nou.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Repornește Steam pentru a aplica.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Caută după nume sau App ID...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Se încarcă…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Elimini DRM-ul Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Aceasta rulează Steamless pe executabilul jocului pentru a elimina DRM-ul SteamStub. Fișierul .exe original este mai întâi salvat ca .bak. Unele jocuri pot necesita apoi o verificare a fișierelor în Steam. Continui?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} modificate, {1} nemodificate.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Folderul jocului nu a fost găsit — este instalat?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Folderul jocului nu a fost găsit. Este instalat?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Nu s-a putut elimina DRM-ul. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Clic pentru a copia App ID</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Se încarcă informațiile despre depozit…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Pe Steam, dar nu în lua-ul tău (adesea depozite cenzurate sau pe lista neagră)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Depozite stricate, nelansate sau redistribuibile partajate — de obicei nimic de care să-ți faci griji</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Depozite stricate, nelansate sau redistribuibile partajate: de obicei nimic de care să-ți faci griji</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Șterge</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Șterge selecția</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Se încarcă jocurile tale…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Se preiau detalii pentru {0} aplicații</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Niciun joc nu corespunde filtrelor tale.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Nu s-au găsit încă fișiere lua. Adaugă un joc din fila Adaugă.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Locația Steam nu a fost găsită — setează-o în Setări.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Locația Steam nu a fost găsită. Setează-o în Setări.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Negăsit</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Acest joc nu mai este în biblioteca ta.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Bibliotecă reîmprospătată</value></data>
@@ -279,21 +279,21 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Remediere</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} remedieri</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Nu s-au putut încărca remedierile — verifică-ți conexiunea.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Nu s-au putut încărca remedierile. Verifică-ți conexiunea.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Nicio remediere disponibilă încă.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Conectează-te cu Discord pentru a descărca remedieri.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Conectare necesară</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Descărcare eșuată</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Ceva nu a mers bine — încearcă din nou.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Ceva nu a mers bine. Încearcă din nou.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Instalare eșuată</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nu s-a putut instala — închide Steam (sau repornește-l) și încearcă din nou.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nu s-a putut instala: închide Steam (sau repornește-l) și încearcă din nou.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Remediere instalată</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifestul {0} instalat — Steam repornește.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifestul {0} instalat. Steam repornește.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>Manifestul {0} instalat. Repornește Steam pentru a aplica.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Joc negăsit</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Instalează mai întâi {0} în Steam, apoi aplică remedierea.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Remediere aplicată parțial</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fișier(e) nu au putut fi scrise — închide jocul și încearcă din nou.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fișier(e) nu au putut fi scrise. Închide jocul și încearcă din nou.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Remediere aplicată</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Remedierea pentru {0} a fost extrasă în folderul jocului.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Remedierea nu a putut fi aplicată</value></data>
@@ -322,19 +322,19 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Add_NoKey" xml:space="preserve"><value>FĂRĂ CHEIE</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>Descarcă .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Se generează…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Pune fișierul .lua în steam\config\stplug-in — asigură-te că este adăugat și jocul de bază. Se ia în calcul pentru limita ta zilnică (25/zi).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Pune fișierul .lua în steam\config\stplug-in. Asigură-te că este adăugat și jocul de bază. Se ia în calcul pentru limita ta zilnică (25/zi).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Ai deja fișierele?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Conectează-te cu Discord pentru a vedea deblocările DLC.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Conectează-te cu Discord pentru a descărca.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Nu s-a putut determina jocul de bază pentru acest DLC</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Ceva nu a mers bine — verifică-ți conexiunea și încearcă din nou.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Descărcare eșuată — verifică-ți conexiunea și încearcă din nou.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Ceva nu a mers bine. Verifică-ți conexiunea și încearcă din nou.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Descărcare eșuată. Verifică-ți conexiunea și încearcă din nou.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>Înlocuiești „{0}”?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Nicio modificare de depozit/DLC — același conținut.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Instalare anulată — fișierele existente au rămas neschimbate.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nu s-au putut instala {0} fișier(e) — închide Steam (sau folosește Repornește Steam) și încearcă din nou.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} adăugat — lua + {1} manifest(e). Repornește Steam pentru a aplica.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} adăugat — Steam va prelua manifestele. Repornește Steam pentru a aplica.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Nicio modificare de depozit/DLC: același conținut.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Instalare anulată: fișierele existente au rămas neschimbate.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nu s-au putut instala {0} fișier(e). Închide Steam (sau folosește Repornește Steam) și încearcă din nou.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} adăugat: lua + {1} manifest(e). Repornește Steam pentru a aplica.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} adăugat. Steam va prelua manifestele. Repornește Steam pentru a aplica.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Deschide pe SteamDB</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>PARTAJAT</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Aceasta înlocuiește lua-ul instalat. Verifică ce se modifică:</value></data>
@@ -354,14 +354,14 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Descărcare automată de la prima sursă disponibilă</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Nu s-au găsit surse disponibile pentru acest joc</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· prin {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>Pluginul LuaTools pentru Steam! — Acum folosește LuaLoader în loc de Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>Pluginul LuaTools pentru Steam! Acum folosește LuaLoader în loc de Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Stare</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Actualizare disponibilă</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Versiune instalată</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Încărcător (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium detectat — LuaTools rulează alături de el. Instalarea dezactivează copia proprie a acestui plugin din Millennium, astfel încât doar LuaLoader să injecteze.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader se instalează în folderul tău Steam. Această aplicație funcționează ca backend — dacă o închizi din bara de sistem, pluginul nu va mai funcționa!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium detectat: LuaTools rulează alături de el. Instalarea dezactivează copia proprie a acestui plugin din Millennium, astfel încât doar LuaLoader să injecteze.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader se instalează în folderul tău Steam. Această aplicație funcționează ca backend. Dacă o închizi din bara de sistem, pluginul nu va mai funcționa!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Instalează</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Actualizează</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Reinstalează</value></data>
@@ -375,7 +375,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>necunoscută</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Nu s-a putut accesa GitHub pentru a verifica actualizările.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Un alt program folosește deja portul 8080 — puntea de browser a pluginului ar putea să nu funcționeze. Închide orice folosește acel port și reinstalează sau repornește Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Un alt program folosește deja portul 8080: puntea de browser a pluginului ar putea să nu funcționeze. Închide orice folosește acel port și reinstalează sau repornește Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Aceasta va închide și reporni Steam pentru a aplica încărcătorul. Continuați?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Repornește Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plugin</value></data>
@@ -428,8 +428,8 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Builds_Delete_Body" xml:space="preserve"><value>„{0}” va fi eliminată din presetările tale salvate. Acest lucru nu afectează jocul în sine.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Presetarea aflată în uz nu poate fi ștearsă.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Se folosește acum „{0}”. Repornește Steam pentru a avea efect.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nu s-a putut schimba presetarea — fișierul lua ar putea fi în uz.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nu s-a putut salva — fișierul lua ar putea fi în uz.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nu s-a putut schimba presetarea: fișierul lua ar putea fi în uz.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nu s-a putut salva: fișierul lua ar putea fi în uz.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Salvat ca presetare.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Salvează în „{0}”</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Salvează ca nouă</value></data>
@@ -439,7 +439,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Pornit: cheia de decriptare a acestui depozit se aplică. Oprit: depozitul nu este deblocat deloc. (Comentează sau decomentează linia addappid.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Caută depozite după nume, ID sau tip…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Niciun depozit nu se potrivește căutării.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Editezi o presetare care nu este aplicată — modificările se salvează direct în ea, iar Steam continuă să folosească presetarea aplicată până apeși Aplică.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Editezi o presetare care nu este aplicată: modificările se salvează direct în ea, iar Steam continuă să folosească presetarea aplicată până apeși Aplică.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Opțiuni de lansare…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Opțiuni de lansare</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Se citește cache-ul de aplicații al Steam…</value></data>
@@ -456,7 +456,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Launch_Field_Os" xml:space="preserve"><value>Sistem de operare</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Tip</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Doar pe ramura</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Numele ramurii la care este limitată această opțiune — de exemplu beta, default, development. Lasă gol pentru a o afișa pe toate ramurile.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Numele ramurii la care este limitată această opțiune, de exemplu beta, default, development. Lasă gol pentru a o afișa pe toate ramurile.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Doar dacă deții DLC-ul (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Cale de instalare: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Aplicarea modificărilor închide și redeschide Steam.</value></data>
@@ -466,7 +466,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Aceasta readuce opțiunile de lansare așa cum le avea Steam și renunță la modificările tale. Steam va fi închis și redeschis. Continui?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Acest joc nu a fost modificat, așa că nu există nimic de restaurat.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Aplici în Steam acum?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Modificările tale sunt salvate. Scrierea lor în Steam necesită închiderea și redeschiderea Steam — faci asta acum? Alege Anulează pentru a aplica mai târziu.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Modificările tale sunt salvate. Scrierea lor în Steam necesită închiderea și redeschiderea Steam. Faci asta acum? Alege Anulează pentru a aplica mai târziu.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Salvat. Aplică-le din această fereastră când poți reporni Steam.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Opțiunile de lansare au fost aplicate.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Opțiunile de lansare au fost aplicate. Steam a fost repornit.</value></data>
@@ -486,7 +486,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam a refuzat să deschidă acest joc. Verifică dacă Steam este instalat corect.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam nu a putut fi pornit. Setează locația în Setări și încearcă din nou.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool a fost instalat. Steam a fost repornit ca să îl încarce.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Instalarea AmethystTool a eșuat: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Cea mai recentă versiune AmethystTool nu publică {0}.</value></data>
@@ -509,8 +509,8 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Dezinstalați acest plugin?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam va fi închis pentru ca fișierele să poată fi eliminate și NU va fi redeschis automat. Tot ce se elimină este păstrat într-un folder de rezervă din folderul Steam.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Eliminat. Fișierele au fost păstrate într-un folder de rezervă din folderul Steam.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Eliminat. Steam a fost închis — redeschideți-l când doriți. Fișierele au fost păstrate într-un folder de rezervă din folderul Steam.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Nimic de eliminat — acele fișiere nu mai sunt acolo.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Eliminat. Steam a fost închis. Redeschideți-l când doriți. Fișierele au fost păstrate într-un folder de rezervă din folderul Steam.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Nimic de eliminat: acele fișiere nu mai sunt acolo.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Nu există nicio înregistrare de instalare pentru acest plugin, deci nu a fost eliminat nimic.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} a fost păstrat: alt instrument instalat îl folosește încă. A fost eliminată doar înregistrarea de instalare.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Dezinstalarea a eșuat: {0}</value></data>
@@ -533,10 +533,10 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Reparație anulată parțial</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fișier(e) nu au putut fi restaurate. Închide jocul și încearcă din nou.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Locația Steam nu a fost găsită — seteaz-o în Setări.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Locația Steam nu a fost găsită. Seteaz-o în Setări.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>Descărcarea nu a putut fi deschisă: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} nu mai este disponibil.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Nu s-a putut accesa GitHub — verifică-ți conexiunea și încearcă din nou.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Nu s-a putut accesa GitHub. Verifică-ți conexiunea și încearcă din nou.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>Versiunii îi lipsește descărcarea așteptată.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>Descărcarea nu a trecut verificarea (sha256 nu corespunde sau nu există digest publicat).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>Din descărcare lipsește: {0}.</value></data>
@@ -548,17 +548,17 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Reînnoirea sesiunii a eșuat ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Reînnoirea sesiunii a returnat o sesiune goală.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Conectarea a fost refuzată.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Linkul de descărcare era gol — încearcă din nou.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Linkul de descărcare era gol. Încearcă din nou.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>Serverul a trimis un link de descărcare pe care această aplicație nu îl va urma. Te rugăm să raportezi.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Descărcarea a eșuat ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Descărcarea nu a mai trimis date timp de {0} secunde — încearcă din nou.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Se actualizează pluginul — Steam va reporni.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Descărcarea nu a mai trimis date timp de {0} secunde. Încearcă din nou.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Se actualizează pluginul. Steam va reporni.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools nu a putut porni.&#10;&#10;{0}&#10;&#10;Detaliile au fost scrise în:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Nu s-au putut scrie {0} fișier(e) în folderul Steam — acces refuzat. Se pare că Steam este instalat într-o locație care necesită drepturi de administrator (de ex. Program Files). Închide Steam, apoi rulează LuaTools o dată ca administrator pentru a aplica acest mod.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Nu s-au putut scrie {0} fișier(e) — închide Steam și încearcă din nou.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Nu s-au putut scrie {0} fișier(e) în folderul Steam: acces refuzat. Se pare că Steam este instalat într-o locație care necesită drepturi de administrator (de ex. Program Files). Închide Steam, apoi rulează LuaTools o dată ca administrator pentru a aplica acest mod.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Nu s-au putut scrie {0} fișier(e). Închide Steam și încearcă din nou.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Plugin</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap a respins această cheie. Verifică dacă a fost copiată integral și dacă nu a expirat.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Nu s-a putut contacta Hubcap. Verifică conexiunea și încearcă din nou — cheia nu a fost modificată.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Nu s-a putut contacta Hubcap. Verifică conexiunea și încearcă din nou. Cheia nu a fost modificată.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap limitează acum cererile pentru această cheie. Încearcă din nou într-un moment.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Cheia ta Hubcap a expirat pe {0}. Validează una nouă pentru a continua să folosești sursele Hubcap.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Cheia ta Hubcap expiră astăzi ({0}). Obține una nouă înainte să nu mai funcționeze.</value></data>
@@ -573,7 +573,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} secunde</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minute</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} ore</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Recolorează întreaga aplicație — fereastra, cardurile și textul, nu doar accentele.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Recolorează întreaga aplicație: fereastra, cardurile și textul, nu doar accentele.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Pornire</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Se închide Steam pentru ca LuaTools să poată lucra pe fișierele lui…</value></data>
@@ -581,11 +581,11 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam nu s-a închis</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam a primit cerere să se închidă, dar încă rulează.
 
-Forțezi închiderea? Tot ce nu a salvat încă Steam se poate pierde. Alege Nu pentru a-l lăsa să ruleze — LuaTools nu poate modifica fișierele Steam cât timp acesta rulează.</value></data>
+Forțezi închiderea? Tot ce nu a salvat încă Steam se poate pierde. Alege Nu pentru a-l lăsa să ruleze. LuaTools nu poate modifica fișierele Steam cât timp acesta rulează.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam încă rulează, deci nu s-a modificat nimic. Închide Steam și repornește LuaTools când ești gata.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools a terminat. Deschizi din nou Steam?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Deschide Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam nu a putut fi pornit — deschide-l din propria scurtătură.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam nu a putut fi pornit. Deschide-l din propria scurtătură.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam rulează deja</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools trebuie să pornească el însuși Steam (sau să-l găsească închis) pentru ca hook-ul să se atașeze. Repornești Steam acum?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Repornește Steam</value></data>
@@ -642,20 +642,20 @@ Forțezi închiderea? Tot ce nu a salvat încă Steam se poate pierde. Alege Nu 
   <data name="About_Changelog_Title" xml:space="preserve"><value>Noutăți</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Afișează jurnalul de modificări</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Ascunde jurnalul de modificări</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Actualizare automată oprită — această versiune nu descarcă nimic singură</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Actualizare automată pornită — versiunile sunt verificate la pornire</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Actualizare automată oprită: această versiune nu descarcă nimic singură</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Actualizare automată pornită: versiunile sunt verificate la pornire</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Proiectul original (madoiscool). Avertisment: conține telemetrie și sistemul DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Cele instalate primele</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Avertisment</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Această sursă nu a livrat manifeste pentru {0}. Descărcarea în Steam poate eșua. Recomandăm sursa {1}.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Sursă</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Sursa pluginului</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Fiecare creator publică propria versiune a pluginului. Alege-o pe cea pe care o vrei instalată — LuaTools instalează doar sursa activă și nu comută niciodată singur.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Fiecare creator publică propria versiune a pluginului. Alege-o pe cea pe care o vrei instalată. LuaTools instalează doar sursa activă și nu comută niciodată singur.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>de {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Activă</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Implicită</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Instalat din această sursă.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Sursă activă — încă neinstalat.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Sursă activă: încă neinstalat.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Disponibilă. Alege-o pentru a instala de la acest creator.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Ultima</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Folosește această sursă</value></data>
@@ -684,9 +684,9 @@ Verificat: {4}</value></data>
 
 Aceasta șterge fișierul său lua, eventualele lua de build de lângă el și toate build-urile salvate. Nu poate fi anulat.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} a fost eliminat din Depozite.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} nu mai avea fișiere — eliminat din listă.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} nu mai avea fișiere: eliminat din listă.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>{0} nu a putut fi eliminat complet: {1}. Închide Steam și încearcă din nou.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Autentificarea a expirat — browserul nu s-a mai întors. Te poți autentifica și cu un cod: rulează /login pe serverul Discord, apoi lipește codul în Setări.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Autentificarea a expirat: browserul nu s-a mai întors. Te poți autentifica și cu un cod: rulează /login pe serverul Discord, apoi lipește codul în Setări.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Autentificarea nu a putut porni: portul 53789 este deja folosit. Închide orice altă încercare de autentificare și încearcă din nou.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>Serverul de autentificare nu răspunde momentan, deci autentificarea Discord din browser va expira probabil. Te poți autentifica în schimb cu un cod: rulează /login pe serverul Discord și introdu codul în Setări.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Autentificare anulată. Poți încerca din nou sau folosi un cod manual (rulează /login pe Discord).</value></data>
@@ -712,7 +712,7 @@ O activezi?</value></data>
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Este posibil să nu fie LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Acest binar nu se identifică drept LuaTools Amethyst. Dacă ai instalat peste el o versiune oficială LuaTools, analiza și trimiterea cheilor Steam sunt din nou active. Reinstalează din depozitul Amethyst pentru a recupera versiunea care protejează confidențialitatea.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Descărcare refuzată</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} nu a fost instalat deoarece a picat o verificare de securitate — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} nu a fost instalat deoarece a picat o verificare de securitate: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Despre</value></data>
   <data name="About_Title" xml:space="preserve"><value>Despre LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Ce este acesta</value></data>
@@ -720,14 +720,14 @@ O activezi?</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Versiune</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Actualizări</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Actualizările automate sunt PORNITE. LuaTools Amethyst verifică depozitul de mai jos la pornire și instalează actualizările în fundal.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Actualizările automate sunt OPRITE — nu se face nicio cerere de actualizare. Adaugă „AppUpdateRepos” în settings.json pentru a le porni sau actualizează manual din depozitul de mai jos.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Actualizările automate sunt OPRITE: nu se face nicio cerere de actualizare. Adaugă „AppUpdateRepos” în settings.json pentru a le porni sau actualizează manual din depozitul de mai jos.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Sursa actualizărilor</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Caută actualizări</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Se verifică…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>Ai cea mai recentă versiune.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>O actualizare a fost descărcată. Va fi aplicată când închizi LuaTools.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Nu s-au putut căuta actualizări. Verifică conexiunea și depozitul configurat.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Actualizările automate sunt dezactivate — configurează mai întâi „AppUpdateRepos” în settings.json.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Actualizările automate sunt dezactivate. Configurează mai întâi „AppUpdateRepos” în settings.json.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Deschide depozitul</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Deschide folderul settings.json</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Configurarea manuală a actualizărilor</value></data>
@@ -735,7 +735,7 @@ O activezi?</value></data>
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Descarcă depozite…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Descărcarea depozitelor nu este disponibilă în această versiune: nu are un pin verificat pentru instrumentul de descărcare.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Descarcă conținutul unui depozit</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Fișierele brute sunt preluate anonim direct de pe CDN-ul Steam. Nu se instalează nimic — depozitele sunt scrise în folderul de mai jos ca să le folosești cum vrei.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Fișierele brute sunt preluate anonim direct de pe CDN-ul Steam. Nu se instalează nimic: depozitele sunt scrise în folderul de mai jos ca să le folosești cum vrei.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Niciun depozit al acestui joc nu poate fi descărcat. Au nevoie atât de o cheie de decriptare din lua, cât și de un manifest publicat de Steam.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>nicio cheie în această versiune</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam nu publică manifest</value></data>
@@ -757,10 +757,10 @@ O activezi?</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Deschide folderul</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Elimini descărcarea parțială?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>Descărcarea a fost anulată după crearea a {0} fișier(e) în {1}. Ștergi doar acele fișiere? Ce era deja acolo rămâne neatins.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Unele fișiere nu au putut fi șterse — este posibil să fie încă în uz. Încearcă din nou într-un moment.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Unele fișiere nu au putut fi șterse: este posibil să fie încă în uz. Încearcă din nou într-un moment.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Descărcarea depozitelor este oprită în această versiune deoarece nu are un pin verificat pentru instrumentul de descărcare.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>Instrumentul de descărcare a depozitelor nu a putut fi obținut sau ce a sosit a picat verificarea.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Locația Steam nu a fost găsită — setează-o în Setări.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Locația Steam nu a fost găsită. Setează-o în Setări.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Nu s-au găsit chei de decriptare a depozitelor pentru acest joc.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Depozitul {0} nu are o cheie de decriptare utilizabilă.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>Cheia stocată pentru depozitul {0} nu corespunde manifestului său.</value></data>
@@ -802,7 +802,7 @@ O activezi?</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Elimini toate cele {0} intrări din istoricul descărcărilor? Fișierele în sine nu sunt atinse.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Întrerupt la închiderea aplicației.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Anulat.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Clipboardul este folosit de alt program — nu s-a copiat nimic.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Clipboardul este folosit de alt program: nu s-a copiat nimic.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Acea locație nu mai există: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Refuzat „{0}”: un manifest trebuie numit &lt;depot&gt;_&lt;manifest&gt;.manifest (doar cifre).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Build-uri salvate (niciun lua activ)</value></data>
@@ -866,7 +866,7 @@ O activezi?</value></data>
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Personalizat</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>GESTIONAT DE UTILIZATOR</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Gestionează propriile DLL-uri de unlocker în folderul Steam. LuaTools Amethyst gestionează doar fișierele .lua din config\stplug-in fără a instala, verifica sau solicita DLL-uri.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Gestionat de tine — DLL-urile Steam nu sunt atinse</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Gestionat de tine: DLL-urile Steam nu sunt atinse</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Folosește modul Personalizat</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Modul Personalizat este activ</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst va gestiona acum doar fișierele .lua din config\stplug-in fără a modifica DLL-urile Steam.</value></data>
@@ -955,7 +955,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Cum funcționează și când e nevoie de reverse engineering</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Majoritatea fixurilor doar redirecționează apelurile API sau de lobby prin fișiere wrapper/overlay în folderul jocului (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt), fără modificarea executabilului. Inspectarea importurilor, șirurilor sau protocolului este necesară doar la autentificare proprie, verificări de integritate sau pachete criptate.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Structura arhivei .zip și hash SHA-256</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Rădăcina .zip trebuie să corespundă direct rădăcinii instalării jocului (fără subdosar suplimentar). Include doar fișierele ușoare ale patch-ului — niciodată salvări, jurnale sau instalatoare .exe. Denumește-o &lt;AppID&gt;_&lt;Joc&gt;_Fix.zip și calculează SHA-256 în PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Rădăcina .zip trebuie să corespundă direct rădăcinii instalării jocului (fără subdosar suplimentar). Include doar fișierele ușoare ale patch-ului, niciodată salvări, jurnale sau instalatoare .exe. Denumește-o &lt;AppID&gt;_&lt;Joc&gt;_Fix.zip și calculează SHA-256 în PowerShell:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Validare locală înainte de trimitere</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Fă backup fișierelor originale, extrage .zip-ul și verifică atât pornirea, cât și conexiunea reală în lobby. Testează apoi ștergerea curată înapoi la originale.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Avertisment: nu testa pe contul principal în jocuri protejate de anti-cheat oficial.</value></data>
@@ -963,7 +963,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Deschide un Issue sau Pull Request pe ArthurS357/LuaTools-Catalog atașând arhiva .zip, hash-ul SHA-256, build-ul testat și pașii de validare pentru revizuire înainte de includerea în fixes-v1.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Copiază șablonul de trimitere</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Șablonul de trimitere a fost copiat în clipboard.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Nu s-a putut accesa clipboard-ul — închide aplicația care îl blochează și încearcă din nou.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Nu s-a putut accesa clipboard-ul: închide aplicația care îl blochează și încearcă din nou.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Joc</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build testat</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Fișiere incluse</value></data>
@@ -1061,7 +1061,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Nescanat încă</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Se scanează…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Sănătos</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam actualizat — verificare recomandată</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam actualizat · verificare recomandată</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Necesită atenție</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Eroare detectată</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Ultima verificare: nerulată în această sesiune</value></data>
@@ -1085,7 +1085,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Nu se pot inspecta fișierele motorului fără un folder Steam valid.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Jurnale recente ale motorului</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Nu s-au găsit fișiere jurnal recente AmethystTool.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>S-au inspectat {0} fișier(e) jurnal din ultima sesiune — fără erori de hook, semnătură sau sandbox Lua.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>S-au inspectat {0} fișier(e) jurnal din ultima sesiune: fără erori de hook, semnătură sau sandbox Lua.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>S-au găsit {0} erori critice de hook/semnătură în {1} fișier(e) jurnal.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>S-au găsit {0} blocări ale sandbox-ului Lua în {1} fișier(e) jurnal.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>S-au găsit {0} erori critice și {1} blocări ale sandbox-ului Lua în {2} fișier(e) jurnal.</value></data>
@@ -1099,7 +1099,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Unele verificări locale de sănătate necesită atenția ta.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Nu s-a putut finaliza scanarea de sănătate: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Nu s-a putut inspecta {0} acum deoarece Steam sau un alt proces îl folosește.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool este inactiv — un alt backend ocupă slotul proxy Steam.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool este inactiv: un alt backend ocupă slotul proxy Steam.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool nu este instalat în Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Nu s-au putut citi fișierele motorului cât timp sunt utilizate: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Fișierele AmethystTool sunt prezente, dar lipsesc instrumentele de mentenanță din tools/: {0}</value></data>

@@ -529,7 +529,7 @@ public partial class SettingsViewModel : ObservableObject
     {
         string dir = _settings.EffectiveSaveBackupFolder;
         System.IO.Directory.CreateDirectory(dir);
-        Process.Start(SteamService.ShellOpenStartInfo(dir));
+        SteamService.OpenFolder(dir);
     }
 
     // ── Custom save folders (per appid) ─────────────────────────────
@@ -587,7 +587,7 @@ public partial class SettingsViewModel : ObservableObject
     {
         string? path = _steam.EffectivePath;
         if (path is not null && System.IO.Directory.Exists(path))
-            Process.Start(SteamService.ShellOpenStartInfo(path));
+            SteamService.OpenFolder(path);
     }
 
     [RelayCommand]

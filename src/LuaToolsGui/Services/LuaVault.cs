@@ -151,6 +151,9 @@ public class LuaVault
     /// </summary>
     public bool HasVariants(long appId) => Directory.Exists(AppDir(appId));
 
+    /// <summary>The live lua exists. Existence only: use <see cref="GetActiveHash"/> to compare contents.</summary>
+    public bool HasActiveLua(long appId) => LivePath(appId) is { } path && File.Exists(path);
+
     /// <summary>
     /// True when this game has saved builds on disk (vaulted variants or loose
     /// <c>&lt;appid&gt;_&lt;buildid&gt;.lua</c> files in <c>stplug-in</c>) that will remain

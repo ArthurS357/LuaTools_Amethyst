@@ -51,7 +51,8 @@ public static class ProtocolService
             id = id["silent/".Length..];
         }
 
-        if (!long.TryParse(id, out long appId)) return (null, null, false);
+        // Same gate as the loopback API: digits only, > 0 and within uint.
+        if (!HttpServerService.TryParseStrictAppId(id, out long appId)) return (null, null, false);
 
         return (action, appId, silent);
     }

@@ -321,42 +321,43 @@
                                         BorderThickness="1"
                                         CornerRadius="{DynamicResource RadiusLarge}">
                                         <StackPanel>
-                                            <!-- Top corners only (no token for a partial radius); ClipToBounds keeps the cover inside them. -->
+                                            <!-- The cover is a brush: WPF never clips a child to a Border's CornerRadius. -->
                                             <Border
-                                                Height="116"
+                                                Height="108"
+                                                Margin="{DynamicResource SpaceAll4}"
                                                 Background="{StaticResource SurfaceCardHoverBrush}"
-                                                ClipToBounds="True"
-                                                CornerRadius="12,12,0,0">
-                                                <Grid>
-                                                    <Image
-                                                        RenderOptions.BitmapScalingMode="Fant"
-                                                        Source="{Binding CoverImage}"
-                                                        Stretch="UniformToFill" />
-                                                    <!-- Installed badge: same as ManageView (Steam's manifest says the game is fully on disk) -->
-                                                    <Border
-                                                        Margin="{DynamicResource SpaceAll8}"
-                                                        Padding="{DynamicResource SpaceAll4}"
-                                                        HorizontalAlignment="Left"
-                                                        VerticalAlignment="Bottom"
-                                                        Background="{StaticResource SuccessScrimBrush}"
-                                                        CornerRadius="{DynamicResource RadiusSmall}"
-                                                        Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <ui:SymbolIcon
-                                                                VerticalAlignment="Center"
-                                                                FontSize="{DynamicResource FontSizeCaption}"
-                                                                Foreground="White"
-                                                                Symbol="CheckmarkCircle24" />
-                                                            <TextBlock
-                                                                Margin="{DynamicResource SpaceLeft4}"
-                                                                VerticalAlignment="Center"
-                                                                FontSize="{DynamicResource FontSizeCaption}"
-                                                                FontWeight="SemiBold"
-                                                                Foreground="White"
-                                                                Text="{x:Static res:Strings.Manage_Badge_Installed}" />
-                                                        </StackPanel>
-                                                    </Border>
-                                                </Grid>
+                                                CornerRadius="{DynamicResource RadiusMedium}">
+                                                <Border CornerRadius="{DynamicResource RadiusMedium}" RenderOptions.BitmapScalingMode="Fant">
+                                                    <Border.Background>
+                                                        <ImageBrush ImageSource="{Binding CoverImage}" Stretch="UniformToFill" />
+                                                    </Border.Background>
+                                                    <Grid>
+                                                        <!-- Installed badge: same as ManageView (Steam's manifest says the game is fully on disk) -->
+                                                        <Border
+                                                            Margin="{DynamicResource SpaceAll8}"
+                                                            Padding="{DynamicResource SpaceAll4}"
+                                                            HorizontalAlignment="Left"
+                                                            VerticalAlignment="Bottom"
+                                                            Background="{StaticResource SuccessScrimBrush}"
+                                                            CornerRadius="{DynamicResource RadiusSmall}"
+                                                            Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <ui:SymbolIcon
+                                                                    VerticalAlignment="Center"
+                                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                                    Foreground="White"
+                                                                    Symbol="CheckmarkCircle24" />
+                                                                <TextBlock
+                                                                    Margin="{DynamicResource SpaceLeft4}"
+                                                                    VerticalAlignment="Center"
+                                                                    FontSize="{DynamicResource FontSizeCaption}"
+                                                                    FontWeight="SemiBold"
+                                                                    Foreground="White"
+                                                                    Text="{x:Static res:Strings.Manage_Badge_Installed}" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </Grid>
+                                                </Border>
                                             </Border>
                                             <StackPanel Margin="{DynamicResource SpaceAll12}">
                                                 <TextBlock

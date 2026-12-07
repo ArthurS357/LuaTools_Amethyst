@@ -17,6 +17,8 @@ public partial class App : Application
     // means we auto-exit after the balloon so we don't leave a ghost tray icon behind.
     private bool _exitAfterSilentInstall;
 
+    private readonly System.Collections.Generic.List<System.Threading.RegisteredWaitHandle> _signalWaits = [];
+
     /// <summary>Where an unhandled exception is recorded, so a crash leaves evidence behind.</summary>
     private static readonly string CrashLogPath = System.IO.Path.Combine(
         AppDataMigrator.CurrentDirectory, "crash.log");
@@ -61,7 +63,7 @@ public partial class App : Application
             // AuthService throws $"Token exchange failed ({code}): {body}", and that body is Supabase's
             // token response, so an unsanitized crash log would leave live access/refresh tokens in a
             // plain-text file in the user's roaming profile. See LogSanitizer.
-            string detail = LogSanitizer.Sanitize(ex);
+            string detail = LogSanitizer.SanitizePath(ex?.ToString() ?? "(no exception)");
 
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(CrashLogPath)!);
             System.IO.File.AppendAllText(CrashLogPath,
@@ -673,7 +675,7 @@ public partial class App : Application
         {
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(CrashLogPath)!);
             System.IO.File.AppendAllText(CrashLogPath,
-                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {tag}: {message}{Environment.NewLine}");
+                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {tag}: {LogSanitizer.SanitizePath(message)}{Environment.NewLine}");
         }
         catch { /* logging a non-fatal problem must never itself break startup */ }
     }
@@ -1026,7 +1028,7 @@ public partial class App : Application
         // check for any protocol URL a second instance wrote. AutoReset + executeOnlyOnce:false so it
         // keeps firing for every relaunch.
         if (Program.ShowWindowSignal is not null)
-            System.Threading.ThreadPool.RegisterWaitForSingleObject(
+            _signalWaits.Add(System.Threading.ThreadPool.RegisterWaitForSingleObject(
                 Program.ShowWindowSignal,
                 (_, _) => Dispatcher.Invoke(() =>
                 {
@@ -1038,23 +1040,23 @@ public partial class App : Application
                     if (pending is not null)
                         HandleProtocolUrl(pending);
                 }),
-                null, System.Threading.Timeout.Infinite, executeOnlyOnce: false);
+                null, System.Threading.Timeout.Infinite, executeOnlyOnce: false));
 
         // A --tray-locked relaunch (the loader) signals this → enable close-to-tray for the session even if
         // this instance was started without the flag. Idempotent; keeps firing for every relaunch.
         if (Program.EnableTrayLockSignal is not null)
-            System.Threading.ThreadPool.RegisterWaitForSingleObject(
+            _signalWaits.Add(System.Threading.ThreadPool.RegisterWaitForSingleObject(
                 Program.EnableTrayLockSignal,
                 (_, _) => Program.SessionTrayLock = true,
-                null, System.Threading.Timeout.Infinite, executeOnlyOnce: false);
+                null, System.Threading.Timeout.Infinite, executeOnlyOnce: false));
 
         // A --tray-locked relaunch (the loader on Steam-open) signals this → re-run the update flow so an
         // already-running app still updates when the user opens Steam. Guarded internally against overlap.
         if (Program.RecheckUpdatesSignal is not null)
-            System.Threading.ThreadPool.RegisterWaitForSingleObject(
+            _signalWaits.Add(System.Threading.ThreadPool.RegisterWaitForSingleObject(
                 Program.RecheckUpdatesSignal,
                 (_, _) => _ = RunUpdateFlowAsync(),
-                null, System.Threading.Timeout.Infinite, executeOnlyOnce: false);
+                null, System.Threading.Timeout.Infinite, executeOnlyOnce: false));
 
         // Expose the same flow to non-UI callers (the /check-updates HTTP handler).
         RunUpdateFlow = RunUpdateFlowAsync;
@@ -1418,6 +1420,10 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        // No more relaunch signals once we are going down: their callbacks use the dispatcher and the host.
+        foreach (var wait in _signalWaits) wait.Unregister(null);
+        _signalWaits.Clear();
+
         // Was `async void`: WPF continued tearing the process down at the first await, so _host.StopAsync()
         // frequently never finished — hosted services (the HTTP listener, the CEF injector) were killed
         // mid-shutdown rather than stopped, and _host.Dispose() could be skipped entirely. Block here
@@ -1458,11 +1464,15 @@ public partial class App : Application
     /// </summary>
     internal static System.Diagnostics.ProcessStartInfo RelaunchStartInfo(string exe)
     {
-        var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe",
+        // Full path: a bare "cmd.exe" is looked up in the app folder first. System32 as the working directory
+        // also keeps "timeout" resolving there and leaves the install folder unlocked.
+        var psi = new System.Diagnostics.ProcessStartInfo(
+            System.IO.Path.Combine(Environment.SystemDirectory, "cmd.exe"),
             $"/c timeout /t 2 /nobreak >nul & start \"\" \"%{RelaunchExeVariable}%\"")
         {
             CreateNoWindow = true,
             UseShellExecute = false,
+            WorkingDirectory = Environment.SystemDirectory,
         };
         psi.Environment[RelaunchExeVariable] = exe;
         return psi;

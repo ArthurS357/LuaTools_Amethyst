@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Έχετε κωδικό; Εκτελέστε /login στο Discord και εισαγάγετέ τον εδώ.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Εξαργύρωση</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Ο κωδικός έληξε — εκτελέστε ξανά /login.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Ο κωδικός έληξε. Εκτελέστε ξανά /login.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Μη έγκυρος ή άγνωστος κωδικός.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Σφάλμα διακομιστή — δοκιμάστε ξανά.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Σφάλμα διακομιστή. Δοκιμάστε ξανά.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Ολοκληρώστε τη σύνδεση του λογαριασμού σας</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Έχετε συνδεθεί με προσωρινό λογαριασμό Discord. Συνδεθείτε στο lua.tools, μετά εκτελέστε ξανά /login και εισαγάγετε τον κωδικό για να συνδέσετε τον πλήρη λογαριασμό σας.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Απόρριψη</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} αιτήματα σήμερα</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} σήμερα · λήγει {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Αυτό δεν μοιάζει με έγκυρο κλειδί.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Δεν ήταν δυνατή η επαλήθευση του κλειδιού — μπορεί να είναι άκυρο, ληγμένο ή το Hubcap δεν είναι προσβάσιμο.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Δεν ήταν δυνατή η επαλήθευση του κλειδιού: μπορεί να είναι άκυρο, ληγμένο ή το Hubcap δεν είναι προσβάσιμο.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Ανανέωση</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Γλώσσα</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Επιλέξτε τη γλώσσα εμφάνισης της εφαρμογής. Εφαρμόζεται μετά από επανεκκίνηση.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Προβολή λεπτομερειών</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Έλεγχος Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Εντοπίστηκε το Steam · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Το Steam δεν βρέθηκε — ορίστε την τοποθεσία του στις Ρυθμίσεις.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Το Steam δεν βρέθηκε. Ορίστε την τοποθεσία του στις Ρυθμίσεις.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Περιήγηση ως επισκέπτης</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Συνδεδεμένος</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Συνδεδεμένος ως {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Απόρρητο</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Κατάσταση Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Ενεργό backend</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Αλλάξτε το backend που χρησιμοποιείται για το ξεκλείδωμα παιχνιδιών που προστέθηκαν με το LuaTools — μόνο ένα ενεργό κάθε φορά.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Αλλάξτε το backend που χρησιμοποιείται για το ξεκλείδωμα παιχνιδιών που προστέθηκαν με το LuaTools, μόνο ένα ενεργό κάθε φορά.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ΕΝΕΡΓΟ</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>ΣΥΝΙΣΤΑΤΑΙ</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Το Steam θα κλείσει ώστε να μπορούν να αλλάξουν τα αρχεία του, και έπειτα θα επανεκκινηθεί αυτόματα. Όλα τα παιχνίδια ή οι λήψεις που εκτελούνται θα σταματήσουν.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Ακύρωση</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Κλείσιμο Steam και συνέχεια</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Το παλιό καλό SteamTools — φτιαγμένο από τους Κινέζους, αγαπημένο σε όλον τον κόσμο. Ο unlocker που ξεκίνησε όλη την τάση (το GreenLuma δεν υπάρχει, σσς). ⚠️ ΔΕΝ ΛΕΙΤΟΥΡΓΕΙ ΑΥΤΗ ΤΗ ΣΤΙΓΜΗ, ΧΡΗΣΙΜΟΠΟΙΗΣΤΕ ΤΟ BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Το παλιό καλό SteamTools: φτιαγμένο από τους Κινέζους, αγαπημένο σε όλον τον κόσμο. Ο unlocker που ξεκίνησε όλη την τάση (το GreenLuma δεν υπάρχει, σσς). ⚠️ ΔΕΝ ΛΕΙΤΟΥΡΓΕΙ ΑΥΤΗ ΤΗ ΣΤΙΓΜΗ, ΧΡΗΣΙΜΟΠΟΙΗΣΤΕ ΤΟ BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>Πλήρης ανακατασκευή του SteamTools από την αρχή. Καλύτερο από το SteamTools σχεδόν σε κάθε τομέα.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>Νυχτερινή έκδοση του BetterSteamTools (OST) από τον πιο πρόσφατο κώδικα. Οι νεότερες διορθώσεις, αλλά ίσως λιγότερο σταθερή.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>ΠΕΙΡΑΜΑΤΙΚΟ</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Εναλλαγή σε αυτό</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Κατάργηση εγκατάστασης</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Κατάργηση του {0};</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Τα αρχεία που τοποθέτησε αυτή η λειτουργία δίπλα στο steam.exe μετακινούνται σε φάκελο αντιγράφων ασφαλείας μέσα στον φάκελο του Steam, δεν διαγράφονται. Ένα αρχείο που χρειάζεται ακόμη άλλη εγκατάσταση παραμένει. Το Steam κλείνει και δεν ανοίγει ξανά αυτόματα — ανοίξτε το όταν είστε έτοιμοι.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Τα αρχεία που τοποθέτησε αυτή η λειτουργία δίπλα στο steam.exe μετακινούνται σε φάκελο αντιγράφων ασφαλείας μέσα στον φάκελο του Steam, δεν διαγράφονται. Ένα αρχείο που χρειάζεται ακόμη άλλη εγκατάσταση παραμένει. Το Steam κλείνει και δεν ανοίγει ξανά αυτόματα. Ανοίξτε το όταν είστε έτοιμοι.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>Το LuaTools δεν έχει εγγραφή εγκατάστασης για αυτή τη λειτουργία, οπότε δεν μπορεί να αποδείξει ποια αρχεία δίπλα στο steam.exe είναι δικά του. Εγκαταστήστε το ξανά μέσω της εφαρμογής για να δημιουργηθεί εγγραφή ή αφαιρέστε τα αρχεία μόνοι σας.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Η λειτουργία αφαιρέθηκε</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Επανεγκατάσταση του {0};</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Εναλλαγή στο {0};</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Η λειτουργία ενημερώθηκε</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>Το {0} εγκαταστάθηκε — το Steam επανεκκινείται.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>Το {0} εγκαταστάθηκε. Το Steam επανεκκινείται.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>Το {0} εγκαταστάθηκε. Εκκινήστε το Steam για να το χρησιμοποιήσετε.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Η εγκατάσταση απέτυχε</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Κάτι πήγε στραβά.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Αναζήτηση αρχείων…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>Επιλέξτε αρχεία .lua / .manifest / .zip</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Όλα τα αρχεία|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Τίποτα προς εγκατάσταση — σύρετε αρχεία .lua, .manifest ή .zip.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Τίποτα προς εγκατάσταση: σύρετε αρχεία .lua, .manifest ή .zip.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Αντικατάσταση του «{0}»;</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Καμία αλλαγή depot/DLC — ίδιο περιεχόμενο.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Καμία αλλαγή depot/DLC: ίδιο περιεχόμενο.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Δεν εγκαταστάθηκε τίποτα (ακυρώθηκε ή μη αναγνωρισμένα ονόματα αρχείων).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>Το {0} εγκαταστάθηκε στο Steam.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} αρχείο(α) απέτυχαν — κλείστε το Steam και δοκιμάστε ξανά.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} αρχείο(α) απέτυχαν. Κλείστε το Steam και δοκιμάστε ξανά.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Επανεκκινήστε το Steam για εφαρμογή.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Αναζήτηση με όνομα ή App ID...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Φόρτωση…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Κατάργηση του DRM του Steam;</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Αυτό εκτελεί το Steamless στο εκτελέσιμο του παιχνιδιού για να αφαιρέσει το DRM SteamStub. Το αρχικό .exe δημιουργείται πρώτα ως αντίγραφο .bak. Ορισμένα παιχνίδια ίσως χρειαστούν έπειτα επαλήθευση αρχείων στο Steam. Συνέχεια;</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} επεξεργάστηκαν, {1} αμετάβλητα.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Δεν βρέθηκε ο φάκελος του παιχνιδιού — είναι εγκατεστημένο;</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Δεν βρέθηκε ο φάκελος του παιχνιδιού. Είναι εγκατεστημένο;</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η κατάργηση του DRM. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Κάντε κλικ για αντιγραφή του App ID</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Φόρτωση πληροφοριών depot…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Στο Steam αλλά όχι στο lua σας (συχνά λογοκριμένα ή σε μαύρη λίστα depot)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Κατεστραμμένα, μη κυκλοφορημένα ή κοινόχρηστα αναδιανεμητέα depot — συνήθως τίποτα ανησυχητικό</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Κατεστραμμένα, μη κυκλοφορημένα ή κοινόχρηστα αναδιανεμητέα depot: συνήθως τίποτα ανησυχητικό</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Εκκαθάριση</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Διαγραφή επιλεγμένων</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Φόρτωση των παιχνιδιών σας…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Λήψη λεπτομερειών για {0} εφαρμογές</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Κανένα παιχνίδι δεν ταιριάζει με τα φίλτρα σας.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Δεν βρέθηκαν ακόμη αρχεία lua. Προσθέστε ένα παιχνίδι από την καρτέλα Προσθήκη.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Η τοποθεσία του Steam δεν βρέθηκε — ορίστε την στις Ρυθμίσεις.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Η τοποθεσία του Steam δεν βρέθηκε. Ορίστε την στις Ρυθμίσεις.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Δεν βρέθηκε</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Αυτό το παιχνίδι δεν υπάρχει πλέον στη βιβλιοθήκη σας.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Η βιβλιοθήκη ανανεώθηκε</value></data>
@@ -279,21 +279,21 @@
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Διόρθωση</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} διορθώσεις</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Δεν ήταν δυνατή η φόρτωση των διορθώσεων — ελέγξτε τη σύνδεσή σας.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Δεν ήταν δυνατή η φόρτωση των διορθώσεων. Ελέγξτε τη σύνδεσή σας.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Δεν υπάρχουν ακόμη διαθέσιμες διορθώσεις.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Συνδεθείτε με Discord για να κατεβάσετε διορθώσεις.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Απαιτείται σύνδεση</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Η λήψη απέτυχε</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Κάτι πήγε στραβά — δοκιμάστε ξανά.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Κάτι πήγε στραβά. Δοκιμάστε ξανά.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Η εγκατάσταση απέτυχε</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Δεν ήταν δυνατή η εγκατάσταση — κλείστε το Steam (ή επανεκκινήστε το) και δοκιμάστε ξανά.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Δεν ήταν δυνατή η εγκατάσταση: κλείστε το Steam (ή επανεκκινήστε το) και δοκιμάστε ξανά.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Η διόρθωση εγκαταστάθηκε</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Το manifest του {0} εγκαταστάθηκε — το Steam επανεκκινείται.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Το manifest του {0} εγκαταστάθηκε. Το Steam επανεκκινείται.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>Το manifest του {0} εγκαταστάθηκε. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Το παιχνίδι δεν βρέθηκε</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Εγκαταστήστε πρώτα το {0} στο Steam και έπειτα εφαρμόστε τη διόρθωση.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Η διόρθωση εφαρμόστηκε εν μέρει</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} αρχείο(α) δεν ήταν δυνατό να εγγραφούν — κλείστε το παιχνίδι και δοκιμάστε ξανά.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} αρχείο(α) δεν ήταν δυνατό να εγγραφούν. Κλείστε το παιχνίδι και δοκιμάστε ξανά.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Η διόρθωση εφαρμόστηκε</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Η διόρθωση του {0} εξήχθη στον φάκελο του παιχνιδιού.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Δεν ήταν δυνατή η εφαρμογή της διόρθωσης</value></data>
@@ -322,19 +322,19 @@
   <data name="Add_NoKey" xml:space="preserve"><value>ΧΩΡΙΣ ΚΛΕΙΔΙ</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>Λήψη .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Δημιουργία…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Τοποθετήστε το .lua στο steam\config\stplug-in — βεβαιωθείτε ότι έχει προστεθεί και το βασικό παιχνίδι. Προσμετράται στο ημερήσιο όριό σας (25/ημέρα).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Τοποθετήστε το .lua στο steam\config\stplug-in. Βεβαιωθείτε ότι έχει προστεθεί και το βασικό παιχνίδι. Προσμετράται στο ημερήσιο όριό σας (25/ημέρα).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Έχετε ήδη τα αρχεία;</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Συνδεθείτε με Discord για να δείτε τα ξεκλειδώματα DLC.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Συνδεθείτε με Discord για λήψη.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Δεν ήταν δυνατός ο προσδιορισμός του βασικού παιχνιδιού για αυτό το DLC</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Κάτι πήγε στραβά — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Η λήψη απέτυχε — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Κάτι πήγε στραβά. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>Αντικατάσταση του «{0}»;</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Καμία αλλαγή depot/DLC — ίδιο περιεχόμενο.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Η εγκατάσταση ακυρώθηκε — τα υπάρχοντα αρχεία παρέμειναν αμετάβλητα.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγκατάσταση {0} αρχείου(ων) — κλείστε το Steam (ή χρησιμοποιήστε την Επανεκκίνηση Steam) και δοκιμάστε ξανά.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>Προστέθηκε το {0} — lua + {1} manifest. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>Προστέθηκε το {0} — το Steam θα ανακτήσει τα manifest. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Καμία αλλαγή depot/DLC: ίδιο περιεχόμενο.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Η εγκατάσταση ακυρώθηκε: τα υπάρχοντα αρχεία παρέμειναν αμετάβλητα.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγκατάσταση {0} αρχείου(ων). Κλείστε το Steam (ή χρησιμοποιήστε την Επανεκκίνηση Steam) και δοκιμάστε ξανά.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>Προστέθηκε το {0}: lua + {1} manifest. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>Προστέθηκε το {0}. Το Steam θα ανακτήσει τα manifest. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Άνοιγμα στο SteamDB</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>ΚΟΙΝΟΧΡΗΣΤΟ</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Αυτό αντικαθιστά το εγκατεστημένο lua. Ελέγξτε τι αλλάζει:</value></data>
@@ -354,14 +354,14 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Αυτόματη λήψη από την πρώτη διαθέσιμη πηγή</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Δεν βρέθηκαν διαθέσιμες πηγές για αυτό το παιχνίδι</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· μέσω {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>Το πρόσθετο LuaTools για το Steam! — Χρησιμοποιεί πλέον LuaLoader αντί για Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>Το πρόσθετο LuaTools για το Steam! Χρησιμοποιεί πλέον LuaLoader αντί για Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Κατάσταση</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Διαθέσιμη ενημέρωση</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Εγκατεστημένη έκδοση</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Φορτωτής (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Εντοπίστηκε το Millennium — το LuaTools εκτελείται παράλληλα. Η εγκατάσταση απενεργοποιεί το αντίγραφο αυτού του πρόσθετου του Millennium, ώστε να κάνει ένεση μόνο το LuaLoader.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>Το LuaLoader εγκαθίσταται στον φάκελο του Steam. Αυτή η εφαρμογή λειτουργεί ως backend — αν την κλείσετε από την περιοχή ειδοποιήσεων, το πρόσθετο θα πάψει να λειτουργεί!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Εντοπίστηκε το Millennium: το LuaTools εκτελείται παράλληλα. Η εγκατάσταση απενεργοποιεί το αντίγραφο αυτού του πρόσθετου του Millennium, ώστε να κάνει ένεση μόνο το LuaLoader.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>Το LuaLoader εγκαθίσταται στον φάκελο του Steam. Αυτή η εφαρμογή λειτουργεί ως backend. Αν την κλείσετε από την περιοχή ειδοποιήσεων, το πρόσθετο θα πάψει να λειτουργεί!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Εγκατάσταση</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Ενημέρωση</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Επανεγκατάσταση</value></data>
@@ -375,7 +375,7 @@
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>άγνωστη</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>εκτός σύνδεσης</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Δεν ήταν δυνατή η σύνδεση στο GitHub για έλεγχο ενημερώσεων.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Ένα άλλο πρόγραμμα χρησιμοποιεί ήδη τη θύρα 8080 — η γέφυρα προγράμματος περιήγησης του plugin ενδέχεται να μη λειτουργεί. Κλείστε ό,τι χρησιμοποιεί αυτή τη θύρα και επανεγκαταστήστε ή επανεκκινήστε το Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Ένα άλλο πρόγραμμα χρησιμοποιεί ήδη τη θύρα 8080: η γέφυρα προγράμματος περιήγησης του plugin ενδέχεται να μη λειτουργεί. Κλείστε ό,τι χρησιμοποιεί αυτή τη θύρα και επανεγκαταστήστε ή επανεκκινήστε το Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Αυτό θα κλείσει και θα επανεκκινήσει το Steam για να εφαρμοστεί ο φορτωτής. Συνέχεια;</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Επανεκκίνηση Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Πρόσθετο</value></data>
@@ -428,8 +428,8 @@
   <data name="Builds_Delete_Body" xml:space="preserve"><value>Η «{0}» θα αφαιρεθεί από τις αποθηκευμένες προρυθμίσεις σας. Αυτό δεν επηρεάζει το ίδιο το παιχνίδι.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Δεν μπορείτε να διαγράψετε την προρύθμιση που χρησιμοποιείται.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Χρησιμοποιείται πλέον η «{0}». Επανεκκινήστε το Steam για να τεθεί σε ισχύ.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αλλαγή προρύθμισης — το αρχείο lua μπορεί να χρησιμοποιείται.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση — το αρχείο lua μπορεί να χρησιμοποιείται.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αλλαγή προρύθμισης: το αρχείο lua μπορεί να χρησιμοποιείται.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση: το αρχείο lua μπορεί να χρησιμοποιείται.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Αποθηκεύτηκε ως προρύθμιση.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Αποθήκευση στην «{0}»</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Αποθήκευση ως νέα</value></data>
@@ -439,7 +439,7 @@
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Ενεργό: εφαρμόζεται το κλειδί αποκρυπτογράφησης αυτού του depot. Ανενεργό: το depot δεν ξεκλειδώνεται καθόλου. (Σχολιάζει ή αποσχολιάζει τη γραμμή addappid.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Αναζήτηση depots κατά όνομα, ID ή τύπο…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Κανένα depot δεν ταιριάζει με την αναζήτησή σας.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Επεξεργάζεστε μια προρύθμιση που δεν είναι εφαρμοσμένη — οι αλλαγές αποθηκεύονται απευθείας σε αυτήν και το Steam συνεχίζει να χρησιμοποιεί την εφαρμοσμένη προρύθμιση μέχρι να πατήσετε Εφαρμογή.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Επεξεργάζεστε μια προρύθμιση που δεν είναι εφαρμοσμένη: οι αλλαγές αποθηκεύονται απευθείας σε αυτήν και το Steam συνεχίζει να χρησιμοποιεί την εφαρμοσμένη προρύθμιση μέχρι να πατήσετε Εφαρμογή.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Επιλογές εκκίνησης…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Επιλογές εκκίνησης</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Ανάγνωση της προσωρινής μνήμης εφαρμογών του Steam…</value></data>
@@ -456,7 +456,7 @@
   <data name="Launch_Field_Os" xml:space="preserve"><value>Λειτουργικό σύστημα</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Τύπος</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Μόνο στον κλάδο</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Το όνομα του κλάδου στον οποίο περιορίζεται αυτή η επιλογή — π.χ. beta, default, development. Αφήστε το κενό για να εμφανίζεται σε κάθε κλάδο.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Το όνομα του κλάδου στον οποίο περιορίζεται αυτή η επιλογή, π.χ. beta, default, development. Αφήστε το κενό για να εμφανίζεται σε κάθε κλάδο.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Μόνο αν κατέχετε το DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Διαδρομή εγκατάστασης: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Η εφαρμογή των αλλαγών κλείνει και ανοίγει ξανά το Steam.</value></data>
@@ -466,7 +466,7 @@
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Αυτό επαναφέρει τις επιλογές εκκίνησης όπως τις είχε το Steam και απορρίπτει τις αλλαγές σας. Το Steam θα κλείσει και θα ανοίξει ξανά. Συνέχεια;</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Αυτό το παιχνίδι δεν έχει αλλάξει, οπότε δεν υπάρχει τίποτα προς επαναφορά.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Εφαρμογή στο Steam τώρα;</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Οι αλλαγές σας αποθηκεύτηκαν. Για να γραφτούν στο Steam πρέπει να κλείσει και να ανοίξει ξανά — να γίνει τώρα; Επιλέξτε Άκυρο για να τις εφαρμόσετε αργότερα.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Οι αλλαγές σας αποθηκεύτηκαν. Για να γραφτούν στο Steam πρέπει να κλείσει και να ανοίξει ξανά. Να γίνει τώρα; Επιλέξτε Άκυρο για να τις εφαρμόσετε αργότερα.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Αποθηκεύτηκε. Εφαρμόστε τις από αυτό το παράθυρο όταν μπορείτε να επανεκκινήσετε το Steam.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Οι επιλογές εκκίνησης εφαρμόστηκαν.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Οι επιλογές εκκίνησης εφαρμόστηκαν. Το Steam επανεκκινήθηκε.</value></data>
@@ -486,7 +486,7 @@
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Το Steam αρνήθηκε να ανοίξει αυτό το παιχνίδι. Ελέγξτε ότι το Steam είναι σωστά εγκατεστημένο.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Δεν ήταν δυνατή η εκκίνηση του Steam. Ορίστε τη θέση του στις Ρυθμίσεις και δοκιμάστε ξανά.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>Το AmethystTool εγκαταστάθηκε. Το Steam επανεκκινήθηκε για να φορτωθεί.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Η εγκατάσταση του AmethystTool απέτυχε: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Η τελευταία έκδοση του AmethystTool δεν δημοσιεύει {0}.</value></data>
@@ -509,8 +509,8 @@
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Να γίνει απεγκατάσταση αυτού του πρόσθετου;</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Το Steam θα κλείσει ώστε να μπορούν να αφαιρεθούν τα αρχεία του και ΔΕΝ θα ανοίξει ξανά αυτόματα. Ό,τι αφαιρεθεί φυλάσσεται σε φάκελο αντιγράφου ασφαλείας μέσα στον φάκελο του Steam.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Αφαιρέθηκε. Τα αρχεία φυλάχτηκαν σε φάκελο αντιγράφου ασφαλείας μέσα στον φάκελο του Steam.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Αφαιρέθηκε. Το Steam έκλεισε — άνοιξέ το ξανά όποτε θέλεις. Τα αρχεία φυλάχτηκαν σε φάκελο αντιγράφου ασφαλείας μέσα στον φάκελο του Steam.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Δεν υπάρχει κάτι να αφαιρεθεί — αυτά τα αρχεία δεν υπάρχουν πια.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Αφαιρέθηκε. Το Steam έκλεισε. Άνοιξέ το ξανά όποτε θέλεις. Τα αρχεία φυλάχτηκαν σε φάκελο αντιγράφου ασφαλείας μέσα στον φάκελο του Steam.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Δεν υπάρχει κάτι να αφαιρεθεί: αυτά τα αρχεία δεν υπάρχουν πια.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Δεν υπάρχει εγγραφή εγκατάστασης για αυτό το πρόσθετο, οπότε δεν αφαιρέθηκε τίποτα.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>Το {0} διατηρήθηκε: άλλο εγκατεστημένο εργαλείο το χρησιμοποιεί ακόμη. Αφαιρέθηκε μόνο η εγγραφή εγκατάστασης.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Η απεγκατάσταση απέτυχε: {0}</value></data>
@@ -533,10 +533,10 @@
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Η διόρθωση αναιρέθηκε μερικώς</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>Δεν ήταν δυνατή η επαναφορά {0} αρχείων. Κλείστε το παιχνίδι και δοκιμάστε ξανά.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Δεν βρέθηκε η τοποθεσία του Steam — ορίστε την στις Ρυθμίσεις.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Δεν βρέθηκε η τοποθεσία του Steam. Ορίστε την στις Ρυθμίσεις.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>Δεν ήταν δυνατό το άνοιγμα της λήψης: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>Το {0} δεν είναι πλέον διαθέσιμο.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Δεν ήταν δυνατή η σύνδεση στο GitHub — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Δεν ήταν δυνατή η σύνδεση στο GitHub. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>Από την έκδοση λείπει η αναμενόμενη λήψη.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>Η λήψη απέτυχε στον έλεγχο (ασυμφωνία sha256 ή δεν υπάρχει δημοσιευμένο digest).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>Από τη λήψη λείπει: {0}.</value></data>
@@ -548,17 +548,17 @@
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Η ανανέωση της συνεδρίας απέτυχε ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Η ανανέωση της συνεδρίας επέστρεψε κενή συνεδρία.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Η σύνδεση απορρίφθηκε.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Ο σύνδεσμος λήψης ήταν κενός — δοκιμάστε ξανά.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Ο σύνδεσμος λήψης ήταν κενός. Δοκιμάστε ξανά.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>Ο διακομιστής έστειλε έναν σύνδεσμο λήψης που αυτή η εφαρμογή δεν θα ακολουθήσει. Παρακαλούμε αναφέρετέ το.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Η λήψη απέτυχε ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Η λήψη σταμάτησε να στέλνει δεδομένα για {0} δευτερόλεπτα — δοκιμάστε ξανά.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Ενημέρωση πρόσθετου — το Steam θα επανεκκινηθεί.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Η λήψη σταμάτησε να στέλνει δεδομένα για {0} δευτερόλεπτα. Δοκιμάστε ξανά.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Ενημέρωση πρόσθετου. Το Steam θα επανεκκινηθεί.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εκκίνηση του LuaTools.&#10;&#10;{0}&#10;&#10;Οι λεπτομέρειες γράφτηκαν στο:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Δεν ήταν δυνατή η εγγραφή αρχείων ({0}) στον φάκελο του Steam — η πρόσβαση απορρίφθηκε. Το Steam φαίνεται να είναι εγκατεστημένο σε τοποθεσία που απαιτεί δικαιώματα διαχειριστή (π.χ. Program Files). Κλείστε το Steam και εκτελέστε το LuaTools ως διαχειριστής μία φορά για να εφαρμόσετε αυτή τη λειτουργία.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγγραφή αρχείων ({0}) — κλείστε το Steam και δοκιμάστε ξανά.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Δεν ήταν δυνατή η εγγραφή αρχείων ({0}) στον φάκελο του Steam: η πρόσβαση απορρίφθηκε. Το Steam φαίνεται να είναι εγκατεστημένο σε τοποθεσία που απαιτεί δικαιώματα διαχειριστή (π.χ. Program Files). Κλείστε το Steam και εκτελέστε το LuaTools ως διαχειριστής μία φορά για να εφαρμόσετε αυτή τη λειτουργία.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγγραφή αρχείων ({0}). Κλείστε το Steam και δοκιμάστε ξανά.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Πρόσθετο</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Το Hubcap απέρριψε αυτό το κλειδί. Έλεγξε ότι αντιγράφηκε ολόκληρο και δεν έχει λήξει.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Δεν ήταν δυνατή η επικοινωνία με το Hubcap. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά — το κλειδί δεν άλλαξε.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Δεν ήταν δυνατή η επικοινωνία με το Hubcap. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά. Το κλειδί δεν άλλαξε.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Το Hubcap περιορίζει αυτή τη στιγμή το ρυθμό αιτημάτων αυτού του κλειδιού. Δοκίμασε ξανά σε λίγο.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Το κλειδί Hubcap σου έληξε στις {0}. Επικύρωσε ένα νέο για να συνεχίσεις να χρησιμοποιείς τις πηγές Hubcap.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Το κλειδί Hubcap σου λήγει σήμερα ({0}). Πάρε ένα νέο πριν σταματήσει να λειτουργεί.</value></data>
@@ -573,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} δευτερόλεπτα</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} λεπτά</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} ώρες</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Αλλάζει το χρώμα ολόκληρης της εφαρμογής — παράθυρο, κάρτες και κείμενο, όχι μόνο τα σημεία έμφασης.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Αλλάζει το χρώμα ολόκληρης της εφαρμογής: παράθυρο, κάρτες και κείμενο, όχι μόνο τα σημεία έμφασης.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Εκκίνηση</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Κλείσιμο του Steam ώστε το LuaTools να δουλέψει στα αρχεία του…</value></data>
@@ -581,11 +581,11 @@
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Το Steam δεν έκλεισε</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Ζητήθηκε από το Steam να κλείσει, αλλά εξακολουθεί να εκτελείται.
 
-Να γίνει αναγκαστικό κλείσιμο; Ό,τι δεν έχει αποθηκεύσει ακόμη το Steam μπορεί να χαθεί. Επίλεξε Όχι για να το αφήσεις να τρέχει — το LuaTools δεν μπορεί να αλλάξει τα αρχεία του Steam όσο αυτό εκτελείται.</value></data>
+Να γίνει αναγκαστικό κλείσιμο; Ό,τι δεν έχει αποθηκεύσει ακόμη το Steam μπορεί να χαθεί. Επίλεξε Όχι για να το αφήσεις να τρέχει. Το LuaTools δεν μπορεί να αλλάξει τα αρχεία του Steam όσο αυτό εκτελείται.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Το Steam εξακολουθεί να εκτελείται, οπότε δεν άλλαξε τίποτα. Κλείσε το Steam και επανεκκίνησε το LuaTools όταν είσαι έτοιμος.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>Το LuaTools ολοκλήρωσε. Να ανοίξει ξανά το Steam;</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Άνοιγμα Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εκκίνηση του Steam — άνοιξέ το από τη δική του συντόμευση.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εκκίνηση του Steam. Άνοιξέ το από τη δική του συντόμευση.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Το Steam εκτελείται ήδη</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>Το LuaTools πρέπει να ξεκινήσει το ίδιο το Steam (ή να το βρει κλειστό) ώστε να προσαρτηθεί το hook. Να γίνει επανεκκίνηση του Steam τώρα;</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Επανεκκίνηση Steam</value></data>
@@ -642,20 +642,20 @@
   <data name="About_Changelog_Title" xml:space="preserve"><value>Τι νέο υπάρχει</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Εμφάνιση καταγραφής αλλαγών</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Απόκρυψη καταγραφής αλλαγών</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Αυτόματη ενημέρωση ανενεργή — αυτή η έκδοση δεν κατεβάζει τίποτα μόνη της</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Αυτόματη ενημέρωση ενεργή — οι εκδόσεις ελέγχονται κατά την εκκίνηση</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Αυτόματη ενημέρωση ανενεργή: αυτή η έκδοση δεν κατεβάζει τίποτα μόνη της</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Αυτόματη ενημέρωση ενεργή: οι εκδόσεις ελέγχονται κατά την εκκίνηση</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Αρχικό έργο (madoiscool). Προειδοποίηση: περιέχει τηλεμετρία και το σύστημα DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Πρώτα τα εγκατεστημένα</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Προειδοποίηση</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Αυτή η πηγή δεν παρέδωσε manifests για το {0}. Η λήψη στο Steam μπορεί να αποτύχει. Προτείνουμε την πηγή {1}.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Πηγή</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Πηγή πρόσθετου</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Κάθε δημιουργός δημοσιεύει τη δική του έκδοση του πρόσθετου. Διάλεξε αυτή που θέλεις να εγκατασταθεί — το LuaTools εγκαθιστά μόνο την ενεργή πηγή και δεν αλλάζει ποτέ από μόνο του.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Κάθε δημιουργός δημοσιεύει τη δική του έκδοση του πρόσθετου. Διάλεξε αυτή που θέλεις να εγκατασταθεί. Το LuaTools εγκαθιστά μόνο την ενεργή πηγή και δεν αλλάζει ποτέ από μόνο του.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>από {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Ενεργή</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Προεπιλογή</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Εγκαταστάθηκε από αυτή την πηγή.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Ενεργή πηγή — δεν έχει εγκατασταθεί ακόμη.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Ενεργή πηγή: δεν έχει εγκατασταθεί ακόμη.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Διαθέσιμη. Επίλεξέ τη για να εγκαταστήσεις από αυτόν τον δημιουργό.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Τελευταία</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Χρήση αυτής της πηγής</value></data>
@@ -684,9 +684,9 @@ SHA-256 {3}
 
 Αυτό διαγράφει το αρχείο lua του, τυχόν lua builds δίπλα του και όλα τα αποθηκευμένα builds. Δεν αναιρείται.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>Το {0} αφαιρέθηκε από τα Depots.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>Το {0} δεν είχε πια αρχεία — αφαιρέθηκε από τη λίστα.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>Το {0} δεν είχε πια αρχεία: αφαιρέθηκε από τη λίστα.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η πλήρης αφαίρεση του {0}: {1}. Κλείσε το Steam και δοκίμασε ξανά.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Το login έληξε — ο περιηγητής δεν επέστρεψε ποτέ. Μπορείς επίσης να συνδεθείς με κωδικό: εκτέλεσε /login στον διακομιστή Discord και επικόλλησε τον κωδικό στις Ρυθμίσεις.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Το login έληξε: ο περιηγητής δεν επέστρεψε ποτέ. Μπορείς επίσης να συνδεθείς με κωδικό: εκτέλεσε /login στον διακομιστή Discord και επικόλλησε τον κωδικό στις Ρυθμίσεις.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Δεν ήταν δυνατή η έναρξη του login: η θύρα 53789 χρησιμοποιείται ήδη. Κλείσε τυχόν άλλες απόπειρες login και δοκίμασε ξανά.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>Ο διακομιστής login δεν ανταποκρίνεται αυτή τη στιγμή, οπότε το login Discord στον περιηγητή πιθανότατα θα λήξει. Μπορείς να συνδεθείς με κωδικό: εκτέλεσε /login στον διακομιστή Discord και δώσε τον κωδικό στις Ρυθμίσεις.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Το login ακυρώθηκε. Μπορείς να δοκιμάσεις ξανά ή να χρησιμοποιήσεις χειροκίνητο κωδικό (εκτέλεσε /login στο Discord).</value></data>
@@ -712,7 +712,7 @@ SHA-256 {3}
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Αυτό μπορεί να μην είναι το LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Αυτό το δυαδικό αρχείο δεν δηλώνει ότι είναι το LuaTools Amethyst. Αν εγκατέστησες από πάνω επίσημη έκδοση του LuaTools, η ανάλυση και η αποστολή κλειδιών του Steam είναι πάλι ενεργές. Επανεγκατέστησε από το αποθετήριο Amethyst για να επαναφέρεις την έκδοση που προστατεύει το απόρρητο.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Η λήψη απορρίφθηκε</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>Το {0} δεν εγκαταστάθηκε επειδή απέτυχε σε έλεγχο ασφαλείας — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>Το {0} δεν εγκαταστάθηκε επειδή απέτυχε σε έλεγχο ασφαλείας: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Σχετικά</value></data>
   <data name="About_Title" xml:space="preserve"><value>Σχετικά με το LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Τι είναι αυτό</value></data>
@@ -720,14 +720,14 @@ SHA-256 {3}
   <data name="About_Version_Header" xml:space="preserve"><value>Έκδοση</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Ενημερώσεις</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Οι αυτόματες ενημερώσεις είναι ΕΝΕΡΓΕΣ. Το LuaTools Amethyst ελέγχει το παρακάτω αποθετήριο κατά την εκκίνηση και εγκαθιστά ενημερώσεις στο παρασκήνιο.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Οι αυτόματες ενημερώσεις είναι ΑΝΕΝΕΡΓΕΣ — δεν γίνεται κανένα αίτημα ενημέρωσης. Πρόσθεσε το «AppUpdateRepos» στο settings.json για να τις ενεργοποιήσεις ή ενημέρωσε με το χέρι από το παρακάτω αποθετήριο.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Οι αυτόματες ενημερώσεις είναι ΑΝΕΝΕΡΓΕΣ: δεν γίνεται κανένα αίτημα ενημέρωσης. Πρόσθεσε το «AppUpdateRepos» στο settings.json για να τις ενεργοποιήσεις ή ενημέρωσε με το χέρι από το παρακάτω αποθετήριο.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Πηγή ενημερώσεων</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Έλεγχος…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>Έχεις την τελευταία έκδοση.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Μια ενημέρωση λήφθηκε. Θα εφαρμοστεί όταν κλείσεις το LuaTools.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Έλεγξε τη σύνδεσή σου και το ρυθμισμένο αποθετήριο.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Οι αυτόματες ενημερώσεις είναι απενεργοποιημένες — ρύθμισε πρώτα το «AppUpdateRepos» στο settings.json.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Οι αυτόματες ενημερώσεις είναι απενεργοποιημένες. Ρύθμισε πρώτα το «AppUpdateRepos» στο settings.json.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Άνοιγμα αποθετηρίου</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Άνοιγμα φακέλου settings.json</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Χειροκίνητη ρύθμιση ενημερώσεων</value></data>
@@ -735,7 +735,7 @@ SHA-256 {3}
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Λήψη depots…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Η λήψη depots δεν είναι διαθέσιμη σε αυτή την έκδοση: δεν έχει επαληθευμένο pin για το εργαλείο λήψης.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Λήψη περιεχομένου depot</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Τα ωμά αρχεία τραβιούνται ανώνυμα απευθείας από το CDN του Steam. Δεν εγκαθίσταται τίποτα — τα depots γράφονται στον παρακάτω φάκελο για να τα χρησιμοποιήσεις όπως θέλεις.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Τα ωμά αρχεία τραβιούνται ανώνυμα απευθείας από το CDN του Steam. Δεν εγκαθίσταται τίποτα: τα depots γράφονται στον παρακάτω φάκελο για να τα χρησιμοποιήσεις όπως θέλεις.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Κανένα depot αυτού του παιχνιδιού δεν μπορεί να ληφθεί. Χρειάζονται και κλειδί αποκρυπτογράφησης από το lua και manifest που έχει δημοσιεύσει το Steam.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>χωρίς κλειδί σε αυτή την έκδοση</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Το Steam δεν δημοσιεύει manifest</value></data>
@@ -757,10 +757,10 @@ SHA-256 {3}
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Άνοιγμα φακέλου</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Αφαίρεση της μερικής λήψης;</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>Η λήψη ακυρώθηκε αφού δημιουργήθηκαν {0} αρχείο/α στο {1}. Να διαγραφούν μόνο αυτά τα αρχεία; Ό,τι υπήρχε ήδη εκεί μένει ανέγγιχτο.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Ορισμένα αρχεία δεν ήταν δυνατό να διαγραφούν — ίσως χρησιμοποιούνται ακόμη. Δοκίμασε ξανά σε λίγο.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Ορισμένα αρχεία δεν ήταν δυνατό να διαγραφούν: ίσως χρησιμοποιούνται ακόμη. Δοκίμασε ξανά σε λίγο.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Η λήψη depots είναι απενεργοποιημένη σε αυτή την έκδοση επειδή δεν έχει επαληθευμένο pin για το εργαλείο λήψης.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>Το εργαλείο λήψης depots δεν ήταν δυνατό να αποκτηθεί ή ό,τι ήρθε απέτυχε στην επαλήθευση.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Η τοποθεσία του Steam δεν βρέθηκε — όρισέ την στις Ρυθμίσεις.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Η τοποθεσία του Steam δεν βρέθηκε. Όρισέ την στις Ρυθμίσεις.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Δεν βρέθηκαν κλειδιά αποκρυπτογράφησης depot για αυτό το παιχνίδι.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Το depot {0} δεν έχει χρησιμοποιήσιμο κλειδί αποκρυπτογράφησης.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>Το κλειδί που είναι αποθηκευμένο για το depot {0} δεν ταιριάζει με το manifest του.</value></data>
@@ -802,7 +802,7 @@ SHA-256 {3}
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Αφαίρεση και των {0} καταχωρήσεων από το ιστορικό λήψεων; Τα ίδια τα αρχεία δεν θίγονται.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Διακόπηκε όταν έκλεισε η εφαρμογή.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Ακυρώθηκε.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Το πρόχειρο χρησιμοποιείται από άλλο πρόγραμμα — δεν αντιγράφηκε τίποτα.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Το πρόχειρο χρησιμοποιείται από άλλο πρόγραμμα: δεν αντιγράφηκε τίποτα.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Αυτή η τοποθεσία δεν υπάρχει πια: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Απορρίφθηκε το «{0}»: ένα manifest πρέπει να ονομάζεται &lt;depot&gt;_&lt;manifest&gt;.manifest (μόνο ψηφία).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Αποθηκευμένα builds (χωρίς ενεργό lua)</value></data>
@@ -866,7 +866,7 @@ SHA-256 {3}
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Προσαρμοσμένη</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>ΔΙΑΧΕΙΡΙΣΗ ΑΠΟ ΧΡΗΣΤΗ</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Διαχειριστείτε μόνοι σας τα DLL του unlocker στον φάκελο του Steam. Το LuaTools Amethyst διαχειρίζεται μόνο τα αρχεία .lua στο config\stplug-in χωρίς να εγκαθιστά, να ελέγχει ή να απαιτεί DLL.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Διαχείριση από εσάς — τα DLL του Steam δεν τροποποιούνται</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Διαχείριση από εσάς: τα DLL του Steam δεν τροποποιούνται</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Χρήση προσαρμοσμένης λειτουργίας</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Ενεργή προσαρμοσμένη λειτουργία</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>Το LuaTools Amethyst θα διαχειρίζεται πλέον μόνο τα αρχεία .lua στο config\stplug-in χωρίς να τροποποιεί DLL του Steam.</value></data>
@@ -955,7 +955,7 @@ SHA-256 {3}
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Πώς λειτουργεί και πότε χρειάζεται αντίστροφη μηχανική</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Τα περισσότερα online fixes απλώς ανακατευθύνουν κλήσεις API ή lobby με αρχεία wrapper/overlay στον φάκελο του παιχνιδιού (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) χωρίς δυαδικές αλλαγές. Έλεγχος imports, strings ή πρωτοκόλλου απαιτείται μόνο σε ιδιόκτητη ταυτοποίηση, ελέγχους ακεραιότητας ή κρυπτογραφημένα πακέτα.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Δομή του .zip &amp; hash SHA-256</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Η ρίζα του .zip πρέπει να αντικατοπτρίζει απευθείας τον φάκελο εγκατάστασης του παιχνιδιού (χωρίς επιπλέον υποφάκελο). Συμπεριλάβετε μόνο ελαφριά αρχεία — ποτέ saves, logs ή .exe εγκαταστάτες. Ονομάστε το &lt;AppID&gt;_&lt;Παιχνίδι&gt;_Fix.zip και υπολογίστε SHA-256 στο PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Η ρίζα του .zip πρέπει να αντικατοπτρίζει απευθείας τον φάκελο εγκατάστασης του παιχνιδιού (χωρίς επιπλέον υποφάκελο). Συμπεριλάβετε μόνο ελαφριά αρχεία, ποτέ saves, logs ή .exe εγκαταστάτες. Ονομάστε το &lt;AppID&gt;_&lt;Παιχνίδι&gt;_Fix.zip και υπολογίστε SHA-256 στο PowerShell:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Τοπική επαλήθευση πριν την υποβολή</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Κρατήστε αντίγραφο των αρχικών αρχείων, αποσυμπιέστε το .zip και επιβεβαιώστε την εκκίνηση και πραγματική σύνδεση σε lobby. Ελέγξτε επίσης την καθαρή επαναφορά στα αρχικά αρχεία.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Προειδοποίηση: μην δοκιμάζετε ποτέ στον κύριο λογαριασμό σας σε παιχνίδια με επίσημο anti-cheat.</value></data>
@@ -963,7 +963,7 @@ SHA-256 {3}
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Ανοίξτε Issue ή Pull Request στο ArthurS357/LuaTools-Catalog επισυνάπτοντας το .zip, το SHA-256 hash, το δοκιμασμένο build και βήματα ελέγχου πριν προστεθεί στο fixes-v1.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Αντιγραφή προτύπου υποβολής</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Το πρότυπο υποβολής αντιγράφηκε στο πρόχειρο.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Αδύνατη η πρόσβαση στο πρόχειρο — κλείστε την εφαρμογή που το κλειδώνει και δοκιμάστε ξανά.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Αδύνατη η πρόσβαση στο πρόχειρο: κλείστε την εφαρμογή που το κλειδώνει και δοκιμάστε ξανά.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Παιχνίδι</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Δοκιμασμένο build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Συμπεριλαμβανόμενα αρχεία</value></data>
@@ -1061,7 +1061,7 @@ SHA-256 {3}
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Δεν έχει σαρωθεί ακόμα</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Σάρωση…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Υγιές</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Το Steam ενημερώθηκε — συνιστάται έλεγχος</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Το Steam ενημερώθηκε · συνιστάται έλεγχος</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Απαιτείται προσοχή</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Εντοπίστηκε σφάλμα</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Τελευταίος έλεγχος: δεν εκτελέστηκε σε αυτή τη συνεδρία</value></data>
@@ -1085,7 +1085,7 @@ SHA-256 {3}
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Δεν είναι δυνατός ο έλεγχος αρχείων μηχανής χωρίς έγκυρο φάκελο Steam.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Πρόσφατα αρχεία καταγραφής μηχανής</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Δεν βρέθηκαν πρόσφατα αρχεία καταγραφής του AmethystTool.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Ελέγχθηκαν {0} αρχείο(α) καταγραφής από την τελευταία συνεδρία — κανένα σφάλμα hook, υπογραφής ή Lua sandbox.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Ελέγχθηκαν {0} αρχείο(α) καταγραφής από την τελευταία συνεδρία: κανένα σφάλμα hook, υπογραφής ή Lua sandbox.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Βρέθηκαν {0} κρίσιμο(α) σφάλμα(τα) hook/υπογραφής σε {1} αρχείο(α) καταγραφής.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Βρέθηκαν {0} αποκλεισμός(οί) Lua sandbox σε {1} αρχείο(α) καταγραφής.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Βρέθηκαν {0} κρίσιμα σφάλματα και {1} αποκλεισμοί Lua sandbox σε {2} αρχείο(α) καταγραφής.</value></data>
@@ -1099,7 +1099,7 @@ SHA-256 {3}
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Ορισμένοι τοπικοί έλεγχοι υγείας απαιτούν την προσοχή σας.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η ολοκλήρωση του ελέγχου υγείας: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Δεν ήταν δυνατός ο έλεγχος του {0} αυτήν τη στιγμή επειδή χρησιμοποιείται από το Steam ή άλλη διεργασία.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>Το AmethystTool είναι ανενεργό — ένα άλλο backend καταλαμβάνει τη θύρα proxy του Steam.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>Το AmethystTool είναι ανενεργό: ένα άλλο backend καταλαμβάνει τη θύρα proxy του Steam.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>Το AmethystTool δεν είναι εγκατεστημένο στο Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Δεν ήταν δυνατή η ανάγνωση αρχείων της μηχανής όσο βρίσκονται σε χρήση: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Τα βασικά αρχεία του AmethystTool υπάρχουν, αλλά λείπουν εργαλεία συντήρησης από το tools/: {0}</value></data>

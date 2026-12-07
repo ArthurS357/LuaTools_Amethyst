@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Kodun var mı? Discord'da /login komutunu çalıştır ve buraya gir.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Kullan</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kodun süresi doldu — /login komutunu tekrar çalıştır.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kodun süresi doldu. /login komutunu tekrar çalıştır.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Geçersiz veya bilinmeyen kod.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Sunucu hatası — tekrar dene.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Sunucu hatası. Tekrar dene.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Hesabını bağlamayı tamamla</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Geçici bir Discord hesabıyla giriş yaptın. lua.tools'ta oturum aç, ardından /login komutunu tekrar çalıştır ve tam hesabını bağlamak için kodu gir.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Kapat</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>Bugün {0}/{1} istek</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>Bugün {0}/{1} · {2} tarihinde sona erer</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Bu geçerli bir anahtara benzemiyor.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Anahtar doğrulanamadı — geçersiz, süresi dolmuş olabilir veya Hubcap'e ulaşılamıyor.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Anahtar doğrulanamadı: geçersiz, süresi dolmuş olabilir veya Hubcap'e ulaşılamıyor.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Yenile</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Dil</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Uygulamanın görüntüleme dilini seçin. Yeniden başlatmadan sonra uygulanır.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Ayrıntıları görüntüle</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Steam denetleniyor…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam algılandı · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam bulunamadı — konumunu Ayarlar'da belirtin.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam bulunamadı. Konumunu Ayarlar'da belirtin.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Misafir olarak geziniyor</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Giriş yapıldı</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>{0} olarak giriş yapıldı</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Gizlilik</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam durumu</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Aktif arka uç</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>LuaTools ile eklenen oyunların kilidini açmak için kullanılan arka ucu değiştirin — aynı anda yalnızca biri etkin.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>LuaTools ile eklenen oyunların kilidini açmak için kullanılan arka ucu değiştirin, aynı anda yalnızca biri etkin.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Güncellemeleri denetle</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ETKİN</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>ÖNERİLEN</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Dosyalarının değiştirilebilmesi için Steam kapatılacak, ardından otomatik olarak yeniden başlatılacaktır. Çalışan tüm oyunlar veya indirmeler duracaktır.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>İptal</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Steam'i kapat ve devam et</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Eski güzel SteamTools — Çinliler tarafından yapıldı, dünya tarafından sevildi. Tüm bu akımı başlatan kilit açıcı (GreenLuma diye bir şey yok, şşş). ⚠️ ŞU AN ÇALIŞMIYOR, AŞAĞIDAKİ BETTERSTEAMTOOLS'Yİ KULLANIN</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Eski güzel SteamTools: Çinliler tarafından yapıldı, dünya tarafından sevildi. Tüm bu akımı başlatan kilit açıcı (GreenLuma diye bir şey yok, şşş). ⚠️ ŞU AN ÇALIŞMIYOR, AŞAĞIDAKİ BETTERSTEAMTOOLS'Yİ KULLANIN</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>SteamTools'un sıfırdan yeniden yapımı. Neredeyse her açıdan SteamTools'tan daha iyi.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>BetterSteamTools'un (OST) en son kaynaktan alınan gecelik derlemesi. En yeni düzeltmeler, ancak daha az kararlı olabilir.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>DENEYSEL</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Buna geç</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Kaldır</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>{0} kaldırılsın mı?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Bu modun steam.exe yanına koyduğu dosyalar silinmez; Steam klasörünüzdeki bir yedek klasörüne taşınır. Başka bir kurulumun hâlâ ihtiyaç duyduğu dosya yerinde bırakılır. Steam kapatılır ve sizin için yeniden açılmaz — hazır olduğunuzda kendiniz açın.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Bu modun steam.exe yanına koyduğu dosyalar silinmez; Steam klasörünüzdeki bir yedek klasörüne taşınır. Başka bir kurulumun hâlâ ihtiyaç duyduğu dosya yerinde bırakılır. Steam kapatılır ve sizin için yeniden açılmaz. Hazır olduğunuzda kendiniz açın.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>LuaTools bu mod için bir kurulum kaydına sahip değil, bu yüzden steam.exe yanındaki hangi dosyaların kendisine ait olduğunu kanıtlayamaz. Kayıt oluşturmak için uygulamadan yeniden kurun ya da dosyaları kendiniz silin.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Mod kaldırıldı</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>{0} yeniden kurulsun mu?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>{0} moduna geçilsin mi?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mod güncellendi</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} kuruldu — Steam yeniden başlatılıyor.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} kuruldu. Steam yeniden başlatılıyor.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} kuruldu. Kullanmak için Steam'i başlatın.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Kurulum başarısız</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Bir şeyler ters gitti.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Dosyalara gözat…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>.lua / .manifest / .zip dosyalarını seçin</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Tüm dosyalar|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Kurulacak bir şey yok — .lua, .manifest veya .zip dosyaları bırakın.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Kurulacak bir şey yok: .lua, .manifest veya .zip dosyaları bırakın.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>"{0}" değiştirilsin mi?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Depo/DLC değişikliği yok — aynı içerik.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Depo/DLC değişikliği yok: aynı içerik.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Hiçbir şey kurulmadı (iptal edildi veya tanınmayan dosya adları).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifesto</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0}, Steam'e kuruldu.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} dosya başarısız oldu — Steam'i kapatıp yeniden deneyin.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} dosya başarısız oldu. Steam'i kapatıp yeniden deneyin.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Uygulamak için Steam'i yeniden başlatın.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Ada veya App ID'ye göre ara...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Steam DRM'si kaldırılsın mı?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Bu, SteamStub DRM'sini kaldırmak için oyunun yürütülebilir dosyasında Steamless'i çalıştırır. Orijinal .exe önce .bak olarak yedeklenir. Bazı oyunlar sonrasında Steam'de dosya doğrulaması gerektirebilir. Devam edilsin mi?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} işlendi, {1} değişmedi.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Oyun klasörü bulunamadı — yüklü mü?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Oyun klasörü bulunamadı. Yüklü mü?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>DRM kaldırılamadı. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>App ID'yi kopyalamak için tıklayın</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Depo bilgileri yükleniyor…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Steam'de var ama lua'nızda yok (genellikle sansürlü veya kara listeye alınmış depolar)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Bozuk, yayınlanmamış veya paylaşılan yeniden dağıtılabilir depolar — genellikle endişelenecek bir şey yok</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Bozuk, yayınlanmamış veya paylaşılan yeniden dağıtılabilir depolar: genellikle endişelenecek bir şey yok</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Temizle</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Seçilenleri sil</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Oyunlarınız yükleniyor…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>{0} uygulamanın ayrıntıları alınıyor</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Filtrelerinizle eşleşen oyun yok.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Henüz lua dosyası bulunamadı. Ekle sekmesinden bir oyun ekleyin.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam konumu bulunamadı — Ayarlar'da belirtin.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam konumu bulunamadı. Ayarlar'da belirtin.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Bulunamadı</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Bu oyun artık kitaplığınızda değil.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Kitaplık yenilendi</value></data>
@@ -279,21 +279,21 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifesto</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Düzeltme</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} düzeltme</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Düzeltmeler yüklenemedi — bağlantınızı kontrol edin.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Düzeltmeler yüklenemedi. Bağlantınızı kontrol edin.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Henüz kullanılabilir düzeltme yok.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Düzeltmeleri indirmek için Discord ile giriş yapın.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Giriş gerekli</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>İndirme başarısız</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Bir şeyler ters gitti — tekrar deneyin.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Bir şeyler ters gitti. Tekrar deneyin.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Kurulum başarısız</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Kurulamadı — Steam'i kapatın (veya Steam'i yeniden başlatın) ve tekrar deneyin.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Kurulamadı: Steam'i kapatın (veya Steam'i yeniden başlatın) ve tekrar deneyin.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Düzeltme kuruldu</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>{0} manifestosu kuruldu — Steam yeniden başlatılıyor.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>{0} manifestosu kuruldu. Steam yeniden başlatılıyor.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>{0} manifestosu kuruldu. Uygulamak için Steam'i yeniden başlatın.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Oyun bulunamadı</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Önce {0} oyununu Steam'e kurun, ardından düzeltmeyi uygulayın.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Düzeltme kısmen uygulandı</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} dosya yazılamadı — oyunu kapatıp tekrar deneyin.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} dosya yazılamadı. Oyunu kapatıp tekrar deneyin.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Düzeltme uygulandı</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>{0} düzeltmesi oyun klasörüne çıkarıldı.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Düzeltme uygulanamadı</value></data>
@@ -322,19 +322,19 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Add_NoKey" xml:space="preserve"><value>ANAHTAR YOK</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>.lua indir</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Oluşturuluyor…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>.lua dosyasını steam\config\stplug-in içine koyun — ana oyunun da eklendiğinden emin olun. Günlük sınırınıza dahildir (25/gün).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>.lua dosyasını steam\config\stplug-in içine koyun. Ana oyunun da eklendiğinden emin olun. Günlük sınırınıza dahildir (25/gün).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Dosyalar zaten sizde mi?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>DLC kilit açmalarını görüntülemek için Discord ile giriş yapın.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>İndirmek için Discord ile giriş yapın.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Bu DLC'nin ana oyunu belirlenemedi</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Bir şeyler ters gitti — bağlantınızı kontrol edip tekrar deneyin.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>İndirme başarısız — bağlantınızı kontrol edip tekrar deneyin.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Bir şeyler ters gitti. Bağlantınızı kontrol edip tekrar deneyin.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>İndirme başarısız. Bağlantınızı kontrol edip tekrar deneyin.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>"{0}" değiştirilsin mi?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Depo/DLC değişikliği yok — aynı içerik.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Kurulum iptal edildi — mevcut dosyalar değiştirilmedi.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>{0} dosya kurulamadı — Steam'i kapatın (veya Steam'i Yeniden Başlat'ı kullanın) ve tekrar deneyin.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} eklendi — lua + {1} manifesto. Uygulamak için Steam'i yeniden başlatın.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} eklendi — Steam manifestoları getirecek. Uygulamak için Steam'i yeniden başlatın.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Depo/DLC değişikliği yok: aynı içerik.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Kurulum iptal edildi: mevcut dosyalar değiştirilmedi.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>{0} dosya kurulamadı. Steam'i kapatın (veya Steam'i Yeniden Başlat'ı kullanın) ve tekrar deneyin.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} eklendi: lua + {1} manifesto. Uygulamak için Steam'i yeniden başlatın.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} eklendi. Steam manifestoları getirecek. Uygulamak için Steam'i yeniden başlatın.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>SteamDB'de aç</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>PAYLAŞILAN</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Bu, kurulu lua'yı değiştirir. Nelerin değiştiğini inceleyin:</value></data>
@@ -354,14 +354,14 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>İlk kullanılabilir kaynaktan otomatik indir</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Bu oyun için kullanılabilir kaynak bulunamadı</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· {0} aracılığıyla</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools Steam eklentisi! — Artık Shittenium yerine LuaLoader kullanıyor</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools Steam eklentisi! Artık Shittenium yerine LuaLoader kullanıyor</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Durum</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Güncelleme mevcut</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Kurulu sürüm</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Ön yüz</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Yükleyici (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium algılandı — LuaTools onun yanında çalışır. Kurulum, yalnızca LuaLoader enjekte etsin diye bu eklentinin Millennium'a ait kopyasını devre dışı bırakır.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader, Steam klasörünüze kurulur. Bu uygulama arka uç olarak çalışır — sistem tepsisinden kapatırsanız eklenti artık çalışmaz!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium algılandı: LuaTools onun yanında çalışır. Kurulum, yalnızca LuaLoader enjekte etsin diye bu eklentinin Millennium'a ait kopyasını devre dışı bırakır.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader, Steam klasörünüze kurulur. Bu uygulama arka uç olarak çalışır. Sistem tepsisinden kapatırsanız eklenti artık çalışmaz!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Kur</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Güncelle</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Yeniden kur</value></data>
@@ -375,7 +375,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>bilinmiyor</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>çevrimdışı</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Güncellemeleri denetlemek için GitHub'a ulaşılamadı.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Başka bir program zaten 8080 portunu kullanıyor — eklentinin tarayıcı köprüsü çalışmayabilir. O portu kullanan şeyi kapatın ve yeniden yükleyin veya Steam'i yeniden başlatın.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Başka bir program zaten 8080 portunu kullanıyor: eklentinin tarayıcı köprüsü çalışmayabilir. O portu kullanan şeyi kapatın ve yeniden yükleyin veya Steam'i yeniden başlatın.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Bu, yükleyiciyi uygulamak için Steam'i kapatıp yeniden başlatacak. Devam edilsin mi?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Steam'i yeniden başlat</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Eklenti</value></data>
@@ -428,8 +428,8 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Builds_Delete_Body" xml:space="preserve"><value>“{0}” kayıtlı ön ayarlarınızdan kaldırılacak. Bu, oyunun kendisini etkilemez.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Kullanımda olan ön ayar silinemez.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Artık “{0}” kullanılıyor. Etkili olması için Steam'i yeniden başlatın.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Ön ayar değiştirilemedi — lua dosyası kullanımda olabilir.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Kaydedilemedi — lua dosyası kullanımda olabilir.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Ön ayar değiştirilemedi: lua dosyası kullanımda olabilir.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Kaydedilemedi: lua dosyası kullanımda olabilir.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Ön ayar olarak kaydedildi.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>“{0}” içine kaydet</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Yeni olarak kaydet</value></data>
@@ -439,7 +439,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Açık: bu deponun şifre çözme anahtarı uygulanır. Kapalı: depo hiç açılmaz. (addappid satırını yorum satırı yapar veya çıkarır.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Depoları ada, kimliğe veya türe göre ara…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Aramanızla eşleşen depo yok.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Uygulanmamış bir ön ayarı düzenliyorsunuz — değişiklikler doğrudan ona kaydedilir ve siz Uygula'ya basana kadar Steam uygulanmış ön ayarı kullanmaya devam eder.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Uygulanmamış bir ön ayarı düzenliyorsunuz: değişiklikler doğrudan ona kaydedilir ve siz Uygula'ya basana kadar Steam uygulanmış ön ayarı kullanmaya devam eder.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Başlatma seçenekleri…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Başlatma seçenekleri</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Steam'in uygulama önbelleği okunuyor…</value></data>
@@ -456,7 +456,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Launch_Field_Os" xml:space="preserve"><value>İşletim sistemi</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Tür</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Yalnızca şu dalda</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Bu seçeneğin sınırlı olduğu dalın adı — örneğin beta, default, development. Her dalda göstermek için boş bırakın.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Bu seçeneğin sınırlı olduğu dalın adı, örneğin beta, default, development. Her dalda göstermek için boş bırakın.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Yalnızca DLC sahipliğinde (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Kurulum yolu: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Değişiklikleri uygulamak Steam'i kapatıp yeniden açar.</value></data>
@@ -466,7 +466,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Bu, başlatma seçeneklerini Steam'deki hâline döndürür ve değişikliklerinizi siler. Steam kapatılıp yeniden açılacak. Devam edilsin mi?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Bu oyun değiştirilmemiş, dolayısıyla geri yüklenecek bir şey yok.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Steam'e şimdi uygulansın mı?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Değişiklikleriniz kaydedildi. Bunları Steam'e yazmak için Steam'in kapatılıp yeniden açılması gerekir — şimdi yapılsın mı? Daha sonra uygulamak için İptal'i seçin.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Değişiklikleriniz kaydedildi. Bunları Steam'e yazmak için Steam'in kapatılıp yeniden açılması gerekir. Şimdi yapılsın mı? Daha sonra uygulamak için İptal'i seçin.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Kaydedildi. Steam'i yeniden başlatabileceğiniz zaman bu pencereden uygulayın.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Başlatma seçenekleri uygulandı.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Başlatma seçenekleri uygulandı. Steam yeniden başlatıldı.</value></data>
@@ -486,7 +486,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam bu oyunu açmayı reddetti. Steam'in doğru yüklendiğinden emin olun.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam başlatılamadı. Konumunu Ayarlar'da belirtip tekrar deneyin.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool kuruldu. Yüklenmesi için Steam yeniden başlatıldı.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>AmethystTool kurulumu başarısız: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>En son AmethystTool sürümü {0} yayımlamıyor.</value></data>
@@ -509,8 +509,8 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Bu eklenti kaldırılsın mı?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Dosyalarının kaldırılabilmesi için Steam kapatılacak ve sizin yerinize yeniden AÇILMAYACAK. Kaldırılan her şey Steam klasörünüzdeki bir yedek klasöründe saklanır.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Kaldırıldı. Dosyalar Steam klasörünüzdeki bir yedek klasöründe saklandı.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Kaldırıldı. Steam kapatıldı — hazır olduğunuzda yeniden açın. Dosyalar Steam klasörünüzdeki bir yedek klasöründe saklandı.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Kaldırılacak bir şey yok — o dosyalar zaten yok.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Kaldırıldı. Steam kapatıldı. Hazır olduğunuzda yeniden açın. Dosyalar Steam klasörünüzdeki bir yedek klasöründe saklandı.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Kaldırılacak bir şey yok: o dosyalar zaten yok.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Bu eklenti için kurulum kaydı yok, bu yüzden hiçbir şey kaldırılmadı.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} korundu: kurulu başka bir araç hâlâ kullanıyor. Yalnızca kurulum kaydı kaldırıldı.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Kaldırma başarısız: {0}</value></data>
@@ -533,10 +533,10 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Düzeltme kısmen geri alındı</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} dosya geri yüklenemedi. Oyunu kapatıp tekrar deneyin.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam konumu bulunamadı — Ayarlar'da belirtin.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam konumu bulunamadı. Ayarlar'da belirtin.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>İndirme açılamadı: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} artık kullanılamıyor.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>GitHub'a ulaşılamadı — bağlantınızı kontrol edip tekrar deneyin.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>GitHub'a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>Sürümde beklenen indirme yok.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>İndirme doğrulamayı geçemedi (sha256 uyuşmazlığı veya yayımlanmış digest yok).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>İndirmede eksik: {0}.</value></data>
@@ -548,17 +548,17 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Oturum yenileme başarısız ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Oturum yenileme boş bir oturum döndürdü.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Giriş reddedildi.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>İndirme bağlantısı boştu — tekrar deneyin.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>İndirme bağlantısı boştu. Tekrar deneyin.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>Sunucu, bu uygulamanın izlemeyeceği bir indirme bağlantısı gönderdi. Lütfen bildirin.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>İndirme başarısız ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>İndirme {0} saniye boyunca veri göndermeyi durdurdu — tekrar deneyin.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Eklenti güncelleniyor — Steam yeniden başlatılacak.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>İndirme {0} saniye boyunca veri göndermeyi durdurdu. Tekrar deneyin.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Eklenti güncelleniyor. Steam yeniden başlatılacak.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools başlatılamadı.&#10;&#10;{0}&#10;&#10;Ayrıntılar şuraya yazıldı:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Steam klasörüne {0} dosya yazılamadı — erişim reddedildi. Steam, yönetici hakları gerektiren bir konuma (ör. Program Files) kurulmuş görünüyor. Steam'i kapatın, ardından bu modu uygulamak için LuaTools'u bir kez yönetici olarak çalıştırın.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>{0} dosya yazılamadı — Steam'i kapatıp tekrar deneyin.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Steam klasörüne {0} dosya yazılamadı: erişim reddedildi. Steam, yönetici hakları gerektiren bir konuma (ör. Program Files) kurulmuş görünüyor. Steam'i kapatın, ardından bu modu uygulamak için LuaTools'u bir kez yönetici olarak çalıştırın.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>{0} dosya yazılamadı. Steam'i kapatıp tekrar deneyin.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Eklenti</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap bu anahtarı reddetti. Tamamen kopyalandığından ve süresinin dolmadığından emin ol.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap'e ulaşılamadı. Bağlantını kontrol edip tekrar dene — anahtar değiştirilmedi.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap'e ulaşılamadı. Bağlantını kontrol edip tekrar dene. Anahtar değiştirilmedi.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap şu anda bu anahtarı hız sınırına tabi tutuyor. Biraz sonra tekrar dene.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Hubcap anahtarının süresi {0} tarihinde doldu. Hubcap kaynaklarını kullanmaya devam etmek için yenisini doğrula.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Hubcap anahtarının süresi bugün doluyor ({0}). Çalışmayı bırakmadan önce yenisini al.</value></data>
@@ -573,7 +573,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} saniye</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} dakika</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} saat</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Tüm uygulamayı yeniden renklendirir — pencere, kartlar ve metin, yalnızca vurgular değil.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Tüm uygulamayı yeniden renklendirir: pencere, kartlar ve metin, yalnızca vurgular değil.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Başlangıç</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>LuaTools dosyaları üzerinde çalışabilsin diye Steam kapatılıyor…</value></data>
@@ -581,11 +581,11 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam kapanmadı</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam'den kapanması istendi ancak hâlâ çalışıyor.
 
-Zorla kapatılsın mı? Steam'in henüz kaydetmediği her şey kaybolabilir. Çalışır durumda bırakmak için Hayır'ı seç — LuaTools, Steam çalışırken dosyalarını değiştiremez.</value></data>
+Zorla kapatılsın mı? Steam'in henüz kaydetmediği her şey kaybolabilir. Çalışır durumda bırakmak için Hayır'ı seç. LuaTools, Steam çalışırken dosyalarını değiştiremez.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam hâlâ çalışıyor, bu yüzden hiçbir şey değiştirilmedi. Hazır olduğunda Steam'i kapat ve LuaTools'u yeniden başlat.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools işini bitirdi. Steam tekrar açılsın mı?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Steam'i aç</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam başlatılamadı — kendi kısayolundan aç.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam başlatılamadı. Kendi kısayolundan aç.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam zaten çalışıyor</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>Hook'un takılabilmesi için LuaTools'un Steam'i kendisinin başlatması (veya kapalı bulması) gerekiyor. Steam şimdi yeniden başlatılsın mı?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Steam'i yeniden başlat</value></data>
@@ -642,20 +642,20 @@ Zorla kapatılsın mı? Steam'in henüz kaydetmediği her şey kaybolabilir. Ça
   <data name="About_Changelog_Title" xml:space="preserve"><value>Yenilikler</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Değişiklik günlüğünü göster</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Değişiklik günlüğünü gizle</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Kendini güncelleme kapalı — bu sürüm kendi başına hiçbir şey indirmez</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Kendini güncelleme açık — sürümler başlangıçta denetlenir</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Kendini güncelleme kapalı: bu sürüm kendi başına hiçbir şey indirmez</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Kendini güncelleme açık: sürümler başlangıçta denetlenir</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Orijinal proje (madoiscool). Uyarı: telemetri ve DonateKeys sistemi içerir.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Önce yüklenenler</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Uyarı</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Bu kaynak {0} için manifest sağlamadı. Steam'deki indirme başarısız olabilir. {1} kaynağını öneriyoruz.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Kaynak</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Eklenti kaynağı</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Her geliştirici eklentinin kendi sürümünü yayımlar. Yüklenmesini istediğini seç — LuaTools yalnızca etkin kaynağı yükler ve asla kendi kendine geçiş yapmaz.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Her geliştirici eklentinin kendi sürümünü yayımlar. Yüklenmesini istediğini seç. LuaTools yalnızca etkin kaynağı yükler ve asla kendi kendine geçiş yapmaz.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>geliştiren: {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Etkin</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Varsayılan</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Bu kaynaktan yüklendi.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Etkin kaynak — henüz yüklenmedi.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Etkin kaynak: henüz yüklenmedi.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Kullanılabilir. Bunun yerine bu geliştiriciden yüklemek için seç.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>En son</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Bu kaynağı kullan</value></data>
@@ -684,9 +684,9 @@ Doğrulandı: {4}</value></data>
 
 Bu, lua dosyasını, yanındaki sürüm lua'larını ve kayıtlı tüm sürümleri siler. Geri alınamaz.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} Depolar'dan kaldırıldı.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} için dosya kalmamıştı — listeden kaldırıldı.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} için dosya kalmamıştı: listeden kaldırıldı.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>{0} tamamen kaldırılamadı: {1}. Steam'i kapatıp tekrar dene.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Giriş zaman aşımına uğradı — tarayıcı hiç geri dönmedi. Kodla da giriş yapabilirsin: Discord sunucusunda /login komutunu çalıştır, ardından kodu Ayarlar'a yapıştır.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Giriş zaman aşımına uğradı: tarayıcı hiç geri dönmedi. Kodla da giriş yapabilirsin: Discord sunucusunda /login komutunu çalıştır, ardından kodu Ayarlar'a yapıştır.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Giriş başlatılamadı: 53789 numaralı bağlantı noktası zaten kullanımda. Diğer giriş denemelerini kapatıp tekrar dene.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>Giriş sunucusu şu anda yanıt vermiyor, bu yüzden tarayıcıdaki Discord girişi büyük olasılıkla zaman aşımına uğrayacak. Bunun yerine kodla giriş yapabilirsin: Discord sunucusunda /login komutunu çalıştır ve kodu Ayarlar'a gir.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Giriş iptal edildi. Tekrar deneyebilir veya elle kod kullanabilirsin (Discord'da /login komutunu çalıştır).</value></data>
@@ -712,7 +712,7 @@ Etkinleştirilsin mi?</value></data>
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Bu LuaTools Amethyst olmayabilir</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Bu ikili dosya kendini LuaTools Amethyst olarak tanıtmıyor. Üzerine resmî bir LuaTools sürümü yüklediysen analitik ve Steam anahtar yüklemesi yeniden etkin. Gizlilik sürümünü geri almak için Amethyst deposundan yeniden yükle.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>İndirme reddedildi</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0}, bir güvenlik denetiminden geçemediği için yüklenmedi — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0}, bir güvenlik denetiminden geçemediği için yüklenmedi: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Hakkında</value></data>
   <data name="About_Title" xml:space="preserve"><value>LuaTools Amethyst Hakkında</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Bu nedir</value></data>
@@ -720,14 +720,14 @@ Etkinleştirilsin mi?</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Sürüm</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Güncellemeler</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Otomatik güncellemeler AÇIK. LuaTools Amethyst başlangıçta aşağıdaki depoyu denetler ve güncellemeleri arka planda yükler.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Otomatik güncellemeler KAPALI — hiçbir güncelleme isteği yapılmaz. Açmak için settings.json'a “AppUpdateRepos” ekle veya aşağıdaki depodan elle güncelle.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Otomatik güncellemeler KAPALI: hiçbir güncelleme isteği yapılmaz. Açmak için settings.json'a “AppUpdateRepos” ekle veya aşağıdaki depodan elle güncelle.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Güncelleme kaynağı</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Güncellemeleri denetle</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Denetleniyor…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>En son sürümü kullanıyorsun.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Bir güncelleme indirildi. LuaTools'u kapattığında uygulanacak.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Güncellemeler denetlenemedi. Bağlantını ve yapılandırılmış depoyu kontrol et.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Otomatik güncellemeler devre dışı — önce settings.json içinde “AppUpdateRepos” ayarını yapılandır.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Otomatik güncellemeler devre dışı. Önce settings.json içinde “AppUpdateRepos” ayarını yapılandır.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Depoyu aç</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>settings.json klasörünü aç</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Güncellemeleri elle yapılandırma</value></data>
@@ -735,7 +735,7 @@ Etkinleştirilsin mi?</value></data>
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Depoları indir…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Depo indirme bu sürümde kullanılamıyor: indirme aracı için doğrulanmış bir pin yok.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Depo içeriğini indir</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Ham dosyalar doğrudan Steam'in CDN'inden anonim olarak çekilir. Hiçbir şey yüklenmez — depolar, dilediğin gibi kullanman için aşağıdaki klasöre yazılır.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Ham dosyalar doğrudan Steam'in CDN'inden anonim olarak çekilir. Hiçbir şey yüklenmez: depolar, dilediğin gibi kullanman için aşağıdaki klasöre yazılır.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Bu oyunun hiçbir deposu indirilemiyor. Hem lua'dan bir şifre çözme anahtarına hem de Steam tarafından yayımlanmış bir manifest'e ihtiyaçları var.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>bu sürümde anahtar yok</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam manifest yayımlamıyor</value></data>
@@ -757,10 +757,10 @@ Etkinleştirilsin mi?</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Klasörü aç</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Kısmi indirme kaldırılsın mı?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>İndirme, {1} içinde {0} dosya oluşturulduktan sonra iptal edildi. Yalnızca bu dosyalar silinsin mi? Orada zaten olanlara dokunulmaz.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Bazı dosyalar silinemedi — hâlâ kullanımda olabilirler. Biraz sonra tekrar dene.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Bazı dosyalar silinemedi: hâlâ kullanımda olabilirler. Biraz sonra tekrar dene.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Depo indirme bu sürümde kapalı, çünkü indirme aracı için doğrulanmış bir pin taşımıyor.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>Depo indiricisi edinilemedi veya gelen şey doğrulamadan geçemedi.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steam konumu bulunamadı — Ayarlar'dan belirle.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steam konumu bulunamadı. Ayarlar'dan belirle.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Bu oyun için depo şifre çözme anahtarı bulunamadı.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>{0} deposunun kullanılabilir bir şifre çözme anahtarı yok.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>{0} deposu için saklanan anahtar, manifest'iyle eşleşmiyor.</value></data>
@@ -802,7 +802,7 @@ Etkinleştirilsin mi?</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>İndirme geçmişindeki {0} kaydın tümü kaldırılsın mı? Dosyalara dokunulmaz.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Uygulama kapanırken kesintiye uğradı.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>İptal edildi.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Pano başka bir program tarafından kullanılıyor — hiçbir şey kopyalanmadı.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Pano başka bir program tarafından kullanılıyor: hiçbir şey kopyalanmadı.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Bu konum artık yok: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>“{0}” reddedildi: bir manifest'in adı &lt;depot&gt;_&lt;manifest&gt;.manifest olmalıdır (yalnızca rakamlar).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Kayıtlı sürümler (etkin lua yok)</value></data>
@@ -866,7 +866,7 @@ Etkinleştirilsin mi?</value></data>
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Özel</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>KULLANICI YÖNETİMLİ</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Steam klasöründeki kendi unlocker DLL dosyalarınızı yönetin. LuaTools Amethyst herhangi bir DLL kurmadan, kontrol etmeden veya gerektirmeden yalnızca config\stplug-in içindeki .lua dosyalarını yönetir.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Sizin tarafınızdan yönetiliyor — Steam DLL dosyalarına dokunulmaz</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Sizin tarafınızdan yönetiliyor: Steam DLL dosyalarına dokunulmaz</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Özel Modu Kullan</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Özel mod etkin</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst artık Steam DLL dosyalarını değiştirmeden yalnızca config\stplug-in içindeki .lua dosyalarını yönetecek.</value></data>
@@ -955,7 +955,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Nasıl çalışır ve ne zaman tersine mühendislik gerekir</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Çoğu online fix, ikili dosyalara dokunmadan oyun klasöründeki wrapper/overlay dosyalarıyla (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) API veya lobi çağrılarını yönlendirir. İçe aktarımları, dizeleri veya protokolü incelemek yalnızca özel kimlik doğrulama, bütünlük kontrolü veya şifreli paketler varsa gerekir.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. .zip yapısı ve SHA-256 özeti</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>.zip kök dizini doğrudan oyunun kurulum köküne karşılık gelmelidir (fazladan kapsayıcı klasör olmadan). Yalnızca hafif yama dosyalarını ekleyin — asla kayıt, günlük veya .exe yükleyici koymayın. Arşivi &lt;AppID&gt;_&lt;Oyun&gt;_Fix.zip olarak adlandırın ve PowerShell'de SHA-256 hesaplayın:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>.zip kök dizini doğrudan oyunun kurulum köküne karşılık gelmelidir (fazladan kapsayıcı klasör olmadan). Yalnızca hafif yama dosyalarını ekleyin, asla kayıt, günlük veya .exe yükleyici koymayın. Arşivi &lt;AppID&gt;_&lt;Oyun&gt;_Fix.zip olarak adlandırın ve PowerShell'de SHA-256 hesaplayın:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Göndermeden önce yerel doğrulama</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Orijinal dosyaları yedekleyin, .zip'i çıkarın ve hem başlatmayı hem gerçek lobi bağlantısını doğrulayın. Ayrıca temiz kaldırmanın orijinal dosyalara eksiksiz döndürdüğünü onaylayın.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Uyarı: resmi veya çekirdek düzeyli anti-cheat korumalı oyunlarda kesinlikle ana hesabınızda test etmeyin.</value></data>
@@ -963,7 +963,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>ArthurS357/LuaTools-Catalog deposunda .zip paketini, SHA-256 özetini, test edilen derlemeyi ve doğrulama adımlarını ekleyerek fixes-v1 incelemesi için bir Issue veya Pull Request açın.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Gönderim şablonunu kopyala</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Gönderim şablonu panoya kopyalandı.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Panoya erişilemedi — panoyu tutan uygulamayı kapatıp tekrar deneyin.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Panoya erişilemedi: panoyu tutan uygulamayı kapatıp tekrar deneyin.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Oyun</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Test edilen derleme</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Eklenen dosyalar</value></data>
@@ -1061,7 +1061,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Henüz taranmadı</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Taranıyor…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Sağlıklı</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam güncellendi — kontrol önerilir</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam güncellendi · kontrol önerilir</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Dikkat gerekiyor</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Hata algılandı</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Son kontrol: bu oturumda henüz çalıştırılmadı</value></data>
@@ -1085,7 +1085,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Geçerli bir Steam klasörü olmadan motor dosyaları incelenemez.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Son motor günlükleri</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Yakın tarihli AmethystTool günlük dosyası bulunamadı.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Son oturuma ait {0} günlük dosyası incelendi — hook, imza veya Lua sandbox hatası yok.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Son oturuma ait {0} günlük dosyası incelendi: hook, imza veya Lua sandbox hatası yok.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{1} günlük dosyasında {0} kritik hook/imza hatası bulundu.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{1} günlük dosyasında {0} Lua sandbox engellemesi bulundu.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{2} günlük dosyasında {0} kritik hata ve {1} Lua sandbox engellemesi bulundu.</value></data>
@@ -1099,7 +1099,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Bazı yerel sağlık denetimleri dikkatinizi gerektiriyor.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Sağlık taraması tamamlanamadı: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Steam veya başka bir işlem tarafından kullanıldığı için {0} şu anda incelenemedi.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool etkin değil — Steam proxy yuvasını başka bir arka uç kullanıyor.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool etkin değil: Steam proxy yuvasını başka bir arka uç kullanıyor.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool, Steam içinde yüklü değil.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kullanımda olan motor dosya(ları) okunamadı: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool dosyaları mevcut ancak tools/ içindeki bakım araçları eksik: {0}</value></data>

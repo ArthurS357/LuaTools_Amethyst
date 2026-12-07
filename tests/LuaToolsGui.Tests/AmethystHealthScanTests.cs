@@ -169,9 +169,15 @@ public sealed class AmethystHealthScanTests(ThemeHost host) : IDisposable
 
         (await h.Scanner.AcceptCurrentSteamBaselineAsync()).Should().BeTrue();
 
+        // Locked against reading: the scan that follows an accept reuses its fingerprints instead of rehashing.
+        using var locked = new FileStream(
+            Path.Combine(h.SteamDir, "steam.exe"), FileMode.Open, FileAccess.ReadWrite, FileShare.None);
         var revalidated = await h.Scanner.ScanAsync();
         revalidated.OverallStatus.Should().Be(HealthOverallStatus.Healthy);
         revalidated.SteamUpdated.Should().BeFalse();
+
+        // Only that one: the next scan reads the (still locked) file again and cannot vouch for it.
+        (await h.Scanner.ScanAsync()).OverallStatus.Should().NotBe(HealthOverallStatus.Healthy);
     }
 
     // ── 3. Missing/corrupt engine files & log/sandbox failure detection ─────

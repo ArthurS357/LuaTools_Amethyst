@@ -165,8 +165,12 @@ public class HttpServerService : IHostedService
                 // ElevationGuardTests fails on a `Verb = "runas"` anywhere else; luatools-fork-policy §4
                 // lists this line as the known exception. Do not copy it.
                 //
-                using (var proc = System.Diagnostics.Process.Start(UrlAclReservation(Port, CurrentUserSid())))
-                    proc?.WaitForExit(3000);
+                // A reservation left by an old version for Everyone (S-1-1-0) makes the add below fail with
+                // "already exists", so it goes first. Reading it needs no elevation. Known limit: while that old
+                // reservation lets Start() succeed, this block never runs (no UAC prompt on a healthy start).
+                if (IsEveryoneReservation(ReadUrlAcl(Port)))
+                    RunAndWait(UrlAclRemoval(Port));
+                RunAndWait(UrlAclReservation(Port, CurrentUserSid()));
                 _listener.Start();
             }
             catch (Exception ex)
@@ -193,10 +197,44 @@ public class HttpServerService : IHostedService
     {
         if (!System.Text.RegularExpressions.Regex.IsMatch(sid, @"^S-1(-\d+)+$"))
             throw new ArgumentException("Not a SID.", nameof(sid));
-        return new System.Diagnostics.ProcessStartInfo(
-            Path.Combine(Environment.SystemDirectory, "netsh.exe"),
-            $"http add urlacl url=http://127.0.0.1:{port}/ sddl=D:(A;;GX;;;{sid})")
+        return ElevatedNetsh($"http add urlacl url=http://127.0.0.1:{port}/ sddl=D:(A;;GX;;;{sid})");
+    }
+
+    /// <summary>The elevated delete of <paramref name="port"/>'s reservation, run only for an Everyone one.</summary>
+    internal static System.Diagnostics.ProcessStartInfo UrlAclRemoval(int port) =>
+        ElevatedNetsh($"http delete urlacl url=http://127.0.0.1:{port}/");
+
+    private static System.Diagnostics.ProcessStartInfo ElevatedNetsh(string arguments) =>
+        new(NetshPath, arguments)
         { Verb = "runas", UseShellExecute = true, WorkingDirectory = Environment.SystemDirectory, CreateNoWindow = true };
+
+    private static string NetshPath => Path.Combine(Environment.SystemDirectory, "netsh.exe");
+
+    /// <summary>True when a <c>netsh http show urlacl</c> listing grants Everyone. Matched on the SDDL, which
+    /// is not localized (the account name is: "Everyone", "Todos", …).</summary>
+    internal static bool IsEveryoneReservation(string listing) =>
+        listing.Contains(";;;WD)", StringComparison.OrdinalIgnoreCase)
+        || listing.Contains(";;;S-1-1-0)", StringComparison.OrdinalIgnoreCase);
+
+    private static string ReadUrlAcl(int port)
+    {
+        using var proc = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+            NetshPath, $"http show urlacl url=http://127.0.0.1:{port}/")
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            WorkingDirectory = Environment.SystemDirectory,
+        });
+        if (proc is null) return "";
+        var output = proc.StandardOutput.ReadToEndAsync();
+        return output.Wait(3000) ? output.Result : "";
+    }
+
+    private static void RunAndWait(System.Diagnostics.ProcessStartInfo psi)
+    {
+        using var proc = System.Diagnostics.Process.Start(psi);
+        proc?.WaitForExit(3000);
     }
 
     private static string CurrentUserSid()

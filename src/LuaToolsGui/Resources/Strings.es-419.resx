@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>¿Tienes un código? Ejecuta /login en Discord e ingrésalo aquí.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Canjear</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>El código expiró — ejecuta /login de nuevo.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>El código expiró. Ejecuta /login de nuevo.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Código inválido o desconocido.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Error del servidor — inténtalo de nuevo.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Error del servidor. Inténtalo de nuevo.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Termina de vincular tu cuenta</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Iniciaste sesión con una cuenta temporal de Discord. Inicia sesión en lua.tools, luego ejecuta /login de nuevo e ingresa el código para vincular tu cuenta completa.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Descartar</value></data>
@@ -354,7 +354,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Descargar automáticamente desde la primera fuente disponible</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>No se encontraron fuentes disponibles para este juego</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· a través de {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>¡El plugin de LuaTools para Steam! — Ahora usa LuaLoader en vez de Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>¡El plugin de LuaTools para Steam! Ahora usa LuaLoader en vez de Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Estado</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Actualización disponible</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Versión instalada</value></data>
@@ -375,7 +375,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>desconocida</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>sin conexión</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>No se pudo conectar con GitHub para buscar actualizaciones.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Otro programa ya está usando el puerto 8080 — es posible que el puente del navegador del plugin no funcione. Cierra lo que esté usando ese puerto y reinstala o reinicia Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Otro programa ya está usando el puerto 8080: es posible que el puente del navegador del plugin no funcione. Cierra lo que esté usando ese puerto y reinstala o reinicia Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Esto cerrará y reiniciará Steam para aplicar el cargador. ¿Continuar?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Reiniciar Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Complemento</value></data>
@@ -486,7 +486,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam se negó a abrir este juego. Verifica que Steam esté instalado correctamente.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>No se pudo iniciar Steam. Indica su ubicación en Configuración e inténtalo de nuevo.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool instalado. Steam se reinició para cargarlo.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Error al instalar AmethystTool: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>La última versión de AmethystTool no publica {0}.</value></data>
@@ -509,7 +509,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>¿Desinstalar este complemento?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam se cerrará para poder quitar sus archivos y NO se volverá a abrir automáticamente. Todo lo que se quite queda en una carpeta de copia de seguridad dentro de la carpeta de Steam.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Quitado. Los archivos quedaron en una carpeta de copia de seguridad dentro de la carpeta de Steam.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Quitado. Steam se cerró — vuelve a abrirlo cuando quieras. Los archivos quedaron en una carpeta de copia de seguridad dentro de la carpeta de Steam.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Quitado. Steam se cerró. Vuelve a abrirlo cuando quieras. Los archivos quedaron en una carpeta de copia de seguridad dentro de la carpeta de Steam.</value></data>
   <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Nada que quitar: esos archivos ya no están.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>No hay registro de instalación para este complemento, así que no se quitó nada.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>Se conservó {0}: otra herramienta instalada todavía lo usa. Solo se quitó el registro de instalación.</value></data>
@@ -558,7 +558,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>No se pudieron escribir {0} archivo(s): cierra Steam e intenta de nuevo.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Complemento</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap rechazó esa clave. Verifica que se copió completa y que no haya vencido.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>No se pudo conectar con Hubcap. Revisa tu conexión e inténtalo de nuevo — la clave no se modificó.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>No se pudo conectar con Hubcap. Revisa tu conexión e inténtalo de nuevo. La clave no se modificó.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap está limitando las solicitudes de esta clave en este momento. Inténtalo de nuevo en unos instantes.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Tu clave de Hubcap venció el {0}. Valida una nueva para seguir usando las fuentes de Hubcap.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Tu clave de Hubcap vence hoy ({0}). Consigue una nueva antes de que deje de funcionar.</value></data>
@@ -573,7 +573,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} segundos</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minutos</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} horas</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Cambia el color de toda la aplicación — ventana, tarjetas y texto, no solo los acentos.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Cambia el color de toda la aplicación: ventana, tarjetas y texto, no solo los acentos.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Inicio</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Cerrando Steam para que LuaTools pueda trabajar con sus archivos…</value></data>
@@ -581,11 +581,11 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam no se cerró</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Se le pidió a Steam que se cerrara, pero sigue en ejecución.
 
-¿Forzar el cierre? Todo lo que Steam no haya guardado todavía podría perderse. Elige No para dejarlo abierto — LuaTools no puede modificar los archivos de Steam mientras esté en ejecución.</value></data>
+¿Forzar el cierre? Todo lo que Steam no haya guardado todavía podría perderse. Elige No para dejarlo abierto. LuaTools no puede modificar los archivos de Steam mientras esté en ejecución.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam sigue en ejecución, así que no se cambió nada. Cierra Steam y reinicia LuaTools cuando quieras.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools terminó. ¿Abrir Steam de nuevo?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Abrir Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>No se pudo iniciar Steam — ábrelo desde su propio acceso directo.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>No se pudo iniciar Steam. Ábrelo desde su propio acceso directo.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam ya se está ejecutando</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools necesita iniciar Steam él mismo (o encontrarlo cerrado) para que el hook se enganche. ¿Reiniciar Steam ahora?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Reiniciar Steam</value></data>
@@ -642,20 +642,20 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="About_Changelog_Title" xml:space="preserve"><value>Novedades</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Mostrar historial de cambios</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Ocultar historial de cambios</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Autoactualización desactivada — esta versión no descarga nada por su cuenta</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Autoactualización activada — las versiones se revisan al iniciar</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Autoactualización desactivada: esta versión no descarga nada por su cuenta</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Autoactualización activada: las versiones se revisan al iniciar</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Proyecto original (madoiscool). Aviso: contiene telemetría y el sistema DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Instalados primero</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Aviso</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Esta fuente no entregó manifests para {0}. La descarga en Steam puede fallar. Recomendamos la fuente {1}.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Fuente</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Fuente del complemento</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Cada creador publica su propia versión del complemento. Elige la que quieras instalar — LuaTools solo instala la fuente activa y nunca cambia por sí solo.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Cada creador publica su propia versión del complemento. Elige la que quieras instalar. LuaTools solo instala la fuente activa y nunca cambia por sí solo.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>de {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Activa</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Predeterminada</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Instalado desde esta fuente.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Fuente activa — aún sin instalar.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Fuente activa: aún sin instalar.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Disponible. Elígela para instalar desde este creador.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Última</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Usar esta fuente</value></data>
@@ -684,9 +684,9 @@ Verificado: {4}</value></data>
 
 Esto elimina su archivo lua, los lua de build junto a él y todas las builds guardadas. No se puede deshacer.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} se quitó de Depots.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} ya no tenía archivos — se quitó de la lista.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} ya no tenía archivos: se quitó de la lista.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>No se pudo quitar {0} por completo: {1}. Cierra Steam e inténtalo de nuevo.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>El login venció — el navegador nunca regresó. También puedes iniciar sesión con un código: ejecuta /login en el servidor de Discord y pega el código en Configuración.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>El login venció: el navegador nunca regresó. También puedes iniciar sesión con un código: ejecuta /login en el servidor de Discord y pega el código en Configuración.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>No se pudo iniciar el login: el puerto 53789 ya está en uso. Cierra cualquier otro intento de login e inténtalo de nuevo.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>El servidor de login no responde en este momento, así que el login de Discord en el navegador probablemente vencerá. Puedes iniciar sesión con un código: ejecuta /login en el servidor de Discord e ingresa el código en Configuración.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Login cancelado. Puedes volver a intentarlo o usar un código manual (ejecuta /login en Discord).</value></data>
@@ -712,7 +712,7 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Puede que este no sea LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Este binario no se identifica como LuaTools Amethyst. Si instalaste una versión oficial de LuaTools encima, la telemetría y el envío de claves de Steam vuelven a estar activos. Reinstala desde el repositorio de Amethyst para recuperar la versión con privacidad.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Descarga rechazada</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} no se instaló porque no superó una verificación de seguridad — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} no se instaló porque no superó una verificación de seguridad: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Acerca de</value></data>
   <data name="About_Title" xml:space="preserve"><value>Acerca de LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Qué es esto</value></data>
@@ -720,14 +720,14 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="About_Version_Header" xml:space="preserve"><value>Versión</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Actualizaciones</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Las actualizaciones automáticas están ACTIVADAS. LuaTools Amethyst revisa el repositorio de abajo al iniciar e instala las actualizaciones en segundo plano.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Las actualizaciones automáticas están DESACTIVADAS — no se hace ninguna solicitud de actualización. Agrega «AppUpdateRepos» a settings.json para activarlas o actualiza manualmente desde el repositorio de abajo.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Las actualizaciones automáticas están DESACTIVADAS: no se hace ninguna solicitud de actualización. Agrega «AppUpdateRepos» a settings.json para activarlas o actualiza manualmente desde el repositorio de abajo.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Fuente de actualización</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Buscar actualizaciones</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Verificando…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>Tienes la versión más reciente.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Se descargó una actualización. Se aplicará cuando cierres LuaTools.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>No se pudo buscar actualizaciones. Revisa tu conexión y el repositorio configurado.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Las actualizaciones automáticas están desactivadas — configura primero «AppUpdateRepos» en settings.json.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Las actualizaciones automáticas están desactivadas. Configura primero «AppUpdateRepos» en settings.json.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Abrir repositorio</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Abrir la carpeta de settings.json</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Configurar las actualizaciones manualmente</value></data>
@@ -735,7 +735,7 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Descargar depots…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>La descarga de depots no está disponible en esta versión: no tiene un pin verificado para la herramienta de descarga.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Descargar contenido de depot</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Los archivos sin procesar se obtienen directamente de la CDN de Steam, de forma anónima. No se instala nada — los depots se escriben en la carpeta de abajo para que los uses como quieras.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Los archivos sin procesar se obtienen directamente de la CDN de Steam, de forma anónima. No se instala nada: los depots se escriben en la carpeta de abajo para que los uses como quieras.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Ninguno de los depots de este juego se puede descargar. Necesitan una clave de descifrado del lua y un manifest publicado por Steam.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>sin clave en esta versión</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam no publica manifest</value></data>
@@ -757,10 +757,10 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>¿Quitar la descarga parcial?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>La descarga se canceló después de crear {0} archivo(s) en {1}. ¿Eliminar solo esos archivos? Lo que ya estaba allí se deja como está.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>No se pudieron eliminar algunos archivos — puede que sigan en uso. Inténtalo de nuevo en un momento.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>No se pudieron eliminar algunos archivos: puede que sigan en uso. Inténtalo de nuevo en un momento.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>La descarga de depots está desactivada en esta versión porque no tiene un pin verificado para la herramienta de descarga.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>No se pudo obtener el descargador de depots, o lo que llegó no superó la verificación.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>No se encontró la ubicación de Steam — indícala en Configuración.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>No se encontró la ubicación de Steam. Indícala en Configuración.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>No se encontraron claves de descifrado de depot para este juego.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>El depot {0} no tiene una clave de descifrado utilizable.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>La clave almacenada para el depot {0} no coincide con su manifest.</value></data>
@@ -802,7 +802,7 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>¿Quitar las {0} entradas del historial de descargas? Los archivos en sí no se tocan.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Interrumpido al cerrarse la aplicación.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Cancelado.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>El portapapeles está en uso por otro programa — no se copió nada.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>El portapapeles está en uso por otro programa: no se copió nada.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Esa ubicación ya no existe: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Rechazado '{0}': un manifest debe llamarse &lt;depot&gt;_&lt;manifest&gt;.manifest (solo dígitos).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Builds guardadas (sin lua activo)</value></data>
@@ -866,7 +866,7 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Personalizado</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>ADMINISTRADO POR TI</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Administra tus propios archivos DLL de unlocker en la carpeta de Steam. LuaTools Amethyst solo administra los archivos .lua en config\stplug-in sin instalar, verificar ni exigir DLL.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Administrado por ti — no se modifican las DLL de Steam</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Administrado por ti: no se modifican las DLL de Steam</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Usar modo Personalizado</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Modo Personalizado activo</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst ahora solo administrará los archivos .lua en config\stplug-in sin modificar las DLL de Steam.</value></data>
@@ -955,7 +955,7 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Cómo funciona y cuándo usar ingeniería inversa</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>En la mayoría de los juegos, el fix redirige llamadas de API o lobby con archivos wrapper/overlay en la carpeta del juego (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) sin parchar ejecutables. La ingeniería inversa (imports, strings o protocolo) solo se necesita si hay autenticación propia, chequeo de integridad o paquetes cifrados.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Estructura del .zip y hash SHA-256</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>La raíz del .zip debe coincidir directo con la raíz donde está instalado el juego (sin subcarpeta extra). Incluye solo archivos livianos del parche — nunca partidas guardadas, logs ni instaladores .exe. Nómbralo &lt;AppID&gt;_&lt;Juego&gt;_Fix.zip y genera el SHA-256 en PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>La raíz del .zip debe coincidir directo con la raíz donde está instalado el juego (sin subcarpeta extra). Incluye solo archivos livianos del parche, nunca partidas guardadas, logs ni instaladores .exe. Nómbralo &lt;AppID&gt;_&lt;Juego&gt;_Fix.zip y genera el SHA-256 en PowerShell:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Validación local antes de enviar</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Haz respaldo de los archivos originales, extrae el .zip y verifica que el juego arranque y entre a un lobby real. Confirma también que al quitarlo todo vuelve limpio a los archivos originales.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Aviso: nunca pruebes fixes con tu cuenta principal en títulos que usen anti-cheat oficial.</value></data>
@@ -963,7 +963,7 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Abre un Issue o Pull Request en ArthurS357/LuaTools-Catalog con el .zip, el hash SHA-256, la build probada y las notas de prueba para curación antes de sumarse a fixes-v1.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Copiar plantilla de envío</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Plantilla de envío copiada al portapapeles.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>No se pudo acceder al portapapeles — cierra cualquier app que lo bloquee y vuelve a intentar.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>No se pudo acceder al portapapeles: cierra cualquier app que lo bloquee y vuelve a intentar.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Juego</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build probada</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Archivos incluidos</value></data>
@@ -1061,7 +1061,7 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Sin analizar aún</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Analizando…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Saludable</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam actualizado — revisión recomendada</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam actualizado · revisión recomendada</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Requiere atención</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Fallo detectado</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Última verificación: sin ejecutar en esta sesión</value></data>
@@ -1085,7 +1085,7 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>No se pueden revisar los archivos del motor sin una carpeta de Steam válida.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Registros recientes del motor</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>No se encontraron archivos de registro recientes de AmethystTool.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} archivo(s) de registro de la última sesión revisado(s) — sin errores de hook, firma ni sandbox Lua.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} archivo(s) de registro de la última sesión revisado(s): sin errores de hook, firma ni sandbox Lua.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Se encontraron {0} error(es) crítico(s) de hook/firma en {1} archivo(s) de registro.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Se encontraron {0} bloqueo(s) de sandbox Lua en {1} archivo(s) de registro.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Se encontraron {0} error(es) crítico(s) y {1} bloqueo(s) de sandbox Lua en {2} archivo(s) de registro.</value></data>

@@ -94,12 +94,12 @@
                                 Height="20"
                                 VerticalAlignment="Center"
                                 Background="{StaticResource SurfaceCardHoverBrush}"
-                                ClipToBounds="True"
                                 CornerRadius="{DynamicResource RadiusSmall}">
-                                <Image
-                                    RenderOptions.BitmapScalingMode="Fant"
-                                    Source="{Binding Cover}"
-                                    Stretch="UniformToFill" />
+                                <Border CornerRadius="{DynamicResource RadiusSmall}" RenderOptions.BitmapScalingMode="Fant">
+                                    <Border.Background>
+                                        <ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill" />
+                                    </Border.Background>
+                                </Border>
                             </Border>
 
                             <!-- Title + subtle AppID (active lua highlighted vs muted stored-only) -->

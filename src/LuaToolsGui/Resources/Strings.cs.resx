@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Máte kód? Spusťte /login na Discordu a zadejte ho zde.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Uplatnit</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kód vypršel — spusťte /login znovu.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kód vypršel. Spusťte /login znovu.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Neplatný nebo neznámý kód.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Chyba serveru — zkuste to znovu.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Chyba serveru. Zkuste to znovu.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Dokončete propojení účtu</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Jste přihlášeni dočasným účtem Discord. Přihlaste se na lua.tools, poté znovu spusťte /login a zadejte kód pro propojení svého plného účtu.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Zavřít</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} požadavků dnes</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} dnes · vyprší {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Toto nevypadá jako platný klíč.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Klíč se nepodařilo ověřit — může být neplatný, vypršel, nebo je Hubcap nedostupný.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Klíč se nepodařilo ověřit: může být neplatný, vypršel, nebo je Hubcap nedostupný.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Obnovit</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Jazyk</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Vyberte jazyk zobrazení aplikace. Použije se po restartu.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Zobrazit podrobnosti</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Kontrola Steamu…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam zjištěn · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam nenalezen — nastavte jeho umístění v Nastavení.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam nenalezen. Nastavte jeho umístění v Nastavení.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Procházení jako host</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Přihlášeno</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Přihlášeno jako {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Soukromí</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Stav Steamu</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Aktivní backend</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Přepněte backend používaný k odemykání her přidaných pomocí LuaTools — aktivní vždy jen jeden.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Přepněte backend používaný k odemykání her přidaných pomocí LuaTools, aktivní vždy jen jeden.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTIVNÍ</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>DOPORUČENO</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam bude zavřen, aby bylo možné změnit jeho soubory, a poté se automaticky restartuje. Všechny spuštěné hry nebo stahování se zastaví.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Zrušit</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Zavřít Steam a pokračovat</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Starý dobrý SteamTools — vytvořený Číňany, milovaný celým světem. Odemykač, který odstartoval celý ten trend (GreenLuma neexistuje, pšt). ⚠️ AKTUÁLNĚ NEFUNGUJE, POUŽIJTE BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Starý dobrý SteamTools: vytvořený Číňany, milovaný celým světem. Odemykač, který odstartoval celý ten trend (GreenLuma neexistuje, pšt). ⚠️ AKTUÁLNĚ NEFUNGUJE, POUŽIJTE BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>Od základu předělaná verze SteamTools. Lepší než SteamTools prakticky ve všem.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>Noční sestavení BetterSteamTools (OST) z nejnovějšího zdroje. Nejnovější opravy, ale může být méně stabilní.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTÁLNÍ</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Přepnout na tento</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Odinstalovat</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Odebrat {0}?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Soubory, které tento režim umístil vedle steam.exe, se přesunou do záložní složky uvnitř složky Steamu, nemažou se. Soubor, který stále potřebuje jiná instalace, zůstane na místě. Steam se zavře a znovu se za vás neotevře — otevřete jej, až budete připraveni.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Soubory, které tento režim umístil vedle steam.exe, se přesunou do záložní složky uvnitř složky Steamu, nemažou se. Soubor, který stále potřebuje jiná instalace, zůstane na místě. Steam se zavře a znovu se za vás neotevře. Otevřete jej, až budete připraveni.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>LuaTools nemá pro tento režim žádný záznam o instalaci, takže nemůže prokázat, které soubory vedle steam.exe patří jemu. Přeinstalujte jej v aplikaci, aby záznam vznikl, nebo soubory odstraňte ručně.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Režim odebrán</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Přeinstalovat {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Přepnout na {0}?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Režim aktualizován</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} je nainstalován — Steam se restartuje.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} je nainstalován. Steam se restartuje.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} je nainstalován. Spusťte Steam, abyste jej mohli používat.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Instalace se nezdařila</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Něco se pokazilo.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Procházet soubory…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>Vyberte soubory .lua / .manifest / .zip</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Všechny soubory|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Není co instalovat — přetáhněte soubory .lua, .manifest nebo .zip.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Není co instalovat: přetáhněte soubory .lua, .manifest nebo .zip.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Nahradit „{0}“?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Žádné změny depotu/DLC — stejný obsah.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Žádné změny depotu/DLC: stejný obsah.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Nic nenainstalováno (zrušeno nebo nerozpoznané názvy souborů).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest(ů)</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} nainstalováno do Steamu.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} soubor(ů) selhalo — zavřete Steam a zkuste to znovu.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} soubor(ů) selhalo. Zavřete Steam a zkuste to znovu.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Restartujte Steam, aby se změny použily.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Hledat podle názvu nebo App ID...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Načítání…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Odebrat Steam DRM?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Tímto se na spustitelném souboru hry spustí Steamless, aby odstranil DRM SteamStub. Původní .exe se nejprve zazálohuje jako .bak. Některé hry mohou poté vyžadovat ověření souborů ve Steamu. Pokračovat?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} upraveno, {1} beze změny.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Složka hry nenalezena — je nainstalovaná?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Složka hry nenalezena. Je nainstalovaná?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>DRM se nepodařilo odebrat. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Kliknutím zkopírujte App ID</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Načítání informací o depotu…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Na Steamu, ale ne ve vašem lua (často cenzurované nebo na černé listině depoty)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Poškozené, nevydané nebo sdílené redistribuovatelné depoty — obvykle není čeho se obávat</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Poškozené, nevydané nebo sdílené redistribuovatelné depoty: obvykle není čeho se obávat</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Vymazat</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Smazat vybrané</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Načítání vašich her…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Načítání podrobností pro {0} aplikací</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Žádné hry neodpovídají vašim filtrům.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Zatím nebyly nalezeny žádné soubory lua. Přidejte hru na kartě Přidat.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Umístění Steamu nenalezeno — nastavte jej v Nastavení.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Umístění Steamu nenalezeno. Nastavte jej v Nastavení.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Nenalezeno</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Tato hra už není ve vaší knihovně.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Knihovna obnovena</value></data>
@@ -279,21 +279,21 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Oprava</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} oprav</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Opravy se nepodařilo načíst — zkontrolujte připojení.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Opravy se nepodařilo načíst. Zkontrolujte připojení.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Zatím nejsou k dispozici žádné opravy.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Pro stahování oprav se přihlaste přes Discord.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Vyžadováno přihlášení</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Stahování se nezdařilo</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Něco se pokazilo — zkuste to znovu.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Něco se pokazilo. Zkuste to znovu.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Instalace se nezdařila</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nepodařilo se nainstalovat — zavřete Steam (nebo jej restartujte) a zkuste to znovu.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nepodařilo se nainstalovat: zavřete Steam (nebo jej restartujte) a zkuste to znovu.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Oprava nainstalována</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest {0} nainstalován — Steam se restartuje.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest {0} nainstalován. Steam se restartuje.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>Manifest {0} nainstalován. Restartujte Steam, aby se použil.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Hra nenalezena</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Nejprve nainstalujte {0} do Steamu a poté použijte opravu.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Oprava použita částečně</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} soubor(ů) se nepodařilo zapsat — zavřete hru a zkuste to znovu.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} soubor(ů) se nepodařilo zapsat. Zavřete hru a zkuste to znovu.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Oprava použita</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Oprava {0} rozbalena do složky hry.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Opravu se nepodařilo použít</value></data>
@@ -322,19 +322,19 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Add_NoKey" xml:space="preserve"><value>BEZ KLÍČE</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>Stáhnout .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Generování…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Umístěte soubor .lua do steam\config\stplug-in — ujistěte se, že je přidána i základní hra. Započítává se do vašeho denního limitu (25/den).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Umístěte soubor .lua do steam\config\stplug-in. Ujistěte se, že je přidána i základní hra. Započítává se do vašeho denního limitu (25/den).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Už soubory máte?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Pro zobrazení odemknutí DLC se přihlaste přes Discord.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Pro stahování se přihlaste přes Discord.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Nepodařilo se určit základní hru pro toto DLC</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Něco se pokazilo — zkontrolujte připojení a zkuste to znovu.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Stahování se nezdařilo — zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Něco se pokazilo. Zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Stahování se nezdařilo. Zkontrolujte připojení a zkuste to znovu.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>Nahradit „{0}“?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Žádné změny depotu/DLC — stejný obsah.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Instalace zrušena — stávající soubory zůstaly beze změny.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nepodařilo se nainstalovat {0} soubor(ů) — zavřete Steam (nebo použijte Restartovat Steam) a zkuste to znovu.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} přidáno — lua + {1} manifest(ů). Restartujte Steam, aby se použil.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} přidáno — Steam načte manifesty. Restartujte Steam, aby se použil.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Žádné změny depotu/DLC: stejný obsah.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Instalace zrušena: stávající soubory zůstaly beze změny.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nepodařilo se nainstalovat {0} soubor(ů). Zavřete Steam (nebo použijte Restartovat Steam) a zkuste to znovu.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} přidáno: lua + {1} manifest(ů). Restartujte Steam, aby se použil.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} přidáno. Steam načte manifesty. Restartujte Steam, aby se použil.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Otevřít na SteamDB</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>SDÍLENÝ</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Tím se nahradí nainstalovaný lua. Zkontrolujte, co se mění:</value></data>
@@ -354,14 +354,14 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatické stažení z prvního dostupného zdroje</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Pro tuto hru nebyly nalezeny žádné dostupné zdroje</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· přes {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools pro Steam! — Nyní používá LuaLoader místo Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools pro Steam! Nyní používá LuaLoader místo Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Stav</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Dostupná aktualizace</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Nainstalovaná verze</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Zavaděč (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Zjištěn Millennium — LuaTools běží vedle něj. Instalace zakáže vlastní kopii tohoto pluginu v Millenniu, takže vkládá pouze LuaLoader.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader se nainstaluje do složky Steam. Tato aplikace funguje jako backend — pokud ji zavřete z oznamovací oblasti, plugin přestane fungovat!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Zjištěn Millennium: LuaTools běží vedle něj. Instalace zakáže vlastní kopii tohoto pluginu v Millenniu, takže vkládá pouze LuaLoader.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader se nainstaluje do složky Steam. Tato aplikace funguje jako backend. Pokud ji zavřete z oznamovací oblasti, plugin přestane fungovat!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Instalovat</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Aktualizovat</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Přeinstalovat</value></data>
@@ -375,7 +375,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>neznámá</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>GitHub není dostupný pro kontrolu aktualizací.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Port 8080 už používá jiný program — prohlížečový most pluginu nemusí fungovat. Zavřete cokoli, co tento port používá, a znovu nainstalujte nebo restartujte Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Port 8080 už používá jiný program: prohlížečový most pluginu nemusí fungovat. Zavřete cokoli, co tento port používá, a znovu nainstalujte nebo restartujte Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Tímto se Steam zavře a restartuje, aby se zavaděč projevil. Pokračovat?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Restartovat Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plugin</value></data>
@@ -428,8 +428,8 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Builds_Delete_Body" xml:space="preserve"><value>„{0}“ bude odebrána z uložených předvoleb. Na samotnou hru to nemá vliv.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Předvolbu, která se právě používá, nelze smazat.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Nyní se používá „{0}“. Restartujte Steam, aby se změna projevila.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Předvolbu se nepodařilo přepnout — soubor lua může být používán.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nepodařilo se uložit — soubor lua může být používán.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Předvolbu se nepodařilo přepnout: soubor lua může být používán.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nepodařilo se uložit: soubor lua může být používán.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Uloženo jako předvolba.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Uložit do „{0}“</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Uložit jako nové</value></data>
@@ -439,7 +439,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Zapnuto: použije se dešifrovací klíč tohoto depotu. Vypnuto: depot se vůbec neodemkne. (Zakomentuje nebo odkomentuje řádek addappid.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Hledat depoty podle názvu, ID nebo typu…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Vašemu hledání neodpovídá žádný depot.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Upravujete předvolbu, která není použitá — změny se ukládají přímo do ní a Steam dál používá použitou předvolbu, dokud nekliknete na Použít.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Upravujete předvolbu, která není použitá: změny se ukládají přímo do ní a Steam dál používá použitou předvolbu, dokud nekliknete na Použít.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Možnosti spuštění…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Možnosti spuštění</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Načítání mezipaměti aplikací Steamu…</value></data>
@@ -456,7 +456,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Launch_Field_Os" xml:space="preserve"><value>Operační systém</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Typ</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Jen ve větvi</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Název větve, na kterou je tato možnost omezena — například beta, default, development. Ponechte prázdné, aby se zobrazovala ve všech větvích.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Název větve, na kterou je tato možnost omezena, například beta, default, development. Ponechte prázdné, aby se zobrazovala ve všech větvích.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Jen při vlastnictví DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Cesta instalace: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Použití změn zavře a znovu otevře Steam.</value></data>
@@ -466,7 +466,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Tím se možnosti spuštění vrátí do stavu, v jakém je měl Steam, a vaše změny se zahodí. Steam bude zavřen a znovu otevřen. Pokračovat?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Tato hra nebyla změněna, takže není co obnovovat.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Použít ve Steamu hned?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Vaše změny jsou uložené. Jejich zápis do Steamu vyžaduje zavřít a znovu otevřít Steam — udělat to teď? Zvolte Zrušit, chcete-li je použít později.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Vaše změny jsou uložené. Jejich zápis do Steamu vyžaduje zavřít a znovu otevřít Steam. Udělat to teď? Zvolte Zrušit, chcete-li je použít později.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Uloženo. Použijte je z tohoto okna, až budete moci restartovat Steam.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Možnosti spuštění byly použity.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Možnosti spuštění byly použity. Steam byl restartován.</value></data>
@@ -486,7 +486,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam odmítl tuto hru otevřít. Zkontrolujte, zda je Steam správně nainstalován.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam se nepodařilo spustit. Nastavte jeho umístění v Nastavení a zkuste to znovu.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool byl nainstalován. Steam byl restartován, aby se načetl.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Instalace AmethystTool selhala: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Nejnovější verze AmethystTool nepublikuje {0}.</value></data>
@@ -509,8 +509,8 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Odinstalovat tento plugin?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam bude zavřen, aby šlo jeho soubory odstranit, a NEBUDE za vás znovu otevřen. Vše odstraněné zůstane ve složce se zálohou uvnitř složky Steamu.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Odstraněno. Soubory zůstaly ve složce se zálohou uvnitř složky Steamu.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Odstraněno. Steam byl zavřen — otevřete jej, až budete chtít. Soubory zůstaly ve složce se zálohou uvnitř složky Steamu.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Není co odstranit — tyto soubory už tam nejsou.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Odstraněno. Steam byl zavřen. Otevřete jej, až budete chtít. Soubory zůstaly ve složce se zálohou uvnitř složky Steamu.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Není co odstranit: tyto soubory už tam nejsou.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Pro tento plugin neexistuje záznam o instalaci, takže nebylo nic odstraněno.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} byl ponechán: jiný nainstalovaný nástroj jej stále používá. Odstraněn byl jen záznam o instalaci.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Odinstalace selhala: {0}</value></data>
@@ -533,10 +533,10 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Oprava vrácena zpět částečně</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} soubor(ů) se nepodařilo obnovit. Zavřete hru a zkuste to znovu.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Umístění Steamu nebylo nalezeno — nastavte ho v Nastavení.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Umístění Steamu nebylo nalezeno. Nastavte ho v Nastavení.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>Stažený soubor nelze otevřít: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} už není k dispozici.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>GitHub není dostupný — zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>GitHub není dostupný. Zkontrolujte připojení a zkuste to znovu.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>Ve verzi chybí očekávaný soubor ke stažení.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>Stažený soubor neprošel ověřením (nesoulad sha256 nebo chybí zveřejněný digest).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>Ve stažených souborech chybí: {0}.</value></data>
@@ -548,17 +548,17 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Obnovení relace selhalo ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Obnovení relace vrátilo prázdnou relaci.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Přihlášení bylo zamítnuto.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Odkaz ke stažení byl prázdný — zkuste to znovu.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Odkaz ke stažení byl prázdný. Zkuste to znovu.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>Server poslal odkaz ke stažení, který tato aplikace nebude následovat. Nahlaste to prosím.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Stahování selhalo ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Stahování přestalo posílat data na {0} s — zkuste to znovu.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Aktualizace pluginu — Steam se restartuje.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Stahování přestalo posílat data na {0} s. Zkuste to znovu.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Aktualizace pluginu. Steam se restartuje.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools se nepodařilo spustit.&#10;&#10;{0}&#10;&#10;Podrobnosti byly zapsány do:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Nelze zapsat soubory ({0}) do složky Steamu — přístup odepřen. Steam je zřejmě nainstalován v umístění, které vyžaduje oprávnění správce (např. Program Files). Zavřete Steam a jednou spusťte LuaTools jako správce, aby se tento režim použil.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Nelze zapsat soubory ({0}) — zavřete Steam a zkuste to znovu.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Nelze zapsat soubory ({0}) do složky Steamu: přístup odepřen. Steam je zřejmě nainstalován v umístění, které vyžaduje oprávnění správce (např. Program Files). Zavřete Steam a jednou spusťte LuaTools jako správce, aby se tento režim použil.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Nelze zapsat soubory ({0}). Zavřete Steam a zkuste to znovu.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Plugin</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap tento klíč odmítl. Zkontrolujte, zda byl zkopírován celý a zda nevypršel.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap se nepodařilo kontaktovat. Zkontrolujte připojení a zkuste to znovu — klíč nebyl změněn.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap se nepodařilo kontaktovat. Zkontrolujte připojení a zkuste to znovu. Klíč nebyl změněn.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap tento klíč právě omezuje. Zkuste to za chvíli znovu.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Váš klíč Hubcap vypršel dne {0}. Ověřte nový, abyste mohli dál používat zdroje Hubcap.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Váš klíč Hubcap vyprší dnes ({0}). Získejte nový, než přestane fungovat.</value></data>
@@ -573,7 +573,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} s</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} min</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} h</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Přebarví celou aplikaci — okno, karty i text, nejen zvýraznění.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Přebarví celou aplikaci: okno, karty i text, nejen zvýraznění.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Spuštění</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Zavírám Steam, aby mohl LuaTools pracovat s jeho soubory…</value></data>
@@ -581,11 +581,11 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam se nezavřel</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam byl požádán o zavření, ale stále běží.
 
-Vynutit zavření? Vše, co Steam ještě neuložil, může být ztraceno. Zvolte Ne, aby zůstal spuštěný — LuaTools nemůže měnit soubory Steamu, dokud běží.</value></data>
+Vynutit zavření? Vše, co Steam ještě neuložil, může být ztraceno. Zvolte Ne, aby zůstal spuštěný. LuaTools nemůže měnit soubory Steamu, dokud běží.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam stále běží, takže se nic nezměnilo. Zavřete Steam a až budete připraveni, spusťte LuaTools znovu.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools je hotov. Otevřít Steam znovu?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Otevřít Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam se nepodařilo spustit — otevřete jej z jeho vlastního zástupce.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam se nepodařilo spustit. Otevřete jej z jeho vlastního zástupce.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam už běží</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools musí Steam spustit sám (nebo ho najít zavřený), aby se hook mohl připojit. Restartovat Steam nyní?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Restartovat Steam</value></data>
@@ -642,20 +642,20 @@ Vynutit zavření? Vše, co Steam ještě neuložil, může být ztraceno. Zvolt
   <data name="About_Changelog_Title" xml:space="preserve"><value>Co je nového</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Zobrazit seznam změn</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Skrýt seznam změn</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Samoaktualizace vypnuta — tento build si sám nic nestahuje</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Samoaktualizace zapnuta — vydání se kontrolují při spuštění</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Samoaktualizace vypnuta: tento build si sám nic nestahuje</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Samoaktualizace zapnuta: vydání se kontrolují při spuštění</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Původní projekt (madoiscool). Upozornění: obsahuje telemetrii a systém DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Nainstalované první</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Upozornění</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Tento zdroj nedodal manifesty pro {0}. Stahování ve Steamu může selhat. Doporučujeme zdroj {1}.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Zdroj</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Zdroj pluginu</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Každý autor publikuje vlastní build pluginu. Vyberte ten, který chcete nainstalovat — LuaTools instaluje vždy jen aktivní zdroj a nikdy se nepřepne sám.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Každý autor publikuje vlastní build pluginu. Vyberte ten, který chcete nainstalovat. LuaTools instaluje vždy jen aktivní zdroj a nikdy se nepřepne sám.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>od {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Aktivní</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Výchozí</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Nainstalováno z tohoto zdroje.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Aktivní zdroj — zatím nenainstalováno.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Aktivní zdroj: zatím nenainstalováno.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>K dispozici. Vyberte jej, pokud chcete místo toho instalovat od tohoto autora.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Nejnovější</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Použít tento zdroj</value></data>
@@ -684,9 +684,9 @@ Ověřeno: {4}</value></data>
 
 Tím se smaže její soubor lua, případné lua buildů vedle něj a všechny uložené buildy. Nelze vrátit zpět.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} odebráno z Depotů.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} už neměla žádné soubory — odebráno ze seznamu.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} už neměla žádné soubory: odebráno ze seznamu.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>{0} se nepodařilo odebrat úplně: {1}. Zavřete Steam a zkuste to znovu.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Přihlášení vypršelo — prohlížeč se nikdy nevrátil. Můžete se přihlásit i kódem: spusťte /login na serveru Discord a vložte kód v Nastavení.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Přihlášení vypršelo: prohlížeč se nikdy nevrátil. Můžete se přihlásit i kódem: spusťte /login na serveru Discord a vložte kód v Nastavení.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Přihlášení se nepodařilo zahájit: port 53789 je již používán. Zavřete jakékoli jiné pokusy o přihlášení a zkuste to znovu.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>Přihlašovací server právě neodpovídá, takže přihlášení přes Discord v prohlížeči pravděpodobně vyprší. Místo toho se můžete přihlásit kódem: spusťte /login na serveru Discord a zadejte kód v Nastavení.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Přihlášení zrušeno. Můžete to zkusit znovu nebo použít ruční kód (spusťte /login na Discordu).</value></data>
@@ -712,7 +712,7 @@ Zapnout?</value></data>
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Toto nemusí být LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Tento binární soubor se nehlásí jako LuaTools Amethyst. Pokud jste přes něj nainstalovali oficiální vydání LuaTools, je analytika a odesílání klíčů Steamu opět aktivní. Přeinstalujte z repozitáře Amethyst, abyste získali zpět verzi šetřící soukromí.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Stažení odmítnuto</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} nebylo nainstalováno, protože neprošlo bezpečnostní kontrolou — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} nebylo nainstalováno, protože neprošlo bezpečnostní kontrolou: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>O aplikaci</value></data>
   <data name="About_Title" xml:space="preserve"><value>O LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Co to je</value></data>
@@ -720,14 +720,14 @@ Zapnout?</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Verze</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Aktualizace</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Automatické aktualizace jsou ZAPNUTY. LuaTools Amethyst při spuštění zkontroluje repozitář níže a aktualizace instaluje na pozadí.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Automatické aktualizace jsou VYPNUTY — neprovádí se žádný požadavek na aktualizaci. Přidejte „AppUpdateRepos“ do settings.json, abyste je zapnuli, nebo aktualizujte ručně z repozitáře níže.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Automatické aktualizace jsou VYPNUTY: neprovádí se žádný požadavek na aktualizaci. Přidejte „AppUpdateRepos“ do settings.json, abyste je zapnuli, nebo aktualizujte ručně z repozitáře níže.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Zdroj aktualizací</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Kontroluji…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>Máte nejnovější verzi.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Aktualizace byla stažena. Použije se po zavření LuaTools.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Aktualizace se nepodařilo zkontrolovat. Zkontrolujte připojení a nastavený repozitář.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Automatické aktualizace jsou vypnuty — nejprve nastavte „AppUpdateRepos“ v settings.json.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Automatické aktualizace jsou vypnuty. Nejprve nastavte „AppUpdateRepos“ v settings.json.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Otevřít repozitář</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Otevřít složku settings.json</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Ruční nastavení aktualizací</value></data>
@@ -735,7 +735,7 @@ Zapnout?</value></data>
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Stáhnout depoty…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Stahování depotů není v tomto buildu dostupné: nemá ověřený pin pro nástroj ke stahování.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Stáhnout obsah depotu</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Surové soubory se stahují anonymně přímo z CDN Steamu. Nic se neinstaluje — depoty se zapíší do složky níže, abyste je mohli použít, jak chcete.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Surové soubory se stahují anonymně přímo z CDN Steamu. Nic se neinstaluje: depoty se zapíší do složky níže, abyste je mohli použít, jak chcete.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Žádný depot této hry nelze stáhnout. Potřebují jak dešifrovací klíč z lua, tak manifest publikovaný Steamem.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>v tomto buildu není klíč</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam nepublikuje manifest</value></data>
@@ -757,10 +757,10 @@ Zapnout?</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Otevřít složku</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Odstranit částečné stažení?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>Stahování bylo zrušeno poté, co vzniklo souborů: {0} ve složce {1}. Smazat jen tyto soubory? Co tam bylo už předtím, zůstane nedotčeno.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Některé soubory se nepodařilo smazat — možná se ještě používají. Zkuste to za chvíli znovu.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Některé soubory se nepodařilo smazat: možná se ještě používají. Zkuste to za chvíli znovu.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Stahování depotů je v tomto buildu vypnuté, protože nemá ověřený pin pro nástroj ke stahování.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>Nástroj ke stahování depotů se nepodařilo získat, nebo to, co dorazilo, neprošlo ověřením.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Umístění Steamu nenalezeno — nastavte ho v Nastavení.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Umístění Steamu nenalezeno. Nastavte ho v Nastavení.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Pro tuto hru nebyly nalezeny žádné dešifrovací klíče depotů.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Depot {0} nemá použitelný dešifrovací klíč.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>Klíč uložený pro depot {0} neodpovídá jeho manifestu.</value></data>
@@ -802,7 +802,7 @@ Zapnout?</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Odebrat všechny položky ({0}) z historie stahování? Samotné soubory se nedotknou.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Přerušeno při zavření aplikace.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Zrušeno.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Schránku právě používá jiný program — nic se nezkopírovalo.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Schránku právě používá jiný program: nic se nezkopírovalo.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Toto umístění už neexistuje: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Odmítnuto „{0}“: manifest se musí jmenovat &lt;depot&gt;_&lt;manifest&gt;.manifest (jen číslice).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Uložené buildy (bez aktivního lua)</value></data>
@@ -866,7 +866,7 @@ Zapnout?</value></data>
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Vlastní</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>SPRAVOVÁNO VÁMI</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Spravujte si vlastní unlocker DLL ve složce Steam. LuaTools Amethyst spravuje pouze soubory .lua v config\stplug-in bez instalace, kontroly nebo vyžadování DLL.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Spravováno vámi — soubory DLL Steamu se nemění</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Spravováno vámi: soubory DLL Steamu se nemění</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Použít vlastní režim</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Vlastní režim je aktivní</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst nyní spravuje pouze soubory .lua v config\stplug-in bez úprav DLL ve Steamu.</value></data>
@@ -955,7 +955,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Jak to funguje a kdy je potřeba reverzní inženýrství</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Většina online fixů pouze přesměruje volání API nebo lobby pomocí wrapper/overlay souborů ve složce hry (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) bez úprav binárek. Kontrola importů, řetězců či protokolů je nutná jen u vlastního ověřování, kontroly integrity nebo šifrovaných paketů.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Struktura .zip a otisk SHA-256</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Kořen archivu .zip musí přímo odpovídat kořenové složce hry (žádná nadbytečná obalová složka). Přidejte jen lehké soubory patche — nikdy uložené pozice, logy ani .exe instalátory. Archiv pojmenujte &lt;AppID&gt;_&lt;Hra&gt;_Fix.zip a spočítejte SHA-256 v PowerShellu:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Kořen archivu .zip musí přímo odpovídat kořenové složce hry (žádná nadbytečná obalová složka). Přidejte jen lehké soubory patche, nikdy uložené pozice, logy ani .exe instalátory. Archiv pojmenujte &lt;AppID&gt;_&lt;Hra&gt;_Fix.zip a spočítejte SHA-256 v PowerShellu:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Lokální ověření před odesláním</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Zálohujte původní soubory hry, rozbalte .zip a ověřte spuštění i reálné připojení do lobby. Ověřte také čisté odebrání zpět na původní soubory.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Upozornění: nikdy netestujte na hlavním účtu u her s oficiálním anti-cheatem.</value></data>
@@ -963,7 +963,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Založte Issue nebo Pull Request v ArthurS357/LuaTools-Catalog s archivem .zip, SHA-256 otiskem, testovaným buildem a postupem ověření ke kontrole před zařazením do fixes-v1.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Kopírovat šablonu odeslání</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Šablona odeslání zkopírována do schránky.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Nelze získat přístup ke schránce — zavřete aplikaci, která ji blokuje, a zkuste to znovu.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Nelze získat přístup ke schránce: zavřete aplikaci, která ji blokuje, a zkuste to znovu.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Hra</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Testovaný build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Zahrnuté soubory</value></data>
@@ -1061,7 +1061,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Ještě nezkontrolováno</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Kontroluji…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>V pořádku</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam aktualizován — doporučena kontrola</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam aktualizován · doporučena kontrola</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Vyžaduje pozornost</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Zjištěna chyba</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Poslední kontrola: v této relaci ještě neproběhla</value></data>
@@ -1085,7 +1085,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Soubory jádra nelze zkontrolovat bez platné složky Steamu.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Nedávné protokoly jádra</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Nebyly nalezeny žádné nedávné soubory protokolu AmethystTool.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Zkontrolováno {0} souborů protokolu z poslední relace — žádné chyby hooků, signatur ani Lua sandboxu.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Zkontrolováno {0} souborů protokolu z poslední relace: žádné chyby hooků, signatur ani Lua sandboxu.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Nalezeno {0} kritických chyb hooků/signatur v {1} souboru/ech protokolu.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Nalezeno {0} zablokování Lua sandboxu v {1} souboru/ech protokolu.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Nalezeno {0} kritických chyb a {1} zablokování Lua sandboxu v {2} souboru/ech protokolu.</value></data>
@@ -1099,7 +1099,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Některé místní kontroly stavu vyžadují vaši pozornost.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Kontrolu stavu se nepodařilo dokončit: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Soubor {0} nyní nelze zkontrolovat, protože jej používá Steam nebo jiný proces.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool je neaktivní — slot proxy služby Steam používá jiný backend.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool je neaktivní: slot proxy služby Steam používá jiný backend.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool není ve službě Steam nainstalován.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Nepodařilo se přečíst soubory enginu během používání: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Soubory AmethystTool jsou přítomny, ale ve složce tools/ chybí nástroje údržby: {0}</value></data>

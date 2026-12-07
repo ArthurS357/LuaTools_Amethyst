@@ -444,7 +444,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
 
         _toast.Show(game.Name, GameCleanupMessages.Describe(game.Name, result), error: result.HasErrors);
 
-        bool hasActiveLua = _vault.GetActiveHash(game.AppId) is not null;
+        bool hasActiveLua = _vault.HasActiveLua(game.AppId);
         bool hasStoredBuilds = _vault.HasStoredBuilds(game.AppId);
         var variants = _vault.GetVariants(game.AppId);
 
@@ -697,8 +697,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
             return games.ToDictionary(g => g.AppId, g =>
             {
                 var variants = _vault.GetVariants(g.AppId);
-                string? activeHash = _vault.GetActiveHash(g.AppId);
-                bool hasActiveLua = activeHash is not null;
+                var (activeHash, hasActiveLua) = ProbeActiveLua(_vault, g.AppId, variants.Count);
                 bool hasStoredBuilds = variants.Count > 0 || looseApps.Contains(g.AppId);
                 bool savedOnly = variants.Count > 0 && !hasActiveLua;
                 string? badge = activeHash is not null
@@ -728,7 +727,16 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     /// <summary>Stored builds but no live lua: the vault-only source of the list, which deleting the lua on
     /// the Manage page leaves behind.</summary>
     internal static bool HasSavedBuildsOnly(LuaVault vault, long appId) =>
-        vault.HasVariants(appId) && vault.GetActiveHash(appId) is null;
+        vault.HasVariants(appId) && !vault.HasActiveLua(appId);
+
+    /// <summary>The live lua's hash is only worth computing when there is a stored variant to match it against;
+    /// with none, existence is the whole answer and the file is never read.</summary>
+    internal static (string? Hash, bool HasLive) ProbeActiveLua(LuaVault vault, long appId, int variantCount)
+    {
+        if (variantCount == 0) return (null, vault.HasActiveLua(appId));
+        string? hash = vault.GetActiveHash(appId);
+        return (hash, hash is not null);
+    }
 
     /// <summary>
     /// The label shown next to a game in the list — what it's currently running. A game with nothing

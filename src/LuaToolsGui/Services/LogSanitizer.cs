@@ -29,7 +29,7 @@ internal static partial class LogSanitizer
     /// <c>?api_key=smm_…</c>. The value is replaced, the field name is kept so the log still shows what
     /// happened.</summary>
     [GeneratedRegex(
-        """(?<field>"?(?:access_token|refresh_token|id_token|provider_token|provider_refresh_token|token_hash|code_verifier|auth_code|api_key|apikey|password|client_secret|authorization)"?\s*[:=]\s*"?)(?<value>[^"'\s,&}]+)""",
+        """(?<field>"decryptionkey"\s+"|"?(?:access_token|refresh_token|id_token|provider_token|provider_refresh_token|token_hash|code_verifier|auth_code|api_key|apikey|password|client_secret|authorization|x-luatools-token|decryptionkey)"?\s*[:=]\s*"?)(?<value>[^"'\s,&}]+)""",
         RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex SecretFieldRegex();
 
@@ -91,7 +91,11 @@ internal static partial class LogSanitizer
     {
         string result = Sanitize(text);
         string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile).TrimEnd('\\');
-        return profile.Length == 0 ? result : result.Replace(profile, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
+        if (profile.Length == 0) return result;
+        // Three spellings of the same folder: as Windows prints it, JSON-escaped, and with forward slashes (URIs).
+        foreach (string form in new[] { profile, profile.Replace(@"\", @"\\"), profile.Replace('\\', '/') })
+            result = result.Replace(form, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
+        return result;
     }
 
     /// <summary>Sanitize an exception for logging, including its full chain of inner exceptions.</summary>

@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>コードをお持ちですか？ Discord で /login を実行してここに入力してください。</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>引き換え</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>コードの有効期限が切れました — もう一度 /login を実行してください。</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>コードの有効期限が切れました。もう一度 /login を実行してください。</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>無効または不明なコードです。</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>サーバーエラー — もう一度お試しください。</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>サーバーエラー。もう一度お試しください。</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>アカウントのリンクを完了してください</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>一時的な Discord アカウントでサインインしています。lua.tools でサインインし、もう一度 /login を実行してコードを入力すると、完全なアカウントにリンクできます。</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>閉じる</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>本日 {0}/{1} 回のリクエスト</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>本日 {0}/{1} · 有効期限 {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>有効なキーではないようです。</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>キーを確認できませんでした — 無効・期限切れ、または Hubcap に接続できない可能性があります。</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>キーを確認できませんでした：無効・期限切れ、または Hubcap に接続できない可能性があります。</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>更新</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>言語</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>アプリの表示言語を選択します。再起動後に適用されます。</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>詳細を表示</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Steamを確認中…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steamを検出 · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steamが見つかりません — 設定で場所を指定してください。</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steamが見つかりません。設定で場所を指定してください。</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>ゲストとして閲覧中</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>ログイン済み</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>{0} としてログイン中</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>プライバシー</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam の状態</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>有効なバックエンド</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>LuaToolsで追加したゲームのアンロックに使うバックエンドを切り替えます — 同時に有効なのは1つだけです。</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>LuaToolsで追加したゲームのアンロックに使うバックエンドを切り替えます、同時に有効なのは1つだけです。</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>更新を確認</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>有効</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>おすすめ</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>ファイルを変更できるようにSteamを終了し、その後自動的に再起動します。実行中のゲームやダウンロードはすべて停止します。</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>キャンセル</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Steamを閉じて続行</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>おなじみのSteamTools — 中国製で、世界中に愛されています。このトレンド全体を生み出したアンロッカーです（GreenLumaは存在しません、しー）。⚠️ 現在動作しません。OSTを使用してください</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>おなじみのSteamTools：中国製で、世界中に愛されています。このトレンド全体を生み出したアンロッカーです（GreenLumaは存在しません、しー）。⚠️ 現在動作しません。OSTを使用してください</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>SteamToolsをゼロから作り直したリメイク版。ほぼあらゆる面でSteamToolsより優れています。</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>最新ソースからビルドされた BetterSteamTools（OST）のナイトリー版。最新の修正が入りますが、安定性は低めの場合があります。</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>実験的</value></data>
@@ -183,7 +183,7 @@
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>{0} を再インストールしますか？</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>{0} に切り替えますか？</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>モードを更新しました</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} をインストールしました — Steamを再起動しています。</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} をインストールしました。Steamを再起動しています。</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} をインストールしました。Steamを起動して使用してください。</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>インストール失敗</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>問題が発生しました。</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>ファイルを参照…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>.lua / .manifest / .zip ファイルを選択</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|すべてのファイル|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>インストールするものがありません — .lua、.manifest、.zip ファイルをドロップしてください。</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>インストールするものがありません：.lua、.manifest、.zip ファイルをドロップしてください。</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>「{0}」を置き換えますか？</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>デポ/DLCの変更なし — 同じ内容です。</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>デポ/DLCの変更なし：同じ内容です。</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>何もインストールされませんでした（キャンセル、またはファイル名が認識されません）。</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} 個のlua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} 個のマニフェスト</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} をSteamにインストールしました。</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} 個のファイルが失敗しました — Steamを閉じて再試行してください。</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} 個のファイルが失敗しました。Steamを閉じて再試行してください。</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> 適用するにはSteamを再起動してください。</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>名前またはApp IDで検索...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>読み込み中…</value></data>
@@ -234,7 +234,7 @@
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>クリックしてApp IDをコピー</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>デポ情報を読み込み中…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Steamにはあるがあなたのluaにはありません（多くは検閲済みまたはブラックリスト入りのデポ）</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>壊れている、未公開、または共有の再頒布デポ — 通常は気にする必要はありません</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>壊れている、未公開、または共有の再頒布デポ：通常は気にする必要はありません</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>クリア</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>選択項目を削除</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>ゲームを読み込み中…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>{0} 個のアプリの詳細を取得中</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>フィルターに一致するゲームがありません。</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>luaファイルがまだ見つかりません。「追加」タブからゲームを追加してください。</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steamの場所が見つかりません — 設定で指定してください。</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steamの場所が見つかりません。設定で指定してください。</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>見つかりません</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>そのゲームはもうライブラリにありません。</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>ライブラリを更新しました</value></data>
@@ -279,21 +279,21 @@
   <data name="Fixes_Manifest" xml:space="preserve"><value>マニフェスト</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>修正</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} 件の修正</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>修正を読み込めませんでした — 接続を確認してください。</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>修正を読み込めませんでした。接続を確認してください。</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>利用可能な修正はまだありません。</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>修正をダウンロードするにはDiscordでサインインしてください。</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>サインインが必要です</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>ダウンロード失敗</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>問題が発生しました — もう一度お試しください。</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>問題が発生しました。もう一度お試しください。</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>インストール失敗</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>インストールできませんでした — Steamを閉じて（またはSteamを再起動して）もう一度お試しください。</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>インストールできませんでした：Steamを閉じて（またはSteamを再起動して）もう一度お試しください。</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>修正をインストールしました</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>{0} のマニフェストをインストールしました — Steamを再起動しています。</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>{0} のマニフェストをインストールしました。Steamを再起動しています。</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>{0} のマニフェストをインストールしました。適用するにはSteamを再起動してください。</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>ゲームが見つかりません</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>先に {0} をSteamにインストールしてから、修正を適用してください。</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>修正が部分的に適用されました</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} 個のファイルを書き込めませんでした — ゲームを閉じてもう一度お試しください。</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} 個のファイルを書き込めませんでした。ゲームを閉じてもう一度お試しください。</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>修正を適用しました</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>{0} の修正をゲームフォルダに展開しました。</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>修正を適用できませんでした</value></data>
@@ -322,19 +322,19 @@
   <data name="Add_NoKey" xml:space="preserve"><value>鍵なし</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>.luaをダウンロード</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>生成中…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>.lua を steam\config\stplug-in に入れてください — ベースゲームも追加されていることを確認してください。1日の上限（25件/日）に含まれます。</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>.lua を steam\config\stplug-in に入れてください。ベースゲームも追加されていることを確認してください。1日の上限（25件/日）に含まれます。</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>すでにファイルをお持ちですか？</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>DLCのアンロックを表示するにはDiscordでサインインしてください。</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>ダウンロードするにはDiscordでサインインしてください。</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>このDLCのベースゲームを特定できませんでした</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>問題が発生しました — 接続を確認してもう一度お試しください。</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>ダウンロードに失敗しました — 接続を確認してもう一度お試しください。</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>問題が発生しました。接続を確認してもう一度お試しください。</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>ダウンロードに失敗しました。接続を確認してもう一度お試しください。</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>「{0}」を置き換えますか？</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>デポ/DLCの変更なし — 同じ内容です。</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>インストールをキャンセルしました — 既存のファイルは変更されていません。</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>{0} 個のファイルをインストールできませんでした — Steamを閉じて（または「Steamを再起動」を使って）もう一度お試しください。</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} を追加しました — lua + {1} 個のマニフェスト。適用するにはSteamを再起動してください。</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} を追加しました — Steamがマニフェストを取得します。適用するにはSteamを再起動してください。</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>デポ/DLCの変更なし：同じ内容です。</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>インストールをキャンセルしました：既存のファイルは変更されていません。</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>{0} 個のファイルをインストールできませんでした。Steamを閉じて（または「Steamを再起動」を使って）もう一度お試しください。</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} を追加しました：lua + {1} 個のマニフェスト。適用するにはSteamを再起動してください。</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} を追加しました。Steamがマニフェストを取得します。適用するにはSteamを再起動してください。</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>SteamDBで開く</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>共有</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>これは、インストール済みのluaを置き換えます。変更内容を確認してください：</value></data>
@@ -354,7 +354,7 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>最初の利用可能なソースから自動ダウンロード</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>このゲームで利用可能なソースが見つかりません</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· ソース：{0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools の Steam プラグイン！ — Shittenium に代わり LuaLoader を使用</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools の Steam プラグイン！Shittenium に代わり LuaLoader を使用</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>ステータス</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>更新があります</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>インストール済みバージョン</value></data>
@@ -375,7 +375,7 @@
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>不明</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>オフライン</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>更新の確認のため GitHub に接続できませんでした。</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>ポート8080はすでに他のプログラムが使用しています — プラグインのブラウザブリッジが動作しない可能性があります。そのポートを使用しているものを閉じてから、再インストールするか Steam を再起動してください。</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>ポート8080はすでに他のプログラムが使用しています：プラグインのブラウザブリッジが動作しない可能性があります。そのポートを使用しているものを閉じてから、再インストールするか Steam を再起動してください。</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>ローダーを適用するため Steam を終了して再起動します。続行しますか？</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Steam を再起動</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>プラグイン</value></data>
@@ -428,8 +428,8 @@
   <data name="Builds_Delete_Body" xml:space="preserve"><value>「{0}」を保存済みのプリセットから削除します。ゲーム自体には影響しません。</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>使用中のプリセットは削除できません。</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>「{0}」に切り替えました。反映するには Steam を再起動してください。</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>プリセットを切り替えられませんでした — lua ファイルが使用中の可能性があります。</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>保存できませんでした — lua ファイルが使用中の可能性があります。</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>プリセットを切り替えられませんでした：lua ファイルが使用中の可能性があります。</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>保存できませんでした：lua ファイルが使用中の可能性があります。</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>プリセットとして保存しました。</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>「{0}」に保存</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>新規として保存</value></data>
@@ -439,7 +439,7 @@
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>オン：このデポの復号キーが適用されます。オフ：デポはまったく解除されません。（addappid の行をコメント化／解除します。）</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>名前・ID・種類でデポを検索…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>条件に一致するデポはありません。</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>適用されていないプリセットを編集しています — 変更はそのプリセットに直接保存され、「適用」を押すまで Steam は現在適用中のプリセットを使い続けます。</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>適用されていないプリセットを編集しています：変更はそのプリセットに直接保存され、「適用」を押すまで Steam は現在適用中のプリセットを使い続けます。</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>起動オプション…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>起動オプション</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Steam のアプリキャッシュを読み込んでいます…</value></data>
@@ -456,7 +456,7 @@
   <data name="Launch_Field_Os" xml:space="preserve"><value>オペレーティングシステム</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>種類</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>特定のブランチのみ</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>このオプションを限定するブランチ名 — 例: beta、default、development。空欄にすると、すべてのブランチで表示されます。</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>このオプションを限定するブランチ名、例: beta、default、development。空欄にすると、すべてのブランチで表示されます。</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>DLC 所持時のみ（App ID）</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>インストール先: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>変更を適用すると Steam が終了して再度開きます。</value></data>
@@ -466,7 +466,7 @@
   <data name="Launch_Restore_Body" xml:space="preserve"><value>起動オプションを Steam 本来の状態に戻し、変更内容は破棄されます。Steam は終了して再度開きます。続行しますか？</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>このゲームは変更されていないため、戻すものがありません。</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>今すぐ Steam に適用しますか？</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>変更は保存されました。Steam に書き込むには Steam を終了して再度開く必要があります — 今すぐ実行しますか？「キャンセル」を選ぶと後で適用できます。</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>変更は保存されました。Steam に書き込むには Steam を終了して再度開く必要があります。今すぐ実行しますか？「キャンセル」を選ぶと後で適用できます。</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>保存しました。Steam を再起動できるときに、このウィンドウから適用してください。</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>起動オプションを適用しました。</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>起動オプションを適用しました。Steam を再起動しました。</value></data>
@@ -486,7 +486,7 @@
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam がこのゲームを開けませんでした。Steam が正しくインストールされているか確認してください。</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam を起動できませんでした。設定でその場所を指定して、もう一度お試しください。</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool をインストールしました。読み込むため Steam を再起動しました。</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>AmethystTool のインストールに失敗しました: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>最新の AmethystTool リリースは {0} を公開していません。</value></data>
@@ -509,8 +509,8 @@
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>このプラグインをアンインストールしますか？</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>ファイルを削除できるように Steam を終了します。自動では再起動しません。削除したものはすべて Steam フォルダー内のバックアップ フォルダーに保管されます。</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>削除しました。ファイルは Steam フォルダー内のバックアップ フォルダーに保管しました。</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>削除しました。Steam を終了しました — 準備ができたら開き直してください。ファイルは Steam フォルダー内のバックアップ フォルダーに保管しました。</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>削除するものはありません — それらのファイルは既にありません。</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>削除しました。Steam を終了しました。準備ができたら開き直してください。ファイルは Steam フォルダー内のバックアップ フォルダーに保管しました。</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>削除するものはありません：それらのファイルは既にありません。</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>このプラグインのインストール記録がないため、何も削除しませんでした。</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} は残しました: インストール済みの別のツールがまだ使用しています。インストール記録のみ削除しました。</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>アンインストールに失敗しました: {0}</value></data>
@@ -533,10 +533,10 @@
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>修正は一部だけ元に戻りました</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} 個のファイルを復元できませんでした。ゲームを閉じてやり直してください。</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>アップストリーム</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam の場所が見つかりません — 設定で指定してください。</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam の場所が見つかりません。設定で指定してください。</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>ダウンロードを開けませんでした: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} は利用できなくなりました。</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>GitHub に接続できませんでした — 接続を確認して再試行してください。</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>GitHub に接続できませんでした。接続を確認して再試行してください。</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>リリースに想定されたダウンロードが含まれていません。</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>ダウンロードの検証に失敗しました (sha256 の不一致、または公開された digest がありません)。</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>ダウンロードに不足しているもの: {0}。</value></data>
@@ -548,17 +548,17 @@
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>セッションの更新に失敗しました ({0})。</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>セッションの更新で空のセッションが返されました。</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>サインインが拒否されました。</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>ダウンロードリンクが空でした — 再試行してください。</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>ダウンロードリンクが空でした。再試行してください。</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>サーバーが、このアプリが従わないダウンロードリンクを送信しました。報告してください。</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>ダウンロードに失敗しました ({0})。</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>ダウンロードが {0} 秒間データを送信していません — 再試行してください。</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>プラグインを更新しています — Steam が再起動します。</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>ダウンロードが {0} 秒間データを送信していません。再試行してください。</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>プラグインを更新しています。Steam が再起動します。</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools を起動できませんでした。&#10;&#10;{0}&#10;&#10;詳細の書き込み先:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Steam フォルダーに {0} 個のファイルを書き込めませんでした — アクセスが拒否されました。Steam は管理者権限が必要な場所 (例: Program Files) にインストールされているようです。Steam を閉じてから、LuaTools を一度管理者として実行してこのモードを適用してください。</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>{0} 個のファイルを書き込めませんでした — Steam を閉じて再試行してください。</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Steam フォルダーに {0} 個のファイルを書き込めませんでした：アクセスが拒否されました。Steam は管理者権限が必要な場所 (例: Program Files) にインストールされているようです。Steam を閉じてから、LuaTools を一度管理者として実行してこのモードを適用してください。</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>{0} 個のファイルを書き込めませんでした。Steam を閉じて再試行してください。</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>プラグイン</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap がこのキーを拒否しました。完全にコピーされているか、有効期限が切れていないか確認してください。</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap に接続できませんでした。接続を確認してもう一度お試しください — キーは変更されていません。</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap に接続できませんでした。接続を確認してもう一度お試しください。キーは変更されていません。</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap がこのキーを現在レート制限しています。しばらくしてからもう一度お試しください。</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Hubcap キーは {0} に期限切れになりました。Hubcap のソースを引き続き使うには、新しいキーを検証してください。</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Hubcap キーは本日 ({0}) 期限切れになります。使えなくなる前に新しいキーを取得してください。</value></data>
@@ -573,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} 秒</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} 分</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} 時間</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>アプリ全体 — ウィンドウ、カード、テキスト — の色を、ハイライトだけでなく変更します。</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>アプリ全体（ウィンドウ、カード、テキスト）の色を、ハイライトだけでなく変更します。</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>起動</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>LuaTools がファイルを操作できるように Steam を終了しています…</value></data>
@@ -581,11 +581,11 @@
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam が終了しませんでした</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam に終了を要求しましたが、まだ実行中です。
 
-強制終了しますか？ Steam がまだ保存していない内容は失われる可能性があります。そのまま実行させるには「いいえ」を選んでください — Steam の実行中は LuaTools が Steam のファイルを変更できません。</value></data>
+強制終了しますか？ Steam がまだ保存していない内容は失われる可能性があります。そのまま実行させるには「いいえ」を選んでください。Steam の実行中は LuaTools が Steam のファイルを変更できません。</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam がまだ実行中のため、何も変更されていません。準備ができたら Steam を閉じて LuaTools を再起動してください。</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools の処理が完了しました。Steam をもう一度開きますか？</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Steam を開く</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam を起動できませんでした — Steam 自身のショートカットから開いてください。</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam を起動できませんでした。Steam 自身のショートカットから開いてください。</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam はすでに実行中です</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>フックを接続するには、LuaTools が自分で Steam を起動する（または閉じている状態で見つける）必要があります。今すぐ Steam を再起動しますか？</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Steam を再起動</value></data>
@@ -642,20 +642,20 @@
   <data name="About_Changelog_Title" xml:space="preserve"><value>新機能</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>変更履歴を表示</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>変更履歴を隠す</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>自動更新はオフ — このビルドは自分では何も取得しません</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>自動更新はオン — 起動時にリリースを確認します</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>自動更新はオフ：このビルドは自分では何も取得しません</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>自動更新はオン：起動時にリリースを確認します</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>オリジナルのプロジェクト (madoiscool)。警告: テレメトリと DonateKeys システムを含みます。</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>インストール済みを先頭に</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>警告</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>このソースは {0} のマニフェストを提供しませんでした。Steam でのダウンロードが失敗する可能性があります。{1} ソースをおすすめします。</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>ソース</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>プラグインのソース</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>各作者がプラグインの独自ビルドを公開しています。インストールしたいものを選んでください — LuaTools は有効なソースだけをインストールし、勝手に切り替えることはありません。</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>各作者がプラグインの独自ビルドを公開しています。インストールしたいものを選んでください。LuaTools は有効なソースだけをインストールし、勝手に切り替えることはありません。</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>作者: {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>有効</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>既定</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>このソースからインストール済み。</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>有効なソース — まだインストールされていません。</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>有効なソース：まだインストールされていません。</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>利用可能。この作者のものに代わりにインストールするには選択してください。</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>最新</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>このソースを使う</value></data>
@@ -684,9 +684,9 @@ SHA-256 {3}
 
 lua ファイル、その横にあるビルドの lua、保存済みのビルドをすべて削除します。元に戻せません。</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} をデポから削除しました。</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} にはもうファイルがありませんでした — 一覧から削除しました。</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} にはもうファイルがありませんでした：一覧から削除しました。</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>{0} を完全には削除できませんでした: {1}。Steam を閉じてもう一度お試しください。</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>サインインがタイムアウトしました — ブラウザーが戻ってきませんでした。コードでサインインすることもできます: Discord サーバーで /login を実行し、コードを設定に貼り付けてください。</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>サインインがタイムアウトしました：ブラウザーが戻ってきませんでした。コードでサインインすることもできます: Discord サーバーで /login を実行し、コードを設定に貼り付けてください。</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>サインインを開始できませんでした: ポート 53789 はすでに使用中です。他のサインイン試行を閉じてもう一度お試しください。</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>サインインサーバーが現在応答していないため、ブラウザーでの Discord サインインはおそらくタイムアウトします。代わりにコードでサインインできます: Discord サーバーで /login を実行し、コードを設定に入力してください。</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>サインインがキャンセルされました。もう一度試すか、手動コードを使用できます (Discord で /login を実行)。</value></data>
@@ -712,7 +712,7 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="Build_NotFork_Title" xml:space="preserve"><value>これは LuaTools Amethyst ではないかもしれません</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>このバイナリは LuaTools Amethyst であると名乗っていません。公式の LuaTools リリースを上書きインストールした場合、アナリティクスと Steam キーのアップロードが再び有効になっています。プライバシー重視のビルドに戻すには、Amethyst リポジトリから再インストールしてください。</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>ダウンロードを拒否しました</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} はセーフティチェックに失敗したためインストールされませんでした — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} はセーフティチェックに失敗したためインストールされませんでした：{1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>情報</value></data>
   <data name="About_Title" xml:space="preserve"><value>LuaTools Amethyst について</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>これは何か</value></data>
@@ -720,14 +720,14 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="About_Version_Header" xml:space="preserve"><value>バージョン</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>更新</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>自動更新は ON です。LuaTools Amethyst は起動時に下のリポジトリを確認し、バックグラウンドで更新をインストールします。</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>自動更新は OFF です — 更新リクエストは行われません。オンにするには settings.json に "AppUpdateRepos" を追加するか、下のリポジトリから手動で更新してください。</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>自動更新は OFF です：更新リクエストは行われません。オンにするには settings.json に "AppUpdateRepos" を追加するか、下のリポジトリから手動で更新してください。</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>更新ソース</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>更新を確認</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>確認中…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>最新バージョンです。</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>更新をダウンロードしました。LuaTools を閉じたときに適用されます。</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>更新を確認できませんでした。接続と設定したリポジトリを確認してください。</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>自動更新は無効です — 先に settings.json で "AppUpdateRepos" を設定してください。</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>自動更新は無効です。先に settings.json で "AppUpdateRepos" を設定してください。</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>リポジトリを開く</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>settings.json のフォルダーを開く</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>更新を手動で設定する</value></data>
@@ -735,7 +735,7 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="Builds_Depot_Download" xml:space="preserve"><value>デポをダウンロード…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>このビルドではデポのダウンロードは利用できません: ダウンロードツールの検証済みピンがありません。</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>デポの内容をダウンロード</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>生ファイルは Steam の CDN から匿名で直接取得されます。何もインストールされません — デポは下のフォルダーに書き込まれ、自由に使えます。</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>生ファイルは Steam の CDN から匿名で直接取得されます。何もインストールされません：デポは下のフォルダーに書き込まれ、自由に使えます。</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>このゲームのデポはどれもダウンロードできません。lua の復号キーと Steam が公開したマニフェストの両方が必要です。</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>このビルドにキーなし</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam はマニフェストを公開していません</value></data>
@@ -757,10 +757,10 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>中途半端なダウンロードを削除しますか？</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>{1} に {0} ファイルを作成したところでダウンロードがキャンセルされました。それらのファイルだけを削除しますか？ もともとあったものはそのままです。</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>一部のファイルを削除できませんでした — まだ使用中の可能性があります。少し待ってからもう一度お試しください。</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>一部のファイルを削除できませんでした：まだ使用中の可能性があります。少し待ってからもう一度お試しください。</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>このビルドにはダウンロードツールの検証済みピンがないため、デポのダウンロードはオフになっています。</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>デポダウンローダーを取得できなかったか、届いたものが検証に失敗しました。</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steam の場所が見つかりません — 設定で指定してください。</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steam の場所が見つかりません。設定で指定してください。</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>このゲームのデポ復号キーが見つかりませんでした。</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>デポ {0} には使用できる復号キーがありません。</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>デポ {0} に保存されているキーがそのマニフェストと一致しません。</value></data>
@@ -802,7 +802,7 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>ダウンロード履歴の {0} 件をすべて削除しますか？ ファイル自体には影響しません。</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>アプリの終了時に中断されました。</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>キャンセルされました。</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>クリップボードが別のプログラムで使用中です — 何もコピーされませんでした。</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>クリップボードが別のプログラムで使用中です：何もコピーされませんでした。</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>その場所はもう存在しません: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>「{0}」を拒否しました: マニフェストの名前は &lt;depot&gt;_&lt;manifest&gt;.manifest（数字のみ）である必要があります。</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>保存済みのビルド（有効な lua なし）</value></data>
@@ -866,7 +866,7 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="Mode_Custom_Title" xml:space="preserve"><value>カスタム</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>ユーザー管理</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Steam フォルダ内のアンロッカー DLL をご自身で管理します。LuaTools Amethyst は DLL のインストール・確認・要求を行わず、config\stplug-in 内の .lua ファイルのみを管理します。</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>ユーザー管理 — Steam の DLL には触れません</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>ユーザー管理：Steam の DLL には触れません</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>カスタムモードを使用</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>カスタムモードを有効化しました</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst は今後 Steam の DLL を変更せず、config\stplug-in 内の .lua ファイルのみを管理します。</value></data>
@@ -963,7 +963,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>ArthurS357/LuaTools-Catalog で Issue または Pull Request を開き、&lt;AppID&gt;_&lt;Game&gt;_Fix.zip、SHA-256 ハッシュ、検証済みビルド、確認手順を添えて提出してください。審査後に fixes-v1 へ収録されます。</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>提出テンプレートをコピー</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>提出テンプレートをクリップボードにコピーしました。</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>クリップボードにアクセスできません — 占有しているアプリを閉じて再試行してください。</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>クリップボードにアクセスできません：占有しているアプリを閉じて再試行してください。</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>ゲーム名</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>検証ビルド</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>同梱ファイル</value></data>
@@ -1061,7 +1061,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>未スキャン</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>スキャン中…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>正常</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam が更新されました — 確認を推奨</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam が更新されました · 確認を推奨</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>注意が必要</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>障害を検出</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>最終チェック：このセッションでは未実行</value></data>
@@ -1085,7 +1085,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>有効な Steam フォルダーがないためエンジンファイルを検査できません。</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>最近のエンジンログ</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>最近の AmethystTool ログファイルが見つかりません。</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>最新セッションの {0} 件のログファイルを検査しました — フック、署名、Lua サンドボックスのエラーはありません。</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>最新セッションの {0} 件のログファイルを検査しました：フック、署名、Lua サンドボックスのエラーはありません。</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{1} 件のログファイルで {0} 件の重大なフック/署名エラーが見つかりました。</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{1} 件のログファイルで {0} 件の Lua サンドボックスブロックが見つかりました。</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{2} 件のログファイルで {0} 件の重大なエラーと {1} 件の Lua サンドボックスブロックが見つかりました。</value></data>
@@ -1099,7 +1099,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Health_Summary_Attention" xml:space="preserve"><value>一部のローカル健全性チェックで注意が必要です。</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>健全性スキャンを完了できませんでした: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Steam または他のプロセスが使用中のため、現在 {0} を検査できませんでした。</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool は無効です — 別のバックエンドが Steam プロキシ スロットを使用しています。</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool は無効です：別のバックエンドが Steam プロキシ スロットを使用しています。</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool は Steam にインストールされていません。</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>使用中のエンジンファイルを読み取れませんでした: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool の主要ファイルは存在しますが、tools/ 内のメンテナンス CLI が不足しています: {0}</value></data>

@@ -277,14 +277,14 @@ public class DesignFoundationTests(ThemeHost host)
     /// 1 / 58 / 2 after moving Manage SortBy out of the collapsible filter panel onto the toolbar,
     /// 1 / 54 / 2 after the Manage detail's 2x2 quick-action grid became full-width buttons (labels were clipped),
     /// 1 / 52 / 2 after ManageDetailFlyout actions moved into a 4-icon bar + collapsed Expander and swapped two Margin="0,0,0,8" for SpaceBottom8.
-    /// What is left on purpose: FontSize 32 (ManageView empty icon);
-    /// CornerRadius for a 3 px bar and one top-only header crop;
-    /// Margin/Padding mostly in ManageView / ManageDetailFlyout / SettingsView plus root/dialog spacing.
+    /// 0 / 50 / 0 in 1.10.3: Manage's loading/empty states moved to the shared styles and every cover became a
+    /// rounded ImageBrush, so no literal FontSize or CornerRadius is left.
+    /// What is left on purpose: Margin/Padding mostly in ManageView / ManageDetailFlyout / SettingsView plus root/dialog spacing.
     /// They never go up; lower them when one of those goes.
     /// </summary>
-    private const int FontSizeCeiling = 1;
-    private const int MarginPaddingCeiling = 52;
-    private const int CornerRadiusCeiling = 2;
+    private const int FontSizeCeiling = 0;
+    private const int MarginPaddingCeiling = 50;
+    private const int CornerRadiusCeiling = 0;
 
     private static readonly (string Name, Regex Pattern, int Ceiling)[] Literals =
     [

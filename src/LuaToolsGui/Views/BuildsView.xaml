@@ -56,6 +56,7 @@
                     </Grid.ColumnDefinitions>
                     <ui:TextBox
                         x:Name="SearchBox"
+                        AutomationProperties.Name="{x:Static res:Strings.Common_SearchPlaceholder}"
                         ClearButtonEnabled="False"
                         Icon="{ui:SymbolIcon Search24}"
                         PlaceholderText="{x:Static res:Strings.Common_SearchPlaceholder}"
@@ -225,10 +226,13 @@
                                                     Height="116"
                                                     Margin="{DynamicResource SpaceAll4}"
                                                     Background="{StaticResource SurfaceCardHoverBrush}"
-                                                    ClipToBounds="True"
                                                     CornerRadius="{DynamicResource RadiusMedium}">
                                                     <Grid>
-                                                        <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+                                                        <Border CornerRadius="{DynamicResource RadiusMedium}">
+                                                            <Border.Background>
+                                                                <ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill" />
+                                                            </Border.Background>
+                                                        </Border>
                                                         <StackPanel
                                                             Margin="{DynamicResource SpaceAll4}"
                                                             HorizontalAlignment="Left"
@@ -467,6 +471,7 @@
                         Text="{x:Static res:Strings.Manage_ResultsPerPage}" />
                     <ComboBox
                         MinWidth="72"
+                        AutomationProperties.Name="{x:Static res:Strings.Manage_ResultsPerPage}"
                         Margin="{DynamicResource SpaceLeft8}"
                         ItemTemplate="{StaticResource FilterOptionTemplate}"
                         ItemsSource="{Binding PageSizeOptions}"

@@ -138,10 +138,10 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="28" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="80" />
-                                <ColumnDefinition Width="140" />
-                                <ColumnDefinition Width="90" />
-                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="72" />
+                                <ColumnDefinition Width="108" />
+                                <ColumnDefinition Width="68" />
+                                <ColumnDefinition Width="56" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="1" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Settings_Backups_Column_Name}" />
                             <TextBlock Grid.Column="2" FontSize="{DynamicResource FontSizeCaption}" Foreground="{StaticResource TextDimBrush}" Text="{x:Static res:Strings.Settings_Backups_Column_Type}" />
@@ -185,10 +185,10 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="28" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="80" />
-                                            <ColumnDefinition Width="140" />
-                                            <ColumnDefinition Width="90" />
-                                            <ColumnDefinition Width="60" />
+                                            <ColumnDefinition Width="72" />
+                                            <ColumnDefinition Width="108" />
+                                            <ColumnDefinition Width="68" />
+                                            <ColumnDefinition Width="56" />
                                         </Grid.ColumnDefinitions>
                                         <!-- WPF-UI's implicit CheckBox style sets MinWidth=120 and Padding 11: in a
                                              28 px column that pushed the box out and left a sliver of accent fill.

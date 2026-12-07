@@ -161,25 +161,25 @@
                         <TextBlock
                             Style="{StaticResource TextCaption}"
                             Text="{x:Static res:Strings.Launch_Field_Executable}" />
-                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding Executable, UpdateSourceTrigger=PropertyChanged}" />
+                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding Executable, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Executable}" />
 
                         <TextBlock
                             Margin="{DynamicResource SpaceTop12}"
                             Style="{StaticResource TextCaption}"
                             Text="{x:Static res:Strings.Launch_Field_Arguments}" />
-                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding Arguments, UpdateSourceTrigger=PropertyChanged}" />
+                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding Arguments, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Arguments}" />
 
                         <TextBlock
                             Margin="{DynamicResource SpaceTop12}"
                             Style="{StaticResource TextCaption}"
                             Text="{x:Static res:Strings.Launch_Field_WorkingDir}" />
-                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding WorkingDir, UpdateSourceTrigger=PropertyChanged}" />
+                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding WorkingDir, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_WorkingDir}" />
 
                         <TextBlock
                             Margin="{DynamicResource SpaceTop12}"
                             Style="{StaticResource TextCaption}"
                             Text="{x:Static res:Strings.Launch_Field_Description}" />
-                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
+                        <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Description}" />
 
                         <Grid Margin="{DynamicResource SpaceTop12}">
                             <Grid.ColumnDefinitions>
@@ -194,6 +194,7 @@
                                     Margin="{DynamicResource SpaceTop4}"
                                     HorizontalAlignment="Stretch"
                                     IsEditable="True"
+                                    AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Os}"
                                     ItemsSource="{Binding DataContext.OsOptions, ElementName=Root}"
                                     Text="{Binding OsList, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
@@ -205,6 +206,7 @@
                                     Margin="{DynamicResource SpaceTop4}"
                                     HorizontalAlignment="Stretch"
                                     IsEditable="True"
+                                    AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Type}"
                                     ItemsSource="{Binding DataContext.TypeOptions, ElementName=Root}"
                                     Text="{Binding Type, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
@@ -223,6 +225,7 @@
                                     Margin="{DynamicResource SpaceTop4}"
                                     HorizontalAlignment="Stretch"
                                     IsEditable="True"
+                                    AutomationProperties.Name="{x:Static res:Strings.Launch_Field_BetaKey}"
                                     ItemsSource="{Binding DataContext.BranchOptions, ElementName=Root}"
                                     Text="{Binding BetaKey, UpdateSourceTrigger=PropertyChanged}"
                                     ToolTip="{x:Static res:Strings.Launch_Field_BetaKey_Tip}" />
@@ -231,7 +234,7 @@
                                 <TextBlock
                                     Style="{StaticResource TextCaption}"
                                     Text="{x:Static res:Strings.Launch_Field_OwnsDlc}" />
-                                <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding OwnsDlc, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:TextBox Margin="{DynamicResource SpaceTop4}" Text="{Binding OwnsDlc, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_OwnsDlc}" />
                             </StackPanel>
                         </Grid>
                     </StackPanel>

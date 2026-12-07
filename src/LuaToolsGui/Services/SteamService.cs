@@ -117,12 +117,21 @@ public class SteamService(SettingsService settings)
     /// <summary>Open Explorer with the given file selected. A new explorer.exe (no shell running, or folders in a
     /// separate process) must not hold our folder either, so it gets the same neutral working directory.</summary>
     public static void RevealInExplorer(string filePath) =>
-        Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{filePath}\"") { UseShellExecute = true, WorkingDirectory = Environment.SystemDirectory });
+        Process.Start(ExplorerStartInfo($"/select,\"{filePath}\""))?.Dispose();
 
     /// <summary>Open Explorer inside the given folder, which the caller has checked exists. Always quoted:
     /// Explorer treats a comma as a separator, and a Windows path can't contain a quote.</summary>
     public static void OpenFolder(string folderPath) =>
-        Process.Start(new ProcessStartInfo("explorer.exe", $"\"{folderPath}\""))?.Dispose();
+        Process.Start(ExplorerStartInfo($"\"{folderPath}\""))?.Dispose();
+
+    /// <summary>Explorer by full path (it lives in the Windows folder, not System32): a bare name is searched in
+    /// the app folder and the working directory first.</summary>
+    internal static ProcessStartInfo ExplorerStartInfo(string arguments) =>
+        new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), arguments)
+        {
+            UseShellExecute = false,
+            WorkingDirectory = Environment.SystemDirectory,
+        };
 
     /// <summary>Kill any running steam.exe (and its tree) and wait for it to exit. Safe to call when
     /// Steam isn't running. Use before changing Steam's files so they aren't locked.</summary>

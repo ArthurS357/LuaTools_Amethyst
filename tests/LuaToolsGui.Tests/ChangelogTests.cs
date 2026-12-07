@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.10.2");
+        AppVersion.Current.Should().Be("1.10.3");
     }
 
     [Fact]
@@ -53,6 +53,21 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_10_3_entry_names_what_that_release_was_about()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.10.3");
+        entry.Released.Should().Be("2026-12-07");
+        entry.Summary.Should().Contain("Internal build");
+
+        string text = string.Join(" ", entry.Highlights);
+        text.Should().ContainEquivalentOf("Narrow windows");
+        text.Should().ContainEquivalentOf("Ctrl+K");
+        text.Should().ContainEquivalentOf("Everyone");
+        text.Should().ContainEquivalentOf("addtoken");
+        text.Should().ContainEquivalentOf("No new network request");
     }
 
     [Fact]

@@ -47,12 +47,12 @@
                         <Border
                             Height="150"
                             Background="{StaticResource SurfaceCardHoverBrush}"
-                            ClipToBounds="True"
                             CornerRadius="{DynamicResource RadiusMedium}">
-                            <Image
-                                RenderOptions.BitmapScalingMode="Fant"
-                                Source="{Binding CoverImage}"
-                                Stretch="UniformToFill" />
+                            <Border CornerRadius="{DynamicResource RadiusMedium}" RenderOptions.BitmapScalingMode="Fant">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="{Binding CoverImage}" Stretch="UniformToFill" />
+                                </Border.Background>
+                            </Border>
                         </Border>
                         <TextBlock
                             Margin="{DynamicResource SpaceTop12}"

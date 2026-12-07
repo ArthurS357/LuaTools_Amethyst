@@ -10,7 +10,8 @@ namespace LuaToolsGui.Views;
 
 public partial class BuildsView : UserControl, ISearchFocusable, IRefreshableView
 {
-    public void FocusSearch() => ISearchFocusable.Focus(SearchBox);
+    public void FocusSearch() =>
+        ISearchFocusable.Focus(_viewModel.IsShowingDetail ? DetailPane.DepotSearchBox : SearchBox);
     public bool TryRefresh() => IRefreshableView.TryExecute(_viewModel.RefreshCommand);
 
     private readonly BuildsViewModel _viewModel;
@@ -83,6 +84,9 @@ public partial class BuildsView : UserControl, ISearchFocusable, IRefreshableVie
                 _viewModel.CancelEditCommand.Execute(null);
                 return;
             }
+
+            if (ISearchFocusable.TryClearFocusedSearch(DetailPane.DepotSearchBox, e))
+                return;
 
             e.Handled = true;
             _viewModel.BackToGridCommand.Execute(null);

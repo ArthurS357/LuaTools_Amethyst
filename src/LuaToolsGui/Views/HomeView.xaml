@@ -103,7 +103,7 @@
                             ToolTip="{x:Static res:Strings.Home_Version}">
                             <TextBlock
                                 Margin="{DynamicResource SpaceAll4}"
-                                AutomationProperties.Name="{x:Static res:Strings.Home_Version}"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Home_Version}"
                                 FontSize="{DynamicResource FontSizeCaption}"
                                 FontWeight="SemiBold"
                                 Foreground="{StaticResource AccentBrush}"
@@ -540,7 +540,6 @@
                                                                 Height="80"
                                                                 Margin="{DynamicResource SpaceAll4}"
                                                                 Background="{StaticResource SurfaceInsetBrush}"
-                                                                ClipToBounds="True"
                                                                 CornerRadius="{DynamicResource RadiusMedium}">
                                                                 <Grid>
                                                                     <ui:SymbolIcon
@@ -549,10 +548,11 @@
                                                                         FontSize="{DynamicResource FontSizeTitle}"
                                                                         Foreground="{StaticResource TextDimBrush}"
                                                                         Symbol="Games24" />
-                                                                    <Image
-                                                                        RenderOptions.BitmapScalingMode="Fant"
-                                                                        Source="{Binding Cover}"
-                                                                        Stretch="UniformToFill" />
+                                                                    <Border CornerRadius="{DynamicResource RadiusMedium}" RenderOptions.BitmapScalingMode="Fant">
+                                                                        <Border.Background>
+                                                                            <ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill" />
+                                                                        </Border.Background>
+                                                                    </Border>
                                                                 </Grid>
                                                             </Border>
                                                             <TextBlock

@@ -504,7 +504,12 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     private CancellationTokenSource _leaveCts = new();
 
     /// <summary>Called by the view when the tab is left: loads started or queued before it stop.</summary>
-    public void CancelLoad() => Interlocked.Exchange(ref _leaveCts, new CancellationTokenSource()).Cancel();
+    public void CancelLoad()
+    {
+        // Tokens already handed out stay cancelled after the source is disposed.
+        using var left = Interlocked.Exchange(ref _leaveCts, new CancellationTokenSource());
+        left.Cancel();
+    }
 
     /// <summary>The "installed games with no fix" InfoBar is open. Two-way with <c>ui:InfoBar.IsOpen</c>: the
     /// InfoBar's own close button sets it false, which persists the dismissal; <see cref="LoadAsync"/>

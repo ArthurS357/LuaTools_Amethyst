@@ -122,6 +122,7 @@
                             <StackPanel Margin="{DynamicResource SpaceTop12}" Orientation="Horizontal">
                                 <ui:TextBox
                                     Width="120"
+                                    AutomationProperties.Name="{x:Static res:Strings.Settings_BotCode_Hint}"
                                     CharacterCasing="Upper"
                                     MaxLength="6"
                                     PlaceholderText="{x:Static res:Strings.Settings_BotCode_Placeholder}"

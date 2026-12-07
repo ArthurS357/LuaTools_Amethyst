@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Есть код? Выполните /login в Discord и введите его здесь.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Активировать</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Срок действия кода истёк — выполните /login снова.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Срок действия кода истёк. Выполните /login снова.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Недействительный или неизвестный код.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Ошибка сервера — попробуйте снова.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Ошибка сервера. Попробуйте снова.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Завершите привязку аккаунта</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Вы вошли через временный аккаунт Discord. Войдите на lua.tools, затем снова выполните /login и введите код, чтобы привязать полный аккаунт.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Закрыть</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} запросов сегодня</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} сегодня · истекает {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Это не похоже на действительный ключ.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Не удалось проверить ключ — возможно, он недействителен, истёк, или Hubcap недоступен.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Не удалось проверить ключ: возможно, он недействителен, истёк, или Hubcap недоступен.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Обновить</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Язык</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Выберите язык интерфейса приложения. Применяется после перезапуска.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Подробности</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Проверка Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam обнаружен · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam не найден — укажите его расположение в настройках.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam не найден. Укажите его расположение в настройках.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Просмотр как гость</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Выполнен вход</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Выполнен вход как {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Конфиденциальность</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Состояние Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Активный бэкенд</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Переключите бэкенд, используемый для разблокировки игр, добавленных через LuaTools — активен только один за раз.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Переключите бэкенд, используемый для разблокировки игр, добавленных через LuaTools, активен только один за раз.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Проверить обновления</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>АКТИВЕН</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>РЕКОМЕНДУЕТСЯ</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam будет закрыт, чтобы можно было изменить его файлы, а затем автоматически перезапущен. Все запущенные игры или загрузки будут остановлены.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Отмена</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Закрыть Steam и продолжить</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Старый добрый SteamTools — создан китайцами, любим всем миром. Разблокировщик, с которого началась вся эта мода (GreenLuma не существует, тсс). ⚠️ В ДАННЫЙ МОМЕНТ НЕ РАБОТАЕТ, ИСПОЛЬЗУЙТЕ BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Старый добрый SteamTools: создан китайцами, любим всем миром. Разблокировщик, с которого началась вся эта мода (GreenLuma не существует, тсс). ⚠️ В ДАННЫЙ МОМЕНТ НЕ РАБОТАЕТ, ИСПОЛЬЗУЙТЕ BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>Полностью переработанная версия SteamTools, созданная с нуля. Лучше SteamTools практически во всём.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>Ночная сборка BetterSteamTools (OST) из свежего исходного кода. Самые свежие исправления, но может быть менее стабильной.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>ЭКСПЕРИМЕНТАЛЬНАЯ</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Переключиться на этот</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Удалить</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Удалить {0}?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Файлы, которые этот режим положил рядом со steam.exe, перемещаются в папку резервной копии внутри папки Steam, а не удаляются. Файл, который всё ещё нужен другой установке, остаётся на месте. Steam закрывается и не запускается заново за вас — откройте его, когда будете готовы.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Файлы, которые этот режим положил рядом со steam.exe, перемещаются в папку резервной копии внутри папки Steam, а не удаляются. Файл, который всё ещё нужен другой установке, остаётся на месте. Steam закрывается и не запускается заново за вас. Откройте его, когда будете готовы.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>У LuaTools нет записи об установке этого режима, поэтому он не может доказать, какие файлы рядом со steam.exe принадлежат ему. Переустановите режим через приложение, чтобы создать запись, или удалите файлы вручную.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Режим удалён</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Переустановить {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Переключиться на {0}?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Режим обновлён</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} установлен — Steam перезапускается.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} установлен. Steam перезапускается.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} установлен. Запустите Steam, чтобы использовать его.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Ошибка установки</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Что-то пошло не так.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Обзор файлов…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>Выберите файлы .lua / .manifest / .zip</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Все файлы|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Нечего устанавливать — перетащите файлы .lua, .manifest или .zip.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Нечего устанавливать: перетащите файлы .lua, .manifest или .zip.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Заменить «{0}»?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Нет изменений депо/DLC — то же содержимое.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Нет изменений депо/DLC: то же содержимое.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Ничего не установлено (отменено или нераспознанные имена файлов).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} манифест(ов)</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} установлено в Steam.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> Не удалось обработать {0} файл(ов) — закройте Steam и повторите.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> Не удалось обработать {0} файл(ов). Закройте Steam и повторите.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Перезапустите Steam, чтобы применить.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Поиск по имени или App ID...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Загрузка…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Удалить DRM Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Будет запущен Steamless для исполняемого файла игры, чтобы удалить DRM SteamStub. Оригинальный .exe сначала сохраняется как .bak. Некоторым играм затем может потребоваться проверка файлов в Steam. Продолжить?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} обработано, {1} без изменений.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Папка игры не найдена — она установлена?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Папка игры не найдена. Она установлена?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Не удалось удалить DRM. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Нажмите, чтобы скопировать App ID</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Загрузка информации о депо…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Есть в Steam, но нет в вашем lua (часто цензурированные или внесённые в чёрный список депо)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Повреждённые, невыпущенные или общие распространяемые депо — обычно беспокоиться не о чем</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Повреждённые, невыпущенные или общие распространяемые депо: обычно беспокоиться не о чем</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Очистить</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Удалить выбранные</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Загрузка ваших игр…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Получение сведений для {0} приложений</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Нет игр, соответствующих вашим фильтрам.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Файлы lua пока не найдены. Добавьте игру на вкладке «Добавить».</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Расположение Steam не найдено — укажите его в настройках.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Расположение Steam не найдено. Укажите его в настройках.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Не найдено</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Этой игры больше нет в вашей библиотеке.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Библиотека обновлена</value></data>
@@ -279,21 +279,21 @@
   <data name="Fixes_Manifest" xml:space="preserve"><value>Манифест</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Фикс</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>Фиксов: {0}</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Не удалось загрузить фиксы — проверьте подключение.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Не удалось загрузить фиксы. Проверьте подключение.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Фиксов пока нет.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Войдите через Discord, чтобы скачивать фиксы.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Требуется вход</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Ошибка загрузки</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Что-то пошло не так — попробуйте снова.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Что-то пошло не так. Попробуйте снова.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Ошибка установки</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Не удалось установить — закройте Steam (или перезапустите Steam) и попробуйте снова.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Не удалось установить: закройте Steam (или перезапустите Steam) и попробуйте снова.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Фикс установлен</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Манифест {0} установлен — Steam перезапускается.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Манифест {0} установлен. Steam перезапускается.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>Манифест {0} установлен. Перезапустите Steam, чтобы применить.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Игра не найдена</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Сначала установите {0} в Steam, затем примените фикс.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Фикс применён частично</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>Не удалось записать {0} файл(ов) — закройте игру и попробуйте снова.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>Не удалось записать {0} файл(ов). Закройте игру и попробуйте снова.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Фикс применён</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Фикс {0} распакован в папку игры.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Не удалось применить фикс</value></data>
@@ -322,19 +322,19 @@
   <data name="Add_NoKey" xml:space="preserve"><value>НЕТ КЛЮЧА</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>Скачать .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Генерация…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Поместите .lua в steam\config\stplug-in — убедитесь, что базовая игра тоже добавлена. Учитывается в вашем дневном лимите (25/день).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Поместите .lua в steam\config\stplug-in. Убедитесь, что базовая игра тоже добавлена. Учитывается в вашем дневном лимите (25/день).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Уже есть файлы?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Войдите через Discord, чтобы просмотреть разблокировки DLC.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Войдите через Discord, чтобы скачать.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Не удалось определить базовую игру для этого DLC</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Что-то пошло не так — проверьте подключение и попробуйте снова.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Ошибка загрузки — проверьте подключение и попробуйте снова.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Что-то пошло не так. Проверьте подключение и попробуйте снова.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Ошибка загрузки. Проверьте подключение и попробуйте снова.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>Заменить «{0}»?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Нет изменений депо/DLC — то же содержимое.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Установка отменена — существующие файлы не изменены.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Не удалось установить {0} файл(ов) — закройте Steam (или используйте «Перезапустить Steam») и попробуйте снова.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} добавлено — lua + {1} манифест(ов). Перезапустите Steam, чтобы применить.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} добавлено — Steam загрузит манифесты. Перезапустите Steam, чтобы применить.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Нет изменений депо/DLC: то же содержимое.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Установка отменена: существующие файлы не изменены.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Не удалось установить {0} файл(ов). Закройте Steam (или используйте «Перезапустить Steam») и попробуйте снова.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} добавлено: lua + {1} манифест(ов). Перезапустите Steam, чтобы применить.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} добавлено. Steam загрузит манифесты. Перезапустите Steam, чтобы применить.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Открыть в SteamDB</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>ОБЩИЙ</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Это заменит установленный lua. Просмотрите, что изменится:</value></data>
@@ -354,14 +354,14 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Автоматическая загрузка из первого доступного источника</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Для этой игры не найдено доступных источников</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· через {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>Плагин LuaTools для Steam! — Теперь использует LuaLoader вместо Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>Плагин LuaTools для Steam! Теперь использует LuaLoader вместо Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Статус</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Установленная версия</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Фронтенд</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Загрузчик (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Обнаружен Millennium — LuaTools работает рядом с ним. Установка отключает собственную копию этого плагина в Millennium, чтобы внедрял только LuaLoader.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader устанавливается в папку Steam. Это приложение работает как бэкенд — если закрыть его из трея, плагин перестанет работать!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Обнаружен Millennium: LuaTools работает рядом с ним. Установка отключает собственную копию этого плагина в Millennium, чтобы внедрял только LuaLoader.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader устанавливается в папку Steam. Это приложение работает как бэкенд. Если закрыть его из трея, плагин перестанет работать!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Установить</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Обновить</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Переустановить</value></data>
@@ -375,7 +375,7 @@
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>неизвестно</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>офлайн</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Не удалось подключиться к GitHub для проверки обновлений.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Порт 8080 уже используется другой программой — браузерный мост плагина может не работать. Закройте программу, использующую этот порт, и переустановите плагин или перезапустите Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Порт 8080 уже используется другой программой: браузерный мост плагина может не работать. Закройте программу, использующую этот порт, и переустановите плагин или перезапустите Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Steam будет закрыт и перезапущен, чтобы применить загрузчик. Продолжить?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Перезапустить Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Плагин</value></data>
@@ -410,7 +410,7 @@
   <data name="Builds_AutoUpdating" xml:space="preserve"><value>Автообновление</value></data>
   <data name="Builds_LatestBuild" xml:space="preserve"><value>Последняя сборка в Steam: {0}</value></data>
   <data name="Builds_Manifest" xml:space="preserve"><value>манифест {0}</value></data>
-  <data name="Builds_ManifestLatest" xml:space="preserve"><value>последний — {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>последний: {0}</value></data>
   <data name="Builds_PinDisabled" xml:space="preserve"><value>закрепление выключено (автообновление)</value></data>
   <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} депо · {1} DLC</value></data>
   <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>не сохранено</value></data>
@@ -428,8 +428,8 @@
   <data name="Builds_Delete_Body" xml:space="preserve"><value>«{0}» будет удалён из сохранённых пресетов. На саму игру это не влияет.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Нельзя удалить пресет, который используется сейчас.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Теперь используется «{0}». Перезапустите Steam, чтобы изменения вступили в силу.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Не удалось переключить пресет — файл lua может быть занят.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Не удалось сохранить — файл lua может быть занят.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Не удалось переключить пресет: файл lua может быть занят.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Не удалось сохранить: файл lua может быть занят.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Сохранено как пресет.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Сохранить в «{0}»</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Сохранить как новую</value></data>
@@ -439,7 +439,7 @@
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Вкл.: ключ расшифровки этого депо применяется. Выкл.: депо вообще не разблокируется. (Комментирует или раскомментирует строку addappid.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Поиск депо по названию, ID или типу…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Ни одно депо не соответствует запросу.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Вы редактируете пресет, который не применён — изменения сохраняются прямо в него, а Steam продолжает использовать применённый пресет, пока вы не нажмёте «Применить».</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Вы редактируете пресет, который не применён: изменения сохраняются прямо в него, а Steam продолжает использовать применённый пресет, пока вы не нажмёте «Применить».</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Параметры запуска…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Параметры запуска</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Чтение кэша приложений Steam…</value></data>
@@ -456,7 +456,7 @@
   <data name="Launch_Field_Os" xml:space="preserve"><value>Операционная система</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Тип</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Только в ветке</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Название ветки, которой ограничен этот параметр — например beta, default, development. Оставьте пустым, чтобы показывать его во всех ветках.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Название ветки, которой ограничен этот параметр, например beta, default, development. Оставьте пустым, чтобы показывать его во всех ветках.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Только при наличии DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Путь установки: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Применение изменений закроет и снова откроет Steam.</value></data>
@@ -466,7 +466,7 @@
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Это вернёт параметры запуска в том виде, в каком они были у Steam, и отменит ваши изменения. Steam будет закрыт и открыт заново. Продолжить?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Эта игра не изменялась, поэтому восстанавливать нечего.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Применить в Steam сейчас?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Изменения сохранены. Чтобы записать их в Steam, нужно закрыть и снова открыть Steam — сделать это сейчас? Выберите «Отмена», чтобы применить позже.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Изменения сохранены. Чтобы записать их в Steam, нужно закрыть и снова открыть Steam. Сделать это сейчас? Выберите «Отмена», чтобы применить позже.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Сохранено. Примените их из этого окна, когда сможете перезапустить Steam.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Параметры запуска применены.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Параметры запуска применены. Steam перезапущен.</value></data>
@@ -486,7 +486,7 @@
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam не смог открыть эту игру. Убедитесь, что Steam установлен правильно.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Не удалось запустить Steam. Укажите его расположение в настройках и попробуйте снова.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool установлен. Steam перезапущен, чтобы он загрузился.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Не удалось установить AmethystTool: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>В последнем выпуске AmethystTool нет {0}.</value></data>
@@ -509,8 +509,8 @@
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Удалить этот плагин?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam будет закрыт, чтобы можно было убрать его файлы, и НЕ будет открыт снова автоматически. Всё удалённое сохраняется в папке резервной копии внутри папки Steam.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Удалено. Файлы сохранены в папке резервной копии внутри папки Steam.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Удалено. Steam закрыт — откройте его, когда будете готовы. Файлы сохранены в папке резервной копии внутри папки Steam.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Удалять нечего — этих файлов уже нет.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Удалено. Steam закрыт. Откройте его, когда будете готовы. Файлы сохранены в папке резервной копии внутри папки Steam.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Удалять нечего: этих файлов уже нет.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Для этого плагина нет записи об установке, поэтому ничего не удалено.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} сохранён: его всё ещё использует другой установленный инструмент. Удалена только запись об установке.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Не удалось удалить: {0}</value></data>
@@ -533,10 +533,10 @@
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Исправление откачено частично</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>Не удалось восстановить файлов: {0}. Закройте игру и повторите попытку.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Расположение Steam не найдено — укажите его в настройках.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Расположение Steam не найдено. Укажите его в настройках.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>Не удалось открыть загрузку: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} больше недоступен.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Не удалось подключиться к GitHub — проверьте подключение и повторите попытку.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Не удалось подключиться к GitHub. Проверьте подключение и повторите попытку.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>В выпуске нет ожидаемой загрузки.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>Загрузка не прошла проверку (несовпадение sha256 или нет опубликованного digest).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>В загрузке отсутствует: {0}.</value></data>
@@ -548,17 +548,17 @@
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Не удалось обновить сеанс ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Обновление сеанса вернуло пустой сеанс.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Во входе отказано.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Ссылка на загрузку пуста — повторите попытку.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Ссылка на загрузку пуста. Повторите попытку.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>Сервер прислал ссылку на загрузку, по которой это приложение не перейдёт. Пожалуйста, сообщите об этом.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Ошибка загрузки ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Загрузка не передавала данные {0} с — повторите попытку.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Обновление плагина — Steam будет перезапущен.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Загрузка не передавала данные {0} с. Повторите попытку.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Обновление плагина. Steam будет перезапущен.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>Не удалось запустить LuaTools.&#10;&#10;{0}&#10;&#10;Подробности записаны в:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Не удалось записать файлы ({0}) в папку Steam — доступ запрещён. Похоже, Steam установлен в расположение, требующее прав администратора (например, Program Files). Закройте Steam, затем один раз запустите LuaTools от имени администратора, чтобы применить этот режим.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Не удалось записать файлы ({0}) — закройте Steam и повторите попытку.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Не удалось записать файлы ({0}) в папку Steam: доступ запрещён. Похоже, Steam установлен в расположение, требующее прав администратора (например, Program Files). Закройте Steam, затем один раз запустите LuaTools от имени администратора, чтобы применить этот режим.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Не удалось записать файлы ({0}). Закройте Steam и повторите попытку.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Плагин</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap отклонил этот ключ. Убедитесь, что он скопирован полностью и срок его действия не истёк.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Не удалось связаться с Hubcap. Проверьте подключение и повторите попытку — ключ не был изменён.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Не удалось связаться с Hubcap. Проверьте подключение и повторите попытку. Ключ не был изменён.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap сейчас ограничивает частоту запросов для этого ключа. Повторите попытку чуть позже.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Срок действия вашего ключа Hubcap истёк {0}. Подтвердите новый, чтобы и дальше пользоваться источниками Hubcap.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Срок действия вашего ключа Hubcap истекает сегодня ({0}). Получите новый, пока он не перестал работать.</value></data>
@@ -573,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} сек.</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} мин.</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} ч</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Перекрашивает всё приложение — окно, карточки и текст, а не только акценты.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Перекрашивает всё приложение: окно, карточки и текст, а не только акценты.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Запуск</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Закрываем Steam, чтобы LuaTools мог работать с его файлами…</value></data>
@@ -581,11 +581,11 @@
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam не закрылся</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam получил запрос на закрытие, но всё ещё работает.
 
-Закрыть принудительно? Всё, что Steam ещё не сохранил, может быть потеряно. Выберите «Нет», чтобы оставить его запущенным — LuaTools не может менять файлы Steam, пока он работает.</value></data>
+Закрыть принудительно? Всё, что Steam ещё не сохранил, может быть потеряно. Выберите «Нет», чтобы оставить его запущенным. LuaTools не может менять файлы Steam, пока он работает.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam всё ещё работает, поэтому ничего не изменено. Закройте Steam и перезапустите LuaTools, когда будете готовы.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools закончил работу. Снова открыть Steam?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Открыть Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Не удалось запустить Steam — откройте его через собственный ярлык.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Не удалось запустить Steam. Откройте его через собственный ярлык.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam уже запущен</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools должен сам запустить Steam (или застать его закрытым), чтобы хук подключился. Перезапустить Steam сейчас?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Перезапустить Steam</value></data>
@@ -642,27 +642,27 @@
   <data name="About_Changelog_Title" xml:space="preserve"><value>Что нового</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Показать список изменений</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Скрыть список изменений</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Самообновление выключено — эта сборка ничего не загружает сама</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Самообновление включено — выпуски проверяются при запуске</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Самообновление выключено: эта сборка ничего не загружает сама</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Самообновление включено: выпуски проверяются при запуске</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Оригинальный проект (madoiscool). Предупреждение: содержит телеметрию и систему DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Сначала установленные</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Предупреждение</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Этот источник не предоставил манифесты для {0}. Загрузка в Steam может завершиться ошибкой. Рекомендуем источник {1}.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Источник</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Источник плагина</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Каждый автор публикует собственную сборку плагина. Выберите ту, которую хотите установить — LuaTools устанавливает только активный источник и никогда не переключается сам.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Каждый автор публикует собственную сборку плагина. Выберите ту, которую хотите установить. LuaTools устанавливает только активный источник и никогда не переключается сам.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>автор: {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Активен</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>По умолчанию</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Установлено из этого источника.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Активный источник — ещё не установлен.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Активный источник: ещё не установлен.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Доступно. Выберите, чтобы вместо этого установить от этого автора.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Последняя</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Использовать этот источник</value></data>
   <data name="Plugin_Confirm_SwitchCaption" xml:space="preserve"><value>Сменить источник плагина</value></data>
   <data name="Plugin_Confirm_SwitchBody" xml:space="preserve"><value>Будет установлен плагин из {0} вместо установленного сейчас, а Steam закроется и перезапустится, чтобы применить его. Продолжить?</value></data>
   <data name="Plugin_Toast_SourceSwitched" xml:space="preserve"><value>Теперь установлено из {0}. Steam перезапускается, чтобы загрузить плагин.</value></data>
-  <data name="Plugin_Err_UnknownSource" xml:space="preserve"><value>{0} — не источник плагинов, входящий в эту сборку, поэтому ничего не установлено.</value></data>
+  <data name="Plugin_Err_UnknownSource" xml:space="preserve"><value>{0}: не источник плагинов, входящий в эту сборку, поэтому ничего не установлено.</value></data>
   <data name="Plugin_SourceErr_NoRelease" xml:space="preserve"><value>Этот источник не опубликовал ни одного выпуска или недоступен.</value></data>
   <data name="Plugin_SourceErr_NoTag" xml:space="preserve"><value>У последнего выпуска этого источника нет тега версии.</value></data>
   <data name="Plugin_SourceErr_MissingAsset" xml:space="preserve"><value>В последнем выпуске этого источника отсутствует {0}.</value></data>
@@ -684,9 +684,9 @@ SHA-256 {3}
 
 Это удалит её файл lua, лежащие рядом lua сборок и все сохранённые сборки. Отменить нельзя.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} удалена из депо.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>У {0} не осталось файлов — удалена из списка.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>У {0} не осталось файлов: удалена из списка.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>Не удалось полностью удалить {0}: {1}. Закройте Steam и повторите попытку.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Время входа истекло — браузер так и не вернулся. Можно также войти по коду: выполните /login на сервере Discord и вставьте код в настройках.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Время входа истекло: браузер так и не вернулся. Можно также войти по коду: выполните /login на сервере Discord и вставьте код в настройках.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Не удалось начать вход: порт 53789 уже занят. Закройте другие попытки входа и повторите.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>Сервер входа сейчас не отвечает, поэтому вход через Discord в браузере, вероятно, завершится по таймауту. Вместо этого можно войти по коду: выполните /login на сервере Discord и введите код в настройках.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Вход отменён. Можно повторить попытку или использовать код вручную (выполните /login в Discord).</value></data>
@@ -712,22 +712,22 @@ SHA-256 {3}
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Возможно, это не LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Этот исполняемый файл не идентифицирует себя как LuaTools Amethyst. Если поверх него установлен официальный выпуск LuaTools, аналитика и отправка ключей Steam снова активны. Переустановите из репозитория Amethyst, чтобы вернуть версию с защитой приватности.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Загрузка отклонена</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} не установлен, так как не прошёл проверку безопасности — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} не установлен, так как не прошёл проверку безопасности: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>О программе</value></data>
   <data name="About_Title" xml:space="preserve"><value>О LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Что это</value></data>
-  <data name="About_What_Body" xml:space="preserve"><value>LuaTools Amethyst — форк LuaTools от сообщества, ориентированный на приватность. Он убирает аналитический пинг и отправку ключей, которые выполняет оригинальная сборка, оставляет все загрузки по HTTPS и поставляется с фиолетовой темой Amethyst.</value></data>
+  <data name="About_What_Body" xml:space="preserve"><value>LuaTools Amethyst: форк LuaTools от сообщества, ориентированный на приватность. Он убирает аналитический пинг и отправку ключей, которые выполняет оригинальная сборка, оставляет все загрузки по HTTPS и поставляется с фиолетовой темой Amethyst.</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Версия</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Обновления</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Автоматические обновления ВКЛЮЧЕНЫ. LuaTools Amethyst проверяет репозиторий ниже при запуске и устанавливает обновления в фоне.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Автоматические обновления ВЫКЛЮЧЕНЫ — запросы обновлений не отправляются. Добавьте «AppUpdateRepos» в settings.json, чтобы включить их, или обновляйтесь вручную из репозитория ниже.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Автоматические обновления ВЫКЛЮЧЕНЫ: запросы обновлений не отправляются. Добавьте «AppUpdateRepos» в settings.json, чтобы включить их, или обновляйтесь вручную из репозитория ниже.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Источник обновлений</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Проверить обновления</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Проверка…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>У вас последняя версия.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Обновление загружено. Оно будет применено при закрытии LuaTools.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Не удалось проверить обновления. Проверьте подключение и настроенный репозиторий.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Автоматические обновления отключены — сначала настройте «AppUpdateRepos» в settings.json.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Автоматические обновления отключены. Сначала настройте «AppUpdateRepos» в settings.json.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Открыть репозиторий</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Открыть папку settings.json</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Ручная настройка обновлений</value></data>
@@ -735,7 +735,7 @@ SHA-256 {3}
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Скачать депо…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Скачивание депо недоступно в этой сборке: в ней нет проверенного пина для загрузчика.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Скачать содержимое депо</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Исходные файлы загружаются анонимно прямо с CDN Steam. Ничего не устанавливается — депо записываются в папку ниже, чтобы вы могли использовать их как угодно.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Исходные файлы загружаются анонимно прямо с CDN Steam. Ничего не устанавливается: депо записываются в папку ниже, чтобы вы могли использовать их как угодно.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Ни одно депо этой игры нельзя скачать. Им нужны и ключ расшифровки из lua, и манифест, опубликованный Steam.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>нет ключа в этой сборке</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam не публикует манифест</value></data>
@@ -753,14 +753,14 @@ SHA-256 {3}
   <data name="Builds_Depot_Phase_Validating" xml:space="preserve"><value>проверка существующих файлов</value></data>
   <data name="Builds_Depot_Phase_FetchingManifest" xml:space="preserve"><value>получение манифеста</value></data>
   <data name="Builds_Depot_Phase_Downloading" xml:space="preserve"><value>загрузка</value></data>
-  <data name="Builds_Depot_Done" xml:space="preserve"><value>Скачано депо: {0} — в {1}</value></data>
+  <data name="Builds_Depot_Done" xml:space="preserve"><value>Скачано депо: {0}, в {1}</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Открыть папку</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Удалить частично скачанное?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>Загрузка была отменена после создания файлов ({0}) в {1}. Удалить только эти файлы? Всё, что там уже было, останется нетронутым.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Некоторые файлы не удалось удалить — возможно, они всё ещё используются. Повторите попытку через минуту.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Некоторые файлы не удалось удалить: возможно, они всё ещё используются. Повторите попытку через минуту.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Скачивание депо отключено в этой сборке, потому что в ней нет проверенного пина для загрузчика.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>Не удалось получить загрузчик депо, либо полученное не прошло проверку.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Расположение Steam не найдено — укажите его в настройках.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Расположение Steam не найдено. Укажите его в настройках.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Для этой игры не найдены ключи расшифровки депо.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>У депо {0} нет пригодного ключа расшифровки.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>Ключ, сохранённый для депо {0}, не соответствует его манифесту.</value></data>
@@ -802,7 +802,7 @@ SHA-256 {3}
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Удалить все записи ({0}) из истории загрузок? Сами файлы не затрагиваются.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Прервано при закрытии приложения.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Отменено.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Буфер обмена занят другой программой — ничего не скопировано.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Буфер обмена занят другой программой: ничего не скопировано.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Этого расположения больше не существует: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Отклонено «{0}»: манифест должен называться &lt;depot&gt;_&lt;manifest&gt;.manifest (только цифры).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Сохранённые сборки (нет активного lua)</value></data>
@@ -830,7 +830,7 @@ SHA-256 {3}
   <data name="Settings_AmethystTool_OfflineStatus" xml:space="preserve"><value>Локальная версия (офлайн)</value></data>
   <data name="Settings_AmethystTool_OfflineHint" xml:space="preserve"><value>Нет подключения к интернету. Используется установленная локально версия.</value></data>
   <data name="Settings_AmethystTool_OfflineDownloadError" xml:space="preserve"><value>Без интернета нельзя скачать новую версию.</value></data>
-  <data name="Settings_Backups_Err_BatchRefused" xml:space="preserve"><value>Ничего не удалено: не удалось подтвердить, что «{0}» — резервная копия, которую можно безопасно удалить (она изменилась, является ссылкой или создана менее 5 минут назад). Обновите список и повторите попытку.</value></data>
+  <data name="Settings_Backups_Err_BatchRefused" xml:space="preserve"><value>Ничего не удалено: не удалось подтвердить, что «{0}» это резервная копия, которую можно безопасно удалить (она изменилась, является ссылкой или создана менее 5 минут назад). Обновите список и повторите попытку.</value></data>
   <data name="Settings_Glass" xml:space="preserve"><value>Эффект стекла (Glassmorphism)</value></data>
   <data name="Settings_Glass_Hint" xml:space="preserve"><value>Полупрозрачные заголовок окна и боковое меню поверх фона Acrylic в Windows 11. Страницы остаются непрозрачными, чтобы текст сохранял контраст. Отключите на медленных ПК. В Windows 10 и в режиме высокой контрастности фон всегда сплошной.</value></data>
   <data name="Launch_Overrides_Title" xml:space="preserve"><value>Все изменённые параметры</value></data>
@@ -866,7 +866,7 @@ SHA-256 {3}
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Пользовательский</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>УПРАВЛЯЕТСЯ ВРУЧНУЮ</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Управляйте собственными DLL-файлами анлокера в папке Steam. LuaTools Amethyst работает только с файлами .lua в config\stplug-in, не устанавливая, не проверяя и не требуя DLL.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Управляется вами — DLL-файлы Steam не затрагиваются</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Управляется вами: DLL-файлы Steam не затрагиваются</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Использовать пользовательский режим</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Пользовательский режим активен</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>Теперь LuaTools Amethyst управляет только файлами .lua в config\stplug-in без изменения DLL-файлов Steam.</value></data>
@@ -884,11 +884,11 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_FolderRefused" xml:space="preserve"><value>Эту папку нельзя использовать. Выберите папку, которая не является корнем диска, папкой Windows или Program Files и не находится внутри Steam.</value></data>
   <data name="Settings_ManifestBackup_RunAll" xml:space="preserve"><value>Создать копии</value></data>
   <data name="Settings_ManifestBackup_Running" xml:space="preserve"><value>Копирование {0} из {1}…</value></data>
-  <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Готово: новых — {0}, обновлено — {1}, без изменений — {2}, с ошибкой — {3}. Без локального манифеста — {4}.</value></data>
+  <data name="Settings_ManifestBackup_Result" xml:space="preserve"><value>Готово: новых: {0}, обновлено: {1}, без изменений: {2}, с ошибкой: {3}. Без локального манифеста: {4}.</value></data>
   <data name="Settings_ManifestBackup_Verify" xml:space="preserve"><value>Проверить целостность</value></data>
   <data name="Settings_ManifestBackup_VerifyHint" xml:space="preserve"><value>Читает каждый zip копии и проверяет его так же, как восстановление. Ничего не меняет, но скачивает файлы, которые есть только в облаке.</value></data>
   <data name="Settings_ManifestBackup_Verifying" xml:space="preserve"><value>Проверка {0} из {1}…</value></data>
-  <data name="Settings_ManifestBackup_VerifyResult" xml:space="preserve"><value>Проверено: целых — {0}, только lua — {1}, повреждённых — {2}, нечитаемых — {3}.</value></data>
+  <data name="Settings_ManifestBackup_VerifyResult" xml:space="preserve"><value>Проверено: целых: {0}, только lua: {1}, повреждённых: {2}, нечитаемых: {3}.</value></data>
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Требуют внимания: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Не удалось создать резервную копию манифестов</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} установлена, но создать её резервную копию не удалось: {1}</value></data>
@@ -955,7 +955,7 @@ SHA-256 {3}
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Как это работает и когда нужен реверс-инжиниринг</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Большинство онлайн-фиксов просто перенаправляют вызовы API или лобби через wrapper/overlay-файлы в папке игры (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) без правки бинарников. Анализ импортов, строк или протокола нужен только при собственной авторизации, проверке целостности или шифрованных пакетах.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Структура .zip и хеш SHA-256</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Корень .zip должен напрямую повторять корневую папку игры (без лишней вложенной папки). Включайте только лёгкие файлы патча — никаких сохранений, логов или .exe-установщиков. Назовите архив &lt;AppID&gt;_&lt;Игра&gt;_Fix.zip и посчитайте SHA-256 в PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Корень .zip должен напрямую повторять корневую папку игры (без лишней вложенной папки). Включайте только лёгкие файлы патча, никаких сохранений, логов или .exe-установщиков. Назовите архив &lt;AppID&gt;_&lt;Игра&gt;_Fix.zip и посчитайте SHA-256 в PowerShell:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Локальная проверка перед отправкой</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Сделайте резервную копию оригинальных файлов, распакуйте .zip и проверьте запуск игры и реальное подключение к лобби. Убедитесь также, что удаление чисто возвращает оригинальные файлы.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Внимание: никогда не тестируйте на основном аккаунте в играх с официальным или ядерным античитом.</value></data>
@@ -963,7 +963,7 @@ SHA-256 {3}
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Откройте Issue или Pull Request в ArthurS357/LuaTools-Catalog, приложив архив .zip, хеш SHA-256, проверенный билд и шаги проверки для кураторства перед добавлением в fixes-v1.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Копировать шаблон отправки</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Шаблон отправки скопирован в буфер обмена.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Нет доступа к буферу обмена — закройте занимающую его программу и повторите.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Нет доступа к буферу обмена: закройте занимающую его программу и повторите.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Игра</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Проверенный билд</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Включённые файлы</value></data>
@@ -996,13 +996,13 @@ SHA-256 {3}
   <data name="Manage_LocalPackage_Failed" xml:space="preserve"><value>Не удалось сохранить локальный пакет. Ничего не изменено.</value></data>
   <data name="Manage_LocalPackage_ExistingBackup" xml:space="preserve"><value>У этой игры уже есть другая резервная копия манифестов, она сохранена. Ничего не сохранено.</value></data>
   <data name="Settings_ManifestBackup_ExportIndex" xml:space="preserve"><value>Экспорт индекса</value></data>
-  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json записан: проверенных резервных копий — {0}, пропущено — {1} (проверка не пройдена).</value></data>
+  <data name="Settings_ManifestBackup_ExportIndexDone" xml:space="preserve"><value>manifest-index.json записан: проверенных резервных копий: {0}, пропущено: {1} (проверка не пройдена).</value></data>
   <data name="Settings_ManifestBackup_ImportFolder" xml:space="preserve"><value>Импорт папки…</value></data>
-  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Импорт: импортировано — {0}, дополнено — {1}, уже есть — {2}, отклонено — {3}.</value></data>
+  <data name="Settings_ManifestBackup_ImportResult" xml:space="preserve"><value>Импорт: импортировано: {0}, дополнено: {1}, уже есть: {2}, отклонено: {3}.</value></data>
   <data name="Settings_ManifestBackup_ImportRefusedFolder" xml:space="preserve"><value>Выберите папку, которая не является папкой резервных копий (не внутри неё и не содержит её).</value></data>
   <data name="Settings_ManifestBackup_Coverage" xml:space="preserve"><value>У {0} из {1} установленных игр нет резервной копии.</value></data>
   <data name="Settings_ManifestBackup_GenerateMissing" xml:space="preserve"><value>Создать недостающие</value></data>
-  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Создание: упаковано — {0}, не упаковано — {1} (см. журнал).</value></data>
+  <data name="Settings_ManifestBackup_GenerateResult" xml:space="preserve"><value>Создание: упаковано: {0}, не упаковано: {1} (см. журнал).</value></data>
   <data name="Settings_CustomSource_Title" xml:space="preserve"><value>Свой источник (только чтение)</value></data>
   <data name="Settings_CustomSource_Hint" xml:space="preserve"><value>Необязательная вторая общая папка (Google Drive, OneDrive, Syncthing) с manifest-index.json или пакетами &lt;appid&gt;.zip. Папка резервных копий выше уже автоматически ищется на странице «Добавить»; сюда ничего не записывается.</value></data>
   <data name="Settings_CustomSource_Clear" xml:space="preserve"><value>Очистить</value></data>
@@ -1061,7 +1061,7 @@ SHA-256 {3}
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Ещё не проверялось</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Проверка…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Исправно</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam обновился — нужна проверка</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam обновился · нужна проверка</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Требует внимания</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Обнаружен сбой</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Последняя проверка: ещё не выполнялась в этом сеансе</value></data>
@@ -1085,7 +1085,7 @@ SHA-256 {3}
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Невозможно проверить файлы движка без корректной папки Steam.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Недавние логи движка</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Недавние файлы логов AmethystTool не найдены.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Проверено файлов логов последней сессии: {0} — ошибок хуков, сигнатур и песочницы Lua не найдено.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Проверено файлов логов последней сессии: {0}, ошибок хуков, сигнатур и песочницы Lua не найдено.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Обнаружено критических ошибок хуков/сигнатур: {0} в {1} файле(ах) логов.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Обнаружено блокировок песочницы Lua: {0} в {1} файле(ах) логов.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Обнаружено критических ошибок: {0} и блокировок песочницы Lua: {1} в {2} файле(ах) логов.</value></data>
@@ -1099,7 +1099,7 @@ SHA-256 {3}
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Некоторые локальные проверки состояния требуют внимания.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Не удалось завершить проверку состояния: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Не удалось проверить {0} прямо сейчас, так как файл используется Steam или другим процессом.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool неактивен — слот прокси Steam занят другим бэкендом.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool неактивен: слот прокси Steam занят другим бэкендом.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool не установлен в Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Не удалось прочитать файлы движка во время использования: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Файлы AmethystTool на месте, но в tools/ отсутствуют утилиты обслуживания: {0}</value></data>

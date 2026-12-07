@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Heb je een code? Voer /login uit in Discord en voer hem hier in.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Inwisselen</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Code verlopen — voer /login opnieuw uit.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Code verlopen. Voer /login opnieuw uit.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Ongeldige of onbekende code.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Serverfout — probeer het opnieuw.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Serverfout. Probeer het opnieuw.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Voltooi het koppelen van je account</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Je bent ingelogd met een tijdelijk Discord-account. Log in op lua.tools, voer daarna /login opnieuw uit en voer de code in om je volledige account te koppelen.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Sluiten</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} verzoeken vandaag</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} vandaag · verloopt op {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Dit lijkt geen geldige sleutel.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Kan de sleutel niet verifiëren — deze is mogelijk ongeldig, verlopen, of Hubcap is onbereikbaar.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Kan de sleutel niet verifiëren: deze is mogelijk ongeldig, verlopen, of Hubcap is onbereikbaar.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Vernieuwen</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Taal</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Kies de weergavetaal van de app. Wordt toegepast na een herstart.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Details bekijken</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Steam controleren…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam gedetecteerd · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam niet gevonden — stel de locatie in bij Instellingen.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam niet gevonden. Stel de locatie in bij Instellingen.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Bladeren als gast</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Aangemeld</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Aangemeld als {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Privacy</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam-status</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Actieve backend</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Wissel de backend die wordt gebruikt om met LuaTools toegevoegde games te ontgrendelen — slechts één tegelijk actief.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Wissel de backend die wordt gebruikt om met LuaTools toegevoegde games te ontgrendelen, slechts één tegelijk actief.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Controleren op updates</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>ACTIEF</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>AANBEVOLEN</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam wordt gesloten zodat de bestanden kunnen worden gewijzigd en daarna automatisch opnieuw gestart. Alle actieve games of downloads worden gestopt.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Annuleren</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Steam sluiten en doorgaan</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>De goede oude SteamTools — gemaakt door de Chinezen, geliefd door de wereld. De ontgrendelaar die de hele trend startte (GreenLuma bestaat niet, sst). ⚠️ WERKT MOMENTEEL NIET, GEBRUIK BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>De goede oude SteamTools: gemaakt door de Chinezen, geliefd door de wereld. De ontgrendelaar die de hele trend startte (GreenLuma bestaat niet, sst). ⚠️ WERKT MOMENTEEL NIET, GEBRUIK BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>Volledig nieuw opgebouwde remake van SteamTools. In vrijwel elk opzicht beter dan SteamTools.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>Nightly-build van BetterSteamTools (OST) uit de nieuwste broncode. De nieuwste fixes, maar mogelijk minder stabiel.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTEEL</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Hiernaar overschakelen</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Verwijderen</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>{0} verwijderen?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>De bestanden die deze modus naast steam.exe heeft gezet, worden naar een back-upmap in je Steam-map verplaatst en niet verwijderd. Een bestand dat een andere installatie nog nodig heeft, blijft staan. Steam wordt gesloten en niet voor je heropend — start het wanneer je er klaar voor bent.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>De bestanden die deze modus naast steam.exe heeft gezet, worden naar een back-upmap in je Steam-map verplaatst en niet verwijderd. Een bestand dat een andere installatie nog nodig heeft, blijft staan. Steam wordt gesloten en niet voor je heropend. Start het wanneer je er klaar voor bent.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>LuaTools heeft geen installatieregistratie voor deze modus en kan dus niet aantonen welke bestanden naast steam.exe van hem zijn. Installeer opnieuw via de app om er een te maken, of verwijder de bestanden zelf.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Modus verwijderd</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>{0} opnieuw installeren?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Overschakelen naar {0}?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Modus bijgewerkt</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} is geïnstalleerd — Steam wordt opnieuw gestart.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} is geïnstalleerd. Steam wordt opnieuw gestart.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} is geïnstalleerd. Start Steam om het te gebruiken.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Installatie mislukt</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Er is iets misgegaan.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Bestanden bladeren…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>.lua- / .manifest- / .zip-bestanden kiezen</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Alle bestanden|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Niets om te installeren — sleep .lua-, .manifest- of .zip-bestanden.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Niets om te installeren: sleep .lua-, .manifest- of .zip-bestanden.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>"{0}" vervangen?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Geen depot-/DLC-wijzigingen — dezelfde inhoud.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Geen depot-/DLC-wijzigingen: dezelfde inhoud.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Niets geïnstalleerd (geannuleerd of niet-herkende bestandsnamen).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua('s)</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest(en)</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} geïnstalleerd in Steam.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} bestand(en) mislukt — sluit Steam en probeer opnieuw.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} bestand(en) mislukt. Sluit Steam en probeer opnieuw.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Herstart Steam om toe te passen.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Zoeken op naam of App ID...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Laden…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Steam-DRM verwijderen?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Dit voert Steamless uit op het uitvoerbare bestand van het spel om de SteamStub-DRM te verwijderen. De originele .exe wordt eerst als .bak geback-upt. Sommige spellen hebben daarna een bestandsverificatie in Steam nodig. Doorgaan?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} aangepast, {1} ongewijzigd.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Spelmap niet gevonden — is het geïnstalleerd?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Spelmap niet gevonden. Is het geïnstalleerd?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Kan DRM niet verwijderen. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Klik om de App ID te kopiëren</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Depotinformatie laden…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Op Steam maar niet in jouw lua (vaak gecensureerde of zwartelijst-depots)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Kapotte, niet-uitgebrachte of gedeelde redistributable-depots — meestal geen reden tot zorg</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Kapotte, niet-uitgebrachte of gedeelde redistributable-depots: meestal geen reden tot zorg</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Wissen</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Selectie verwijderen</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Je games laden…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Details ophalen voor {0} apps</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Geen games komen overeen met je filters.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Nog geen lua-bestanden gevonden. Voeg een game toe via het tabblad Toevoegen.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam-locatie niet gevonden — stel deze in bij Instellingen.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam-locatie niet gevonden. Stel deze in bij Instellingen.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Niet gevonden</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Die game staat niet meer in je bibliotheek.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Bibliotheek vernieuwd</value></data>
@@ -279,21 +279,21 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Fix</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} fixes</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Kon fixes niet laden — controleer je verbinding.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Kon fixes niet laden. Controleer je verbinding.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Nog geen fixes beschikbaar.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Meld je aan met Discord om fixes te downloaden.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Aanmelden vereist</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Download mislukt</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Er is iets misgegaan — probeer opnieuw.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Er is iets misgegaan. Probeer opnieuw.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Installatie mislukt</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Kon niet installeren — sluit Steam (of herstart Steam) en probeer opnieuw.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Kon niet installeren: sluit Steam (of herstart Steam) en probeer opnieuw.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Fix geïnstalleerd</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest van {0} geïnstalleerd — Steam wordt opnieuw gestart.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest van {0} geïnstalleerd. Steam wordt opnieuw gestart.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>Manifest van {0} geïnstalleerd. Herstart Steam om toe te passen.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Game niet gevonden</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Installeer {0} eerst in Steam en pas dan de fix toe.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Fix gedeeltelijk toegepast</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} bestand(en) konden niet worden geschreven — sluit de game en probeer opnieuw.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} bestand(en) konden niet worden geschreven. Sluit de game en probeer opnieuw.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Fix toegepast</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Fix van {0} uitgepakt in de gamemap.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Kon fix niet toepassen</value></data>
@@ -322,19 +322,19 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Add_NoKey" xml:space="preserve"><value>GEEN SLEUTEL</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>.lua downloaden</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Genereren…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Plaats de .lua in steam\config\stplug-in — zorg dat de basisgame ook is toegevoegd. Telt mee voor je daglimiet (25/dag).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Plaats de .lua in steam\config\stplug-in. Zorg dat de basisgame ook is toegevoegd. Telt mee voor je daglimiet (25/dag).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Heb je de bestanden al?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Meld je aan met Discord om DLC-ontgrendelingen te bekijken.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Meld je aan met Discord om te downloaden.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Kon de basisgame voor deze DLC niet bepalen</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Er is iets misgegaan — controleer je verbinding en probeer opnieuw.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Download mislukt — controleer je verbinding en probeer opnieuw.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Er is iets misgegaan. Controleer je verbinding en probeer opnieuw.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Download mislukt. Controleer je verbinding en probeer opnieuw.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>"{0}" vervangen?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Geen depot-/DLC-wijzigingen — dezelfde inhoud.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Installatie geannuleerd — bestaande bestanden ongewijzigd.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Kon {0} bestand(en) niet installeren — sluit Steam (of gebruik Steam herstarten) en probeer opnieuw.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} toegevoegd — lua + {1} manifest(en). Herstart Steam om toe te passen.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} toegevoegd — Steam haalt de manifesten op. Herstart Steam om toe te passen.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Geen depot-/DLC-wijzigingen: dezelfde inhoud.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Installatie geannuleerd: bestaande bestanden ongewijzigd.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Kon {0} bestand(en) niet installeren. Sluit Steam (of gebruik Steam herstarten) en probeer opnieuw.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} toegevoegd: lua + {1} manifest(en). Herstart Steam om toe te passen.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} toegevoegd. Steam haalt de manifesten op. Herstart Steam om toe te passen.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Openen op SteamDB</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>GEDEELD</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Dit vervangt de geïnstalleerde lua. Bekijk wat er verandert:</value></data>
@@ -354,14 +354,14 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatisch downloaden van de eerste beschikbare bron</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Geen beschikbare bronnen gevonden voor dit spel</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>De LuaTools Steam-plugin! — Gebruikt nu LuaLoader in plaats van Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>De LuaTools Steam-plugin! Gebruikt nu LuaLoader in plaats van Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Update beschikbaar</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Geïnstalleerde versie</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Loader (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium gedetecteerd — LuaTools draait ernaast. Bij installatie wordt de eigen kopie van deze plug-in van Millennium uitgeschakeld, zodat alleen LuaLoader injecteert.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader wordt in je Steam-map geïnstalleerd. Deze app werkt als backend — als je hem via het systeemvak sluit, werkt de plugin niet meer!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium gedetecteerd: LuaTools draait ernaast. Bij installatie wordt de eigen kopie van deze plug-in van Millennium uitgeschakeld, zodat alleen LuaLoader injecteert.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader wordt in je Steam-map geïnstalleerd. Deze app werkt als backend. Als je hem via het systeemvak sluit, werkt de plugin niet meer!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Installeren</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Bijwerken</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Opnieuw installeren</value></data>
@@ -375,7 +375,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>onbekend</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Kan GitHub niet bereiken om op updates te controleren.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Een ander programma gebruikt al poort 8080 — de browserbrug van de plugin werkt mogelijk niet. Sluit wat die poort gebruikt en installeer opnieuw of herstart Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Een ander programma gebruikt al poort 8080: de browserbrug van de plugin werkt mogelijk niet. Sluit wat die poort gebruikt en installeer opnieuw of herstart Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Hiermee wordt Steam gesloten en opnieuw gestart om de loader toe te passen. Doorgaan?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Steam opnieuw starten</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plug-in</value></data>
@@ -428,8 +428,8 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Builds_Delete_Body" xml:space="preserve"><value>‘{0}’ wordt uit je opgeslagen voorinstellingen verwijderd. Dit heeft geen invloed op de game zelf.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>De voorinstelling die in gebruik is, kan niet worden verwijderd.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>‘{0}’ wordt nu gebruikt. Start Steam opnieuw op om het door te voeren.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Kon niet van voorinstelling wisselen — het lua-bestand is mogelijk in gebruik.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Opslaan mislukt — het lua-bestand is mogelijk in gebruik.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Kon niet van voorinstelling wisselen: het lua-bestand is mogelijk in gebruik.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Opslaan mislukt: het lua-bestand is mogelijk in gebruik.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Opgeslagen als voorinstelling.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Opslaan in ‘{0}’</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Opslaan als nieuw</value></data>
@@ -439,7 +439,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Aan: de decryptiesleutel van dit depot wordt toegepast. Uit: het depot wordt helemaal niet ontgrendeld. (Zet de addappid-regel in of uit commentaar.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Zoek depots op naam, ID of type…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Geen depots komen overeen met je zoekopdracht.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Je bewerkt een voorinstelling die niet is toegepast — wijzigingen worden er rechtstreeks in opgeslagen, en Steam blijft de toegepaste voorinstelling gebruiken totdat je op Toepassen klikt.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Je bewerkt een voorinstelling die niet is toegepast: wijzigingen worden er rechtstreeks in opgeslagen, en Steam blijft de toegepaste voorinstelling gebruiken totdat je op Toepassen klikt.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Opstartopties…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Opstartopties</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Steams app-cache wordt gelezen…</value></data>
@@ -456,7 +456,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Launch_Field_Os" xml:space="preserve"><value>Besturingssysteem</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Type</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Alleen op branch</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Naam van de branch waartoe deze optie beperkt is — bijvoorbeeld beta, default, development. Laat leeg om hem op elke branch te tonen.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Naam van de branch waartoe deze optie beperkt is, bijvoorbeeld beta, default, development. Laat leeg om hem op elke branch te tonen.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Alleen bij bezit van de DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Installatiepad: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Bij het toepassen van wijzigingen wordt Steam afgesloten en opnieuw geopend.</value></data>
@@ -466,7 +466,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Hiermee worden de opstartopties teruggezet zoals Steam ze had en worden je wijzigingen verworpen. Steam wordt afgesloten en opnieuw geopend. Doorgaan?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Deze game is niet gewijzigd, dus er valt niets te herstellen.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Nu toepassen op Steam?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Je wijzigingen zijn opgeslagen. Om ze naar Steam te schrijven moet Steam worden afgesloten en opnieuw geopend — nu doen? Kies Annuleren om later toe te passen.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Je wijzigingen zijn opgeslagen. Om ze naar Steam te schrijven moet Steam worden afgesloten en opnieuw geopend. Nu doen? Kies Annuleren om later toe te passen.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Opgeslagen. Pas ze vanuit dit venster toe wanneer je Steam opnieuw kunt opstarten.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Opstartopties toegepast.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Opstartopties toegepast. Steam is opnieuw opgestart.</value></data>
@@ -486,7 +486,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam weigerde dit spel te openen. Controleer of Steam correct is geïnstalleerd.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam kon niet worden gestart. Stel de locatie in bij Instellingen en probeer het opnieuw.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool is geïnstalleerd. Steam is opnieuw gestart zodat het wordt geladen.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Installatie van AmethystTool mislukt: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>De nieuwste AmethystTool-release publiceert {0} niet.</value></data>
@@ -509,8 +509,8 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Deze plug-in verwijderen?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam wordt afgesloten zodat de bestanden verwijderd kunnen worden, en wordt NIET automatisch heropend. Alles wat verwijderd wordt, blijft bewaard in een back-upmap in je Steam-map.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Verwijderd. De bestanden zijn bewaard in een back-upmap in je Steam-map.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Verwijderd. Steam is afgesloten — open het weer wanneer je wilt. De bestanden zijn bewaard in een back-upmap in je Steam-map.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Niets te verwijderen — die bestanden zijn er al niet meer.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Verwijderd. Steam is afgesloten. Open het weer wanneer je wilt. De bestanden zijn bewaard in een back-upmap in je Steam-map.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Niets te verwijderen: die bestanden zijn er al niet meer.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Er is geen installatieregistratie voor deze plug-in, dus er is niets verwijderd.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} is behouden: een andere geïnstalleerde tool gebruikt het nog. Alleen de installatieregistratie is verwijderd.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Verwijderen mislukt: {0}</value></data>
@@ -533,10 +533,10 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Fix gedeeltelijk teruggedraaid</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} bestand(en) konden niet worden hersteld. Sluit de game en probeer opnieuw.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam-locatie niet gevonden — stel deze in bij Instellingen.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam-locatie niet gevonden. Stel deze in bij Instellingen.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>Kon de download niet openen: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} is niet meer beschikbaar.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Kan GitHub niet bereiken — controleer je verbinding en probeer het opnieuw.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Kan GitHub niet bereiken. Controleer je verbinding en probeer het opnieuw.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>De release mist de verwachte download.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>De download heeft de verificatie niet doorstaan (sha256 komt niet overeen of geen gepubliceerde digest).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>De download mist: {0}.</value></data>
@@ -548,17 +548,17 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Vernieuwen van de sessie mislukt ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Het vernieuwen van de sessie gaf een lege sessie terug.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Aanmelden is geweigerd.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>De downloadlink was leeg — probeer het opnieuw.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>De downloadlink was leeg. Probeer het opnieuw.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>De server stuurde een downloadlink die deze app niet volgt. Meld dit alsjeblieft.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Download mislukt ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>De download stuurde {0} seconden lang geen gegevens — probeer het opnieuw.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Plug-in wordt bijgewerkt — Steam wordt opnieuw gestart.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>De download stuurde {0} seconden lang geen gegevens. Probeer het opnieuw.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Plug-in wordt bijgewerkt. Steam wordt opnieuw gestart.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools kon niet starten.&#10;&#10;{0}&#10;&#10;De details zijn weggeschreven naar:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Kon {0} bestand(en) niet naar de Steam-map schrijven — toegang geweigerd. Steam lijkt geïnstalleerd op een locatie waarvoor beheerdersrechten nodig zijn (bijv. Program Files). Sluit Steam en voer LuaTools één keer uit als beheerder om deze modus toe te passen.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Kon {0} bestand(en) niet schrijven — sluit Steam en probeer het opnieuw.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Kon {0} bestand(en) niet naar de Steam-map schrijven: toegang geweigerd. Steam lijkt geïnstalleerd op een locatie waarvoor beheerdersrechten nodig zijn (bijv. Program Files). Sluit Steam en voer LuaTools één keer uit als beheerder om deze modus toe te passen.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Kon {0} bestand(en) niet schrijven. Sluit Steam en probeer het opnieuw.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Plug-in</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap heeft die sleutel geweigerd. Controleer of hij volledig is gekopieerd en niet is verlopen.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap kon niet worden bereikt. Controleer je verbinding en probeer het opnieuw — de sleutel is niet gewijzigd.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap kon niet worden bereikt. Controleer je verbinding en probeer het opnieuw. De sleutel is niet gewijzigd.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap beperkt deze sleutel op dit moment. Probeer het zo meteen opnieuw.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Je Hubcap-sleutel is verlopen op {0}. Valideer een nieuwe om Hubcap-bronnen te blijven gebruiken.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Je Hubcap-sleutel verloopt vandaag ({0}). Haal een nieuwe voordat hij niet meer werkt.</value></data>
@@ -573,7 +573,7 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} seconden</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minuten</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} uur</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Geeft de hele app een nieuwe kleur — venster, kaarten en tekst, niet alleen de accenten.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Geeft de hele app een nieuwe kleur: venster, kaarten en tekst, niet alleen de accenten.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Opstarten</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Steam wordt afgesloten zodat LuaTools aan de bestanden kan werken…</value></data>
@@ -581,11 +581,11 @@ Dit verwijdert de .lua-bestanden uit Steam\config\stplug-in. Herstart Steam daar
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam is niet afgesloten</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam kreeg het verzoek om af te sluiten, maar draait nog.
 
-Afsluiten forceren? Alles wat Steam nog niet heeft opgeslagen kan verloren gaan. Kies Nee om het te laten draaien — LuaTools kan de bestanden van Steam niet wijzigen zolang het actief is.</value></data>
+Afsluiten forceren? Alles wat Steam nog niet heeft opgeslagen kan verloren gaan. Kies Nee om het te laten draaien. LuaTools kan de bestanden van Steam niet wijzigen zolang het actief is.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam draait nog, dus er is niets gewijzigd. Sluit Steam af en start LuaTools opnieuw als je klaar bent.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools is klaar. Steam weer openen?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Steam openen</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam kon niet worden gestart — open het via de eigen snelkoppeling.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam kon niet worden gestart. Open het via de eigen snelkoppeling.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam draait al</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools moet Steam zelf starten (of afgesloten aantreffen) zodat de hook zich kan koppelen. Steam nu opnieuw starten?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Steam opnieuw starten</value></data>
@@ -642,20 +642,20 @@ Afsluiten forceren? Alles wat Steam nog niet heeft opgeslagen kan verloren gaan.
   <data name="About_Changelog_Title" xml:space="preserve"><value>Wat is er nieuw</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Wijzigingslogboek tonen</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Wijzigingslogboek verbergen</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Zelf bijwerken uit — deze build haalt niets uit zichzelf op</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Zelf bijwerken aan — releases worden bij het opstarten gecontroleerd</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Zelf bijwerken uit: deze build haalt niets uit zichzelf op</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Zelf bijwerken aan: releases worden bij het opstarten gecontroleerd</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Oorspronkelijk project (madoiscool). Waarschuwing: bevat telemetrie en het DonateKeys-systeem.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Geïnstalleerd eerst</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Waarschuwing</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Deze bron heeft geen manifests geleverd voor {0}. De download in Steam kan mislukken. We raden de bron {1} aan.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Bron</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Plug-inbron</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Elke maker publiceert zijn eigen build van de plug-in. Kies degene die je geïnstalleerd wilt hebben — LuaTools installeert alleen de actieve bron en schakelt nooit uit zichzelf over.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Elke maker publiceert zijn eigen build van de plug-in. Kies degene die je geïnstalleerd wilt hebben. LuaTools installeert alleen de actieve bron en schakelt nooit uit zichzelf over.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>door {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Actief</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Standaard</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Geïnstalleerd vanuit deze bron.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Actieve bron — nog niet geïnstalleerd.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Actieve bron: nog niet geïnstalleerd.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Beschikbaar. Kies deze om in plaats daarvan van deze maker te installeren.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Nieuwste</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Deze bron gebruiken</value></data>
@@ -684,9 +684,9 @@ Geverifieerd: {4}</value></data>
 
 Hiermee worden het lua-bestand, eventuele build-lua's ernaast en alle opgeslagen builds verwijderd. Dit kan niet ongedaan worden gemaakt.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} uit Depots verwijderd.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} had geen bestanden meer — van de lijst verwijderd.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} had geen bestanden meer: van de lijst verwijderd.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>{0} kon niet volledig worden verwijderd: {1}. Sluit Steam af en probeer het opnieuw.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Time-out van de login — de browser kwam nooit terug. Je kunt ook inloggen met een code: voer /login uit op de Discord-server en plak de code bij Instellingen.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Time-out van de login: de browser kwam nooit terug. Je kunt ook inloggen met een code: voer /login uit op de Discord-server en plak de code bij Instellingen.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Login kon niet worden gestart: poort 53789 is al in gebruik. Sluit andere inlogpogingen en probeer het opnieuw.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>De loginserver reageert op dit moment niet, dus de Discord-login in de browser loopt waarschijnlijk op een time-out. Je kunt in plaats daarvan inloggen met een code: voer /login uit op de Discord-server en voer de code in bij Instellingen.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Login geannuleerd. Je kunt het opnieuw proberen of een handmatige code gebruiken (voer /login uit op Discord).</value></data>
@@ -712,7 +712,7 @@ Inschakelen?</value></data>
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Dit is mogelijk niet LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Dit programma meldt zich niet als LuaTools Amethyst. Als je er een officiële LuaTools-release overheen hebt geïnstalleerd, zijn analyse en de upload van Steam-sleutels weer actief. Installeer opnieuw vanuit de Amethyst-repository om de privacybuild terug te krijgen.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Download geweigerd</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} is niet geïnstalleerd omdat het een veiligheidscontrole niet doorstond — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} is niet geïnstalleerd omdat het een veiligheidscontrole niet doorstond: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Info</value></data>
   <data name="About_Title" xml:space="preserve"><value>Over LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Wat dit is</value></data>
@@ -720,14 +720,14 @@ Inschakelen?</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Versie</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Updates</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Automatische updates staan AAN. LuaTools Amethyst controleert bij het opstarten de onderstaande repository en installeert updates op de achtergrond.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Automatische updates staan UIT — er wordt geen updateverzoek gedaan. Voeg "AppUpdateRepos" toe aan settings.json om ze in te schakelen, of werk handmatig bij via de onderstaande repository.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Automatische updates staan UIT: er wordt geen updateverzoek gedaan. Voeg "AppUpdateRepos" toe aan settings.json om ze in te schakelen, of werk handmatig bij via de onderstaande repository.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Updatebron</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Op updates controleren</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Bezig met controleren…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>Je hebt de nieuwste versie.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Er is een update gedownload. Deze wordt toegepast wanneer je LuaTools sluit.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Kon niet op updates controleren. Controleer je verbinding en de geconfigureerde repository.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Automatische updates zijn uitgeschakeld — configureer eerst "AppUpdateRepos" in settings.json.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Automatische updates zijn uitgeschakeld. Configureer eerst "AppUpdateRepos" in settings.json.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Repository openen</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Map van settings.json openen</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Updates handmatig configureren</value></data>
@@ -735,7 +735,7 @@ Inschakelen?</value></data>
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Depots downloaden…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Depots downloaden is niet beschikbaar in deze build: er is geen geverifieerde pin voor de downloadtool.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Depotinhoud downloaden</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Ruwe bestanden worden anoniem rechtstreeks van het CDN van Steam gehaald. Er wordt niets geïnstalleerd — de depots worden naar de onderstaande map geschreven zodat je ze naar believen kunt gebruiken.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Ruwe bestanden worden anoniem rechtstreeks van het CDN van Steam gehaald. Er wordt niets geïnstalleerd: de depots worden naar de onderstaande map geschreven zodat je ze naar believen kunt gebruiken.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Geen enkel depot van dit spel kan worden gedownload. Ze hebben zowel een ontsleutelingssleutel uit de lua als een door Steam gepubliceerd manifest nodig.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>geen sleutel in deze build</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam publiceert geen manifest</value></data>
@@ -757,10 +757,10 @@ Inschakelen?</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Map openen</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Gedeeltelijke download verwijderen?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>De download is geannuleerd nadat {0} bestand(en) in {1} waren aangemaakt. Alleen die bestanden verwijderen? Wat er al stond, blijft ongemoeid.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Sommige bestanden konden niet worden verwijderd — ze zijn mogelijk nog in gebruik. Probeer het zo meteen opnieuw.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Sommige bestanden konden niet worden verwijderd: ze zijn mogelijk nog in gebruik. Probeer het zo meteen opnieuw.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Depots downloaden is uitgeschakeld in deze build omdat er geen geverifieerde pin voor de downloadtool is.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>De depotdownloader kon niet worden verkregen, of wat binnenkwam voldeed niet aan de verificatie.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steam-locatie niet gevonden — stel deze in bij Instellingen.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steam-locatie niet gevonden. Stel deze in bij Instellingen.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Er zijn geen ontsleutelingssleutels voor depots gevonden voor dit spel.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Depot {0} heeft geen bruikbare ontsleutelingssleutel.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>De voor depot {0} opgeslagen sleutel past niet bij het manifest.</value></data>
@@ -802,7 +802,7 @@ Inschakelen?</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Alle {0} items uit de downloadgeschiedenis verwijderen? De bestanden zelf blijven ongemoeid.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Onderbroken toen de app werd gesloten.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Geannuleerd.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Het klembord wordt door een ander programma gebruikt — er is niets gekopieerd.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Het klembord wordt door een ander programma gebruikt: er is niets gekopieerd.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Die locatie bestaat niet meer: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>'{0}' geweigerd: een manifest moet &lt;depot&gt;_&lt;manifest&gt;.manifest heten (alleen cijfers).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Opgeslagen builds (geen actieve lua)</value></data>
@@ -866,7 +866,7 @@ Inschakelen?</value></data>
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Aangepast</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>ZELF BEHEERD</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Beheer je eigen unlocker-DLL's in de Steam-map. LuaTools Amethyst beheert alleen .lua-bestanden in config\stplug-in zonder DLL's te installeren, controleren of vereisen.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Zelf beheerd — Steam-DLL's worden niet aangeraakt</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Zelf beheerd: Steam-DLL's worden niet aangeraakt</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Aangepaste modus gebruiken</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Aangepaste modus actief</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst beheert voortaan alleen .lua-bestanden in config\stplug-in zonder Steam-DLL's te wijzigen.</value></data>
@@ -955,7 +955,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Hoe het werkt &amp; wanneer reverse engineering nodig is</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>De meeste online fixes leiden API- of lobby-aanroepen alleen om via wrapper-/overlaybestanden in de gamemap (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) zonder binaire patches. Imports, strings of protocollen inspecteren is pas nodig bij eigen authenticatie, integriteitschecks of versleutelde pakketten.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. De .zip-structuur &amp; SHA-256-hash</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>De hoofdmap van de .zip moet direct overeenkomen met de installatiemap van het spel (geen extra tussenmap). Voeg alleen lichte patchbestanden toe — nooit saves, logs of .exe-installers. Noem het &lt;AppID&gt;_&lt;Game&gt;_Fix.zip en bereken SHA-256 in PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>De hoofdmap van de .zip moet direct overeenkomen met de installatiemap van het spel (geen extra tussenmap). Voeg alleen lichte patchbestanden toe, nooit saves, logs of .exe-installers. Noem het &lt;AppID&gt;_&lt;Game&gt;_Fix.zip en bereken SHA-256 in PowerShell:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Lokaal testen voor inzending</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Maak een back-up van de originele bestanden, pak de .zip uit en test zowel het opstarten als een echte lobbyverbinding. Controleer daarna of schoon verwijderen alles herstelt naar de ongewijzigde originelen.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Waarschuwing: test nooit op een hoofdaccount bij games met officiële of kernel-anticheat.</value></data>
@@ -963,7 +963,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Open een Issue of Pull Request op ArthurS357/LuaTools-Catalog met &lt;AppID&gt;_&lt;Game&gt;_Fix.zip, de SHA-256-hash, de geteste build en teststappen ter beoordeling voordat de fix in fixes-v1 komt.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Inzendsjabloon kopiëren</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Inzendsjabloon gekopieerd naar het klembord.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Geen toegang tot klembord — sluit de app die het vasthoudt en probeer opnieuw.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Geen toegang tot klembord: sluit de app die het vasthoudt en probeer opnieuw.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Game</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Geteste build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Inbegrepen bestanden</value></data>
@@ -1061,7 +1061,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Nog niet gescand</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Bezig met scannen…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Gezond</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam bijgewerkt — controle aanbevolen</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam bijgewerkt · controle aanbevolen</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Aandacht vereist</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Fout gedetecteerd</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Laatste controle: nog niet uitgevoerd in deze sessie</value></data>
@@ -1085,7 +1085,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Kan engine-bestanden niet controleren zonder geldige Steam-map.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Recente engine-logs</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Geen recente AmethystTool-logbestanden gevonden.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} logbestand(en) van de laatste sessie gecontroleerd — geen hook-, handtekening- of Lua-sandboxfouten.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} logbestand(en) van de laatste sessie gecontroleerd: geen hook-, handtekening- of Lua-sandboxfouten.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{0} kritieke hook-/handtekeningfout(en) gevonden in {1} logbestand(en).</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{0} Lua-sandboxblokkade(n) gevonden in {1} logbestand(en).</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{0} kritieke fout(en) en {1} Lua-sandboxblokkade(n) gevonden in {2} logbestand(en).</value></data>
@@ -1099,7 +1099,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Enkele lokale statuscontroles vereisen je aandacht.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Kan de statuscontrole niet voltooien: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Kan {0} nu niet controleren omdat Steam of een ander proces dit bestand gebruikt.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool is inactief — een andere backend gebruikt de Steam-proxysleuf.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool is inactief: een andere backend gebruikt de Steam-proxysleuf.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool is niet geïnstalleerd in Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kan engine-bestand(en) in gebruik niet lezen: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool-payload is aanwezig, maar onderhoudstools in tools/ ontbreken: {0}</value></data>

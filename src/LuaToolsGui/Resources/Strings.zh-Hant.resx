@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>有代碼嗎？在 Discord 中執行 /login 並在此輸入。</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>兌換</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>代碼已過期 — 請重新執行 /login。</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>代碼已過期。請重新執行 /login。</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>無效或未知的代碼。</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>伺服器錯誤 — 請重試。</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>伺服器錯誤。請重試。</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>完成帳戶連結</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>你正在使用臨時 Discord 帳戶登入。請在 lua.tools 登入，然後再次執行 /login 並輸入代碼以連結你的完整帳戶。</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>忽略</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>今日 {0}/{1} 次請求</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>今日 {0}/{1} · 到期 {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>這看起來不是有效的金鑰。</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>無法驗證金鑰 — 可能無效、已過期，或無法連線到 Hubcap。</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>無法驗證金鑰：可能無效、已過期，或無法連線到 Hubcap。</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>重新整理</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>語言</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>選擇應用程式的顯示語言。重新啟動後生效。</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>檢視詳細資料</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>正在檢查 Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>已偵測到 Steam · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>找不到 Steam——請在設定中設定其位置。</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>找不到 Steam。請在設定中設定其位置。</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>以訪客身分瀏覽</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>已登入</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>已登入：{0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>隱私</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam 狀態</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>目前後端</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>切換用於解鎖透過 LuaTools 新增的遊戲的後端——同一時間僅有一個生效。</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>切換用於解鎖透過 LuaTools 新增的遊戲的後端，同一時間僅有一個生效。</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>檢查更新</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>已啟用</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>推薦</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>將關閉 Steam 以便變更其檔案，隨後自動重新啟動。所有執行中的遊戲或下載都會停止。</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>取消</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>關閉 Steam 並繼續</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>經典的 SteamTools——由中國人打造，受全世界喜愛。開啟整個潮流的解鎖工具（GreenLuma 並不存在，噓）。⚠️ 目前無法使用，請使用下方的 BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>經典的 SteamTools：由中國人打造，受全世界喜愛。開啟整個潮流的解鎖工具（GreenLuma 並不存在，噓）。⚠️ 目前無法使用，請使用下方的 BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>從零打造的 SteamTools 重製版。幾乎在各方面都優於 SteamTools。</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>從最新原始碼建置的 BetterSteamTools（OST）每夜版。包含最新修正，但可能較不穩定。</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>實驗性</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>切換到此項</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>解除安裝</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>移除 {0}？</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>此模式放在 steam.exe 旁的檔案會被移到 Steam 資料夾內的備份資料夾，而不是刪除。仍被其他安裝需要的檔案會保留原處。Steam 會被關閉且不會自動重新開啟——準備好後請自行啟動。</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>此模式放在 steam.exe 旁的檔案會被移到 Steam 資料夾內的備份資料夾，而不是刪除。仍被其他安裝需要的檔案會保留原處。Steam 會被關閉且不會自動重新開啟。準備好後請自行啟動。</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>LuaTools 沒有此模式的安裝記錄，無法證明 steam.exe 旁哪些檔案屬於它。請透過應用程式重新安裝以建立記錄，或自行刪除這些檔案。</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>模式已移除</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>重新安裝 {0}？</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>切換到 {0}？</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>模式已更新</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} 已安裝——Steam 正在重新啟動。</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} 已安裝。Steam 正在重新啟動。</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} 已安裝。啟動 Steam 即可使用。</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>安裝失敗</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>發生錯誤。</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>瀏覽檔案…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>選擇 .lua / .manifest / .zip 檔案</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|所有檔案|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>沒有可安裝的內容——請拖入 .lua、.manifest 或 .zip 檔案。</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>沒有可安裝的內容：請拖入 .lua、.manifest 或 .zip 檔案。</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>取代「{0}」？</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>倉庫/DLC 無變更——內容相同。</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>倉庫/DLC 無變更：內容相同。</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>未安裝任何內容（已取消或檔名無法辨識）。</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} 個 lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} 個資訊清單</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>已安裝 {0} 到 Steam。</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} 個檔案失敗——請關閉 Steam 後重試。</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} 個檔案失敗。請關閉 Steam 後重試。</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> 重新啟動 Steam 以套用。</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>依名稱或 App ID 搜尋...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>載入中…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>移除 Steam DRM？</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>這會對遊戲的執行檔執行 Steamless 以移除 SteamStub DRM。原始 .exe 會先備份為 .bak。某些遊戲之後可能需要在 Steam 中驗證檔案。要繼續嗎？</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>已處理 {0} 個，{1} 個未變更。</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>找不到遊戲資料夾——是否已安裝？</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>找不到遊戲資料夾。是否已安裝？</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>無法移除 DRM。{0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>點擊以複製 App ID</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>正在載入倉庫資訊…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Steam 上有但你的 lua 中沒有（通常是被審查或列入黑名單的倉庫）</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>損壞、未發行或共享的可轉散發倉庫——通常無需擔心</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>損壞、未發行或共享的可轉散發倉庫：通常無需擔心</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>清除</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>刪除所選</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>正在載入你的遊戲…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>正在擷取 {0} 個應用程式的詳細資料</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>沒有符合篩選條件的遊戲。</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>尚未找到 lua 檔案。請在「新增」分頁中新增遊戲。</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>找不到 Steam 位置——請在設定中設定。</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>找不到 Steam 位置。請在設定中設定。</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>找不到</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>該遊戲已不在你的收藏庫中。</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>收藏庫已重新整理</value></data>
@@ -279,21 +279,21 @@
   <data name="Fixes_Manifest" xml:space="preserve"><value>資訊清單</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>修正</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} 個修正</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>無法載入修正——請檢查你的連線。</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>無法載入修正。請檢查你的連線。</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>暫無可用的修正。</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>使用 Discord 登入以下載修正。</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>需要登入</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>下載失敗</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>發生錯誤——請重試。</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>發生錯誤。請重試。</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>安裝失敗</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>無法安裝——請關閉 Steam（或使用「重新啟動 Steam」）後重試。</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>無法安裝：請關閉 Steam（或使用「重新啟動 Steam」）後重試。</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>修正已安裝</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>{0} 資訊清單已安裝——Steam 正在重新啟動。</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>{0} 資訊清單已安裝。Steam 正在重新啟動。</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>{0} 資訊清單已安裝。重新啟動 Steam 以套用。</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>找不到遊戲</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>請先在 Steam 中安裝 {0}，然後再套用修正。</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>修正部分套用</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>有 {0} 個檔案無法寫入——請關閉遊戲後重試。</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>有 {0} 個檔案無法寫入。請關閉遊戲後重試。</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>修正已套用</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>{0} 的修正已解壓縮到遊戲資料夾。</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>無法套用修正</value></data>
@@ -322,19 +322,19 @@
   <data name="Add_NoKey" xml:space="preserve"><value>無金鑰</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>下載 .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>正在產生…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>將 .lua 放入 steam\config\stplug-in——請確保也已新增本體遊戲。這會計入你的每日上限（25/天）。</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>將 .lua 放入 steam\config\stplug-in。請確保也已新增本體遊戲。這會計入你的每日上限（25/天）。</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>已經有檔案了？</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>使用 Discord 登入以檢視 DLC 解鎖。</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>使用 Discord 登入以下載。</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>無法確定此 DLC 的本體遊戲</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>發生錯誤——請檢查你的連線後重試。</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>下載失敗——請檢查你的連線後重試。</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>發生錯誤。請檢查你的連線後重試。</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>下載失敗。請檢查你的連線後重試。</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>取代「{0}」？</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>倉庫/DLC 無變更——內容相同。</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>安裝已取消——現有檔案保持不變。</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>無法安裝 {0} 個檔案——請關閉 Steam（或使用「重新啟動 Steam」）後重試。</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>已新增 {0}——lua + {1} 個資訊清單。重新啟動 Steam 以套用。</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>已新增 {0}——Steam 將自動擷取資訊清單。重新啟動 Steam 以套用。</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>倉庫/DLC 無變更：內容相同。</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>安裝已取消：現有檔案保持不變。</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>無法安裝 {0} 個檔案。請關閉 Steam（或使用「重新啟動 Steam」）後重試。</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>已新增 {0}：lua + {1} 個資訊清單。重新啟動 Steam 以套用。</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>已新增 {0}。Steam 將自動擷取資訊清單。重新啟動 Steam 以套用。</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>在 SteamDB 中開啟</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>共享</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>這將取代已安裝的 lua。請檢視變更內容：</value></data>
@@ -354,14 +354,14 @@
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>自動從首個可用來源下載</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>未找到此遊戲的可用來源</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· 來源：{0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools 的 Steam 外掛！ — 現已改用 LuaLoader 取代 Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools 的 Steam 外掛！現已改用 LuaLoader 取代 Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>狀態</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>有可用更新</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>已安裝版本</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>前端</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>載入器 (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>偵測到 Millennium——LuaTools 與其並行執行。安裝會停用 Millennium 自帶的此外掛副本，以便僅由 LuaLoader 注入。</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader 會安裝到你的 Steam 資料夾。此應用程式作為後端運行——如果你從系統匣關閉它，外掛將無法再運作！</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>偵測到 Millennium：LuaTools 與其並行執行。安裝會停用 Millennium 自帶的此外掛副本，以便僅由 LuaLoader 注入。</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader 會安裝到你的 Steam 資料夾。此應用程式作為後端運行。如果你從系統匣關閉它，外掛將無法再運作！</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>安裝</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>更新</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>重新安裝</value></data>
@@ -375,7 +375,7 @@
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>未知</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>離線</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>無法連線 GitHub 以檢查更新。</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>另一個程式已在使用連接埠 8080 — 外掛的瀏覽器橋接可能無法運作。請關閉佔用該連接埠的程式，然後重新安裝或重新啟動 Steam。</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>另一個程式已在使用連接埠 8080：外掛的瀏覽器橋接可能無法運作。請關閉佔用該連接埠的程式，然後重新安裝或重新啟動 Steam。</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>這將關閉並重新啟動 Steam 以套用載入器。是否繼續？</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>重新啟動 Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>外掛</value></data>
@@ -428,8 +428,8 @@
   <data name="Builds_Delete_Body" xml:space="preserve"><value>「{0}」將從你儲存的預設集中移除。這不會影響遊戲本身。</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>無法刪除正在使用的預設集。</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>已切換到「{0}」。重新啟動 Steam 後生效。</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>切換預設集失敗 — lua 檔案可能正被占用。</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>儲存失敗 — lua 檔案可能正被占用。</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>切換預設集失敗：lua 檔案可能正被占用。</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>儲存失敗：lua 檔案可能正被占用。</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>已另存為預設集。</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>儲存到「{0}」</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>另存為新的</value></data>
@@ -439,7 +439,7 @@
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>開：該倉庫的解密金鑰生效。關：該倉庫完全不會被解鎖。（即註解或取消註解 addappid 那一行。）</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>依名稱、ID 或類型搜尋倉庫…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>沒有符合的倉庫。</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>你正在編輯一個尚未套用的預設集 — 修改會直接儲存到它裡面，在你按下「套用」之前，Steam 仍會使用目前已套用的預設集。</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>你正在編輯一個尚未套用的預設集：修改會直接儲存到它裡面，在你按下「套用」之前，Steam 仍會使用目前已套用的預設集。</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>啟動選項…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>啟動選項</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>正在讀取 Steam 的應用程式快取…</value></data>
@@ -456,7 +456,7 @@
   <data name="Launch_Field_Os" xml:space="preserve"><value>作業系統</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>類型</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>僅限特定分支</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>此選項所限定的分支名稱 — 例如 beta、default、development。留空則會在所有分支上顯示。</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>此選項所限定的分支名稱，例如 beta、default、development。留空則會在所有分支上顯示。</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>僅在擁有 DLC 時（App ID）</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>安裝路徑：{0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>套用變更會關閉並重新開啟 Steam。</value></data>
@@ -466,7 +466,7 @@
   <data name="Launch_Restore_Body" xml:space="preserve"><value>這會把啟動選項還原成 Steam 原本的樣子，並捨棄你的變更。Steam 將被關閉並重新開啟。是否繼續？</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>這款遊戲沒有被修改過，因此沒有可還原的內容。</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>立即套用到 Steam？</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>變更已儲存。要寫入 Steam 需要關閉並重新開啟 Steam — 現在就做嗎？選擇「取消」可稍後再套用。</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>變更已儲存。要寫入 Steam 需要關閉並重新開啟 Steam。現在就做嗎？選擇「取消」可稍後再套用。</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>已儲存。準備好重新啟動 Steam 時，可在此視窗中套用。</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>啟動選項已套用。</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>啟動選項已套用。Steam 已重新啟動。</value></data>
@@ -486,7 +486,7 @@
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam 拒絕開啟此遊戲。請檢查 Steam 是否正確安裝。</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>無法啟動 Steam。請在設定中指定其位置後重試。</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool 已安裝。已重新啟動 Steam 以載入它。</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>AmethystTool 安裝失敗：{0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>最新的 AmethystTool 版本未發布 {0}。</value></data>
@@ -509,8 +509,8 @@
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>要解除安裝此外掛嗎？</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>將關閉 Steam 以便移除其檔案，且不會自動重新開啟。移除的內容都會保存到 Steam 資料夾內的備份資料夾中。</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>已移除。檔案已保存到 Steam 資料夾內的備份資料夾中。</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>已移除。Steam 已關閉 — 你可以在方便時重新開啟。檔案已保存到 Steam 資料夾內的備份資料夾中。</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>沒有要移除的內容 — 這些檔案已經不在了。</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>已移除。Steam 已關閉。你可以在方便時重新開啟。檔案已保存到 Steam 資料夾內的備份資料夾中。</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>沒有要移除的內容：這些檔案已經不在了。</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>此外掛沒有安裝記錄，因此未移除任何內容。</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>已保留 {0}：另一個已安裝的工具仍在使用它。僅移除了安裝記錄。</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>解除安裝失敗：{0}</value></data>
@@ -533,10 +533,10 @@
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>修復部分還原</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>有 {0} 個檔案無法復原。請關閉遊戲後重試。</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>上游</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>找不到 Steam 位置——請在設定中指定。</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>找不到 Steam 位置。請在設定中指定。</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>無法開啟下載：{0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} 已不再提供。</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>無法連線 GitHub——請檢查網路連線後重試。</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>無法連線 GitHub。請檢查網路連線後重試。</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>此版本缺少預期的下載檔案。</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>下載未通過驗證（sha256 不符或沒有已發佈的 digest）。</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>下載缺少：{0}。</value></data>
@@ -548,17 +548,17 @@
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>工作階段更新失敗（{0}）。</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>工作階段更新傳回了空的工作階段。</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>登入遭拒。</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>下載連結為空——請重試。</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>下載連結為空。請重試。</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>伺服器傳送了本應用程式不會跟隨的下載連結。請回報此問題。</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>下載失敗（{0}）。</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>下載已連續 {0} 秒沒有傳輸資料——請重試。</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>正在更新外掛——Steam 將重新啟動。</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>下載已連續 {0} 秒沒有傳輸資料。請重試。</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>正在更新外掛。Steam 將重新啟動。</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools 無法啟動。&#10;&#10;{0}&#10;&#10;詳細資訊已寫入：&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>無法將 {0} 個檔案寫入 Steam 資料夾——存取遭拒。Steam 似乎安裝在需要系統管理員權限的位置（例如 Program Files）。請關閉 Steam，然後以系統管理員身分執行一次 LuaTools 以套用此模式。</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>無法寫入 {0} 個檔案——請關閉 Steam 後重試。</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>無法將 {0} 個檔案寫入 Steam 資料夾：存取遭拒。Steam 似乎安裝在需要系統管理員權限的位置（例如 Program Files）。請關閉 Steam，然後以系統管理員身分執行一次 LuaTools 以套用此模式。</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>無法寫入 {0} 個檔案。請關閉 Steam 後重試。</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>外掛</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap 拒絕了該金鑰。請檢查是否完整複製，以及是否已過期。</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>無法連線到 Hubcap。請檢查網路連線後再試一次——金鑰並未變更。</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>無法連線到 Hubcap。請檢查網路連線後再試一次。金鑰並未變更。</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap 目前正在對此金鑰限流。請稍後再試。</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>你的 Hubcap 金鑰已於 {0} 過期。請驗證新的金鑰以繼續使用 Hubcap 來源。</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>你的 Hubcap 金鑰將於今天（{0}）過期。請在它失效前取得新的金鑰。</value></data>
@@ -573,7 +573,7 @@
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} 秒</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} 分鐘</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} 小時</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>為整個應用程式重新著色——視窗、卡片與文字，而不只是強調色。</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>為整個應用程式重新著色：視窗、卡片與文字，而不只是強調色。</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>啟動</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>正在關閉 Steam，讓 LuaTools 能處理它的檔案…</value></data>
@@ -581,11 +581,11 @@
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam 未能關閉</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>已要求 Steam 關閉，但它仍在執行。
 
-要強制關閉嗎？Steam 尚未儲存的內容可能會遺失。選擇「否」可讓它繼續執行——Steam 執行期間 LuaTools 無法變更其檔案。</value></data>
+要強制關閉嗎？Steam 尚未儲存的內容可能會遺失。選擇「否」可讓它繼續執行。Steam 執行期間 LuaTools 無法變更其檔案。</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam 仍在執行，因此未做任何變更。請在準備好後關閉 Steam 並重新啟動 LuaTools。</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools 已完成。要重新開啟 Steam 嗎？</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>開啟 Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>無法啟動 Steam——請從它自己的捷徑開啟。</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>無法啟動 Steam。請從它自己的捷徑開啟。</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam 已在執行</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools 需要自行啟動 Steam（或在它關閉時）才能掛接攔截程式。現在重新啟動 Steam 嗎？</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>重新啟動 Steam</value></data>
@@ -642,20 +642,20 @@
   <data name="About_Changelog_Title" xml:space="preserve"><value>新功能</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>顯示更新記錄</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>隱藏更新記錄</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>自動更新已關閉——此版本不會自行擷取任何內容</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>自動更新已開啟——啟動時會檢查發行版本</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>自動更新已關閉：此版本不會自行擷取任何內容</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>自動更新已開啟：啟動時會檢查發行版本</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>原始專案（madoiscool）。警告：包含遙測與 DonateKeys 系統。</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>已安裝的優先</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>警告</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>此來源沒有提供 {0} 的資訊清單。在 Steam 中下載可能失敗。我們建議使用 {1} 來源。</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>來源</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>外掛來源</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>每位作者都會發布自己的外掛組建。選擇你想安裝的那個——LuaTools 只會安裝目前啟用的來源，絕不會自行切換。</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>每位作者都會發布自己的外掛組建。選擇你想安裝的那個。LuaTools 只會安裝目前啟用的來源，絕不會自行切換。</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>作者：{0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>已啟用</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>預設</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>已從此來源安裝。</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>已啟用的來源——尚未安裝。</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>已啟用的來源：尚未安裝。</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>可用。選擇它即可改為從該作者安裝。</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>最新</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>使用此來源</value></data>
@@ -684,9 +684,9 @@ SHA-256 {3}
 
 這會刪除它的 lua 檔案、旁邊的組建 lua，以及所有已儲存的組建。此動作無法復原。</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>已從倉庫中移除 {0}。</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} 已沒有檔案——已從清單中移除。</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} 已沒有檔案：已從清單中移除。</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>無法完全移除 {0}：{1}。請關閉 Steam 後再試一次。</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>登入逾時——瀏覽器一直沒有回來。你也可以用代碼登入：在 Discord 伺服器上執行 /login，然後將代碼貼到設定中。</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>登入逾時：瀏覽器一直沒有回來。你也可以用代碼登入：在 Discord 伺服器上執行 /login，然後將代碼貼到設定中。</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>無法開始登入：連接埠 53789 已被使用。請關閉其他登入嘗試後再試一次。</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>登入伺服器目前沒有回應，因此瀏覽器中的 Discord 登入很可能會逾時。你可以改用代碼登入：在 Discord 伺服器上執行 /login，然後在設定中輸入代碼。</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>登入已取消。你可以重試，或使用手動代碼（在 Discord 上執行 /login）。</value></data>
@@ -712,7 +712,7 @@ SHA-256 {3}
   <data name="Build_NotFork_Title" xml:space="preserve"><value>這可能不是 LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>此二進位檔沒有將自己標示為 LuaTools Amethyst。如果你在其上安裝了官方 LuaTools 發行版本，則分析與 Steam 金鑰上傳已再次啟用。請從 Amethyst 儲存庫重新安裝，以恢復注重隱私的版本。</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>下載已遭拒絕</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} 未安裝，因為它未通過安全性檢查——{1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} 未安裝，因為它未通過安全性檢查：{1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>關於</value></data>
   <data name="About_Title" xml:space="preserve"><value>關於 LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>這是什麼</value></data>
@@ -720,14 +720,14 @@ SHA-256 {3}
   <data name="About_Version_Header" xml:space="preserve"><value>版本</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>更新</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>自動更新已開啟。LuaTools Amethyst 會在啟動時檢查下方的儲存庫，並在背景安裝更新。</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>自動更新已關閉——不會發出任何更新要求。在 settings.json 中加入「AppUpdateRepos」即可開啟，或從下方儲存庫手動更新。</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>自動更新已關閉：不會發出任何更新要求。在 settings.json 中加入「AppUpdateRepos」即可開啟，或從下方儲存庫手動更新。</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>更新來源</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>檢查更新</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>檢查中…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>你使用的是最新版本。</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>已下載更新。它會在你關閉 LuaTools 時套用。</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>無法檢查更新。請檢查網路連線與已設定的儲存庫。</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>自動更新已停用——請先在 settings.json 中設定「AppUpdateRepos」。</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>自動更新已停用。請先在 settings.json 中設定「AppUpdateRepos」。</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>開啟儲存庫</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>開啟 settings.json 所在資料夾</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>手動設定更新</value></data>
@@ -735,7 +735,7 @@ SHA-256 {3}
   <data name="Builds_Depot_Download" xml:space="preserve"><value>下載倉庫…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>此版本無法下載倉庫：它沒有下載工具的已驗證固定項。</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>下載倉庫內容</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>原始檔案會以匿名方式直接從 Steam 的 CDN 擷取。不會安裝任何內容——倉庫會寫入下方資料夾，供你隨意使用。</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>原始檔案會以匿名方式直接從 Steam 的 CDN 擷取。不會安裝任何內容：倉庫會寫入下方資料夾，供你隨意使用。</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>此遊戲的倉庫都無法下載。它們既需要來自 lua 的解密金鑰，也需要 Steam 發布的資訊清單。</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>此版本中沒有金鑰</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam 未發布資訊清單</value></data>
@@ -757,10 +757,10 @@ SHA-256 {3}
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>開啟資料夾</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>要移除未完成的下載嗎？</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>下載在 {1} 中建立 {0} 個檔案後被取消。只刪除這些檔案嗎？原本就在那裡的內容保持不動。</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>有些檔案無法刪除——它們可能仍在使用中。請稍後再試。</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>有些檔案無法刪除：它們可能仍在使用中。請稍後再試。</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>此版本已關閉倉庫下載，因為它沒有下載工具的已驗證固定項。</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>無法取得倉庫下載器，或取得的內容未通過驗證。</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>找不到 Steam 位置——請在設定中指定。</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>找不到 Steam 位置。請在設定中指定。</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>找不到此遊戲的倉庫解密金鑰。</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>倉庫 {0} 沒有可用的解密金鑰。</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>為倉庫 {0} 儲存的金鑰與其資訊清單不相符。</value></data>
@@ -802,7 +802,7 @@ SHA-256 {3}
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>要從下載歷程記錄中移除全部 {0} 筆記錄嗎？檔案本身不會受到影響。</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>應用程式關閉時被中斷。</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>已取消。</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>剪貼簿正被其他程式使用——未複製任何內容。</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>剪貼簿正被其他程式使用：未複製任何內容。</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>該位置已不存在：{0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>已拒絕「{0}」：資訊清單必須命名為 &lt;depot&gt;_&lt;manifest&gt;.manifest（僅限數字）。</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>已儲存的組建（無作用中的 lua）</value></data>
@@ -866,7 +866,7 @@ SHA-256 {3}
   <data name="Mode_Custom_Title" xml:space="preserve"><value>自訂</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>使用者自行管理</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>在 Steam 資料夾中自行管理解鎖器 DLL。LuaTools Amethyst 僅管理 config\stplug-in 中的 .lua 檔案，不安裝、不檢查也不要求任何 DLL。</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>由您管理 — 不會更動 Steam DLL 檔案</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>由您管理：不會更動 Steam DLL 檔案</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>使用自訂模式</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>已啟用自訂模式</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst 現在僅管理 config\stplug-in 中的 .lua 檔案，不會修改 Steam DLL。</value></data>
@@ -963,7 +963,7 @@ SHA-256 {3}
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>於 ArthurS357/LuaTools-Catalog 建立 Issue 或 Pull Request，附上 .zip 壓縮檔、SHA-256 雜湊、實測建置版本與測試步驟，經審核後收錄至 fixes-v1。</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>複製提交範本</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>已將提交範本複製到剪貼簿。</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>無法存取剪貼簿 — 請關閉佔用剪貼簿的應用程式後再試一次。</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>無法存取剪貼簿：請關閉佔用剪貼簿的應用程式後再試一次。</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>遊戲</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>測試建置</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>包含檔案</value></data>
@@ -1061,7 +1061,7 @@ SHA-256 {3}
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>尚未掃描</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>掃描中…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>正常</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam 已更新 — 建議檢查</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam 已更新 · 建議檢查</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>需要注意</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>偵測到故障</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>上次檢查：本次工作階段尚未執行</value></data>
@@ -1085,7 +1085,7 @@ SHA-256 {3}
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>沒有有效的 Steam 資料夾，無法檢查引擎檔案。</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>近期引擎記錄</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>找不到近期的 AmethystTool 記錄檔。</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>已檢查最近工作階段的 {0} 個記錄檔 — 無 Hook、特徵碼或 Lua 沙盒錯誤。</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>已檢查最近工作階段的 {0} 個記錄檔：無 Hook、特徵碼或 Lua 沙盒錯誤。</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>在 {1} 個記錄檔中發現 {0} 個嚴重的 Hook/特徵碼錯誤。</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>在 {1} 個記錄檔中發現 {0} 次 Lua 沙盒封鎖。</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>在 {2} 個記錄檔中發現 {0} 個嚴重錯誤與 {1} 次 Lua 沙盒封鎖。</value></data>
@@ -1099,7 +1099,7 @@ SHA-256 {3}
   <data name="Health_Summary_Attention" xml:space="preserve"><value>部分本機健康檢查需要您的留意。</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>無法完成健康掃描：{0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>因為 Steam 或其他程序正在使用，目前無法檢查 {0}。</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool 目前未啟用 — 另一個後端正在佔用 Steam 代理插槽。</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool 目前未啟用：另一個後端正在佔用 Steam 代理插槽。</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>Steam 中尚未安裝 AmethystTool。</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>無法讀取使用中的引擎檔案：{0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool 主檔案存在，但 tools/ 中缺少維護工具：{0}</value></data>

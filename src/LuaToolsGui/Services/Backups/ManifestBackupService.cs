@@ -113,11 +113,25 @@ public sealed class ManifestBackupService : IDisposable
         }
     }
 
+    private bool _disposed;
+
     public void Dispose()
     {
+        if (_disposed) return;
+        _disposed = true;
         CancelShutdown();
         _shutdownReg.Dispose();
         _shutdown.Dispose();
+        // Only when free: a pass still inside would hit ObjectDisposedException on its Release.
+        if (_gate.Wait(0)) _gate.Dispose();
+    }
+
+    /// <summary>Enter <c>_gate</c>. The token is checked first because a pass that starts after
+    /// <see cref="Dispose"/> must cancel, not throw <see cref="ObjectDisposedException"/>.</summary>
+    private Task EnterGateAsync(CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        return _gate.WaitAsync(ct);
     }
 
     /// <summary>The destination when the feature is on AND the folder passes the policy; otherwise null.</summary>
@@ -146,7 +160,7 @@ public sealed class ManifestBackupService : IDisposable
         Interlocked.Increment(ref _batchRuns);
         try
         {
-            await _gate.WaitAsync(linked.Token);
+            await EnterGateAsync(linked.Token);
             try
             {
                 return await Task.Run(() =>
@@ -181,7 +195,7 @@ public sealed class ManifestBackupService : IDisposable
         {
             // Gate FIRST (async, no thread held), then the blocking barrier: a burst of installs parks at most
             // one pool thread on the install lock instead of one per install.
-            await _gate.WaitAsync(ct);
+            await EnterGateAsync(ct);
             try
             {
                 _installer.WaitForInstallsToSettle(ct); // the zip's manifests land after Installed fires
@@ -225,7 +239,7 @@ public sealed class ManifestBackupService : IDisposable
         MarkPending(appId); // cleanup must not delete the depotcache manifests being packaged
         try
         {
-            await _gate.WaitAsync(linked.Token);
+            await EnterGateAsync(linked.Token);
             try
             {
                 var result = await Task.Run(() => ExportCore(appId), linked.Token);
@@ -280,6 +294,7 @@ public sealed class ManifestBackupService : IDisposable
             if (ActiveFolder is not { } dest) return null;
             ManifestVaultGame Gated(long appId)
             {
+                token.ThrowIfCancellationRequested();
                 _gate.Wait(token); // a pool thread (Task.Run below), never the UI thread
                 try { return ManifestVaultVerifier.VerifyGame(dest, appId); }
                 finally { _gate.Release(); }
@@ -337,7 +352,7 @@ public sealed class ManifestBackupService : IDisposable
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
         DownloadedFile? staged = null;
 
-        await _gate.WaitAsync(linked.Token);
+        await EnterGateAsync(linked.Token);
         try
         {
             var (status, stagedFile) = await Task.Run(() =>
@@ -403,7 +418,7 @@ public sealed class ManifestBackupService : IDisposable
     {
         if (!IsConfigured) return null;
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
-        await _gate.WaitAsync(linked.Token);
+        await EnterGateAsync(linked.Token);
         try
         {
             var export = await Task.Run(() =>
@@ -427,7 +442,7 @@ public sealed class ManifestBackupService : IDisposable
     {
         if (!IsConfigured) return null;
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, ShutdownToken);
-        await _gate.WaitAsync(linked.Token);
+        await EnterGateAsync(linked.Token);
         try
         {
             return await Task.Run(() =>

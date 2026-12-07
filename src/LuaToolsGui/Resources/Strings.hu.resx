@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Van kódod? Futtasd a /login parancsot a Discordon, és add meg itt.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Beváltás</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>A kód lejárt — futtasd újra a /login parancsot.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>A kód lejárt. Futtasd újra a /login parancsot.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Érvénytelen vagy ismeretlen kód.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Szerverhiba — próbáld újra.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Szerverhiba. Próbáld újra.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Fejezd be a fiókod összekapcsolását</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Ideiglenes Discord-fiókkal vagy bejelentkezve. Jelentkezz be a lua.tools oldalon, majd futtasd újra a /login parancsot, és add meg a kódot a teljes fiókod összekapcsolásához.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Elvetés</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} kérés ma</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} ma · lejár: {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Ez nem tűnik érvényes kulcsnak.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>A kulcs nem ellenőrizhető — lehet, hogy érvénytelen, lejárt, vagy a Hubcap nem elérhető.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>A kulcs nem ellenőrizhető: lehet, hogy érvénytelen, lejárt, vagy a Hubcap nem elérhető.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Frissítés</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Nyelv</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Válaszd ki az alkalmazás megjelenítési nyelvét. Újraindítás után lép érvénybe.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Részletek megtekintése</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Steam ellenőrzése…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam észlelve · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>A Steam nem található — add meg a helyét a Beállításokban.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>A Steam nem található. Add meg a helyét a Beállításokban.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Böngészés vendégként</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Bejelentkezve</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Bejelentkezve mint {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Adatvédelem</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>A Steam állapota</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Aktív háttérrendszer</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Váltsd át a LuaTools-szal hozzáadott játékok feloldásához használt háttérrendszert — egyszerre csak egy aktív.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Váltsd át a LuaTools-szal hozzáadott játékok feloldásához használt háttérrendszert, egyszerre csak egy aktív.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Frissítések keresése</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTÍV</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>AJÁNLOTT</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>A Steam bezárul, hogy a fájljai módosíthatók legyenek, majd automatikusan újraindul. Minden futó játék vagy letöltés leáll.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Mégse</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Steam bezárása és folytatás</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>A jó öreg SteamTools — kínaiak készítették, a világ szereti. A feloldó, amely elindította az egész trendet (a GreenLuma nem létezik, pszt). ⚠️ JELENLEG NEM MŰKÖDIK, HASZNÁLD AZ ALÁBBI BETTERSTEAMTOOLS-T</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>A jó öreg SteamTools: kínaiak készítették, a világ szereti. A feloldó, amely elindította az egész trendet (a GreenLuma nem létezik, pszt). ⚠️ JELENLEG NEM MŰKÖDIK, HASZNÁLD AZ ALÁBBI BETTERSTEAMTOOLS-T</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>A SteamTools alapoktól újraépített változata. Gyakorlatilag minden téren jobb a SteamToolsnál.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>A BetterSteamTools (OST) éjszakai buildje a legújabb forrásból. A legfrissebb javítások, de kevésbé lehet stabil.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>KÍSÉRLETI</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Váltás erre</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Eltávolítás</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Eltávolítod: {0}?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>A mód által a steam.exe mellé helyezett fájlok a Steam mappán belüli biztonsági mentés mappába kerülnek, nem törlődnek. Az a fájl, amelyre egy másik telepítés még szüksége van, a helyén marad. A Steam bezárul, és nem nyílik meg újra helyetted — nyisd meg, amikor készen állsz.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>A mód által a steam.exe mellé helyezett fájlok a Steam mappán belüli biztonsági mentés mappába kerülnek, nem törlődnek. Az a fájl, amelyre egy másik telepítés még szüksége van, a helyén marad. A Steam bezárul, és nem nyílik meg újra helyetted. Nyisd meg, amikor készen állsz.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>A LuaTools nem rendelkezik telepítési bejegyzéssel ehhez a módhoz, ezért nem tudja bizonyítani, mely steam.exe melletti fájlok a sajátjai. Telepítsd újra az alkalmazásból a bejegyzés létrehozásához, vagy távolítsd el a fájlokat kézzel.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Mód eltávolítva</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Újratelepíted a következőt: {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Váltasz erre: {0}?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mód frissítve</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>A(z) {0} telepítve — a Steam újraindul.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>A(z) {0} telepítve. A Steam újraindul.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>A(z) {0} telepítve. Indítsd el a Steamet a használatához.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Telepítés sikertelen</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Hiba történt.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Fájlok tallózása…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>.lua / .manifest / .zip fájlok kiválasztása</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Minden fájl|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Nincs mit telepíteni — húzz ide .lua, .manifest vagy .zip fájlokat.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Nincs mit telepíteni: húzz ide .lua, .manifest vagy .zip fájlokat.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Lecseréled a következőt: „{0}”?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Nincs depó-/DLC-változás — ugyanaz a tartalom.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Nincs depó-/DLC-változás: ugyanaz a tartalom.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Semmi sem lett telepítve (megszakítva vagy fel nem ismert fájlnevek).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} telepítve a Steamre.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fájl sikertelen — zárd be a Steamet, és próbáld újra.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fájl sikertelen. Zárd be a Steamet, és próbáld újra.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Indítsd újra a Steamet az alkalmazáshoz.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Keresés név vagy App ID alapján...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Betöltés…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Eltávolítja a Steam DRM-et?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Ez lefuttatja a Steamlesst a játék futtatható fájlján a SteamStub DRM eltávolításához. Az eredeti .exe előbb .bak néven biztonsági mentésre kerül. Egyes játékoknál utána fájlellenőrzés lehet szükséges a Steamben. Folytatja?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} módosítva, {1} változatlan.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>A játék mappája nem található — telepítve van?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>A játék mappája nem található. Telepítve van?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>A DRM nem távolítható el. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Kattints az App ID másolásához</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Depóinformációk betöltése…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>A Steamen van, de a luádban nincs (gyakran cenzúrázott vagy feketelistás depók)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Hibás, ki nem adott vagy megosztott terjeszthető depók — általában nincs miért aggódni</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Hibás, ki nem adott vagy megosztott terjeszthető depók: általában nincs miért aggódni</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Törlés</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Kijelöltek törlése</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Játékaid betöltése…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Részletek lekérése {0} alkalmazáshoz</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Egyetlen játék sem felel meg a szűrőidnek.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Még nem találhatók lua fájlok. Adj hozzá egy játékot a Hozzáadás fülön.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>A Steam helye nem található — add meg a Beállításokban.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>A Steam helye nem található. Add meg a Beállításokban.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Nem található</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Ez a játék már nincs a könyvtáradban.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Könyvtár frissítve</value></data>
@@ -279,21 +279,21 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Javítás</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} javítás</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Nem sikerült betölteni a javításokat — ellenőrizd a kapcsolatot.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Nem sikerült betölteni a javításokat. Ellenőrizd a kapcsolatot.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Még nincsenek elérhető javítások.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Jelentkezz be Discorddal a javítások letöltéséhez.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Bejelentkezés szükséges</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Letöltés sikertelen</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Hiba történt — próbáld újra.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Hiba történt. Próbáld újra.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Telepítés sikertelen</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nem sikerült telepíteni — zárd be a Steamet (vagy indítsd újra), és próbáld újra.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nem sikerült telepíteni: zárd be a Steamet (vagy indítsd újra), és próbáld újra.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Javítás telepítve</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>A(z) {0} manifest telepítve — a Steam újraindul.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>A(z) {0} manifest telepítve. A Steam újraindul.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>A(z) {0} manifest telepítve. Indítsd újra a Steamet az alkalmazáshoz.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Játék nem található</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Először telepítsd a(z) {0} játékot a Steamre, majd alkalmazd a javítást.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Javítás részben alkalmazva</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fájlt nem sikerült írni — zárd be a játékot, és próbáld újra.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fájlt nem sikerült írni. Zárd be a játékot, és próbáld újra.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Javítás alkalmazva</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>A(z) {0} javítása kibontva a játék mappájába.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>A javítást nem sikerült alkalmazni</value></data>
@@ -322,19 +322,19 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Add_NoKey" xml:space="preserve"><value>NINCS KULCS</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>.lua letöltése</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Generálás…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Tedd a .lua fájlt a steam\config\stplug-in mappába — győződj meg róla, hogy az alapjáték is hozzá van adva. Beleszámít a napi limitedbe (25/nap).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Tedd a .lua fájlt a steam\config\stplug-in mappába. Győződj meg róla, hogy az alapjáték is hozzá van adva. Beleszámít a napi limitedbe (25/nap).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Már megvannak a fájlok?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Jelentkezz be Discorddal a DLC-feloldások megtekintéséhez.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Jelentkezz be Discorddal a letöltéshez.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Nem sikerült meghatározni a DLC alapjátékát</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Hiba történt — ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Letöltés sikertelen — ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Hiba történt. Ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Letöltés sikertelen. Ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>Lecseréled a következőt: „{0}”?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Nincs depó-/DLC-változás — ugyanaz a tartalom.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Telepítés megszakítva — a meglévő fájlok változatlanok.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nem sikerült telepíteni {0} fájlt — zárd be a Steamet (vagy használd a Steam újraindítása lehetőséget), és próbáld újra.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} hozzáadva — lua + {1} manifest. Indítsd újra a Steamet az alkalmazáshoz.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} hozzáadva — a Steam lekéri a manifesteket. Indítsd újra a Steamet az alkalmazáshoz.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Nincs depó-/DLC-változás: ugyanaz a tartalom.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Telepítés megszakítva: a meglévő fájlok változatlanok.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nem sikerült telepíteni {0} fájlt. Zárd be a Steamet (vagy használd a Steam újraindítása lehetőséget), és próbáld újra.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} hozzáadva: lua + {1} manifest. Indítsd újra a Steamet az alkalmazáshoz.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} hozzáadva. A Steam lekéri a manifesteket. Indítsd újra a Steamet az alkalmazáshoz.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Megnyitás a SteamDB-n</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>MEGOSZTOTT</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Ez lecseréli a telepített luát. Tekintsd át, mi változik:</value></data>
@@ -354,14 +354,14 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatikus letöltés az első elérhető forrásból</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Nem található elérhető forrás ehhez a játékhoz</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· innen: {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>A LuaTools Steam bővítmény! — Mostantól LuaLoader a Shittenium helyett</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>A LuaTools Steam bővítmény! Mostantól LuaLoader a Shittenium helyett</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Állapot</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Telepített verzió</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Betöltő (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium észlelve — a LuaTools mellette fut. A telepítés letiltja e bővítmény Millennium-féle másolatát, hogy csak a LuaLoader injektáljon.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>A LuaLoader a Steam mappájába települ. Ez az alkalmazás háttérként működik — ha a tálcáról bezárod, a bővítmény többé nem működik!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium észlelve: a LuaTools mellette fut. A telepítés letiltja e bővítmény Millennium-féle másolatát, hogy csak a LuaLoader injektáljon.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>A LuaLoader a Steam mappájába települ. Ez az alkalmazás háttérként működik. Ha a tálcáról bezárod, a bővítmény többé nem működik!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Telepítés</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Frissítés</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Újratelepítés</value></data>
@@ -375,7 +375,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>ismeretlen</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>A GitHub nem érhető el a frissítések ellenőrzéséhez.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Egy másik program már használja a 8080-as portot — előfordulhat, hogy a bővítmény böngészőhídja nem működik. Zárd be, ami ezt a portot használja, majd telepítsd újra vagy indítsd újra a Steamet.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Egy másik program már használja a 8080-as portot: előfordulhat, hogy a bővítmény böngészőhídja nem működik. Zárd be, ami ezt a portot használja, majd telepítsd újra vagy indítsd újra a Steamet.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Ez bezárja és újraindítja a Steamet a betöltő alkalmazásához. Folytatja?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Steam újraindítása</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Bővítmény</value></data>
@@ -428,8 +428,8 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Builds_Delete_Body" xml:space="preserve"><value>A(z) „{0}” eltávolításra kerül a mentett előbeállításaid közül. Ez magára a játékra nincs hatással.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>A jelenleg használt előbeállítás nem törölhető.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Mostantól a(z) „{0}” van használatban. Indítsd újra a Steamet, hogy érvénybe lépjen.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nem sikerült előbeállítást váltani — a lua fájl használatban lehet.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nem sikerült menteni — a lua fájl használatban lehet.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nem sikerült előbeállítást váltani: a lua fájl használatban lehet.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nem sikerült menteni: a lua fájl használatban lehet.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Mentve előbeállításként.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Mentés ide: „{0}”</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Mentés újként</value></data>
@@ -439,7 +439,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Be: a tároló visszafejtő kulcsa érvényes. Ki: a tároló egyáltalán nem oldódik fel. (Ki- vagy bekommentezi az addappid sort.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Tárolók keresése név, azonosító vagy típus szerint…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Egy tároló sem felel meg a keresésnek.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Olyan előbeállítást szerkesztesz, amely nincs alkalmazva — a módosítások közvetlenül abba mentődnek, és a Steam továbbra is az alkalmazott előbeállítást használja, amíg rá nem kattintasz az Alkalmaz gombra.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Olyan előbeállítást szerkesztesz, amely nincs alkalmazva: a módosítások közvetlenül abba mentődnek, és a Steam továbbra is az alkalmazott előbeállítást használja, amíg rá nem kattintasz az Alkalmaz gombra.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Indítási beállítások…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Indítási beállítások</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>A Steam alkalmazás-gyorsítótárának olvasása…</value></data>
@@ -456,7 +456,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Launch_Field_Os" xml:space="preserve"><value>Operációs rendszer</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Típus</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Csak ezen az ágon</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Annak az ágnak a neve, amelyre ez a beállítás korlátozódik — például beta, default, development. Hagyd üresen, hogy minden ágon megjelenjen.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Annak az ágnak a neve, amelyre ez a beállítás korlátozódik, például beta, default, development. Hagyd üresen, hogy minden ágon megjelenjen.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Csak a DLC birtokában (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Telepítési útvonal: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>A módosítások alkalmazása bezárja és újra megnyitja a Steamet.</value></data>
@@ -466,7 +466,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Ez visszaállítja az indítási beállításokat úgy, ahogy a Steamben voltak, és elveti a módosításaidat. A Steam bezárul, majd újra megnyílik. Folytatod?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Ez a játék nem lett módosítva, így nincs mit visszaállítani.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Alkalmazod most a Steamre?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>A módosításaid mentve vannak. A Steambe íráshoz be kell zárni és újra megnyitni a Steamet — megtegyük most? Válaszd a Mégse lehetőséget, ha később szeretnéd alkalmazni.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>A módosításaid mentve vannak. A Steambe íráshoz be kell zárni és újra megnyitni a Steamet. Megtegyük most? Válaszd a Mégse lehetőséget, ha később szeretnéd alkalmazni.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Mentve. Alkalmazd ebből az ablakból, amikor újra tudod indítani a Steamet.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Az indítási beállítások alkalmazva.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Az indítási beállítások alkalmazva. A Steam újraindult.</value></data>
@@ -486,7 +486,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>A Steam nem nyitotta meg ezt a játékot. Ellenőrizze, hogy a Steam megfelelően van telepítve.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>A Steam nem indítható el. Adja meg a helyét a Beállításokban, majd próbálja újra.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>Az AmethystTool telepítve. A Steam újraindult, hogy betöltse.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Az AmethystTool telepítése nem sikerült: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>A legfrissebb AmethystTool kiadás nem tesz közzé {0} fájlt.</value></data>
@@ -509,8 +509,8 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Eltávolítja ezt a bővítményt?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>A Steam bezárul, hogy a fájljai eltávolíthatók legyenek, és NEM nyílik meg újra automatikusan. Minden eltávolított elem a Steam mappán belüli biztonsági mentési mappába kerül.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Eltávolítva. A fájlok a Steam mappán belüli biztonsági mentési mappában maradtak.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Eltávolítva. A Steam bezárult — nyissa meg újra, amikor készen áll. A fájlok a Steam mappán belüli biztonsági mentési mappában maradtak.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Nincs mit eltávolítani — azok a fájlok már nincsenek ott.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Eltávolítva. A Steam bezárult. Nyissa meg újra, amikor készen áll. A fájlok a Steam mappán belüli biztonsági mentési mappában maradtak.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Nincs mit eltávolítani: azok a fájlok már nincsenek ott.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Ehhez a bővítményhez nincs telepítési bejegyzés, így semmi sem lett eltávolítva.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} megmaradt: egy másik telepített eszköz még használja. Csak a telepítési bejegyzés lett eltávolítva.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Az eltávolítás nem sikerült: {0}</value></data>
@@ -533,10 +533,10 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>A javítás részben lett visszavonva</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fájlt nem sikerült visszaállítani. Zárd be a játékot, és próbáld újra.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>A Steam helye nem található — add meg a Beállításokban.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>A Steam helye nem található. Add meg a Beállításokban.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>A letöltés nem nyitható meg: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} már nem érhető el.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>A GitHub nem érhető el — ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>A GitHub nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>A kiadásból hiányzik a várt letöltés.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>A letöltés nem ment át az ellenőrzésen (eltérő sha256 vagy nincs közzétett digest).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>A letöltésből hiányzik: {0}.</value></data>
@@ -548,17 +548,17 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>A munkamenet megújítása sikertelen ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>A munkamenet megújítása üres munkamenetet adott vissza.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>A bejelentkezés el lett utasítva.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>A letöltési hivatkozás üres volt — próbáld újra.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>A letöltési hivatkozás üres volt. Próbáld újra.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>A szerver olyan letöltési hivatkozást küldött, amelyet ez az alkalmazás nem követ. Kérjük, jelentsd.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>A letöltés sikertelen ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>A letöltés {0} másodpercig nem küldött adatot — próbáld újra.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>A bővítmény frissítése folyamatban — a Steam újraindul.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>A letöltés {0} másodpercig nem küldött adatot. Próbáld újra.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>A bővítmény frissítése folyamatban. A Steam újraindul.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>A LuaTools nem tudott elindulni.&#10;&#10;{0}&#10;&#10;A részletek ide lettek írva:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>{0} fájl nem írható a Steam mappájába — hozzáférés megtagadva. Úgy tűnik, a Steam olyan helyre van telepítve, amely rendszergazdai jogokat igényel (pl. Program Files). Zárd be a Steamet, majd futtasd egyszer a LuaToolst rendszergazdaként a mód alkalmazásához.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>{0} fájl nem írható — zárd be a Steamet, és próbáld újra.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>{0} fájl nem írható a Steam mappájába: hozzáférés megtagadva. Úgy tűnik, a Steam olyan helyre van telepítve, amely rendszergazdai jogokat igényel (pl. Program Files). Zárd be a Steamet, majd futtasd egyszer a LuaToolst rendszergazdaként a mód alkalmazásához.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>{0} fájl nem írható. Zárd be a Steamet, és próbáld újra.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Bővítmény</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>A Hubcap elutasította ezt a kulcsot. Ellenőrizd, hogy teljesen át lett-e másolva, és nem járt-e le.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>A Hubcap nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra — a kulcs nem változott.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>A Hubcap nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra. A kulcs nem változott.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>A Hubcap jelenleg korlátozza ezt a kulcsot. Próbáld újra egy kis idő múlva.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>A Hubcap-kulcsod {0} napján lejárt. Érvényesíts egy újat, hogy tovább használhasd a Hubcap-forrásokat.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>A Hubcap-kulcsod ma jár le ({0}). Szerezz egy újat, mielőtt leáll.</value></data>
@@ -573,7 +573,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} másodperc</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} perc</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} óra</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Újraszínezi az egész alkalmazást — az ablakot, a kártyákat és a szöveget, nem csak a kiemeléseket.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Újraszínezi az egész alkalmazást: az ablakot, a kártyákat és a szöveget, nem csak a kiemeléseket.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Indítás</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>A Steam bezárása, hogy a LuaTools dolgozhasson a fájljain…</value></data>
@@ -581,11 +581,11 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>A Steam nem záródott be</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>A Steam bezárására kérés ment, de még fut.
 
-Erőltetett bezárás? Minden, amit a Steam még nem mentett el, elveszhet. Válaszd a Nemet, ha futni hagyod — a LuaTools nem módosíthatja a Steam fájljait, amíg az fut.</value></data>
+Erőltetett bezárás? Minden, amit a Steam még nem mentett el, elveszhet. Válaszd a Nemet, ha futni hagyod. A LuaTools nem módosíthatja a Steam fájljait, amíg az fut.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>A Steam még fut, ezért semmi nem változott. Zárd be a Steamet, és indítsd újra a LuaToolst, ha készen állsz.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>A LuaTools végzett. Megnyitod újra a Steamet?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Steam megnyitása</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>A Steamet nem sikerült elindítani — nyisd meg a saját parancsikonjáról.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>A Steamet nem sikerült elindítani. Nyisd meg a saját parancsikonjáról.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>A Steam már fut</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>A LuaToolsnak magának kell elindítania a Steamet (vagy bezárva találnia), hogy a hook csatlakozni tudjon. Újraindítod most a Steamet?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Steam újraindítása</value></data>
@@ -642,20 +642,20 @@ Erőltetett bezárás? Minden, amit a Steam még nem mentett el, elveszhet. Vál
   <data name="About_Changelog_Title" xml:space="preserve"><value>Újdonságok</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Változásnapló megjelenítése</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Változásnapló elrejtése</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Önfrissítés kikapcsolva — ez a build magától semmit nem tölt le</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Önfrissítés bekapcsolva — a kiadásokat induláskor ellenőrzi</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Önfrissítés kikapcsolva: ez a build magától semmit nem tölt le</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Önfrissítés bekapcsolva: a kiadásokat induláskor ellenőrzi</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Eredeti projekt (madoiscool). Figyelem: telemetriát és DonateKeys rendszert tartalmaz.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Telepítettek elöl</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Figyelmeztetés</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Ez a forrás nem szállított manifestet ehhez: {0}. A letöltés a Steamben meghiúsulhat. A(z) {1} forrást ajánljuk.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Forrás</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Bővítményforrás</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Minden készítő saját buildet ad ki a bővítményből. Válaszd ki, melyiket szeretnéd telepítve látni — a LuaTools csak az aktív forrást telepíti, és soha nem vált magától.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Minden készítő saját buildet ad ki a bővítményből. Válaszd ki, melyiket szeretnéd telepítve látni. A LuaTools csak az aktív forrást telepíti, és soha nem vált magától.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>készítő: {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Aktív</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Alapértelmezett</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Erről a forrásról telepítve.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Aktív forrás — még nincs telepítve.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Aktív forrás: még nincs telepítve.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Elérhető. Válaszd ki, hogy ettől a készítőtől telepíts helyette.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Legújabb</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Forrás használata</value></data>
@@ -684,9 +684,9 @@ Ellenőrizve: {4}</value></data>
 
 Ez törli a lua-fájlját, a mellette lévő build-lua-kat és az összes mentett buildet. Nem vonható vissza.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>A(z) {0} eltávolítva a Tárolókból.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>A(z) {0} játéknak már nem voltak fájljai — eltávolítva a listáról.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>A(z) {0} játéknak már nem voltak fájljai: eltávolítva a listáról.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>A(z) {0} nem távolítható el teljesen: {1}. Zárd be a Steamet, és próbáld újra.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>A bejelentkezés időtúllépéssel leállt — a böngésző nem tért vissza. Kóddal is bejelentkezhetsz: futtasd a /login parancsot a Discord-szerveren, majd illeszd be a kódot a Beállításokban.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>A bejelentkezés időtúllépéssel leállt: a böngésző nem tért vissza. Kóddal is bejelentkezhetsz: futtasd a /login parancsot a Discord-szerveren, majd illeszd be a kódot a Beállításokban.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>A bejelentkezést nem sikerült elindítani: a 53789-es port már foglalt. Zárj be minden más bejelentkezési kísérletet, és próbáld újra.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>A bejelentkezési szerver most nem válaszol, ezért a böngészős Discord-bejelentkezés valószínűleg időtúllépéssel leáll. Helyette kóddal is bejelentkezhetsz: futtasd a /login parancsot a Discord-szerveren, és add meg a kódot a Beállításokban.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>A bejelentkezés megszakítva. Próbálkozhatsz újra, vagy használhatsz kézi kódot (futtasd a /login parancsot a Discordon).</value></data>
@@ -712,7 +712,7 @@ Bekapcsolod?</value></data>
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Lehet, hogy ez nem a LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Ez a bináris nem LuaTools Amethystként azonosítja magát. Ha egy hivatalos LuaTools-kiadást telepítettél fölé, az analitika és a Steam-kulcsok feltöltése újra aktív. Telepítsd újra az Amethyst-tárolóból, hogy visszakapd az adatvédelmi buildet.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Letöltés elutasítva</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>A(z) {0} nem lett telepítve, mert megbukott egy biztonsági ellenőrzésen — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>A(z) {0} nem lett telepítve, mert megbukott egy biztonsági ellenőrzésen: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Névjegy</value></data>
   <data name="About_Title" xml:space="preserve"><value>A LuaTools Amethystről</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Mi ez</value></data>
@@ -720,14 +720,14 @@ Bekapcsolod?</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Verzió</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Frissítések</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Az automatikus frissítések BE vannak kapcsolva. A LuaTools Amethyst induláskor ellenőrzi az alábbi tárolót, és a háttérben telepíti a frissítéseket.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Az automatikus frissítések KI vannak kapcsolva — nem történik frissítési kérés. Add hozzá az „AppUpdateRepos” értéket a settings.json fájlhoz a bekapcsolásukhoz, vagy frissíts kézzel az alábbi tárolóból.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Az automatikus frissítések KI vannak kapcsolva: nem történik frissítési kérés. Add hozzá az „AppUpdateRepos” értéket a settings.json fájlhoz a bekapcsolásukhoz, vagy frissíts kézzel az alábbi tárolóból.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Frissítési forrás</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Frissítések keresése</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Ellenőrzés…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>A legújabb verziót használod.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Egy frissítés letöltődött. A LuaTools bezárásakor lesz alkalmazva.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>A frissítések keresése nem sikerült. Ellenőrizd a kapcsolatot és a beállított tárolót.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Az automatikus frissítések le vannak tiltva — előbb állítsd be az „AppUpdateRepos” értéket a settings.json fájlban.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Az automatikus frissítések le vannak tiltva. Előbb állítsd be az „AppUpdateRepos” értéket a settings.json fájlban.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Tároló megnyitása</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>A settings.json mappájának megnyitása</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Frissítések kézi beállítása</value></data>
@@ -735,7 +735,7 @@ Bekapcsolod?</value></data>
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Depók letöltése…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>A depók letöltése ebben a buildben nem érhető el: nincs ellenőrzött pin a letöltőeszközhöz.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Depótartalom letöltése</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>A nyers fájlokat a Steam CDN-jéről töltjük le közvetlenül, névtelenül. Semmi nem települ — a depók az alábbi mappába kerülnek, hogy tetszés szerint használhasd őket.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>A nyers fájlokat a Steam CDN-jéről töltjük le közvetlenül, névtelenül. Semmi nem települ: a depók az alábbi mappába kerülnek, hogy tetszés szerint használhasd őket.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>A játék egyetlen depója sem tölthető le. Szükségük van egy visszafejtési kulcsra a lua-ból és egy, a Steam által közzétett manifestre is.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>nincs kulcs ebben a buildben</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>a Steam nem tesz közzé manifestet</value></data>
@@ -757,10 +757,10 @@ Bekapcsolod?</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Mappa megnyitása</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Eltávolítod a részleges letöltést?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>A letöltés megszakadt, miután {0} fájl létrejött itt: {1}. Csak ezeket a fájlokat töröljük? Ami már ott volt, érintetlen marad.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Egyes fájlokat nem sikerült törölni — lehet, hogy még használatban vannak. Próbáld újra egy pillanat múlva.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Egyes fájlokat nem sikerült törölni: lehet, hogy még használatban vannak. Próbáld újra egy pillanat múlva.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>A depók letöltése ki van kapcsolva ebben a buildben, mert nincs ellenőrzött pin a letöltőeszközhöz.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>A depóletöltő nem szerezhető be, vagy ami megérkezett, megbukott az ellenőrzésen.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>A Steam helye nem található — add meg a Beállításokban.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>A Steam helye nem található. Add meg a Beállításokban.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Ehhez a játékhoz nem találtunk depó-visszafejtési kulcsokat.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>A(z) {0} depónak nincs használható visszafejtési kulcsa.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>A(z) {0} depóhoz tárolt kulcs nem egyezik a manifestjével.</value></data>
@@ -802,7 +802,7 @@ Bekapcsolod?</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Eltávolítod mind a(z) {0} bejegyzést a letöltési előzményekből? Maguk a fájlok érintetlenek maradnak.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Megszakadt az alkalmazás bezárásakor.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Megszakítva.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>A vágólapot egy másik program használja — semmi nem lett másolva.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>A vágólapot egy másik program használja: semmi nem lett másolva.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Ez a hely már nem létezik: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Elutasítva: „{0}”: a manifest nevének &lt;depot&gt;_&lt;manifest&gt;.manifest alakúnak kell lennie (csak számjegyek).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Mentett buildek (nincs aktív lua)</value></data>
@@ -866,7 +866,7 @@ Bekapcsolod?</value></data>
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Egyéni</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>SAJÁT KEZELÉSŰ</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Kezeld saját unlocker DLL-fájljaidat a Steam mappában. A LuaTools Amethyst csak a config\stplug-in mappában lévő .lua fájlokat kezeli, DLL-ek telepítése, ellenőrzése vagy megkövetelése nélkül.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Általad kezelve — a Steam DLL-fájljai érintetlenek maradnak</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Általad kezelve: a Steam DLL-fájljai érintetlenek maradnak</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Egyéni mód használata</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Egyéni mód aktív</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>A LuaTools Amethyst mostantól csak a config\stplug-in mappában lévő .lua fájlokat kezeli a Steam DLL-ek módosítása nélkül.</value></data>
@@ -955,7 +955,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Működés és mikor kell visszafejtés</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>A legtöbb online fix csak az API- vagy lobbi-hívásokat irányítja át a játék mappájában lévő wrapper/overlay fájlokkal (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) bináris módosítás nélkül. Az importok, karakterláncok vagy protokollok vizsgálata csak egyedi hitelesítésnél, integritás-ellenőrzésnél vagy titkosított csomagoknál kell.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. A .zip felépítése és SHA-256 hash</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>A .zip gyökere közvetlenül a játék telepítési mappájának feleljen meg (plusz külső mappa nélkül). Csak könnyű patchfájlokat csomagolj — mentéseket, naplókat vagy .exe telepítőket ne. Neve legyen &lt;AppID&gt;_&lt;Játék&gt;_Fix.zip, és számíts SHA-256-ot PowerShellben:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>A .zip gyökere közvetlenül a játék telepítési mappájának feleljen meg (plusz külső mappa nélkül). Csak könnyű patchfájlokat csomagolj, mentéseket, naplókat vagy .exe telepítőket ne. Neve legyen &lt;AppID&gt;_&lt;Játék&gt;_Fix.zip, és számíts SHA-256-ot PowerShellben:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Helyi ellenőrzés beküldés előtt</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Készíts biztonsági mentést az eredeti fájlokról, csomagold ki a .zip-et, majd ellenőrizd az indulást és a valós lobbi-kapcsolatot. Teszteld a tiszta eltávolítást is az érintetlen eredetikre.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Figyelem: hivatalos vagy kernel szintű csalás elleni védelemmel ellátott játékban sose tesztelj fő fiókon.</value></data>
@@ -963,7 +963,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Nyiss egy Issue-t vagy Pull Requestet az ArthurS357/LuaTools-Catalog repóban a .zip csomaggal, az SHA-256 hash-sel, a tesztelt builddel és a lépésekkel ellenőrzésre, mielőtt a fixes-v1 listába kerülne.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Beküldési sablon másolása</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Beküldési sablon a vágólapra másolva.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>A vágólap nem érhető el — zárd be az azt használó appot, majd próbáld újra.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>A vágólap nem érhető el: zárd be az azt használó appot, majd próbáld újra.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Játék</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Tesztelt build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Csomagolt fájlok</value></data>
@@ -1061,7 +1061,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Még nem ellenőrzött</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Vizsgálat…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Egészséges</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>A Steam frissült — ellenőrzés javasolt</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>A Steam frissült · ellenőrzés javasolt</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Figyelmet igényel</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Hiba észlelve</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Utolsó ellenőrzés: még nem futott ebben a munkamenetben</value></data>
@@ -1085,7 +1085,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Érvényes Steam mappa nélkül a motorfájlok nem ellenőrizhetők.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Friss motornaplók</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Nem találhatók friss AmethystTool naplófájlok.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>A legutóbbi munkamenet {0} naplófájlja ellenőrizve — nincs hook-, aláírás- vagy Lua-homokozó hiba.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>A legutóbbi munkamenet {0} naplófájlja ellenőrizve: nincs hook-, aláírás- vagy Lua-homokozó hiba.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>{0} kritikus hook-/aláíráshiba található {1} naplófájlban.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>{0} Lua-homokozó tiltás található {1} naplófájlban.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>{0} kritikus hiba és {1} Lua-homokozó tiltás található {2} naplófájlban.</value></data>
@@ -1099,7 +1099,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Néhány helyi állapotellenőrzés figyelmet igényel.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Nem sikerült befejezni az állapotellenőrzést: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>A(z) {0} jelenleg nem ellenőrizhető, mert a Steam vagy egy másik folyamat használja.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>Az AmethystTool inaktív — egy másik háttérmotor foglalja el a Steam proxy helyét.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>Az AmethystTool inaktív: egy másik háttérmotor foglalja el a Steam proxy helyét.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>Az AmethystTool nincs telepítve a Steam mappájába.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>A használatban lévő motorfájl(ok) nem olvashatók: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Az AmethystTool fájljai megvannak, de hiányoznak a tools/ karbantartó eszközei: {0}</value></data>

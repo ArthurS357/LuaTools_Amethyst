@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Har du en kode? Kør /login i Discord, og indtast den her.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Indløs</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Koden er udløbet — kør /login igen.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Koden er udløbet. Kør /login igen.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Ugyldig eller ukendt kode.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Serverfejl — prøv igen.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Serverfejl. Prøv igen.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Færdiggør sammenkædning af din konto</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Du er logget ind med en midlertidig Discord-konto. Log ind på lua.tools, kør derefter /login igen, og indtast koden for at sammenkæde din fulde konto.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Afvis</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} anmodninger i dag</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} i dag · udløber {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Dette ligner ikke en gyldig nøgle.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Nøglen kunne ikke verificeres — den er måske ugyldig, udløbet, eller Hubcap kan ikke nås.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Nøglen kunne ikke verificeres: den er måske ugyldig, udløbet, eller Hubcap kan ikke nås.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Opdater</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprog</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Vælg appens visningssprog. Anvendes efter en genstart.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Vis detaljer</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Kontrollerer Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam registreret · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam blev ikke fundet — angiv dets placering i Indstillinger.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam blev ikke fundet. Angiv dets placering i Indstillinger.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Gennemser som gæst</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Logget ind</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Logget ind som {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Privatliv</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Steam-status</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Aktiv backend</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Skift den backend, der bruges til at låse spil op, som er tilføjet med LuaTools — kun én aktiv ad gangen.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Skift den backend, der bruges til at låse spil op, som er tilføjet med LuaTools, kun én aktiv ad gangen.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Søg efter opdateringer</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTIV</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>ANBEFALET</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam lukkes, så dets filer kan ændres, og genstartes derefter automatisk. Alle kørende spil eller downloads stopper.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Annuller</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Luk Steam og fortsæt</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Den gode gamle SteamTools — bygget af kineserne, elsket af verden. Oplåseren, der startede hele trenden (GreenLuma findes ikke, sshh). ⚠️ VIRKER IKKE I ØJEBLIKKET, BRUG BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>Den gode gamle SteamTools: bygget af kineserne, elsket af verden. Oplåseren, der startede hele trenden (GreenLuma findes ikke, sshh). ⚠️ VIRKER IKKE I ØJEBLIKKET, BRUG BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>Genopbygning af SteamTools fra bunden. Bedre end SteamTools på stort set alle måder.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>Natlig build af BetterSteamTools (OST) fra den nyeste kildekode. Nyeste rettelser, men kan være mindre stabil.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>EKSPERIMENTEL</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Skift til denne</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Afinstaller</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Fjern {0}?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>De filer, denne tilstand lagde ved siden af steam.exe, flyttes til en sikkerhedskopimappe i din Steam-mappe — de slettes ikke. En fil, som en anden installation stadig bruger, får lov at blive. Steam lukkes og åbnes ikke igen for dig — åbn det, når du er klar.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>De filer, denne tilstand lagde ved siden af steam.exe, flyttes til en sikkerhedskopimappe i din Steam-mappe. De slettes ikke. En fil, som en anden installation stadig bruger, får lov at blive. Steam lukkes og åbnes ikke igen for dig. Åbn det, når du er klar.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>LuaTools har ingen installationsregistrering for denne tilstand og kan derfor ikke bevise, hvilke filer ved siden af steam.exe der er dens egne. Geninstaller via appen for at oprette en, eller fjern filerne selv.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Tilstand fjernet</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Geninstaller {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Skift til {0}?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Tilstand opdateret</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} er installeret — Steam genstarter.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} er installeret. Steam genstarter.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} er installeret. Start Steam for at bruge det.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Installation mislykkedes</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Noget gik galt.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Gennemse filer…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>Vælg .lua- / .manifest- / .zip-filer</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Alle filer|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Intet at installere — slip .lua-, .manifest- eller .zip-filer.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Intet at installere: slip .lua-, .manifest- eller .zip-filer.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Erstat "{0}"?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Ingen depot-/DLC-ændringer — samme indhold.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Ingen depot-/DLC-ændringer: samme indhold.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Intet installeret (annulleret eller ukendte filnavne).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest(er)</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} installeret i Steam.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fil(er) mislykkedes — luk Steam og prøv igen.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fil(er) mislykkedes. Luk Steam og prøv igen.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Genstart Steam for at anvende.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Søg efter navn eller App ID...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Indlæser…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Fjern Steam-DRM?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Dette kører Steamless på spillets eksekverbare fil for at fjerne SteamStub-DRM. Den originale .exe sikkerhedskopieres først til .bak. Nogle spil kan kræve en filbekræftelse i Steam bagefter. Fortsæt?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} ændret, {1} uændret.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Spilmappen blev ikke fundet — er det installeret?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Spilmappen blev ikke fundet. Er det installeret?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Kunne ikke fjerne DRM. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Klik for at kopiere App ID</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Indlæser depotoplysninger…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>På Steam, men ikke i din lua (ofte censurerede eller sortlistede depoter)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Ødelagte, ikke-udgivne eller delte redistribuerbare depoter — normalt intet at bekymre sig om</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Ødelagte, ikke-udgivne eller delte redistribuerbare depoter: normalt intet at bekymre sig om</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Ryd</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Slet valgte</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Indlæser dine spil…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Henter detaljer for {0} apps</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Ingen spil matcher dine filtre.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Ingen lua-filer fundet endnu. Tilføj et spil fra fanen Tilføj.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam-placering blev ikke fundet — angiv den i Indstillinger.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam-placering blev ikke fundet. Angiv den i Indstillinger.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Ikke fundet</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Det spil er ikke længere i dit bibliotek.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Bibliotek opdateret</value></data>
@@ -279,21 +279,21 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Rettelse</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} rettelser</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Kunne ikke indlæse rettelser — tjek din forbindelse.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Kunne ikke indlæse rettelser. Tjek din forbindelse.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Ingen rettelser tilgængelige endnu.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Log ind med Discord for at downloade rettelser.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Login påkrævet</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Download mislykkedes</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Noget gik galt — prøv igen.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Noget gik galt. Prøv igen.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Installation mislykkedes</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Kunne ikke installere — luk Steam (eller genstart Steam) og prøv igen.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Kunne ikke installere: luk Steam (eller genstart Steam) og prøv igen.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Rettelse installeret</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest for {0} installeret — Steam genstarter.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest for {0} installeret. Steam genstarter.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>Manifest for {0} installeret. Genstart Steam for at anvende.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Spil ikke fundet</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Installer først {0} i Steam, og anvend derefter rettelsen.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Rettelse delvist anvendt</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fil(er) kunne ikke skrives — luk spillet og prøv igen.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fil(er) kunne ikke skrives. Luk spillet og prøv igen.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Rettelse anvendt</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Rettelse for {0} udpakket i spilmappen.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Kunne ikke anvende rettelse</value></data>
@@ -322,19 +322,19 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Add_NoKey" xml:space="preserve"><value>INGEN NØGLE</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>Download .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Genererer…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Læg .lua-filen i steam\config\stplug-in — sørg for, at basisspillet også er tilføjet. Tæller med i din daglige grænse (25/dag).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Læg .lua-filen i steam\config\stplug-in. Sørg for, at basisspillet også er tilføjet. Tæller med i din daglige grænse (25/dag).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Har du allerede filerne?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Log ind med Discord for at se DLC-oplåsninger.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Log ind med Discord for at downloade.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Kunne ikke fastslå basisspillet for denne DLC</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Noget gik galt — tjek din forbindelse og prøv igen.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Download mislykkedes — tjek din forbindelse og prøv igen.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Noget gik galt. Tjek din forbindelse og prøv igen.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Download mislykkedes. Tjek din forbindelse og prøv igen.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>Erstat "{0}"?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Ingen depot-/DLC-ændringer — samme indhold.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Installation annulleret — eksisterende filer er uændrede.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Kunne ikke installere {0} fil(er) — luk Steam (eller brug Genstart Steam) og prøv igen.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} tilføjet — lua + {1} manifest(er). Genstart Steam for at anvende.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} tilføjet — Steam henter manifesterne. Genstart Steam for at anvende.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Ingen depot-/DLC-ændringer: samme indhold.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Installation annulleret: eksisterende filer er uændrede.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Kunne ikke installere {0} fil(er). Luk Steam (eller brug Genstart Steam) og prøv igen.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} tilføjet: lua + {1} manifest(er). Genstart Steam for at anvende.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} tilføjet. Steam henter manifesterne. Genstart Steam for at anvende.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Åbn på SteamDB</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>DELT</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Dette erstatter den installerede lua. Gennemgå, hvad der ændres:</value></data>
@@ -354,14 +354,14 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatisk download fra den første tilgængelige kilde</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Ingen tilgængelige kilder fundet til dette spil</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools Steam-pluginet! — Bruger nu LuaLoader i stedet for Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools Steam-pluginet! Bruger nu LuaLoader i stedet for Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Opdatering tilgængelig</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Installeret version</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Indlæser (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium registreret — LuaTools kører ved siden af det. Installation deaktiverer Milleniums egen kopi af dette plugin, så kun LuaLoader indsætter.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader installeres i din Steam-mappe. Denne app fungerer som backend — hvis du lukker den fra proceslinjen, holder pluginet op med at fungere!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium registreret: LuaTools kører ved siden af det. Installation deaktiverer Milleniums egen kopi af dette plugin, så kun LuaLoader indsætter.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader installeres i din Steam-mappe. Denne app fungerer som backend. Hvis du lukker den fra proceslinjen, holder pluginet op med at fungere!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Installer</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Opdater</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Geninstaller</value></data>
@@ -375,7 +375,7 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>ukendt</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Kunne ikke nå GitHub for at søge efter opdateringer.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Et andet program bruger allerede port 8080 — plugin'ets browserbro fungerer måske ikke. Luk det, der bruger den port, og geninstallér eller genstart Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Et andet program bruger allerede port 8080: plugin'ets browserbro fungerer måske ikke. Luk det, der bruger den port, og geninstallér eller genstart Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Dette lukker og genstarter Steam for at anvende indlæseren. Fortsæt?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Genstart Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plugin</value></data>
@@ -428,8 +428,8 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Builds_Delete_Body" xml:space="preserve"><value>“{0}” fjernes fra dine gemte forudindstillinger. Det påvirker ikke selve spillet.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Den forudindstilling, der er i brug, kan ikke slettes.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Bruger nu “{0}”. Genstart Steam, for at det træder i kraft.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Kunne ikke skifte forudindstilling — lua-filen er muligvis i brug.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Kunne ikke gemme — lua-filen er muligvis i brug.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Kunne ikke skifte forudindstilling: lua-filen er muligvis i brug.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Kunne ikke gemme: lua-filen er muligvis i brug.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Gemt som forudindstilling.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Gem i “{0}”</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Gem som ny</value></data>
@@ -439,7 +439,7 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Til: dette depots dekrypteringsnøgle anvendes. Fra: depotet låses slet ikke op. (Kommenterer addappid-linjen ind eller ud.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Søg i depoter efter navn, ID eller type…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Ingen depoter matcher din søgning.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Du redigerer en forudindstilling, der ikke er anvendt — ændringer gemmes direkte i den, og Steam bliver ved med at bruge den anvendte forudindstilling, indtil du trykker på Anvend.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Du redigerer en forudindstilling, der ikke er anvendt: ændringer gemmes direkte i den, og Steam bliver ved med at bruge den anvendte forudindstilling, indtil du trykker på Anvend.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Startindstillinger…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Startindstillinger</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Læser Steams app-cache…</value></data>
@@ -456,7 +456,7 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Launch_Field_Os" xml:space="preserve"><value>Operativsystem</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Type</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Kun på grenen</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Navnet på den gren, denne indstilling er begrænset til — f.eks. beta, default, development. Lad feltet stå tomt for at vise den på alle grene.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Navnet på den gren, denne indstilling er begrænset til, f.eks. beta, default, development. Lad feltet stå tomt for at vise den på alle grene.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Kun hvis DLC ejes (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Installationssti: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Når ændringerne anvendes, lukkes og genåbnes Steam.</value></data>
@@ -466,7 +466,7 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Dette sætter startindstillingerne tilbage, som Steam havde dem, og kasserer dine ændringer. Steam lukkes og genåbnes. Fortsæt?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Dette spil er ikke blevet ændret, så der er intet at gendanne.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Anvend på Steam nu?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Dine ændringer er gemt. For at skrive dem til Steam skal Steam lukkes og genåbnes — gøre det nu? Vælg Annuller for at anvende senere.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Dine ændringer er gemt. For at skrive dem til Steam skal Steam lukkes og genåbnes. Gøre det nu? Vælg Annuller for at anvende senere.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Gemt. Anvend dem fra dette vindue, når du kan genstarte Steam.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Startindstillinger anvendt.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Startindstillinger anvendt. Steam blev genstartet.</value></data>
@@ -486,7 +486,7 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam afviste at åbne dette spil. Kontrollér, at Steam er installeret korrekt.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam kunne ikke startes. Angiv placeringen i Indstillinger, og prøv igen.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool blev installeret. Steam blev genstartet, så det indlæses.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Installation af AmethystTool mislykkedes: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Den nyeste AmethystTool-udgivelse udgiver ikke {0}.</value></data>
@@ -509,8 +509,8 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Vil du afinstallere dette plugin?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam lukkes, så filerne kan fjernes, og bliver IKKE åbnet igen for dig. Alt det fjernede gemmes i en sikkerhedskopimappe inde i din Steam-mappe.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Fjernet. Filerne blev gemt i en sikkerhedskopimappe inde i din Steam-mappe.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Fjernet. Steam blev lukket — åbn det igen, når du er klar. Filerne blev gemt i en sikkerhedskopimappe inde i din Steam-mappe.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Intet at fjerne — de filer er der allerede ikke mere.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Fjernet. Steam blev lukket. Åbn det igen, når du er klar. Filerne blev gemt i en sikkerhedskopimappe inde i din Steam-mappe.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Intet at fjerne: de filer er der allerede ikke mere.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Der er ingen installationsregistrering for dette plugin, så der blev ikke fjernet noget.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} blev beholdt: et andet installeret værktøj bruger den stadig. Kun installationsregistreringen blev fjernet.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Afinstallation mislykkedes: {0}</value></data>
@@ -533,10 +533,10 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Rettelse delvist fortrudt</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fil(er) kunne ikke gendannes. Luk spillet og prøv igen.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steams placering blev ikke fundet — angiv den i Indstillinger.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steams placering blev ikke fundet. Angiv den i Indstillinger.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>Kunne ikke åbne downloadet: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} er ikke længere tilgængelig.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Kunne ikke nå GitHub — tjek din forbindelse, og prøv igen.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Kunne ikke nå GitHub. Tjek din forbindelse, og prøv igen.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>Udgivelsen mangler det forventede download.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>Downloadet bestod ikke verificeringen (sha256 stemmer ikke, eller der er ingen offentliggjort digest).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>Downloadet mangler: {0}.</value></data>
@@ -548,17 +548,17 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Fornyelsen af sessionen mislykkedes ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Fornyelsen af sessionen returnerede en tom session.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Login blev afvist.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Downloadlinket var tomt — prøv igen.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Downloadlinket var tomt. Prøv igen.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>Serveren sendte et downloadlink, som denne app ikke vil følge. Rapportér det venligst.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Download mislykkedes ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Downloadet holdt op med at sende data i {0} sekunder — prøv igen.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Opdaterer plugin — Steam genstarter.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Downloadet holdt op med at sende data i {0} sekunder. Prøv igen.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Opdaterer plugin. Steam genstarter.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools kunne ikke starte.&#10;&#10;{0}&#10;&#10;Detaljerne blev skrevet til:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Kunne ikke skrive {0} fil(er) til Steam-mappen — adgang nægtet. Steam ser ud til at være installeret et sted, der kræver administratorrettigheder (f.eks. Program Files). Luk Steam, og kør derefter LuaTools som administrator én gang for at anvende denne tilstand.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Kunne ikke skrive {0} fil(er) — luk Steam, og prøv igen.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Kunne ikke skrive {0} fil(er) til Steam-mappen: adgang nægtet. Steam ser ud til at være installeret et sted, der kræver administratorrettigheder (f.eks. Program Files). Luk Steam, og kør derefter LuaTools som administrator én gang for at anvende denne tilstand.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Kunne ikke skrive {0} fil(er). Luk Steam, og prøv igen.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Plugin</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap afviste den nøgle. Tjek, at den blev kopieret i sin helhed og ikke er udløbet.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap kunne ikke nås. Tjek din forbindelse, og prøv igen — nøglen blev ikke ændret.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Hubcap kunne ikke nås. Tjek din forbindelse, og prøv igen. Nøglen blev ikke ændret.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap begrænser lige nu denne nøgle. Prøv igen om lidt.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Din Hubcap-nøgle udløb den {0}. Valider en ny for at blive ved med at bruge Hubcap-kilder.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Din Hubcap-nøgle udløber i dag ({0}). Få en ny, før den holder op med at virke.</value></data>
@@ -573,7 +573,7 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} sekunder</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} minutter</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} timer</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Farver hele appen om — vindue, kort og tekst, ikke kun fremhævningerne.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Farver hele appen om: vindue, kort og tekst, ikke kun fremhævningerne.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Start</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Lukker Steam, så LuaTools kan arbejde med dets filer…</value></data>
@@ -581,11 +581,11 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in. Genstart Steam bagefter, 
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam lukkede ikke</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam blev bedt om at lukke, men kører stadig.
 
-Gennemtving lukning? Alt, som Steam endnu ikke har gemt, kan gå tabt. Vælg Nej for at lade det køre — LuaTools kan ikke ændre Steams filer, mens det kører.</value></data>
+Gennemtving lukning? Alt, som Steam endnu ikke har gemt, kan gå tabt. Vælg Nej for at lade det køre. LuaTools kan ikke ændre Steams filer, mens det kører.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam kører stadig, så intet blev ændret. Luk Steam, og genstart LuaTools, når du er klar.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools er færdig. Åbn Steam igen?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Åbn Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam kunne ikke startes — åbn det fra dets egen genvej.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Steam kunne ikke startes. Åbn det fra dets egen genvej.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam kører allerede</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools skal selv starte Steam (eller finde det lukket), for at hooket kan hægte sig på. Genstart Steam nu?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Genstart Steam</value></data>
@@ -642,20 +642,20 @@ Gennemtving lukning? Alt, som Steam endnu ikke har gemt, kan gå tabt. Vælg Nej
   <data name="About_Changelog_Title" xml:space="preserve"><value>Nyheder</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Vis ændringslog</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Skjul ændringslog</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Selvopdatering slået fra — denne version henter ikke noget på egen hånd</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Selvopdatering slået til — udgivelser tjekkes ved start</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Selvopdatering slået fra: denne version henter ikke noget på egen hånd</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Selvopdatering slået til: udgivelser tjekkes ved start</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Det oprindelige projekt (madoiscool). Advarsel: indeholder telemetri og DonateKeys-systemet.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Installerede først</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Advarsel</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Denne kilde leverede ikke manifester til {0}. Download i Steam kan mislykkes. Vi anbefaler kilden {1}.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Kilde</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Pluginkilde</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Hver skaber udgiver sin egen version af pluginet. Vælg den, du vil have installeret — LuaTools installerer kun den aktive kilde og skifter aldrig af sig selv.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Hver skaber udgiver sin egen version af pluginet. Vælg den, du vil have installeret. LuaTools installerer kun den aktive kilde og skifter aldrig af sig selv.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>af {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Aktiv</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Standard</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Installeret fra denne kilde.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Aktiv kilde — endnu ikke installeret.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Aktiv kilde: endnu ikke installeret.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Tilgængelig. Vælg den for i stedet at installere fra denne skaber.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Seneste</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Brug denne kilde</value></data>
@@ -684,9 +684,9 @@ Verificeret: {4}</value></data>
 
 Det sletter dets lua-fil, eventuelle build-lua ved siden af og alle gemte builds. Det kan ikke fortrydes.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} blev fjernet fra Depoter.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} havde ingen filer tilbage — fjernet fra listen.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} havde ingen filer tilbage: fjernet fra listen.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>Kunne ikke fjerne {0} helt: {1}. Luk Steam, og prøv igen.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Login fik timeout — browseren vendte aldrig tilbage. Du kan også logge ind med en kode: kør /login på Discord-serveren, og indsæt koden i Indstillinger.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Login fik timeout: browseren vendte aldrig tilbage. Du kan også logge ind med en kode: kør /login på Discord-serveren, og indsæt koden i Indstillinger.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Login kunne ikke startes: port 53789 er allerede i brug. Luk andre loginforsøg, og prøv igen.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>Login-serveren svarer ikke lige nu, så Discord-login i browseren får sandsynligvis timeout. Du kan i stedet logge ind med en kode: kør /login på Discord-serveren, og indtast koden i Indstillinger.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Login annulleret. Du kan prøve igen eller bruge en manuel kode (kør /login på Discord).</value></data>
@@ -712,7 +712,7 @@ Aktivér?</value></data>
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Dette er måske ikke LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Denne binære fil identificerer sig ikke som LuaTools Amethyst. Hvis du har installeret en officiel LuaTools-udgivelse oven på den, er analyse og upload af Steam-nøgler aktive igen. Geninstaller fra Amethyst-repositoriet for at få privatlivsversionen tilbage.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Download afvist</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} blev ikke installeret, fordi den ikke bestod et sikkerhedstjek — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} blev ikke installeret, fordi den ikke bestod et sikkerhedstjek: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Om</value></data>
   <data name="About_Title" xml:space="preserve"><value>Om LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Hvad det er</value></data>
@@ -720,14 +720,14 @@ Aktivér?</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Version</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Opdateringer</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Automatiske opdateringer er TIL. LuaTools Amethyst tjekker repositoriet nedenfor ved start og installerer opdateringer i baggrunden.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Automatiske opdateringer er FRA — der sendes ingen opdateringsanmodning. Tilføj “AppUpdateRepos” til settings.json for at slå dem til, eller opdatér manuelt fra repositoriet nedenfor.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Automatiske opdateringer er FRA: der sendes ingen opdateringsanmodning. Tilføj “AppUpdateRepos” til settings.json for at slå dem til, eller opdatér manuelt fra repositoriet nedenfor.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Opdateringskilde</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Søg efter opdateringer</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Tjekker…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>Du har den nyeste version.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>En opdatering blev downloadet. Den anvendes, når du lukker LuaTools.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Kunne ikke søge efter opdateringer. Tjek din forbindelse og det konfigurerede repositorium.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Automatiske opdateringer er deaktiveret — konfigurer først “AppUpdateRepos” i settings.json.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Automatiske opdateringer er deaktiveret. Konfigurer først “AppUpdateRepos” i settings.json.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Åbn repositorium</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Åbn mappen med settings.json</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Konfigurer opdateringer manuelt</value></data>
@@ -735,7 +735,7 @@ Aktivér?</value></data>
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Download depoter…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Download af depoter er ikke tilgængelig i denne version: den har ikke en verificeret pin til downloadværktøjet.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Download depotindhold</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Rå filer hentes anonymt direkte fra Steams CDN. Intet installeres — depoterne skrives til mappen nedenfor, så du kan bruge dem, som du vil.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>Rå filer hentes anonymt direkte fra Steams CDN. Intet installeres: depoterne skrives til mappen nedenfor, så du kan bruge dem, som du vil.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Ingen af dette spils depoter kan downloades. De kræver både en dekrypteringsnøgle fra lua og et manifest udgivet af Steam.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>ingen nøgle i denne version</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam udgiver ikke noget manifest</value></data>
@@ -757,10 +757,10 @@ Aktivér?</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Åbn mappe</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Fjern den delvise download?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>Download blev annulleret, efter at {0} fil(er) var oprettet i {1}. Slet kun de filer? Det, der allerede var der, lades uberørt.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Nogle filer kunne ikke slettes — de er måske stadig i brug. Prøv igen om lidt.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Nogle filer kunne ikke slettes: de er måske stadig i brug. Prøv igen om lidt.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Download af depoter er slået fra i denne version, fordi den ikke har en verificeret pin til downloadværktøjet.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>Depot-downloaderen kunne ikke hentes, eller det, der kom, bestod ikke verificeringen.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steams placering blev ikke fundet — angiv den i Indstillinger.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Steams placering blev ikke fundet. Angiv den i Indstillinger.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Der blev ikke fundet dekrypteringsnøgler til depoter til dette spil.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Depot {0} har ingen brugbar dekrypteringsnøgle.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>Nøglen, der er gemt til depot {0}, passer ikke til dets manifest.</value></data>
@@ -802,7 +802,7 @@ Aktivér?</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Fjern alle {0} poster fra downloadhistorikken? Selve filerne røres ikke.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Afbrudt, da appen blev lukket.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Annulleret.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Udklipsholderen bruges af et andet program — intet blev kopieret.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Udklipsholderen bruges af et andet program: intet blev kopieret.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Den placering findes ikke længere: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Afviste “{0}”: et manifest skal hedde &lt;depot&gt;_&lt;manifest&gt;.manifest (kun cifre).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Gemte builds (ingen aktiv lua)</value></data>
@@ -866,7 +866,7 @@ Aktivér?</value></data>
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Brugerdefineret</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>BRUGERSTYRET</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Administrer dine egne unlocker-DLL'er i Steam-mappen. LuaTools Amethyst håndterer kun .lua-filer i config\stplug-in uden at installere, tjekke eller kræve DLL'er.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Administreret af dig — Steam-DLL'er røres ikke</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Administreret af dig: Steam-DLL'er røres ikke</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Brug brugerdefineret tilstand</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Brugerdefineret tilstand aktiv</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst håndterer nu kun .lua-filer i config\stplug-in uden at ændre Steam-DLL'er.</value></data>
@@ -955,7 +955,7 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Sådan virker det, og hvornår reverse engineering kræves</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>De fleste online-fixes omdirigerer kun API- eller lobbykald via wrapper-/overlay-filer i spilmappen (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) uden binær patching. Inspektion af imports, strenge eller protokoller kræves kun ved egen godkendelse, integritetstjek eller krypterede pakker.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Pakning af .zip &amp; SHA-256-hash</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Roden af .zip-filen skal svare direkte til spillets installationsmappe (ingen ekstra wrapper-mappe). Medtag kun lette patchfiler — aldrig gemte spil, logs eller .exe-installere. Navngiv den &lt;AppID&gt;_&lt;Spil&gt;_Fix.zip og beregn SHA-256 i PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Roden af .zip-filen skal svare direkte til spillets installationsmappe (ingen ekstra wrapper-mappe). Medtag kun lette patchfiler, aldrig gemte spil, logs eller .exe-installere. Navngiv den &lt;AppID&gt;_&lt;Spil&gt;_Fix.zip og beregn SHA-256 i PowerShell:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Lokal validering før indsendelse</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Sikkerhedskopiér originale filer, udpak .zip-filen og bekræft både opstart og rigtig lobby-forbindelse. Test også ren fjernelse tilbage til urørte originalfiler.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Advarsel: test aldrig på en hovedkonto i spil med officiel anti-cheat.</value></data>
@@ -963,7 +963,7 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Opret et Issue eller Pull Request på ArthurS357/LuaTools-Catalog med &lt;AppID&gt;_&lt;Spil&gt;_Fix.zip, SHA-256-hash, testet build og testnoter til gennemgang, før det optages i fixes-v1.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Kopiér indsendelsesskabelon</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Indsendelsesskabelon kopieret til udklipsholder.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Kunne ikke få adgang til udklipsholder — luk appen, der låser den, og prøv igen.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Kunne ikke få adgang til udklipsholder: luk appen, der låser den, og prøv igen.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Spil</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Testet build</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>Inkluderede filer</value></data>
@@ -1061,7 +1061,7 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Ikke scannet endnu</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Scanner…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Sund</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam opdateret — tjek anbefales</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam opdateret · tjek anbefales</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Kræver opmærksomhed</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Fejl fundet</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Seneste tjek: ikke kørt i denne session endnu</value></data>
@@ -1085,7 +1085,7 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Kan ikke inspicere motorfiler uden en gyldig Steam-mappe.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Seneste motorlogge</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Ingen seneste AmethystTool-logfiler fundet.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Inspicerede {0} logfil(er) fra seneste session — ingen fejl i hooks, signaturer eller Lua-sandbox.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>Inspicerede {0} logfil(er) fra seneste session: ingen fejl i hooks, signaturer eller Lua-sandbox.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Fandt {0} kritiske hook-/signaturfejl på tværs af {1} logfil(er).</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Fandt {0} Lua-sandboxblokering(er) på tværs af {1} logfil(er).</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Fandt {0} kritiske fejl og {1} Lua-sandboxblokering(er) på tværs af {2} logfil(er).</value></data>
@@ -1099,7 +1099,7 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Nogle lokale sundhedstjek kræver din opmærksomhed.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Kunne ikke fuldføre sundhedsscanningen: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Kunne ikke inspicere {0} lige nu, fordi Steam eller en anden proces bruger den.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool er inaktiv — en anden backend bruger Steams proxy-plads.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool er inaktiv: en anden backend bruger Steams proxy-plads.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool er ikke installeret i Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kunne ikke læse motorfil(er), mens de er i brug: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool-payload er til stede, men vedligeholdelsesværktøjer i tools/ mangler: {0}</value></data>

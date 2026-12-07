@@ -84,9 +84,9 @@
   <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Punya kode? Jalankan /login di Discord dan masukkan di sini.</value></data>
   <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
   <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Tukarkan</value></data>
-  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kode kedaluwarsa — jalankan /login lagi.</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kode kedaluwarsa. Jalankan /login lagi.</value></data>
   <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Kode tidak valid atau tidak dikenal.</value></data>
-  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Kesalahan server — coba lagi.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Kesalahan server. Coba lagi.</value></data>
   <data name="Settings_BotLink_Title" xml:space="preserve"><value>Selesaikan penautan akun Anda</value></data>
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Anda masuk dengan akun Discord sementara. Masuk di lua.tools, lalu jalankan /login lagi dan masukkan kode untuk menautkan akun lengkap Anda.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Tutup</value></data>
@@ -101,7 +101,7 @@
   <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} permintaan hari ini</value></data>
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} hari ini · kedaluwarsa {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Ini sepertinya bukan kunci yang valid.</value></data>
-  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Tidak dapat memverifikasi kunci — mungkin tidak valid, kedaluwarsa, atau Hubcap tidak dapat dijangkau.</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Tidak dapat memverifikasi kunci: mungkin tidak valid, kedaluwarsa, atau Hubcap tidak dapat dijangkau.</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Segarkan</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Bahasa</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Pilih bahasa tampilan aplikasi. Diterapkan setelah memulai ulang.</value></data>
@@ -128,7 +128,7 @@
   <data name="Home_ViewDetails" xml:space="preserve"><value>Lihat detail</value></data>
   <data name="Home_CheckingSteam" xml:space="preserve"><value>Memeriksa Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam terdeteksi · {0}</value></data>
-  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam tidak ditemukan — atur lokasinya di Pengaturan.</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam tidak ditemukan. Atur lokasinya di Pengaturan.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Menjelajah sebagai tamu</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Sudah masuk</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Masuk sebagai {0}</value></data>
@@ -143,14 +143,14 @@
   <data name="Home_Privacy" xml:space="preserve"><value>Privasi</value></data>
   <data name="Home_SteamState" xml:space="preserve"><value>Status Steam</value></data>
   <data name="Home_Backend" xml:space="preserve"><value>Backend aktif</value></data>
-  <data name="Mode_Subtitle" xml:space="preserve"><value>Alihkan backend yang digunakan untuk membuka kunci gim yang ditambahkan dengan LuaTools — hanya satu yang aktif pada satu waktu.</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Alihkan backend yang digunakan untuk membuka kunci gim yang ditambahkan dengan LuaTools, hanya satu yang aktif pada satu waktu.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Periksa pembaruan</value></data>
   <data name="Mode_Active" xml:space="preserve"><value>AKTIF</value></data>
   <data name="Mode_Recommended" xml:space="preserve"><value>DIREKOMENDASIKAN</value></data>
   <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam akan ditutup agar file-nya dapat diubah, lalu dimulai ulang secara otomatis. Semua gim atau unduhan yang berjalan akan berhenti.</value></data>
   <data name="Mode_Cancel" xml:space="preserve"><value>Batal</value></data>
   <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Tutup Steam dan lanjutkan</value></data>
-  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>SteamTools yang melegenda — dibuat oleh orang Tiongkok, dicintai dunia. Pembuka kunci yang memulai seluruh tren ini (GreenLuma tidak ada, sst). ⚠️ SAAT INI TIDAK BERFUNGSI, GUNAKAN BETTERSTEAMTOOLS</value></data>
+  <data name="Mode_Desc_SteamTools" xml:space="preserve"><value>SteamTools yang melegenda: dibuat oleh orang Tiongkok, dicintai dunia. Pembuka kunci yang memulai seluruh tren ini (GreenLuma tidak ada, sst). ⚠️ SAAT INI TIDAK BERFUNGSI, GUNAKAN BETTERSTEAMTOOLS</value></data>
   <data name="Mode_Desc_OpenSteamTools" xml:space="preserve"><value>Remake SteamTools yang dibuat dari nol. Lebih baik daripada SteamTools dalam hampir segala hal.</value></data>
   <data name="Mode_Desc_OpenSteamToolsNightly" xml:space="preserve"><value>Build nightly BetterSteamTools (OST) dari sumber terbaru. Perbaikan terbaru, tetapi mungkin kurang stabil.</value></data>
   <data name="Mode_Experimental" xml:space="preserve"><value>EKSPERIMENTAL</value></data>
@@ -177,13 +177,13 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Beralih ke ini</value></data>
   <data name="Mode_Btn_Uninstall" xml:space="preserve"><value>Copot pemasangan</value></data>
   <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Hapus {0}?</value></data>
-  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Berkas yang ditempatkan mode ini di samping steam.exe dipindahkan ke folder cadangan di dalam folder Steam Anda, bukan dihapus. Berkas yang masih dibutuhkan pemasangan lain dibiarkan. Steam ditutup dan tidak dibuka kembali untuk Anda — buka lagi saat Anda siap.</value></data>
+  <data name="Mode_Confirm_Uninstall_Body" xml:space="preserve"><value>Berkas yang ditempatkan mode ini di samping steam.exe dipindahkan ke folder cadangan di dalam folder Steam Anda, bukan dihapus. Berkas yang masih dibutuhkan pemasangan lain dibiarkan. Steam ditutup dan tidak dibuka kembali untuk Anda. Buka lagi saat Anda siap.</value></data>
   <data name="Mode_Uninstall_NoRecord" xml:space="preserve"><value>LuaTools tidak punya catatan pemasangan untuk mode ini, jadi tidak bisa membuktikan berkas mana di samping steam.exe yang miliknya. Pasang ulang lewat aplikasi untuk membuat catatan, atau hapus berkasnya sendiri.</value></data>
   <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Mode dihapus</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Pasang ulang {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Beralih ke {0}?</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mode diperbarui</value></data>
-  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} terpasang — Steam sedang dimulai ulang.</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} terpasang. Steam sedang dimulai ulang.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} terpasang. Jalankan Steam untuk menggunakannya.</value></data>
   <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Pemasangan gagal</value></data>
   <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Terjadi kesalahan.</value></data>
@@ -191,14 +191,14 @@
   <data name="Drop_BrowseFiles" xml:space="preserve"><value>Telusuri file…</value></data>
   <data name="Drop_Picker_Title" xml:space="preserve"><value>Pilih file .lua / .manifest / .zip</value></data>
   <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Semua file|*.*</value></data>
-  <data name="Drop_Nothing" xml:space="preserve"><value>Tidak ada yang dipasang — jatuhkan file .lua, .manifest, atau .zip.</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Tidak ada yang dipasang: jatuhkan file .lua, .manifest, atau .zip.</value></data>
   <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Ganti "{0}"?</value></data>
-  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Tidak ada perubahan depot/DLC — konten sama.</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Tidak ada perubahan depot/DLC: konten sama.</value></data>
   <data name="Drop_NothingInstalled" xml:space="preserve"><value>Tidak ada yang dipasang (dibatalkan atau nama file tidak dikenali).</value></data>
   <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
   <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest</value></data>
   <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} dipasang ke Steam.</value></data>
-  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} file gagal — tutup Steam dan coba lagi.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} file gagal. Tutup Steam dan coba lagi.</value></data>
   <data name="Drop_Result_RestartApply" xml:space="preserve"><value> Mulai ulang Steam untuk menerapkan.</value></data>
   <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Cari berdasarkan nama atau App ID...</value></data>
   <data name="Common_Loading" xml:space="preserve"><value>Memuat…</value></data>
@@ -229,12 +229,12 @@
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Hapus DRM Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Ini menjalankan Steamless pada file eksekusi game untuk menghapus DRM SteamStub. File .exe asli dicadangkan ke .bak terlebih dahulu. Beberapa game mungkin perlu verifikasi file di Steam setelahnya. Lanjutkan?</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} diubah, {1} tidak berubah.</value></data>
-  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Folder game tidak ditemukan — apakah sudah terpasang?</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Folder game tidak ditemukan. Apakah sudah terpasang?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Tidak dapat menghapus DRM. {0}</value></data>
   <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Klik untuk menyalin App ID</value></data>
   <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Memuat info depot…</value></data>
   <data name="Manage_MissingHint" xml:space="preserve"><value>Ada di Steam tetapi tidak ada di lua Anda (sering kali depot yang disensor atau masuk daftar hitam)</value></data>
-  <data name="Manage_UnknownHint" xml:space="preserve"><value>Depot yang rusak, belum dirilis, atau redistributable bersama — biasanya tidak perlu dikhawatirkan</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Depot yang rusak, belum dirilis, atau redistributable bersama: biasanya tidak perlu dikhawatirkan</value></data>
   <data name="Manage_Clear" xml:space="preserve"><value>Hapus</value></data>
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Hapus yang dipilih</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Memuat gim Anda…</value></data>
@@ -252,7 +252,7 @@
   <data name="Manage_FetchingDetails" xml:space="preserve"><value>Mengambil detail untuk {0} aplikasi</value></data>
   <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Tidak ada gim yang cocok dengan filter Anda.</value></data>
   <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Belum ada file lua yang ditemukan. Tambahkan gim dari tab Tambah.</value></data>
-  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Lokasi Steam tidak ditemukan — atur di Pengaturan.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Lokasi Steam tidak ditemukan. Atur di Pengaturan.</value></data>
   <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Tidak ditemukan</value></data>
   <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Gim itu sudah tidak ada di pustaka Anda.</value></data>
   <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Pustaka disegarkan</value></data>
@@ -279,21 +279,21 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
   <data name="Fixes_Fix" xml:space="preserve"><value>Perbaikan</value></data>
   <data name="Fixes_Count" xml:space="preserve"><value>{0} perbaikan</value></data>
-  <data name="Fixes_Err_Load" xml:space="preserve"><value>Tidak dapat memuat perbaikan — periksa koneksi Anda.</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Tidak dapat memuat perbaikan. Periksa koneksi Anda.</value></data>
   <data name="Fixes_Empty_None" xml:space="preserve"><value>Belum ada perbaikan yang tersedia.</value></data>
   <data name="Fixes_SignIn" xml:space="preserve"><value>Masuk dengan Discord untuk mengunduh perbaikan.</value></data>
   <data name="Fixes_SignInRequired" xml:space="preserve"><value>Perlu masuk</value></data>
   <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Unduhan gagal</value></data>
-  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Terjadi kesalahan — coba lagi.</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Terjadi kesalahan. Coba lagi.</value></data>
   <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Pemasangan gagal</value></data>
-  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Tidak dapat memasang — tutup Steam (atau mulai ulang Steam) dan coba lagi.</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Tidak dapat memasang: tutup Steam (atau mulai ulang Steam) dan coba lagi.</value></data>
   <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Perbaikan terpasang</value></data>
-  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest {0} terpasang — Steam sedang dimulai ulang.</value></data>
+  <data name="Fixes_Toast_FixInstalled_Restarting" xml:space="preserve"><value>Manifest {0} terpasang. Steam sedang dimulai ulang.</value></data>
   <data name="Fixes_Toast_FixInstalled_Restart" xml:space="preserve"><value>Manifest {0} terpasang. Mulai ulang Steam untuk menerapkan.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Gim tidak ditemukan</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Pasang {0} di Steam dahulu, lalu terapkan perbaikan.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Perbaikan diterapkan sebagian</value></data>
-  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} file tidak dapat ditulis — tutup gim dan coba lagi.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} file tidak dapat ditulis. Tutup gim dan coba lagi.</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Perbaikan diterapkan</value></data>
   <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Perbaikan {0} diekstrak ke folder gim.</value></data>
   <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Tidak dapat menerapkan perbaikan</value></data>
@@ -322,19 +322,19 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Add_NoKey" xml:space="preserve"><value>TANPA KUNCI</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>Unduh .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Membuat…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Letakkan .lua ke steam\config\stplug-in — pastikan gim dasar juga ditambahkan. Dihitung ke batas harian Anda (25/hari).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Letakkan .lua ke steam\config\stplug-in. Pastikan gim dasar juga ditambahkan. Dihitung ke batas harian Anda (25/hari).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Sudah punya file-nya?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Masuk dengan Discord untuk melihat pembukaan kunci DLC.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Masuk dengan Discord untuk mengunduh.</value></data>
   <data name="Add_Err_BaseGame" xml:space="preserve"><value>Tidak dapat menentukan gim dasar untuk DLC ini</value></data>
-  <data name="Add_Err_Generic" xml:space="preserve"><value>Terjadi kesalahan — periksa koneksi Anda dan coba lagi.</value></data>
-  <data name="Add_Err_Download" xml:space="preserve"><value>Unduhan gagal — periksa koneksi Anda dan coba lagi.</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Terjadi kesalahan. Periksa koneksi Anda dan coba lagi.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Unduhan gagal. Periksa koneksi Anda dan coba lagi.</value></data>
   <data name="Add_Confirm_Replace" xml:space="preserve"><value>Ganti "{0}"?</value></data>
-  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Tidak ada perubahan depot/DLC — konten sama.</value></data>
-  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Pemasangan dibatalkan — file yang ada tidak berubah.</value></data>
-  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Tidak dapat memasang {0} file — tutup Steam (atau gunakan Mulai Ulang Steam) dan coba lagi.</value></data>
-  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} ditambahkan — lua + {1} manifest. Mulai ulang Steam untuk menerapkan.</value></data>
-  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} ditambahkan — Steam akan mengambil manifest. Mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Tidak ada perubahan depot/DLC: konten sama.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Pemasangan dibatalkan: file yang ada tidak berubah.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Tidak dapat memasang {0} file. Tutup Steam (atau gunakan Mulai Ulang Steam) dan coba lagi.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} ditambahkan: lua + {1} manifest. Mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} ditambahkan. Steam akan mengambil manifest. Mulai ulang Steam untuk menerapkan.</value></data>
   <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Buka di SteamDB</value></data>
   <data name="Confirm_Shared" xml:space="preserve"><value>BERSAMA</value></data>
   <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Ini menggantikan lua yang terpasang. Tinjau apa yang berubah:</value></data>
@@ -354,14 +354,14 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Unduh otomatis dari sumber pertama yang tersedia</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Tidak ada sumber tersedia yang ditemukan untuk game ini</value></data>
   <data name="Add_FastFetch_Via" xml:space="preserve"><value>· melalui {0}</value></data>
-  <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools untuk Steam! — Kini memakai LuaLoader alih-alih Shittenium</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools untuk Steam! Kini memakai LuaLoader alih-alih Shittenium</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Versi terpasang</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Pemuat (winmm.dll)</value></data>
-  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium terdeteksi — LuaTools berjalan berdampingan dengannya. Pemasangan menonaktifkan salinan plugin ini milik Millennium sehingga hanya LuaLoader yang menyuntikkan.</value></data>
-  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader dipasang ke folder Steam Anda. Aplikasi ini berfungsi sebagai backend — jika Anda menutupnya dari tray, plugin tidak akan berfungsi lagi!</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium terdeteksi: LuaTools berjalan berdampingan dengannya. Pemasangan menonaktifkan salinan plugin ini milik Millennium sehingga hanya LuaLoader yang menyuntikkan.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader dipasang ke folder Steam Anda. Aplikasi ini berfungsi sebagai backend. Jika Anda menutupnya dari tray, plugin tidak akan berfungsi lagi!</value></data>
   <data name="Plugin_Btn_Install" xml:space="preserve"><value>Pasang</value></data>
   <data name="Plugin_Btn_Update" xml:space="preserve"><value>Perbarui</value></data>
   <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Pasang ulang</value></data>
@@ -375,7 +375,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Plugin_Version_Unknown" xml:space="preserve"><value>tidak diketahui</value></data>
   <data name="Plugin_Version_Offline" xml:space="preserve"><value>luring</value></data>
   <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Tidak dapat menghubungi GitHub untuk memeriksa pembaruan.</value></data>
-  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Program lain sudah menggunakan port 8080 — jembatan browser plugin mungkin tidak berfungsi. Tutup apa pun yang menggunakan port tersebut, lalu instal ulang atau mulai ulang Steam.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Program lain sudah menggunakan port 8080: jembatan browser plugin mungkin tidak berfungsi. Tutup apa pun yang menggunakan port tersebut, lalu instal ulang atau mulai ulang Steam.</value></data>
   <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Ini akan menutup dan memulai ulang Steam untuk menerapkan pemuat. Lanjutkan?</value></data>
   <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Mulai ulang Steam</value></data>
   <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plugin</value></data>
@@ -428,8 +428,8 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Builds_Delete_Body" xml:space="preserve"><value>“{0}” akan dihapus dari praatur tersimpan Anda. Ini tidak memengaruhi game itu sendiri.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Praatur yang sedang dipakai tidak bisa dihapus.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Sekarang memakai “{0}”. Mulai ulang Steam agar berlaku.</value></data>
-  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Tidak bisa mengganti praatur — berkas lua mungkin sedang dipakai.</value></data>
-  <data name="Builds_Save_Failed" xml:space="preserve"><value>Tidak bisa menyimpan — berkas lua mungkin sedang dipakai.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Tidak bisa mengganti praatur: berkas lua mungkin sedang dipakai.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Tidak bisa menyimpan: berkas lua mungkin sedang dipakai.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Disimpan sebagai praatur.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Simpan ke “{0}”</value></data>
   <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Simpan sebagai baru</value></data>
@@ -439,7 +439,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Nyala: kunci dekripsi depot ini diterapkan. Mati: depot sama sekali tidak dibuka. (Mengomentari atau membuka komentar baris addappid.)</value></data>
   <data name="Builds_Depot_Search" xml:space="preserve"><value>Cari depot menurut nama, ID, atau tipe…</value></data>
   <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Tidak ada depot yang cocok dengan pencarian Anda.</value></data>
-  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Anda sedang mengedit praatur yang belum diterapkan — perubahan disimpan langsung ke dalamnya, dan Steam tetap memakai praatur yang diterapkan sampai Anda menekan Terapkan.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Anda sedang mengedit praatur yang belum diterapkan: perubahan disimpan langsung ke dalamnya, dan Steam tetap memakai praatur yang diterapkan sampai Anda menekan Terapkan.</value></data>
   <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Opsi peluncuran…</value></data>
   <data name="Launch_Title" xml:space="preserve"><value>Opsi peluncuran</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Membaca cache aplikasi Steam…</value></data>
@@ -456,7 +456,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Launch_Field_Os" xml:space="preserve"><value>Sistem operasi</value></data>
   <data name="Launch_Field_Type" xml:space="preserve"><value>Tipe</value></data>
   <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Hanya di cabang</value></data>
-  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Nama cabang yang membatasi opsi ini — misalnya beta, default, development. Kosongkan agar tampil di semua cabang.</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Nama cabang yang membatasi opsi ini, misalnya beta, default, development. Kosongkan agar tampil di semua cabang.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Hanya jika memiliki DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Jalur instalasi: {0}</value></data>
   <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Menerapkan perubahan akan menutup dan membuka Steam kembali.</value></data>
@@ -466,7 +466,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Launch_Restore_Body" xml:space="preserve"><value>Ini mengembalikan opsi peluncuran seperti yang dimiliki Steam dan membuang perubahan Anda. Steam akan ditutup dan dibuka kembali. Lanjutkan?</value></data>
   <data name="Launch_NothingToRestore" xml:space="preserve"><value>Game ini belum pernah diubah, jadi tidak ada yang bisa dipulihkan.</value></data>
   <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Terapkan ke Steam sekarang?</value></data>
-  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Perubahan Anda tersimpan. Menuliskannya ke Steam mengharuskan Steam ditutup dan dibuka kembali — lakukan sekarang? Pilih Batal untuk menerapkan nanti.</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Perubahan Anda tersimpan. Menuliskannya ke Steam mengharuskan Steam ditutup dan dibuka kembali. Lakukan sekarang? Pilih Batal untuk menerapkan nanti.</value></data>
   <data name="Launch_Staged" xml:space="preserve"><value>Tersimpan. Terapkan dari jendela ini saat Anda siap memulai ulang Steam.</value></data>
   <data name="Launch_Applied" xml:space="preserve"><value>Opsi peluncuran diterapkan.</value></data>
   <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Opsi peluncuran diterapkan. Steam telah dimulai ulang.</value></data>
@@ -486,7 +486,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam menolak membuka game ini. Pastikan Steam terpasang dengan benar.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam tidak dapat dijalankan. Tentukan lokasinya di Pengaturan lalu coba lagi.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder — installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool terpasang. Steam dimulai ulang agar dimuat.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Pemasangan AmethystTool gagal: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Rilis AmethystTool terbaru tidak menerbitkan {0}.</value></data>
@@ -509,8 +509,8 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Removal_Confirm_Caption" xml:space="preserve"><value>Copot pemasangan plugin ini?</value></data>
   <data name="Removal_Confirm_Body" xml:space="preserve"><value>Steam akan ditutup agar berkasnya bisa dihapus, dan TIDAK akan dibuka lagi secara otomatis. Semua yang dihapus disimpan di folder cadangan di dalam folder Steam Anda.</value></data>
   <data name="Removal_Toast_Removed" xml:space="preserve"><value>Dihapus. Berkas disimpan di folder cadangan di dalam folder Steam Anda.</value></data>
-  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Dihapus. Steam ditutup — buka lagi saat Anda siap. Berkas disimpan di folder cadangan di dalam folder Steam Anda.</value></data>
-  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Tidak ada yang perlu dihapus — berkas itu sudah tidak ada.</value></data>
+  <data name="Removal_Toast_RemovedSteamStopped" xml:space="preserve"><value>Dihapus. Steam ditutup. Buka lagi saat Anda siap. Berkas disimpan di folder cadangan di dalam folder Steam Anda.</value></data>
+  <data name="Removal_Toast_NothingToDo" xml:space="preserve"><value>Tidak ada yang perlu dihapus: berkas itu sudah tidak ada.</value></data>
   <data name="Removal_Toast_NoRecord" xml:space="preserve"><value>Tidak ada catatan pemasangan untuk plugin ini, jadi tidak ada yang dihapus.</value></data>
   <data name="Removal_Toast_SharedKept" xml:space="preserve"><value>{0} dipertahankan: alat lain yang terpasang masih memakainya. Hanya catatan pemasangan yang dihapus.</value></data>
   <data name="Removal_Toast_Failed" xml:space="preserve"><value>Pencopotan gagal: {0}</value></data>
@@ -533,10 +533,10 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Perbaikan dikembalikan sebagian</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} berkas tidak dapat dipulihkan. Tutup game lalu coba lagi.</value></data>
   <data name="Mode_Badge_Upstream" xml:space="preserve"><value>UPSTREAM</value></data>
-  <data name="Err_SteamNotFound" xml:space="preserve"><value>Lokasi Steam tidak ditemukan — atur di Pengaturan.</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Lokasi Steam tidak ditemukan. Atur di Pengaturan.</value></data>
   <data name="Installer_Err_CouldntOpenDownload" xml:space="preserve"><value>Tidak dapat membuka unduhan: {0}</value></data>
   <data name="Unlocker_Err_NoLongerAvailable" xml:space="preserve"><value>{0} tidak lagi tersedia.</value></data>
-  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Tidak dapat menghubungi GitHub — periksa koneksi Anda dan coba lagi.</value></data>
+  <data name="Err_GitHubUnreachable" xml:space="preserve"><value>Tidak dapat menghubungi GitHub. Periksa koneksi Anda dan coba lagi.</value></data>
   <data name="Unlocker_Err_ReleaseMissingDownload" xml:space="preserve"><value>Rilis tidak berisi unduhan yang diharapkan.</value></data>
   <data name="Unlocker_Err_DownloadVerification" xml:space="preserve"><value>Unduhan gagal diverifikasi (sha256 tidak cocok atau tidak ada digest yang dipublikasikan).</value></data>
   <data name="Unlocker_Err_DownloadMissing" xml:space="preserve"><value>Unduhan tidak berisi: {0}.</value></data>
@@ -548,17 +548,17 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Pembaruan sesi gagal ({0}).</value></data>
   <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Pembaruan sesi mengembalikan sesi kosong.</value></data>
   <data name="Auth_Err_SignInDenied" xml:space="preserve"><value>Proses masuk ditolak.</value></data>
-  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Tautan unduhan kosong — coba lagi.</value></data>
+  <data name="Api_Err_LinkEmpty" xml:space="preserve"><value>Tautan unduhan kosong. Coba lagi.</value></data>
   <data name="Api_Err_LinkRefused" xml:space="preserve"><value>Server mengirim tautan unduhan yang tidak akan diikuti aplikasi ini. Harap laporkan.</value></data>
   <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Unduhan gagal ({0}).</value></data>
-  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Unduhan berhenti mengirim data selama {0} detik — coba lagi.</value></data>
-  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Memperbarui plugin — Steam akan dimulai ulang.</value></data>
+  <data name="Api_Err_DownloadStalled" xml:space="preserve"><value>Unduhan berhenti mengirim data selama {0} detik. Coba lagi.</value></data>
+  <data name="App_Toast_UpdatingPlugin" xml:space="preserve"><value>Memperbarui plugin. Steam akan dimulai ulang.</value></data>
   <data name="App_StartupFailed" xml:space="preserve"><value>LuaTools tidak dapat dimulai.&#10;&#10;{0}&#10;&#10;Detail ditulis ke:&#10;{1}</value></data>
-  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Tidak dapat menulis {0} file ke folder Steam — akses ditolak. Steam tampaknya terpasang di lokasi yang memerlukan hak administrator (mis. Program Files). Tutup Steam, lalu jalankan LuaTools sebagai administrator sekali untuk menerapkan mode ini.</value></data>
-  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Tidak dapat menulis {0} file — tutup Steam dan coba lagi.</value></data>
+  <data name="Unlocker_Err_WriteDenied" xml:space="preserve"><value>Tidak dapat menulis {0} file ke folder Steam: akses ditolak. Steam tampaknya terpasang di lokasi yang memerlukan hak administrator (mis. Program Files). Tutup Steam, lalu jalankan LuaTools sebagai administrator sekali untuk menerapkan mode ini.</value></data>
+  <data name="Unlocker_Err_WriteFailed" xml:space="preserve"><value>Tidak dapat menulis {0} file. Tutup Steam dan coba lagi.</value></data>
   <data name="Nav_Plugin" xml:space="preserve"><value>Plugin</value></data>
   <data name="Settings_HubcapKeyRejected" xml:space="preserve"><value>Hubcap menolak kunci itu. Pastikan kunci disalin utuh dan belum kedaluwarsa.</value></data>
-  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Tidak dapat menjangkau Hubcap. Periksa koneksi Anda dan coba lagi — kunci tidak diubah.</value></data>
+  <data name="Settings_HubcapKeyOffline" xml:space="preserve"><value>Tidak dapat menjangkau Hubcap. Periksa koneksi Anda dan coba lagi. Kunci tidak diubah.</value></data>
   <data name="Settings_HubcapKeyRateLimited" xml:space="preserve"><value>Hubcap sedang membatasi kunci ini. Coba lagi sebentar lagi.</value></data>
   <data name="Settings_HubcapExpiryExpired" xml:space="preserve"><value>Kunci Hubcap Anda kedaluwarsa pada {0}. Validasi kunci baru agar tetap dapat memakai sumber Hubcap.</value></data>
   <data name="Settings_HubcapExpiryToday" xml:space="preserve"><value>Kunci Hubcap Anda kedaluwarsa hari ini ({0}). Dapatkan yang baru sebelum berhenti berfungsi.</value></data>
@@ -573,7 +573,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Hubcap_Wait_Seconds" xml:space="preserve"><value>{0} detik</value></data>
   <data name="Hubcap_Wait_Minutes" xml:space="preserve"><value>{0} menit</value></data>
   <data name="Hubcap_Wait_Hours" xml:space="preserve"><value>{0} jam</value></data>
-  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Mewarnai ulang seluruh aplikasi — jendela, kartu, dan teks, bukan hanya sorotannya.</value></data>
+  <data name="Settings_Accent_Hint" xml:space="preserve"><value>Mewarnai ulang seluruh aplikasi: jendela, kartu, dan teks, bukan hanya sorotannya.</value></data>
   <data name="Settings_Accent_Amethyst" xml:space="preserve"><value>Amethyst</value></data>
   <data name="Startup_Title" xml:space="preserve"><value>Startup</value></data>
   <data name="Startup_Steam_Closing" xml:space="preserve"><value>Menutup Steam agar LuaTools dapat mengerjakan filenya…</value></data>
@@ -581,11 +581,11 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Startup_Steam_Stubborn_Title" xml:space="preserve"><value>Steam tidak tertutup</value></data>
   <data name="Startup_Steam_Stubborn_Body" xml:space="preserve"><value>Steam diminta menutup tetapi masih berjalan.
 
-Paksa tutup? Apa pun yang belum disimpan Steam bisa hilang. Pilih Tidak untuk membiarkannya berjalan — LuaTools tidak dapat mengubah file Steam selama Steam aktif.</value></data>
+Paksa tutup? Apa pun yang belum disimpan Steam bisa hilang. Pilih Tidak untuk membiarkannya berjalan. LuaTools tidak dapat mengubah file Steam selama Steam aktif.</value></data>
   <data name="Startup_Steam_LeftRunning" xml:space="preserve"><value>Steam masih berjalan, jadi tidak ada yang diubah. Tutup Steam dan mulai ulang LuaTools saat Anda siap.</value></data>
   <data name="Startup_Steam_Reopen_Body" xml:space="preserve"><value>LuaTools selesai. Buka Steam lagi?</value></data>
   <data name="Startup_Steam_Reopen_Action" xml:space="preserve"><value>Buka Steam</value></data>
-  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Tidak dapat memulai Steam — buka dari pintasannya sendiri.</value></data>
+  <data name="Startup_Steam_ReopenFailed" xml:space="preserve"><value>Tidak dapat memulai Steam. Buka dari pintasannya sendiri.</value></data>
   <data name="Guard_Title" xml:space="preserve"><value>Steam sudah berjalan</value></data>
   <data name="Guard_Body" xml:space="preserve"><value>LuaTools perlu memulai Steam sendiri (atau menemukannya dalam keadaan tertutup) agar hook dapat terpasang. Mulai ulang Steam sekarang?</value></data>
   <data name="Guard_Restart" xml:space="preserve"><value>Mulai ulang Steam</value></data>
@@ -642,20 +642,20 @@ Paksa tutup? Apa pun yang belum disimpan Steam bisa hilang. Pilih Tidak untuk me
   <data name="About_Changelog_Title" xml:space="preserve"><value>Yang baru</value></data>
   <data name="About_Changelog_Show" xml:space="preserve"><value>Tampilkan changelog</value></data>
   <data name="About_Changelog_Hide" xml:space="preserve"><value>Sembunyikan changelog</value></data>
-  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Pembaruan otomatis mati — build ini tidak mengambil apa pun sendiri</value></data>
-  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Pembaruan otomatis menyala — rilis diperiksa saat startup</value></data>
+  <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Pembaruan otomatis mati: build ini tidak mengambil apa pun sendiri</value></data>
+  <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Pembaruan otomatis menyala: rilis diperiksa saat startup</value></data>
   <data name="Mode_Warn_Telemetry" xml:space="preserve"><value>Proyek asli (madoiscool). Peringatan: berisi telemetri dan sistem DonateKeys.</value></data>
   <data name="Manage_Sort_InstalledFirst" xml:space="preserve"><value>Terpasang lebih dulu</value></data>
   <data name="Add_Warn_NoManifests_Title" xml:space="preserve"><value>Peringatan</value></data>
   <data name="Add_Warn_NoManifests" xml:space="preserve"><value>Sumber ini tidak menyediakan manifest untuk {0}. Unduhan di Steam mungkin gagal. Kami menyarankan sumber {1}.</value></data>
   <data name="Plugin_Row_Source" xml:space="preserve"><value>Sumber</value></data>
   <data name="Plugin_Sources_Header" xml:space="preserve"><value>Sumber plugin</value></data>
-  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Setiap kreator menerbitkan build plugin-nya sendiri. Pilih yang ingin Anda pasang — LuaTools hanya memasang sumber aktif dan tidak pernah beralih sendiri.</value></data>
+  <data name="Plugin_Sources_Subtitle" xml:space="preserve"><value>Setiap kreator menerbitkan build plugin-nya sendiri. Pilih yang ingin Anda pasang. LuaTools hanya memasang sumber aktif dan tidak pernah beralih sendiri.</value></data>
   <data name="Plugin_Source_By" xml:space="preserve"><value>oleh {0}</value></data>
   <data name="Plugin_Source_Active" xml:space="preserve"><value>Aktif</value></data>
   <data name="Plugin_Source_Default" xml:space="preserve"><value>Default</value></data>
   <data name="Plugin_Source_Installed" xml:space="preserve"><value>Dipasang dari sumber ini.</value></data>
-  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Sumber aktif — belum dipasang.</value></data>
+  <data name="Plugin_Source_ActiveNotInstalled" xml:space="preserve"><value>Sumber aktif: belum dipasang.</value></data>
   <data name="Plugin_Source_Available" xml:space="preserve"><value>Tersedia. Pilih untuk memasang dari kreator ini.</value></data>
   <data name="Plugin_Source_LatestVersion" xml:space="preserve"><value>Terbaru</value></data>
   <data name="Plugin_Btn_Activate" xml:space="preserve"><value>Gunakan sumber ini</value></data>
@@ -684,9 +684,9 @@ Terverifikasi: {4}</value></data>
 
 Ini menghapus file lua-nya, lua build di sampingnya, dan semua build tersimpan. Tidak dapat dibatalkan.</value></data>
   <data name="Builds_RemoveGame_Done" xml:space="preserve"><value>{0} dihapus dari Depot.</value></data>
-  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} sudah tidak punya file — dihapus dari daftar.</value></data>
+  <data name="Builds_RemoveGame_Gone" xml:space="preserve"><value>{0} sudah tidak punya file: dihapus dari daftar.</value></data>
   <data name="Builds_RemoveGame_Failed" xml:space="preserve"><value>Tidak dapat menghapus {0} sepenuhnya: {1}. Tutup Steam lalu coba lagi.</value></data>
-  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Login kehabisan waktu — browser tidak pernah kembali. Anda juga dapat masuk dengan kode: jalankan /login di server Discord, lalu tempel kodenya di Pengaturan.</value></data>
+  <data name="Auth_Err_SignInTimedOut" xml:space="preserve"><value>Login kehabisan waktu: browser tidak pernah kembali. Anda juga dapat masuk dengan kode: jalankan /login di server Discord, lalu tempel kodenya di Pengaturan.</value></data>
   <data name="Auth_Err_CallbackPortBusy" xml:space="preserve"><value>Tidak dapat memulai login: port 53789 sudah digunakan. Tutup upaya login lainnya lalu coba lagi.</value></data>
   <data name="Auth_ProviderUnavailable" xml:space="preserve"><value>Server login sedang tidak merespons, jadi login Discord lewat browser kemungkinan akan kehabisan waktu. Anda dapat masuk dengan kode: jalankan /login di server Discord dan masukkan kodenya di Pengaturan.</value></data>
   <data name="Auth_SignInCancelled" xml:space="preserve"><value>Login dibatalkan. Anda dapat mencoba lagi atau memakai kode manual (jalankan /login di Discord).</value></data>
@@ -712,7 +712,7 @@ Aktifkan?</value></data>
   <data name="Build_NotFork_Title" xml:space="preserve"><value>Ini mungkin bukan LuaTools Amethyst</value></data>
   <data name="Build_NotFork_Body" xml:space="preserve"><value>Biner ini tidak mengidentifikasi dirinya sebagai LuaTools Amethyst. Jika Anda memasang rilis LuaTools resmi di atasnya, analitik dan unggahan kunci Steam aktif kembali. Pasang ulang dari repositori Amethyst untuk mendapatkan kembali build yang menjaga privasi.</value></data>
   <data name="Fixes_Toast_Blocked" xml:space="preserve"><value>Unduhan ditolak</value></data>
-  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} tidak dipasang karena gagal pemeriksaan keamanan — {1}</value></data>
+  <data name="Fixes_Toast_Blocked_Body" xml:space="preserve"><value>{0} tidak dipasang karena gagal pemeriksaan keamanan: {1}</value></data>
   <data name="About_Nav" xml:space="preserve"><value>Tentang</value></data>
   <data name="About_Title" xml:space="preserve"><value>Tentang LuaTools Amethyst</value></data>
   <data name="About_What_Header" xml:space="preserve"><value>Apa ini</value></data>
@@ -720,14 +720,14 @@ Aktifkan?</value></data>
   <data name="About_Version_Header" xml:space="preserve"><value>Versi</value></data>
   <data name="About_Updates_Header" xml:space="preserve"><value>Pembaruan</value></data>
   <data name="About_Updates_Enabled" xml:space="preserve"><value>Pembaruan otomatis AKTIF. LuaTools Amethyst memeriksa repositori di bawah saat startup dan memasang pembaruan di latar belakang.</value></data>
-  <data name="About_Updates_Disabled" xml:space="preserve"><value>Pembaruan otomatis MATI — tidak ada permintaan pembaruan yang dikirim. Tambahkan “AppUpdateRepos” ke settings.json untuk menyalakannya, atau perbarui secara manual dari repositori di bawah.</value></data>
+  <data name="About_Updates_Disabled" xml:space="preserve"><value>Pembaruan otomatis MATI: tidak ada permintaan pembaruan yang dikirim. Tambahkan “AppUpdateRepos” ke settings.json untuk menyalakannya, atau perbarui secara manual dari repositori di bawah.</value></data>
   <data name="About_Updates_Sources" xml:space="preserve"><value>Sumber pembaruan</value></data>
   <data name="About_Check_Button" xml:space="preserve"><value>Periksa pembaruan</value></data>
   <data name="About_Check_Checking" xml:space="preserve"><value>Memeriksa…</value></data>
   <data name="About_Check_UpToDate" xml:space="preserve"><value>Anda menggunakan versi terbaru.</value></data>
   <data name="About_Check_Found" xml:space="preserve"><value>Pembaruan telah diunduh. Akan diterapkan saat Anda menutup LuaTools.</value></data>
   <data name="About_Check_Failed" xml:space="preserve"><value>Tidak dapat memeriksa pembaruan. Periksa koneksi Anda dan repositori yang dikonfigurasi.</value></data>
-  <data name="About_Check_Disabled" xml:space="preserve"><value>Pembaruan otomatis dinonaktifkan — konfigurasikan “AppUpdateRepos” di settings.json terlebih dahulu.</value></data>
+  <data name="About_Check_Disabled" xml:space="preserve"><value>Pembaruan otomatis dinonaktifkan. Konfigurasikan “AppUpdateRepos” di settings.json terlebih dahulu.</value></data>
   <data name="About_OpenRepo" xml:space="preserve"><value>Buka repositori</value></data>
   <data name="About_OpenSettings" xml:space="preserve"><value>Buka folder settings.json</value></data>
   <data name="About_Config_Header" xml:space="preserve"><value>Mengonfigurasi pembaruan secara manual</value></data>
@@ -735,7 +735,7 @@ Aktifkan?</value></data>
   <data name="Builds_Depot_Download" xml:space="preserve"><value>Unduh depot…</value></data>
   <data name="Builds_Depot_Unavailable" xml:space="preserve"><value>Pengunduhan depot tidak tersedia di build ini: tidak ada pin terverifikasi untuk alat pengunduh.</value></data>
   <data name="Builds_Depot_PickTitle" xml:space="preserve"><value>Unduh konten depot</value></data>
-  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>File mentah diambil langsung dari CDN Steam secara anonim. Tidak ada yang dipasang — depot ditulis ke folder di bawah agar Anda gunakan sesuka hati.</value></data>
+  <data name="Builds_Depot_PickHint" xml:space="preserve"><value>File mentah diambil langsung dari CDN Steam secara anonim. Tidak ada yang dipasang: depot ditulis ke folder di bawah agar Anda gunakan sesuka hati.</value></data>
   <data name="Builds_Depot_NoCandidates" xml:space="preserve"><value>Tidak ada depot game ini yang dapat diunduh. Depot memerlukan kunci dekripsi dari lua dan manifest yang diterbitkan Steam.</value></data>
   <data name="Builds_Depot_NeedsKey" xml:space="preserve"><value>tidak ada kunci di build ini</value></data>
   <data name="Builds_Depot_NeedsManifest" xml:space="preserve"><value>Steam tidak menerbitkan manifest</value></data>
@@ -757,10 +757,10 @@ Aktifkan?</value></data>
   <data name="Builds_Depot_OpenFolder" xml:space="preserve"><value>Buka folder</value></data>
   <data name="Builds_Depot_CleanUp_Title" xml:space="preserve"><value>Hapus unduhan parsial?</value></data>
   <data name="Builds_Depot_CleanUp_Body" xml:space="preserve"><value>Unduhan dibatalkan setelah membuat {0} file di {1}. Hapus hanya file-file itu? Yang sudah ada di sana dibiarkan.</value></data>
-  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Beberapa file tidak dapat dihapus — mungkin masih digunakan. Coba lagi sebentar lagi.</value></data>
+  <data name="Builds_Depot_CleanUp_Failed" xml:space="preserve"><value>Beberapa file tidak dapat dihapus: mungkin masih digunakan. Coba lagi sebentar lagi.</value></data>
   <data name="Depot_Err_ToolNotPinned" xml:space="preserve"><value>Pengunduhan depot dimatikan di build ini karena tidak memiliki pin terverifikasi untuk alat pengunduh.</value></data>
   <data name="Depot_Err_Tool" xml:space="preserve"><value>Pengunduh depot tidak dapat diperoleh, atau yang diterima gagal verifikasi.</value></data>
-  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Lokasi Steam tidak ditemukan — atur di Pengaturan.</value></data>
+  <data name="Depot_Err_SteamNotFound" xml:space="preserve"><value>Lokasi Steam tidak ditemukan. Atur di Pengaturan.</value></data>
   <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Tidak ada kunci dekripsi depot yang ditemukan untuk game ini.</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Depot {0} tidak memiliki kunci dekripsi yang dapat dipakai.</value></data>
   <data name="Depot_Err_BadKey" xml:space="preserve"><value>Kunci yang tersimpan untuk depot {0} tidak cocok dengan manifest-nya.</value></data>
@@ -802,7 +802,7 @@ Aktifkan?</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Hapus semua {0} entri dari riwayat unduhan? File-nya sendiri tidak disentuh.</value></data>
   <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Terputus saat aplikasi ditutup.</value></data>
   <data name="Downloads_Err_Cancelled" xml:space="preserve"><value>Dibatalkan.</value></data>
-  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Clipboard sedang digunakan program lain — tidak ada yang disalin.</value></data>
+  <data name="Downloads_Err_ClipboardBusy" xml:space="preserve"><value>Clipboard sedang digunakan program lain: tidak ada yang disalin.</value></data>
   <data name="Downloads_Err_PathMissing" xml:space="preserve"><value>Lokasi itu tidak ada lagi: {0}</value></data>
   <data name="Installer_Err_ManifestNameRefused" xml:space="preserve"><value>Menolak “{0}”: manifest harus bernama &lt;depot&gt;_&lt;manifest&gt;.manifest (hanya angka).</value></data>
   <data name="Builds_SavedBuildsNoLua" xml:space="preserve"><value>Build tersimpan (tanpa lua aktif)</value></data>
@@ -866,7 +866,7 @@ Aktifkan?</value></data>
   <data name="Mode_Custom_Title" xml:space="preserve"><value>Kustom</value></data>
   <data name="Mode_Custom_Badge" xml:space="preserve"><value>DIKELOLA PENGGUNA</value></data>
   <data name="Mode_Custom_Description" xml:space="preserve"><value>Kelola sendiri DLL unlocker Anda di folder Steam. LuaTools Amethyst hanya mengelola file .lua di config\stplug-in tanpa memasang, memeriksa, atau mewajibkan DLL apa pun.</value></data>
-  <data name="Mode_Custom_Status" xml:space="preserve"><value>Dikelola oleh Anda — DLL Steam tidak disentuh</value></data>
+  <data name="Mode_Custom_Status" xml:space="preserve"><value>Dikelola oleh Anda: DLL Steam tidak disentuh</value></data>
   <data name="Mode_Custom_Btn_Use" xml:space="preserve"><value>Gunakan Mode Kustom</value></data>
   <data name="Mode_Custom_Toast_Title" xml:space="preserve"><value>Mode Kustom aktif</value></data>
   <data name="Mode_Custom_Toast_Body" xml:space="preserve"><value>LuaTools Amethyst kini hanya akan mengelola file .lua di config\stplug-in tanpa mengubah DLL Steam.</value></data>
@@ -955,7 +955,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Fixes_MakeFix_Sec1_Title" xml:space="preserve"><value>1. Cara kerja &amp; kapan reverse engineering diperlukan</value></data>
   <data name="Fixes_MakeFix_Sec1_Body" xml:space="preserve"><value>Sebagian besar fix online cukup mengalihkan panggilan API atau lobi memakai file wrapper/overlay di folder game (steam_api64.dll, EOS, LAN/UDP, steam_appid.txt) tanpa menambal biner. Inspeksi impor, string, atau protokol hanya perlu jika ada autentikasi khusus, pemeriksaan integritas, atau paket terenkripsi.</value></data>
   <data name="Fixes_MakeFix_Sec2_Title" xml:space="preserve"><value>2. Struktur .zip &amp; hash SHA-256</value></data>
-  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Akar file .zip harus langsung mencerminkan folder instalasi game (tanpa folder pembungkus ekstra). Sertakan hanya file patch yang ringan — jangan pernah save, log, atau installer .exe. Namai &lt;AppID&gt;_&lt;Game&gt;_Fix.zip lalu hitung SHA-256 di PowerShell:</value></data>
+  <data name="Fixes_MakeFix_Sec2_Body" xml:space="preserve"><value>Akar file .zip harus langsung mencerminkan folder instalasi game (tanpa folder pembungkus ekstra). Sertakan hanya file patch yang ringan, jangan pernah save, log, atau installer .exe. Namai &lt;AppID&gt;_&lt;Game&gt;_Fix.zip lalu hitung SHA-256 di PowerShell:</value></data>
   <data name="Fixes_MakeFix_Sec3_Title" xml:space="preserve"><value>3. Validasi lokal sebelum mengirim</value></data>
   <data name="Fixes_MakeFix_Sec3_Body" xml:space="preserve"><value>Cadangkan file asli game, ekstrak .zip, dan pastikan peluncuran serta koneksi lobi nyata berjalan lancar. Pastikan juga penghapusan bersih mengembalikan file asli.</value></data>
   <data name="Fixes_MakeFix_Sec3_Warn" xml:space="preserve"><value>Peringatan: jangan pernah menguji di akun utama pada game dengan anti-cheat resmi.</value></data>
@@ -963,7 +963,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Fixes_MakeFix_Sec4_Body" xml:space="preserve"><value>Buka Issue atau Pull Request di ArthurS357/LuaTools-Catalog dengan melampirkan &lt;AppID&gt;_&lt;Game&gt;_Fix.zip, hash SHA-256, build yang diuji, dan langkah verifikasi sebelum masuk ke fixes-v1.</value></data>
   <data name="Fixes_MakeFix_CopyTemplate" xml:space="preserve"><value>Salin templat pengiriman</value></data>
   <data name="Fixes_MakeFix_Copied" xml:space="preserve"><value>Templat pengiriman disalin ke clipboard.</value></data>
-  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Tidak dapat mengakses clipboard — tutup aplikasi yang menguncinya dan coba lagi.</value></data>
+  <data name="Fixes_MakeFix_CopyFailed" xml:space="preserve"><value>Tidak dapat mengakses clipboard: tutup aplikasi yang menguncinya dan coba lagi.</value></data>
   <data name="Fixes_MakeFix_Tpl_Game" xml:space="preserve"><value>Game</value></data>
   <data name="Fixes_MakeFix_Tpl_Build" xml:space="preserve"><value>Build teruji</value></data>
   <data name="Fixes_MakeFix_Tpl_Files" xml:space="preserve"><value>File disertakan</value></data>
@@ -1061,7 +1061,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Health_Status_NotScanned" xml:space="preserve"><value>Belum dipindai</value></data>
   <data name="Health_Status_Scanning" xml:space="preserve"><value>Memindai…</value></data>
   <data name="Health_Status_Healthy" xml:space="preserve"><value>Sehat</value></data>
-  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam diperbarui — disarankan cek</value></data>
+  <data name="Health_Status_SteamUpdated" xml:space="preserve"><value>Steam diperbarui · disarankan cek</value></data>
   <data name="Health_Status_Attention" xml:space="preserve"><value>Perlu perhatian</value></data>
   <data name="Health_Status_Critical" xml:space="preserve"><value>Kegagalan terdeteksi</value></data>
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Pemeriksaan terakhir: belum dijalankan di sesi ini</value></data>
@@ -1085,7 +1085,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Tidak dapat memeriksa file mesin tanpa folder Steam yang valid.</value></data>
   <data name="Health_Check_Logs_Title" xml:space="preserve"><value>Log mesin terbaru</value></data>
   <data name="Health_Check_Logs_None" xml:space="preserve"><value>Tidak ada file log AmethystTool terbaru yang ditemukan.</value></data>
-  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} file log dari sesi terbaru diperiksa — tidak ada kegagalan hook, tanda tangan, atau sandbox Lua.</value></data>
+  <data name="Health_Check_Logs_Clean" xml:space="preserve"><value>{0} file log dari sesi terbaru diperiksa: tidak ada kegagalan hook, tanda tangan, atau sandbox Lua.</value></data>
   <data name="Health_Check_Logs_Errors" xml:space="preserve"><value>Ditemukan {0} kesalahan kritis hook/tanda tangan pada {1} file log.</value></data>
   <data name="Health_Check_Logs_Sandbox" xml:space="preserve"><value>Ditemukan {0} pemblokiran sandbox Lua pada {1} file log.</value></data>
   <data name="Health_Check_Logs_ErrorsAndSandbox" xml:space="preserve"><value>Ditemukan {0} kesalahan kritis dan {1} pemblokiran sandbox Lua pada {2} file log.</value></data>
@@ -1099,7 +1099,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Health_Summary_Attention" xml:space="preserve"><value>Beberapa pemeriksaan kesehatan lokal memerlukan perhatian Anda.</value></data>
   <data name="Health_Scan_Failed" xml:space="preserve"><value>Tidak dapat menyelesaikan pemindaian kesehatan: {0}</value></data>
   <data name="Health_Check_Steam_Locked" xml:space="preserve"><value>Tidak dapat memeriksa {0} saat ini karena Steam atau proses lain sedang menggunakannya.</value></data>
-  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool tidak aktif — backend lain memegang slot proxy Steam.</value></data>
+  <data name="Health_Check_Engine_InactiveBackend" xml:space="preserve"><value>AmethystTool tidak aktif: backend lain memegang slot proxy Steam.</value></data>
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool tidak terpasang di Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Tidak dapat membaca file engine saat sedang digunakan: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Payload AmethystTool ada, tetapi alat pemeliharaan di tools/ tidak ditemukan: {0}</value></data>

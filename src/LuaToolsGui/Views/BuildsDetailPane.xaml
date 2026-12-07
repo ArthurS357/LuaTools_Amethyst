@@ -57,6 +57,7 @@
                 <Border Width="52" VerticalAlignment="Center">
                     <ui:ToggleSwitch
                         HorizontalAlignment="Left"
+                        AutomationProperties.Name="{Binding Title}"
                         Command="{Binding DataContext.ToggleEnabledCommand, ElementName=Root}"
                         CommandParameter="{Binding}"
                         IsChecked="{Binding IsEnabled, Mode=OneWay}"
@@ -211,45 +212,50 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <ui:Button
+                VerticalAlignment="Top"
                 Command="{Binding BackToGridCommand}"
                 Content="{x:Static res:Strings.Builds_BackToList}"
                 Icon="{ui:SymbolIcon ChevronLeft24}" />
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal">
+            <!-- Star column: the five actions stay on one line when they fit and wrap when they do not. -->
+            <WrapPanel
+                Grid.Column="1"
+                Margin="{DynamicResource SpaceLeft12}"
+                HorizontalAlignment="Right">
                 <ui:Button
+                    Margin="{DynamicResource SpaceWrapGap8}"
                     Appearance="Primary"
                     Command="{Binding SaveInPlaceCommand}"
                     Content="{Binding SaveInPlaceLabel}"
                     Icon="{ui:SymbolIcon Save24}"
                     Visibility="{Binding HasEditBase, Converter={StaticResource BoolToVis}}" />
                 <ui:Button
-                    Margin="{DynamicResource SpaceLeft8}"
+                    Margin="{DynamicResource SpaceWrapGap8}"
                     Command="{Binding SaveAsPresetCommand}"
                     Content="{x:Static res:Strings.Builds_Action_SaveAsNew}"
                     Icon="{ui:SymbolIcon Bookmark24}"
                     Visibility="{Binding HasEditBase, Converter={StaticResource BoolToVis}}" />
                 <ui:Button
-                    Margin="{DynamicResource SpaceLeft8}"
+                    Margin="{DynamicResource SpaceWrapGap8}"
                     Command="{Binding OpenInManageCommand}"
                     Content="{x:Static res:Strings.Nav_Manage}"
                     Icon="{ui:SymbolIcon Games24}"
                     IsEnabled="{Binding HasSelection}" />
                 <ui:Button
-                    Margin="{DynamicResource SpaceLeft8}"
+                    Margin="{DynamicResource SpaceWrapGap8}"
                     Appearance="Danger"
                     Command="{Binding OpenRemoveFilesCommand}"
                     Content="{x:Static res:Strings.Builds_RemoveFiles}"
                     Icon="{ui:SymbolIcon Delete24}" />
                 <ui:Button
-                    Margin="{DynamicResource SpaceLeft8}"
+                    Margin="{DynamicResource SpaceWrapGap8}"
                     Command="{Binding RefreshCommand}"
                     Content="{x:Static res:Strings.Manage_Refresh}"
                     Icon="{ui:SymbolIcon ArrowSync24}" />
-            </StackPanel>
+            </WrapPanel>
         </Grid>
 
         <!-- Row 1: Game identity banner (cover + title + AppID + latest Steam build) -->
@@ -268,10 +274,13 @@
                     Width="184"
                     Height="86"
                     Background="{StaticResource SurfaceCardHoverBrush}"
-                    ClipToBounds="True"
                     CornerRadius="{DynamicResource RadiusMedium}"
                     DataContext="{Binding ActiveGame}">
-                    <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+                    <Border CornerRadius="{DynamicResource RadiusMedium}">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill" />
+                        </Border.Background>
+                    </Border>
                 </Border>
 
                 <StackPanel
@@ -383,6 +392,7 @@
                 <ComboBox
                     Margin="{DynamicResource SpaceTop8}"
                     HorizontalContentAlignment="Stretch"
+                    AutomationProperties.Name="{x:Static res:Strings.Builds_ActiveBuild}"
                     ItemTemplate="{StaticResource VariantRowTemplate}"
                     ItemsSource="{Binding Variants}"
                     SelectedItem="{Binding SelectedVariant}" />
@@ -395,6 +405,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <ui:TextBox
+                        AutomationProperties.Name="{x:Static res:Strings.Builds_RenamePlaceholder}"
                         PlaceholderText="{x:Static res:Strings.Builds_RenamePlaceholder}"
                         Text="{Binding RenameText, UpdateSourceTrigger=PropertyChanged}" />
                     <ui:Button
@@ -475,6 +486,7 @@
                 Margin="{DynamicResource SpaceTop8}"
                 AcceptsReturn="True"
                 AcceptsTab="True"
+                AutomationProperties.Name="{x:Static res:Strings.Builds_Editor_Title}"
                 Background="{StaticResource ShadowBrush}"
                 FontFamily="Consolas"
                 FontSize="{DynamicResource FontSizeCaption}"
@@ -521,6 +533,8 @@
                 </Grid.ColumnDefinitions>
 
                 <ui:TextBox
+                    x:Name="DepotSearchBox"
+                    AutomationProperties.Name="{x:Static res:Strings.Builds_Depot_Search}"
                     Icon="{ui:SymbolIcon Search24}"
                     PlaceholderText="{x:Static res:Strings.Builds_Depot_Search}"
                     Text="{Binding DepotSearchText, UpdateSourceTrigger=PropertyChanged}" />

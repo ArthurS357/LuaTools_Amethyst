@@ -40,119 +40,129 @@
                                     Opacity="0" />
                                 <StackPanel>
                                     <Grid>
+                                        <!-- [ ][name · badges · status][actions]: actions drop below under 720 px. -->
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
 
-                                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                            <TextBlock
-                                                FontSize="{DynamicResource FontSizeBody}"
-                                                FontWeight="Medium"
-                                                Foreground="{StaticResource TextPrimaryBrush}"
-                                                Text="{Binding DisplayName}" />
-                                            <ui:SymbolIcon
+                                        <Grid Grid.Column="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                <TextBlock
+                                                    FontSize="{DynamicResource FontSizeBody}"
+                                                    FontWeight="Medium"
+                                                    Foreground="{StaticResource TextPrimaryBrush}"
+                                                    Text="{Binding DisplayName}" />
+                                                <ui:SymbolIcon
+                                                    Margin="{DynamicResource SpaceLeft8}"
+                                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                                    Foreground="{StaticResource WarningBrush}"
+                                                    Symbol="Key24"
+                                                    ToolTip="{x:Static res:Strings.Add_RequiresOwnKey}"
+                                                    Visibility="{Binding NeedsKey, Converter={StaticResource BoolToVis}}" />
+                                            </StackPanel>
+
+                                            <!-- Usage + supporter badges -->
+                                            <StackPanel
+                                                Grid.Column="1"
                                                 Margin="{DynamicResource SpaceLeft8}"
-                                                FontSize="{DynamicResource FontSizeSubtitle}"
-                                                Foreground="{StaticResource WarningBrush}"
-                                                Symbol="Key24"
-                                                ToolTip="{x:Static res:Strings.Add_RequiresOwnKey}"
-                                                Visibility="{Binding NeedsKey, Converter={StaticResource BoolToVis}}" />
-                                        </StackPanel>
+                                                VerticalAlignment="Center"
+                                                Orientation="Horizontal">
+                                                <Border
+                                                    Padding="{DynamicResource SpaceAll4}"
+                                                    Background="{StaticResource SuccessTintBrush}"
+                                                    BorderBrush="{StaticResource SuccessTintStrongBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                                    Visibility="{Binding StatsText, Converter={StaticResource NullToCollapsed}}">
+                                                    <TextBlock
+                                                        FontSize="{DynamicResource FontSizeCaption}"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{StaticResource SuccessTextBrush}"
+                                                        Text="{Binding StatsText}" />
+                                                </Border>
+                                                <Border
+                                                    Margin="{DynamicResource SpaceLeft4}"
+                                                    Padding="{DynamicResource SpaceAll4}"
+                                                    Background="{StaticResource WarningTintBrush}"
+                                                    CornerRadius="{DynamicResource RadiusSmall}"
+                                                    Visibility="{Binding IsSupporter, Converter={StaticResource BoolToVis}}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <ui:SymbolIcon
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            Foreground="{StaticResource WarningStrongBrush}"
+                                                            Symbol="Star24" />
+                                                        <TextBlock
+                                                            Margin="{DynamicResource SpaceLeft4}"
+                                                            FontSize="{DynamicResource FontSizeCaption}"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{StaticResource WarningStrongBrush}"
+                                                            Text="{x:Static res:Strings.Add_Supporter}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </StackPanel>
 
-                                        <!-- Usage + supporter badges -->
-                                        <StackPanel
-                                            Grid.Column="1"
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            VerticalAlignment="Center"
-                                            Orientation="Horizontal">
+                                            <!-- Status badge -->
                                             <Border
+                                                Grid.Column="2"
+                                                Margin="{DynamicResource SpaceLeft8}"
                                                 Padding="{DynamicResource SpaceAll4}"
-                                                Background="{StaticResource SuccessTintBrush}"
-                                                BorderBrush="{StaticResource SuccessTintStrongBrush}"
+                                                VerticalAlignment="Center"
                                                 BorderThickness="1"
                                                 CornerRadius="{DynamicResource RadiusSmall}"
-                                                Visibility="{Binding StatsText, Converter={StaticResource NullToCollapsed}}">
+                                                Visibility="{Binding ShowStatus, Converter={StaticResource BoolToVis}}">
+                                                <Border.BorderBrush>
+                                                    <Binding Converter="{StaticResource StatusToBrush}" Path="Status" />
+                                                </Border.BorderBrush>
                                                 <TextBlock
                                                     FontSize="{DynamicResource FontSizeCaption}"
                                                     FontWeight="SemiBold"
-                                                    Foreground="{StaticResource SuccessTextBrush}"
-                                                    Text="{Binding StatsText}" />
+                                                    Foreground="{Binding Status, Converter={StaticResource StatusToBrush}}"
+                                                    Text="{Binding StatusLabel}" />
                                             </Border>
-                                            <Border
-                                                Margin="{DynamicResource SpaceLeft4}"
-                                                Padding="{DynamicResource SpaceAll4}"
-                                                Background="{StaticResource WarningTintBrush}"
-                                                CornerRadius="{DynamicResource RadiusSmall}"
-                                                Visibility="{Binding IsSupporter, Converter={StaticResource BoolToVis}}">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <ui:SymbolIcon
-                                                        FontSize="{DynamicResource FontSizeCaption}"
-                                                        Foreground="{StaticResource WarningStrongBrush}"
-                                                        Symbol="Star24" />
-                                                    <TextBlock
-                                                        Margin="{DynamicResource SpaceLeft4}"
-                                                        FontSize="{DynamicResource FontSizeCaption}"
-                                                        FontWeight="SemiBold"
-                                                        Foreground="{StaticResource WarningStrongBrush}"
-                                                        Text="{x:Static res:Strings.Add_Supporter}" />
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
+                                        </Grid>
 
-                                        <!-- Status badge -->
-                                        <Border
-                                            Grid.Column="2"
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            Padding="{DynamicResource SpaceAll4}"
-                                            VerticalAlignment="Center"
-                                            BorderThickness="1"
-                                            CornerRadius="{DynamicResource RadiusSmall}"
-                                            Visibility="{Binding ShowStatus, Converter={StaticResource BoolToVis}}">
-                                            <Border.BorderBrush>
-                                                <Binding Converter="{StaticResource StatusToBrush}" Path="Status" />
-                                            </Border.BorderBrush>
-                                            <TextBlock
+                                        <StackPanel Orientation="Horizontal" Style="{StaticResource SettingsRowActionsStyle}">
+                                            <ui:Button
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                Padding="{DynamicResource SpaceAll8}"
+                                                AutomationProperties.Name="{x:Static res:Strings.Add_Discord}"
+                                                Command="{Binding OpenDiscordCommand}"
+                                                Content="{x:Static res:Strings.Add_Discord}"
                                                 FontSize="{DynamicResource FontSizeCaption}"
-                                                FontWeight="SemiBold"
-                                                Foreground="{Binding Status, Converter={StaticResource StatusToBrush}}"
-                                                Text="{Binding StatusLabel}" />
-                                        </Border>
+                                                ToolTip="{x:Static res:Strings.Add_JoinDiscord}"
+                                                Visibility="{Binding DiscordUrl, Converter={StaticResource NullToCollapsed}}" />
 
-                                        <ui:Button
-                                            Grid.Column="3"
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            Padding="{DynamicResource SpaceAll8}"
-                                            AutomationProperties.Name="{x:Static res:Strings.Add_Discord}"
-                                            Command="{Binding OpenDiscordCommand}"
-                                            Content="{x:Static res:Strings.Add_Discord}"
-                                            FontSize="{DynamicResource FontSizeCaption}"
-                                            ToolTip="{x:Static res:Strings.Add_JoinDiscord}"
-                                            Visibility="{Binding DiscordUrl, Converter={StaticResource NullToCollapsed}}" />
+                                            <ui:Button
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                Appearance="Primary"
+                                                AutomationProperties.Name="{x:Static res:Strings.Add_Download}"
+                                                Command="{Binding DownloadCommand}"
+                                                Content="{x:Static res:Strings.Add_Download}"
+                                                Icon="{ui:SymbolIcon ArrowDownload24}"
+                                                Visibility="{Binding CanDownload, Converter={StaticResource BoolToVis}}" />
 
-                                        <ui:Button
-                                            Grid.Column="4"
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            Appearance="Primary"
-                                            AutomationProperties.Name="{x:Static res:Strings.Add_Download}"
-                                            Command="{Binding DownloadCommand}"
-                                            Content="{x:Static res:Strings.Add_Download}"
-                                            Icon="{ui:SymbolIcon ArrowDownload24}"
-                                            Visibility="{Binding CanDownload, Converter={StaticResource BoolToVis}}" />
-
-                                        <!-- Key-gated and not configured -->
-                                        <TextBlock
-                                            Grid.Column="4"
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            VerticalAlignment="Center"
-                                            FontSize="{DynamicResource FontSizeCaption}"
-                                            Foreground="{StaticResource AccentBrush}"
-                                            Text="{x:Static res:Strings.Add_NeedsHubcapKey}"
-                                            ToolTip="{x:Static res:Strings.Add_NeedsHubcapKey_Tip}"
-                                            Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}" />
+                                            <!-- Key-gated and not configured -->
+                                            <TextBlock
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                VerticalAlignment="Center"
+                                                FontSize="{DynamicResource FontSizeCaption}"
+                                                Foreground="{StaticResource AccentBrush}"
+                                                Text="{x:Static res:Strings.Add_NeedsHubcapKey}"
+                                                ToolTip="{x:Static res:Strings.Add_NeedsHubcapKey_Tip}"
+                                                Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}" />
+                                        </StackPanel>
                                     </Grid>
 
                                     <!-- Handed over to Downloads queue (single progress source lives on Downloads page). -->
