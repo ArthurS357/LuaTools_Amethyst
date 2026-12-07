@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Log ind for at låse op for tilføjelse af spil og rettelser.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Logget ind ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Anvend anbefalede indstillinger</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Tilstand: AmethystTool · FastFetch til</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Tilstand: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Installer vores berømte plugin</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Tilføjer knappen "Add via LuaTools" til Steam-butikssider.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Ja tak</value></data>
@@ -1033,4 +1033,21 @@ Dette sletter kun de aktive .lua-filer fra Steam\config\stplug-in. {1} af disse 
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Ingen spil fundet</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Tjek stavningen, indsæt et App-ID eller et Steam/SteamDB-link, eller importer en .zip/.lua nedenfor (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Vælg dette spil</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Udløber snart</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Udløbet</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Ingen nøgle konfigureret</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>{0} dage tilbage</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>1 dag tilbage</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Udløber i dag</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Gyldig til {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Ingen udløbsdato oplyst</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Daglig kvote</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} i dag</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Skift nøgle</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Forbundet</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Session aktiv</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Slået fra som standard</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>GEMTE SPIL</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Ingen brugerdefinerede mapper endnu.</value></data>
 </root>

@@ -39,14 +39,16 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
     }
 
     private sealed record Page(
-        SettingsView View, SettingsViewModel Settings, BackupCleanupViewModel Backups, ManifestBackupViewModel Manifest);
+        SettingsView View, SettingsViewModel Settings, BackupCleanupViewModel Backups, ManifestBackupViewModel Manifest,
+        SettingsService Store);
 
-    private Page Build()
+    private Page Build(Action<SettingsService>? seed = null)
     {
         string steamRoot = Path.Combine(_root, "Steam");
         Directory.CreateDirectory(Path.Combine(steamRoot, "config", "stplug-in"));
         var handler = new NotFoundHandler();
         var store = new SettingsService(Path.Combine(_root, "settings")) { SteamPathOverride = steamRoot };
+        seed?.Invoke(store);
         var steam = new SteamService(store);
         var cache = new CacheService(Path.Combine(_root, "cache"));
         var toast = new ToastService();
@@ -58,7 +60,7 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
         var installer = new LuaInstaller(steam, store, cache, new LuaVault(() => steam.StPlugInDir, Path.Combine(_root, "vault")));
         var manifest = new ManifestBackupViewModel(store, new ManifestBackupService(
             store, steam, installer, new SteamAppListCache(Path.Combine(_root, "applist.json"), handler), toast));
-        return new Page(new SettingsView(settings, backups, manifest), settings, backups, manifest);
+        return new Page(new SettingsView(settings, backups, manifest), settings, backups, manifest, store);
     }
 
     [Fact]
@@ -395,6 +397,294 @@ public sealed class SettingsPanelUiTests(ThemeHost host) : IDisposable
             });
         }
     }
+
+    // ── 1.10.2: General + Install & Network redesign ─────────────────────────
+
+    private static string HubcapTimestamp(TimeSpan fromNow) =>
+        // Hubcap's wire shape: no offset, microseconds (see HubcapKeyExpiry).
+        DateTime.UtcNow.Add(fromNow).ToString("yyyy-MM-ddTHH:mm:ss.ffffff", System.Globalization.CultureInfo.InvariantCulture);
+
+    [Theory]
+    [InlineData(560)]
+    [InlineData(1068)]
+    public void Hubcap_card_shows_state_days_left_validity_quota_and_the_add_replace_flow(int width)
+    {
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var page = Build();
+                var vm = page.Settings;
+                var card = page.View.HubcapSection;
+                window = Offscreen(page.View, width, 900);
+                window.Show();
+                void Settle() { window.UpdateLayout(); Flush(); }
+                Settle();
+
+                // No key: the pill says so, the paste box is open, nothing about days or quota.
+                vm.HubcapState.Should().Be(HubcapKeyState.NoKey);
+                card.HubcapStatusText.Text.Should().Be(LuaToolsGui.Resources.Strings.Settings_Hubcap_Status_NoKey);
+                card.HubcapKeyBox.IsVisible.Should().BeTrue("a first key is pasted straight into the card");
+                card.HubcapDaysPill.IsVisible.Should().BeFalse();
+                card.HubcapUsageBar.IsVisible.Should().BeFalse();
+                HasButtonFor(card, vm.ValidateAndSaveHubcapKeyCommand).Should().BeTrue();
+
+                // Configured, stats pending: "checking", the paste box folds away, the quota bar waits.
+                vm.HubcapIsKeyConfigured = true;
+                Settle();
+                vm.HubcapState.Should().Be(HubcapKeyState.Checking);
+                card.HubcapKeyBox.IsVisible.Should().BeFalse("a saved key is never shown back");
+                card.HubcapUsageBar.IsIndeterminate.Should().BeTrue();
+
+                // Two and a half days left: expiring soon, "2 days left", the exact date, 7 / 25 today.
+                var soon = HubcapTimestamp(TimeSpan.FromDays(2.5));
+                vm.HubcapStats = new LuaToolsGui.Models.HubcapStats { DailyUsage = 7, DailyLimit = 25, ApiKeyExpiresAt = soon };
+                Settle();
+                string expiresOn = LuaToolsGui.Models.HubcapKeyExpiry.Evaluate(soon, DateTimeOffset.UtcNow)!.Value.ExpiresOn;
+                vm.HubcapState.Should().Be(HubcapKeyState.ExpiringSoon);
+                card.HubcapStatusText.Text.Should().Be(LuaToolsGui.Resources.Strings.Settings_Hubcap_Status_ExpiringSoon);
+                ((SolidColorBrush)card.HubcapStatusText.Foreground).Color
+                    .Should().Be(((SolidColorBrush)Application.Current.TryFindResource("WarningBrush")).Color);
+                card.HubcapDaysText.Text.Should().Be(string.Format(LuaToolsGui.Resources.Strings.Settings_Hubcap_DaysLeft, 2));
+                card.HubcapValidUntil.Text.Should().Contain(expiresOn);
+                card.HubcapUsageText.Text.Should().Be(string.Format(LuaToolsGui.Resources.Strings.Settings_Hubcap_UsageToday, 7, 25));
+                card.HubcapUsageBar.Value.Should().BeApproximately(7 / 25.0, 0.0001);
+                vm.HubcapExpiryWarning.Should().NotBeNull("the warning banner stays inside the card");
+
+                // Every pill and action stays inside the card at this width.
+                foreach (FrameworkElement e in new FrameworkElement[] { card.HubcapStatusPill, card.HubcapDaysPill, card.HubcapUsageText })
+                    e.TranslatePoint(new Point(e.ActualWidth, 0), card.HubcapCard).X
+                        .Should().BeLessThanOrEqualTo(card.HubcapCard.ActualWidth + 1, $"{e.Name} must not clip at {width} px");
+                foreach (var b in LogicalAll(card).OfType<Wpf.Ui.Controls.Button>().Where(b => b.IsVisible))
+                    b.TranslatePoint(new Point(b.ActualWidth, 0), card.HubcapCard).X
+                        .Should().BeLessThanOrEqualTo(card.HubcapCard.ActualWidth + 1, $"{b.Content} must not clip at {width} px");
+
+                // Today, expired, and no date at all.
+                vm.HubcapStats = new LuaToolsGui.Models.HubcapStats { DailyUsage = 1, DailyLimit = 25, ApiKeyExpiresAt = HubcapTimestamp(TimeSpan.FromHours(6)) };
+                vm.HubcapDaysLabel.Should().Be(LuaToolsGui.Resources.Strings.Settings_Hubcap_ExpiresToday);
+                vm.HubcapStats = new LuaToolsGui.Models.HubcapStats { DailyUsage = 1, DailyLimit = 25, ApiKeyExpiresAt = HubcapTimestamp(TimeSpan.FromDays(1.5)) };
+                vm.HubcapDaysLabel.Should().Be(LuaToolsGui.Resources.Strings.Settings_Hubcap_OneDayLeft);
+                vm.HubcapStats = new LuaToolsGui.Models.HubcapStats { DailyUsage = 1, DailyLimit = 25, ApiKeyExpiresAt = HubcapTimestamp(TimeSpan.FromDays(-1.5)) };
+                Settle();
+                vm.HubcapState.Should().Be(HubcapKeyState.Expired);
+                card.HubcapStatusText.Text.Should().Be(LuaToolsGui.Resources.Strings.Settings_Hubcap_Status_Expired);
+                card.HubcapDaysText.Text.Should().Be(LuaToolsGui.Resources.Strings.Settings_Hubcap_Status_Expired);
+                vm.HubcapStats = new LuaToolsGui.Models.HubcapStats { DailyUsage = 1, DailyLimit = 25, ApiKeyExpiresAt = HubcapTimestamp(TimeSpan.FromDays(40.5)) };
+                vm.HubcapState.Should().Be(HubcapKeyState.Active);
+                vm.HubcapDaysLabel.Should().Be(string.Format(LuaToolsGui.Resources.Strings.Settings_Hubcap_DaysLeft, 40));
+                vm.HubcapStats = new LuaToolsGui.Models.HubcapStats { DailyUsage = 1, DailyLimit = 25 };
+                Settle();
+                vm.HubcapState.Should().Be(HubcapKeyState.Active, "no expiry reported is not an alarm");
+                card.HubcapDaysPill.IsVisible.Should().BeFalse();
+                card.HubcapValidUntil.Text.Should().Be(LuaToolsGui.Resources.Strings.Settings_Hubcap_NoExpiry);
+
+                // Replace: the paste box reopens beside the saved key, Cancel folds it again. Clear goes back to no key.
+                HasButtonFor(card, vm.RefreshHubcapStatsCommand).Should().BeTrue();
+                HasButtonFor(card, vm.ClearHubcapKeyCommand).Should().BeTrue();
+                HasButtonFor(card, vm.BeginReplaceHubcapKeyCommand).Should().BeTrue();
+                vm.BeginReplaceHubcapKeyCommand.Execute(null);
+                Settle();
+                card.HubcapKeyBox.IsVisible.Should().BeTrue();
+                vm.HubcapState.Should().Be(HubcapKeyState.Active, "the saved key keeps working while a new one is typed");
+                vm.CancelReplaceHubcapKeyCommand.Execute(null);
+                Settle();
+                card.HubcapKeyBox.IsVisible.Should().BeFalse();
+                vm.BeginReplaceHubcapKeyCommand.Execute(null);
+                vm.ClearHubcapKeyCommand.Execute(null);
+                Settle();
+                vm.IsReplacingHubcapKey.Should().BeFalse();
+                vm.HubcapState.Should().Be(HubcapKeyState.NoKey);
+                card.HubcapKeyBox.IsVisible.Should().BeTrue();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
+    [Fact]
+    public void Account_card_shows_the_Discord_session_or_a_clean_sign_in_call_to_action()
+    {
+        Window? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var page = Build();
+                var account = page.View.AccountSection;
+                window = Offscreen(page.View, 560, 900);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                account.GuestPanel.IsVisible.Should().BeTrue();
+                account.SignedInPanel.IsVisible.Should().BeFalse();
+                HasButtonFor(account, page.Settings.SignInCommand).Should().BeTrue();
+                account.CodeBox.IsVisible.Should().BeTrue("the Discord /login code box stays on the guest card");
+
+                page.Settings.IsGuest = false;
+                page.Settings.DisplayName = "Tester";
+                page.Settings.Email = "tester@example.invalid";
+                window.UpdateLayout();
+                Flush();
+
+                account.SignedInPanel.IsVisible.Should().BeTrue();
+                account.GuestPanel.IsVisible.Should().BeFalse();
+                account.ConnectedBadge.IsVisible.Should().BeTrue();
+                System.Windows.Automation.AutomationProperties.GetName(account.SessionDot)
+                    .Should().Be(LuaToolsGui.Resources.Strings.Settings_Account_SessionActive);
+                HasButtonFor(account, page.Settings.SignOutCommand).Should().BeTrue();
+                var signOut = LogicalAll(account).OfType<Wpf.Ui.Controls.Button>().Single(b => ReferenceEquals(b.Command, page.Settings.SignOutCommand));
+                signOut.TranslatePoint(new Point(signOut.ActualWidth, 0), account).X
+                    .Should().BeLessThanOrEqualTo(account.ActualWidth + 1, "Sign out stays inside the card at 560 px");
+            });
+        }
+        finally
+        {
+            host.On(_ => window?.Close());
+        }
+    }
+
+    [Fact]
+    public void Language_options_carry_a_short_code_and_the_active_one_is_badged()
+    {
+        new LanguageOption("English", "en").Code.Should().Be("EN");
+        new LanguageOption("Português (Brasil)", "pt-BR").Code.Should().Be("PT-BR");
+        new LanguageOption("简体中文", "zh-Hans").Code.Should().Be("ZH-HANS");
+        new LanguageOption(LuaToolsGui.Resources.Strings.Settings_Language_SystemDefault, null).Code
+            .Should().Be(LuaToolsGui.Program.MatchOsLanguage(System.Globalization.CultureInfo.InstalledUICulture).ToUpperInvariant(),
+                "System default shows the language the app actually resolves to");
+
+        Window? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var page = Build(s => s.Language = "pt-BR");
+                window = Offscreen(page.View, 560, 900);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                page.Settings.SelectedLanguage.Tag.Should().Be("pt-BR");
+                var badge = (TextBlock)page.View.LanguageCodeBadge.Child;
+                badge.Text.Should().Be("PT-BR");
+                page.View.LanguagePicker.ItemTemplate.Should().NotBeNull("each item shows its native name and its code");
+                System.Windows.Automation.AutomationProperties.GetName(page.View.LanguagePicker)
+                    .Should().Be(LuaToolsGui.Resources.Strings.Settings_Language);
+            });
+        }
+        finally
+        {
+            host.On(_ => window?.Close());
+        }
+    }
+
+    [Theory]
+    [InlineData(560)]
+    [InlineData(1068)]
+    public void Install_and_network_tab_FastFetch_off_DNS_cards_and_custom_save_folder_rows(int width)
+    {
+        string saveDir = Path.Combine(_root, "custom-saves", new string('x', 120));
+        Directory.CreateDirectory(saveDir);
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var page = Build(s => s.AddCustomSaveFolder(4_000, saveDir).Should().BeTrue());
+                page.Settings.SelectedCategory = SettingsCategory.InstallNetwork;
+                window = Offscreen(page.View, width, 900);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+
+                // FastFetch: off for a fresh profile, and the row says it is the default.
+                page.Settings.FastFetch.Should().BeFalse();
+                page.View.NetworkSection.FastFetchToggle.IsChecked.Should().BeFalse();
+                page.View.NetworkSection.FastFetchDefaultPill.IsVisible.Should().BeTrue();
+
+                // DNS: one card per mode, the saved one checked, a click persists and moves the check.
+                var cards = VisualAll(page.View.NetworkSection.DnsModePicker).OfType<RadioButton>().ToList();
+                cards.Should().HaveCount(3);
+                cards.Count(c => c.IsChecked == true).Should().Be(1);
+                cards[0].IsChecked.Should().BeTrue("Auto is the default");
+                cards[2].Command!.Execute(cards[2].CommandParameter);
+                window.UpdateLayout();
+                Flush();
+                page.Store.DnsMode.Should().Be(page.Settings.DnsModeOptions[2].Mode);
+                cards[2].IsChecked.Should().BeTrue();
+                cards[0].IsChecked.Should().BeFalse();
+                foreach (var c in cards)
+                {
+                    System.Windows.Automation.AutomationProperties.GetName(c).Should().NotBeNullOrEmpty();
+                    c.TranslatePoint(new Point(c.ActualWidth, 0), page.View.ContentHost).X
+                        .Should().BeLessThanOrEqualTo(page.View.ContentHost.ActualWidth + 1, $"DNS card clips at {width} px");
+                }
+
+                // Custom save folders: one row card per folder, path trimmed with the full path in its tooltip.
+                var steam = page.View.SteamSection;
+                var steamPathBox = LogicalAll(steam).OfType<Wpf.Ui.Controls.TextBox>().First(b => b.Text == page.Settings.SteamPath);
+                steamPathBox.ActualWidth.Should().BeGreaterThan(width * 0.6,
+                    "the Steam path takes its own line; the actions wrap under it instead of squeezing it");
+                steam.CustomSaveFoldersEmpty.IsVisible.Should().BeFalse();
+                steam.CustomSaveFolderList.Items.Count.Should().Be(1);
+                var path = VisualAll(steam.CustomSaveFolderList).OfType<TextBlock>().Single(t => t.Name == "CustomSaveFolderPath");
+                path.TextTrimming.Should().Be(TextTrimming.CharacterEllipsis);
+                path.ToolTip.Should().Be(Path.GetFullPath(saveDir));
+                var remove = VisualAll(steam.CustomSaveFolderList).OfType<Wpf.Ui.Controls.Button>().Single();
+                ReferenceEquals(remove.Command, page.Settings.RemoveCustomSaveFolderCommand).Should().BeTrue();
+                remove.TranslatePoint(new Point(remove.ActualWidth, 0), page.View.ContentHost).X
+                    .Should().BeLessThanOrEqualTo(page.View.ContentHost.ActualWidth + 1, $"Remove clips at {width} px");
+                HasButtonFor(page.View, page.Settings.AddCustomSaveFolderCommand).Should().BeTrue();
+
+                remove.Command!.Execute(remove.CommandParameter);
+                window.UpdateLayout();
+                Flush();
+                steam.CustomSaveFolderList.Items.Count.Should().Be(0);
+                steam.CustomSaveFoldersEmpty.IsVisible.Should().BeTrue();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
+    [Theory]
+    [InlineData("Views/SettingsAccountSection.xaml", 560)]
+    [InlineData("Views/SettingsAccountSection.xaml", 1068)]
+    [InlineData("Views/SettingsHubcapSection.xaml", 560)]
+    [InlineData("Views/SettingsHubcapSection.xaml", 1068)]
+    [InlineData("Views/SettingsNetworkSection.xaml", 560)]
+    [InlineData("Views/SettingsNetworkSection.xaml", 1068)]
+    [InlineData("Views/SettingsSteamSection.xaml", 560)]
+    [InlineData("Views/SettingsSteamSection.xaml", 1068)]
+    [InlineData("Views/SettingsView.xaml", 560)]
+    [InlineData("Views/SettingsView.xaml", 1068)]
+    public void The_redesigned_settings_sections_load_from_compiled_BAML_at_both_widths(string view, int width) =>
+        host.On(_ =>
+        {
+            var compiled = CompiledBaml.LoadView(view);
+            compiled.Measure(new Size(width, 1200));
+            compiled.Arrange(new Rect(0, 0, width, 1200));
+            compiled.DesiredSize.Height.Should().BeGreaterThan(0);
+            compiled.DesiredSize.Width.Should().BeLessThanOrEqualTo(width);
+        });
 
     private static Color CompositeOver(Color fg, Color bg)
     {

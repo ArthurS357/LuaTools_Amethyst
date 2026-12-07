@@ -72,317 +72,10 @@
 
             <!-- ══ TAB 1: General (Account + Hubcap + Language & Startup) ══ -->
             <StackPanel x:Name="GeneralPanel" Visibility="{Binding IsGeneralCategory, Converter={StaticResource BoolToVis}}">
-                <!-- Account -->
-                <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
-                    <ui:SymbolIcon
-                        VerticalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeBody}"
-                        Foreground="{StaticResource AccentBrush}"
-                        Symbol="Person24" />
-                    <TextBlock
-                        Margin="{DynamicResource SpaceLeft8}"
-                        VerticalAlignment="Center"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource TextMutedBrush}"
-                        Style="{StaticResource TextBody}"
-                        Text="{x:Static res:Strings.Settings_Section_Account}" />
-                </StackPanel>
-                <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <!-- Signed-in account -->
-                        <StackPanel Visibility="{Binding IsRealUser, Converter={StaticResource BoolToVis}}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <Ellipse Width="40" Height="40">
-                                    <Ellipse.Fill>
-                                        <ImageBrush ImageSource="{Binding AvatarUrl}" Stretch="UniformToFill" />
-                                    </Ellipse.Fill>
-                                </Ellipse>
-                                <StackPanel
-                                    Grid.Column="1"
-                                    Margin="{DynamicResource SpaceLeft12}"
-                                    VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource TextBodyStrong}" Text="{Binding DisplayName}" />
-                                    <TextBlock Style="{StaticResource TextCaption}" Text="{Binding Email}" />
-                                </StackPanel>
-                                <ui:Button
-                                    Grid.Column="2"
-                                    Margin="{DynamicResource SpaceLeft12}"
-                                    Command="{Binding SignOutCommand}"
-                                    Content="{x:Static res:Strings.Settings_SignOut}"
-                                    Icon="{ui:SymbolIcon SignOut24}" />
-                            </Grid>
+                <local:SettingsAccountSection x:Name="AccountSection" />
+                <local:SettingsHubcapSection x:Name="HubcapSection" />
 
-                            <Border
-                                Margin="{DynamicResource SpaceTop12}"
-                                Padding="{DynamicResource SpaceAll12}"
-                                Background="{StaticResource WarningTintBrush}"
-                                BorderBrush="{StaticResource WarningOutlineBrush}"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource RadiusMedium}"
-                                Visibility="{Binding ShowBotLinkBanner, Converter={StaticResource BoolToVis}}">
-                                <StackPanel>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel>
-                                            <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_BotLink_Title}" />
-                                            <TextBlock
-                                                Margin="{DynamicResource SpaceTop4}"
-                                                Style="{StaticResource TextCaption}"
-                                                Text="{x:Static res:Strings.Settings_BotLink_Body}" />
-                                        </StackPanel>
-                                        <ui:Button
-                                            Grid.Column="1"
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            VerticalAlignment="Top"
-                                            Command="{Binding DismissBotBannerCommand}"
-                                            Content="{x:Static res:Strings.Settings_BotLink_Dismiss}" />
-                                    </Grid>
-                                    <StackPanel Margin="{DynamicResource SpaceTop12}" Orientation="Horizontal">
-                                        <ui:TextBox
-                                            Width="120"
-                                            CharacterCasing="Upper"
-                                            MaxLength="6"
-                                            PlaceholderText="{x:Static res:Strings.Settings_BotCode_Placeholder}"
-                                            Text="{Binding CodeInput, UpdateSourceTrigger=PropertyChanged}" />
-                                        <ui:Button
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            Command="{Binding SignInWithCodeCommand}"
-                                            Content="{x:Static res:Strings.Settings_BotCode_Redeem}"
-                                            Icon="{ui:SymbolIcon Link24}"
-                                            IsEnabled="{Binding CanRedeemCode}" />
-                                    </StackPanel>
-                                    <TextBlock
-                                        Margin="{DynamicResource SpaceTop8}"
-                                        AutomationProperties.LiveSetting="Assertive"
-                                        Foreground="{StaticResource DangerBrush}"
-                                        Style="{StaticResource TextCaption}"
-                                        Text="{Binding CodeError}"
-                                        Visibility="{Binding CodeError, Converter={StaticResource NullToCollapsed}}" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-
-                        <!-- Guest -->
-                        <StackPanel Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
-                            <Border
-                                Margin="{DynamicResource SpaceBottom12}"
-                                Padding="{DynamicResource SpaceAll12}"
-                                Background="{StaticResource InfoTintBrush}"
-                                BorderBrush="{StaticResource InfoOutlineBrush}"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource RadiusMedium}"
-                                Visibility="{Binding LoginRequiredMessage, Converter={StaticResource NullToCollapsed}}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                        <ui:SymbolIcon
-                                            FontSize="{DynamicResource FontSizeSubtitle}"
-                                            Foreground="{StaticResource InfoBrush}"
-                                            Symbol="Info24" />
-                                        <TextBlock
-                                            Margin="{DynamicResource SpaceLeft8}"
-                                            VerticalAlignment="Center"
-                                            AutomationProperties.LiveSetting="Polite"
-                                            Style="{StaticResource TextBody}"
-                                            Text="{Binding LoginRequiredMessage}" />
-                                    </StackPanel>
-                                    <ui:Button
-                                        Grid.Column="1"
-                                        Margin="{DynamicResource SpaceLeft8}"
-                                        AutomationProperties.Name="{x:Static res:Strings.Settings_BotLink_Dismiss}"
-                                        Command="{Binding DismissLoginRequiredCommand}"
-                                        Content="✕"
-                                        Style="{StaticResource IconButtonStyle}"
-                                        ToolTip="{x:Static res:Strings.Settings_BotLink_Dismiss}" />
-                                </Grid>
-                            </Border>
-
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_BrowsingAsGuest}" />
-                                    <TextBlock Style="{StaticResource TextCaption}" Text="{x:Static res:Strings.Settings_GuestHint}" />
-                                </StackPanel>
-                                <ui:Button
-                                    Grid.Column="1"
-                                    Appearance="Primary"
-                                    Command="{Binding SignInCommand}"
-                                    Content="{x:Static res:Strings.Settings_SignInDiscord}"
-                                    Icon="{ui:SymbolIcon Person24}" />
-                            </Grid>
-
-                            <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource RowDividerStyle}" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop12}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{x:Static res:Strings.Settings_BotCode_Hint}" />
-                            <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
-                                <ui:TextBox
-                                    x:Name="CodeBox"
-                                    Width="120"
-                                    CharacterCasing="Upper"
-                                    MaxLength="6"
-                                    PlaceholderText="{x:Static res:Strings.Settings_BotCode_Placeholder}"
-                                    Text="{Binding CodeInput, UpdateSourceTrigger=PropertyChanged}" />
-                                <ui:Button
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    Command="{Binding SignInWithCodeCommand}"
-                                    Content="{x:Static res:Strings.Settings_BotCode_Redeem}"
-                                    Icon="{ui:SymbolIcon Key24}"
-                                    IsEnabled="{Binding CanRedeemCode}" />
-                            </StackPanel>
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                AutomationProperties.LiveSetting="Assertive"
-                                Foreground="{StaticResource DangerBrush}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{Binding CodeError}"
-                                Visibility="{Binding CodeError, Converter={StaticResource NullToCollapsed}}" />
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- Hubcap API key -->
-                <StackPanel Margin="{DynamicResource SpaceTop24}" Orientation="Horizontal">
-                    <ui:SymbolIcon
-                        VerticalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeBody}"
-                        Foreground="{StaticResource AccentBrush}"
-                        Symbol="Key24" />
-                    <TextBlock
-                        Margin="{DynamicResource SpaceLeft8}"
-                        VerticalAlignment="Center"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource TextMutedBrush}"
-                        Style="{StaticResource TextBody}"
-                        Text="{x:Static res:Strings.Settings_Section_Hubcap}" />
-                </StackPanel>
-                <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <StackPanel Visibility="{Binding HubcapIsKeyConfigured, Converter={StaticResource BoolToVis}}">
-                            <Border
-                                Margin="{DynamicResource SpaceBottom12}"
-                                Padding="{DynamicResource SpaceAll8}"
-                                Background="{StaticResource SurfaceGhostBrush}"
-                                BorderBrush="{Binding HubcapExpiryWarningColor, Converter={StaticResource ResourceKeyToBrush}}"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource RadiusMedium}"
-                                Visibility="{Binding HubcapExpiryWarning, Converter={StaticResource NullToCollapsed}}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <ui:SymbolIcon
-                                        VerticalAlignment="Top"
-                                        FontSize="{DynamicResource FontSizeSubtitle}"
-                                        Foreground="{Binding HubcapExpiryWarningColor, Converter={StaticResource ResourceKeyToBrush}}"
-                                        Symbol="Warning24" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        Margin="{DynamicResource SpaceLeft8}"
-                                        Foreground="{StaticResource TextSecondaryBrush}"
-                                        Style="{StaticResource TextCaption}"
-                                        Text="{Binding HubcapExpiryWarning}" />
-                                </Grid>
-                            </Border>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <ui:Button
-                                    HorizontalAlignment="Left"
-                                    Appearance="Secondary"
-                                    Command="{Binding RefreshHubcapStatsCommand}"
-                                    Content="{x:Static res:Strings.Settings_HubcapRefresh}"
-                                    Icon="{ui:SymbolIcon ArrowSync24}" />
-                                <ui:Button
-                                    Grid.Column="1"
-                                    Appearance="Danger"
-                                    Command="{Binding ClearHubcapKeyCommand}"
-                                    Content="{x:Static res:Strings.Settings_HubcapClear}"
-                                    Icon="{ui:SymbolIcon Dismiss24}" />
-                            </Grid>
-                            <Border
-                                Margin="{DynamicResource SpaceTop12}"
-                                Padding="{DynamicResource SpaceAll12}"
-                                Background="{StaticResource SurfaceGhostBrush}"
-                                BorderBrush="{StaticResource BorderSubtleBrush}"
-                                BorderThickness="1"
-                                CornerRadius="{DynamicResource RadiusMedium}"
-                                Visibility="{Binding ShowHubcapStats, Converter={StaticResource BoolToVis}}">
-                                <StackPanel>
-                                    <ProgressBar
-                                        Height="6"
-                                        IsIndeterminate="{Binding HubcapStatsPending}"
-                                        Maximum="1"
-                                        Minimum="0"
-                                        Value="{Binding HubcapUsagePercent, Mode=OneWay}" />
-                                    <TextBlock
-                                        Margin="{DynamicResource SpaceTop8}"
-                                        Style="{StaticResource TextBody}"
-                                        Text="{Binding HubcapStatsText}" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-
-                        <StackPanel Visibility="{Binding HubcapIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
-                            <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_HubcapKey}" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop4}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{x:Static res:Strings.Settings_HubcapKey_Hint}" />
-                            <Grid Margin="{DynamicResource SpaceTop8}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <ui:PasswordBox
-                                    FontFamily="Consolas"
-                                    Password="{Binding HubcapKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                    PlaceholderText="{x:Static res:Strings.Settings_HubcapKeyPlaceholder}" />
-                                <ui:Button
-                                    Grid.Column="1"
-                                    Margin="{DynamicResource SpaceLeft8}"
-                                    Appearance="Primary"
-                                    Command="{Binding ValidateAndSaveHubcapKeyCommand}"
-                                    Content="{x:Static res:Strings.Settings_HubcapValidate}"
-                                    IsEnabled="{Binding CanEditHubcapKey}" />
-                            </Grid>
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                AutomationProperties.LiveSetting="Polite"
-                                Foreground="{Binding HubcapKeyStatusColor, Converter={StaticResource ResourceKeyToBrush}}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{Binding HubcapKeyStatus}"
-                                Visibility="{Binding HubcapKeyStatus, Converter={StaticResource NullToCollapsed}}" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Foreground="{StaticResource TextDimBrush}"
-                                Style="{StaticResource TextCaption}">
-                                <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
-                                <Hyperlink Command="{Binding OpenHubcapCommand}" Foreground="{StaticResource AccentBrush}">hubcapmanifest.com</Hyperlink>
-                            </TextBlock>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- Language & Startup -->
+                <!-- Language & Startup: one row each, icon tile + text + control, same rhythm as Backup & Maintenance. -->
                 <StackPanel Margin="{DynamicResource SpaceTop24}" Orientation="Horizontal">
                     <ui:SymbolIcon
                         VerticalAlignment="Center"
@@ -402,56 +95,134 @@
                     Padding="{DynamicResource SpaceNone}"
                     Style="{StaticResource CardStyle}">
                     <StackPanel>
-                        <StackPanel Margin="{DynamicResource SpaceAll16}">
-                            <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_Language}" />
-                            <ComboBox
-                                MinWidth="220"
-                                Margin="{DynamicResource SpaceTop8}"
-                                HorizontalAlignment="Left"
-                                DisplayMemberPath="Display"
-                                ItemsSource="{Binding LanguageOptions}"
-                                SelectedItem="{Binding SelectedLanguage}" />
-                            <TextBlock
-                                Margin="{DynamicResource SpaceTop8}"
-                                Style="{StaticResource TextCaption}"
-                                Text="{x:Static res:Strings.Settings_Language_Hint}" />
-                        </StackPanel>
+                        <Grid Margin="{DynamicResource SpaceAll16}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border VerticalAlignment="Top" Style="{StaticResource RowIconTileStyle}">
+                                <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="Globe24" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                                <WrapPanel>
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceRight12}"
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource TextBodyStrong}"
+                                        Text="{x:Static res:Strings.Settings_Language}" />
+                                    <Border
+                                        x:Name="LanguageCodeBadge"
+                                        BorderBrush="{StaticResource AccentBrush}"
+                                        Style="{StaticResource StatusPillStyle}">
+                                        <TextBlock Foreground="{StaticResource AccentBrush}" Text="{Binding SelectedLanguage.Code}" />
+                                    </Border>
+                                </WrapPanel>
+                                <ComboBox
+                                    x:Name="LanguagePicker"
+                                    MinWidth="260"
+                                    Margin="{DynamicResource SpaceTop8}"
+                                    HorizontalAlignment="Left"
+                                    AutomationProperties.HelpText="{x:Static res:Strings.Settings_Language_Hint}"
+                                    AutomationProperties.Name="{x:Static res:Strings.Settings_Language}"
+                                    ItemsSource="{Binding LanguageOptions}"
+                                    SelectedItem="{Binding SelectedLanguage}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding Display}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <Border
+                                                    Grid.Column="1"
+                                                    Margin="{DynamicResource SpaceLeft12}"
+                                                    Style="{StaticResource ShortcutHintStyle}">
+                                                    <TextBlock Text="{Binding Code}" />
+                                                </Border>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <Grid Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:SymbolIcon
+                                        VerticalAlignment="Top"
+                                        FontSize="{DynamicResource FontSizeBody}"
+                                        Foreground="{StaticResource TextMutedBrush}"
+                                        Symbol="ArrowClockwise24" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft8}"
+                                        Foreground="{StaticResource TextMutedBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{x:Static res:Strings.Settings_Language_Hint}"
+                                        TextWrapping="Wrap" />
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Margin="{DynamicResource SpaceAll16}">
                             <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
+                            <Border Style="{StaticResource RowIconTileStyle}">
+                                <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="Power24" />
+                            </Border>
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft12}"
+                                VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_StartWithWindows}" />
                                 <TextBlock
                                     Margin="{DynamicResource SpaceTop4}"
                                     Style="{StaticResource TextCaption}"
-                                    Text="{x:Static res:Strings.Settings_StartWithWindows_Hint}" />
+                                    Text="{x:Static res:Strings.Settings_StartWithWindows_Hint}"
+                                    TextWrapping="Wrap" />
                             </StackPanel>
                             <ui:ToggleSwitch
-                                Grid.Column="1"
+                                Grid.Column="2"
                                 Margin="{DynamicResource SpaceLeft12}"
                                 VerticalAlignment="Center"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_StartWithWindows_Hint}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_StartWithWindows}"
                                 IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
                         </Grid>
                         <Border Style="{StaticResource RowDividerStyle}" />
                         <Grid Margin="{DynamicResource SpaceAll16}">
                             <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
+                            <Border Style="{StaticResource RowIconTileStyle}">
+                                <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="ArrowMinimize24" />
+                            </Border>
+                            <StackPanel
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft12}"
+                                VerticalAlignment="Center">
                                 <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_MinimizeToTray}" />
                                 <TextBlock
                                     Margin="{DynamicResource SpaceTop4}"
                                     Style="{StaticResource TextCaption}"
-                                    Text="{x:Static res:Strings.Settings_MinimizeToTray_Hint}" />
+                                    Text="{x:Static res:Strings.Settings_MinimizeToTray_Hint}"
+                                    TextWrapping="Wrap" />
                             </StackPanel>
                             <ui:ToggleSwitch
-                                Grid.Column="1"
+                                Grid.Column="2"
                                 Margin="{DynamicResource SpaceLeft12}"
                                 VerticalAlignment="Center"
+                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_MinimizeToTray_Hint}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_MinimizeToTray}"
                                 IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
                         </Grid>
                     </StackPanel>
@@ -460,100 +231,7 @@
 
             <!-- ══ TAB 2: Install & Network ══ -->
             <StackPanel x:Name="InstallNetworkPanel" Visibility="{Binding IsInstallNetworkCategory, Converter={StaticResource BoolToVis}}">
-                <!-- Install behavior -->
-                <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
-                    <ui:SymbolIcon
-                        VerticalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeBody}"
-                        Foreground="{StaticResource AccentBrush}"
-                        Symbol="ArrowDownload24" />
-                    <TextBlock
-                        Margin="{DynamicResource SpaceLeft8}"
-                        VerticalAlignment="Center"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource TextMutedBrush}"
-                        Style="{StaticResource TextBody}"
-                        Text="{x:Static res:Strings.Settings_Section_Install}" />
-                </StackPanel>
-                <Border
-                    Margin="{DynamicResource SpaceTop8}"
-                    Padding="{DynamicResource SpaceNone}"
-                    Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <Grid Margin="{DynamicResource SpaceAll16}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_AutoUpdateApps}" />
-                                <TextBlock
-                                    Margin="{DynamicResource SpaceTop4}"
-                                    Style="{StaticResource TextCaption}"
-                                    Text="{x:Static res:Strings.Settings_AutoUpdateApps_Hint}" />
-                            </StackPanel>
-                            <ui:ToggleSwitch
-                                Grid.Column="1"
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                IsChecked="{Binding AutoUpdateApps, Mode=TwoWay}" />
-                        </Grid>
-                        <Border Style="{StaticResource RowDividerStyle}" />
-                        <Grid Margin="{DynamicResource SpaceAll16}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Add_FastFetch}" />
-                                <TextBlock
-                                    Margin="{DynamicResource SpaceTop4}"
-                                    Style="{StaticResource TextCaption}"
-                                    Text="{x:Static res:Strings.Add_FastFetch_Hint}" />
-                            </StackPanel>
-                            <ui:ToggleSwitch
-                                Grid.Column="1"
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                IsChecked="{Binding FastFetch, Mode=TwoWay}" />
-                        </Grid>
-                    </StackPanel>
-                </Border>
-
-                <!-- Network -->
-                <StackPanel Margin="{DynamicResource SpaceTop24}" Orientation="Horizontal">
-                    <ui:SymbolIcon
-                        VerticalAlignment="Center"
-                        FontSize="{DynamicResource FontSizeBody}"
-                        Foreground="{StaticResource AccentBrush}"
-                        Symbol="Globe24" />
-                    <TextBlock
-                        Margin="{DynamicResource SpaceLeft8}"
-                        VerticalAlignment="Center"
-                        FontWeight="SemiBold"
-                        Foreground="{StaticResource TextMutedBrush}"
-                        Style="{StaticResource TextBody}"
-                        Text="{x:Static res:Strings.Settings_Section_Network}" />
-                </StackPanel>
-                <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
-                    <StackPanel>
-                        <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_Dns}" />
-                        <ComboBox
-                            MinWidth="220"
-                            Margin="{DynamicResource SpaceTop8}"
-                            HorizontalAlignment="Left"
-                            AutomationProperties.Name="{x:Static res:Strings.Settings_Dns}"
-                            DisplayMemberPath="Display"
-                            ItemsSource="{Binding DnsModeOptions}"
-                            SelectedItem="{Binding SelectedDnsMode}" />
-                        <TextBlock
-                            Margin="{DynamicResource SpaceTop8}"
-                            Style="{StaticResource TextCaption}"
-                            Text="{x:Static res:Strings.Settings_Dns_Hint}" />
-                    </StackPanel>
-                </Border>
-
-                <!-- Steam & Save folders -->
+                <local:SettingsNetworkSection x:Name="NetworkSection" />
                 <local:SettingsSteamSection x:Name="SteamSection" />
             </StackPanel>
 

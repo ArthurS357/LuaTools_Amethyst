@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Melde dich an, um das Hinzufügen von Spielen und Fixes freizuschalten.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Angemeldet ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Empfohlene Einstellungen übernehmen</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Modus: AmethystTool · FastFetch an</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Modus: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Unser berühmtes Plugin installieren</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Fügt die Schaltfläche „Add via LuaTools“ auf Steam-Shopseiten hinzu.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Ja, bitte</value></data>
@@ -1033,4 +1033,21 @@ Es werden nur die aktiven .lua-Dateien aus Steam\config\stplug-in gelöscht. {1}
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Keine Spiele gefunden</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Prüfe die Schreibweise, füge eine App-ID oder einen Steam/SteamDB-Link ein oder importiere unten eine .zip/.lua (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Dieses Spiel auswählen</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Läuft bald ab</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Abgelaufen</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Kein Schlüssel eingerichtet</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Noch {0} Tage</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Noch 1 Tag</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Läuft heute ab</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Gültig bis {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Kein Ablaufdatum gemeldet</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Tageskontingent</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} heute</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Schlüssel ersetzen</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Verbunden</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Sitzung aktiv</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Standardmäßig aus</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>SPIELSTÄNDE</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Noch keine eigenen Ordner.</value></data>
 </root>

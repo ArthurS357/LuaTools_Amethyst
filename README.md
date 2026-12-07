@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.10.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.0)** · The `main` branch is **1.10.1** (2026-12-05), an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.10.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.0)** · The `main` branch is **1.10.2** (2026-12-06), an internal build that has no release or tag · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -623,6 +623,15 @@ In the 1.10.1 internal build (`main`, no release yet):
   *In offline vault* badge on cards, results and the game card, read from your own `stplug-in` and vault only. The
   search box holds its × and the detected mode (App ID, Steam link or game name); results copy their App ID in one
   click and open the store page in Steam; offline packages show a cached cover and a *complete* / *lua only* badge.
+
+In the 1.10.2 internal build (`main`, no release yet):
+
+- **Settings redesign** — the General tab shows the Hubcap key as a card (status, days left, expiry date, daily quota,
+  Refresh / Replace key / Clear) next to the Discord account card and a language picker with its code. Install &
+  Network gets icon rows, a card picker for DNS fallback, separate Steam and Saves cards, and custom save folders as
+  rows with their App ID.
+- **FastFetch stays off** unless you turn it on: a `luatools://` install fetches the manifest for that install only
+  and no longer saves FastFetch as on, and the first-run *Apply recommended settings* no longer turns it on.
 
 ## Configuration
 

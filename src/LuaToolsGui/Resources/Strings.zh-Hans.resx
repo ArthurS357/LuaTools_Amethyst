@@ -166,7 +166,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>登录以解锁添加游戏和修复。</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>已登录 ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>应用推荐设置</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>模式：AmethystTool · 开启 FastFetch</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>模式：AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>安装我们著名的插件</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>在 Steam 商店页面添加“Add via LuaTools”按钮。</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>好的</value></data>
@@ -1053,4 +1053,21 @@ SHA-256 {3}
   <data name="Add_NoResults_Title" xml:space="preserve"><value>未找到游戏</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>请检查拼写，粘贴 App ID 或 Steam/SteamDB 链接，或在下方导入 .zip/.lua（Ctrl+V）。</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>选择此游戏</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>有效</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>即将过期</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>已过期</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>未配置密钥</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>剩余 {0} 天</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>剩余 1 天</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>今天过期</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>有效期至 {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>未提供到期日期</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>每日配额</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>今天 {0} / {1}</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>更换密钥</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · 已连接</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>会话有效</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>默认关闭</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>存档</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>尚无自定义文件夹。</value></data>
 </root>

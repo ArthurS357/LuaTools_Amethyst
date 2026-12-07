@@ -36,6 +36,9 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("SettingsSteamSection")]
     [InlineData("SettingsBackupsSection")]
     [InlineData("SettingsManifestBackupSection")]
+    [InlineData("SettingsAccountSection")]
+    [InlineData("SettingsHubcapSection")]
+    [InlineData("SettingsNetworkSection")]
     [InlineData("AddLocalPackagesSection")]
     [InlineData("AddSpotlightCard")]
     [InlineData("AddSourcesSection")]
@@ -70,6 +73,10 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("AboutView.xaml")]
     [InlineData("ModeView.xaml")]
     [InlineData("SettingsView.xaml")]
+    [InlineData("SettingsSteamSection.xaml")]
+    [InlineData("SettingsAccountSection.xaml")]
+    [InlineData("SettingsHubcapSection.xaml")]
+    [InlineData("SettingsNetworkSection.xaml")]
     public void No_page_file_creeps_back_to_800_lines(string file) =>
         File.ReadAllLines(Path.Combine(ViewsDir(), file)).Length.Should().BeLessThan(800);
 
@@ -107,6 +114,9 @@ public class ViewSplitTests(ThemeHost host)
             new LuaToolsGui.Views.SettingsSteamSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsBackupsSection().Should().NotBeNull();
             new LuaToolsGui.Views.SettingsManifestBackupSection().Should().NotBeNull();
+            new LuaToolsGui.Views.SettingsAccountSection().Should().NotBeNull();
+            new LuaToolsGui.Views.SettingsHubcapSection().Should().NotBeNull();
+            new LuaToolsGui.Views.SettingsNetworkSection().Should().NotBeNull();
             new LuaToolsGui.Views.AddLocalPackagesSection().Should().NotBeNull();
             new LuaToolsGui.Views.AddSpotlightCard().Should().NotBeNull();
             new LuaToolsGui.Views.AddSourcesSection().Should().NotBeNull();

@@ -309,6 +309,32 @@
         <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
+    <!-- Settings rows (1.10.2): the quiet tile that holds a row's icon, so every row lines its text up on one edge. -->
+    <Style x:Key="RowIconTileStyle" TargetType="Border">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceGhostBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusMedium}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource FontSizeSubtitle}" />
+    </Style>
+
+    <!-- A state pill whose colour comes from the caller (Hubcap key status, Steam path source). Neutral fill;
+         the caller binds BorderBrush and the text Foreground to the same status brush. Never focusable. -->
+    <Style x:Key="StatusPillStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SurfaceGhostBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusSmall}" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextElement.FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+    </Style>
+
     <!-- ── Segmented tab bar (Settings & Extensions) ──────────────────────────────── -->
 
     <Style x:Key="TabBarContainerStyle" TargetType="Border">

@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Masuk untuk membuka fitur menambahkan game dan perbaikan.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Sudah masuk ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Terapkan pengaturan yang disarankan</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mode: AmethystTool · FastFetch aktif</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mode: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Pasang plugin terkenal kami</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Menambahkan tombol "Add via LuaTools" ke halaman toko Steam.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Ya, silakan</value></data>
@@ -1033,4 +1033,21 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Game tidak ditemukan</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Periksa ejaan, tempel App ID atau tautan Steam/SteamDB, atau impor .zip/.lua di bawah (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Pilih game ini</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Segera kedaluwarsa</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Kedaluwarsa</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Belum ada kunci</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Tersisa {0} hari</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Tersisa 1 hari</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Kedaluwarsa hari ini</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Berlaku hingga {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Tidak ada tanggal kedaluwarsa</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Kuota harian</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} hari ini</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Ganti kunci</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Terhubung</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Sesi aktif</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Nonaktif secara default</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>SAVE</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Belum ada folder khusus.</value></data>
 </root>

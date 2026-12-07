@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.10.2 — 2026-12-06 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.10.0` publica (que segue como `Latest`). Redesenha as abas Geral e Instalacao e Rede das Configuracoes e fecha o vazamento que ligava o FastFetch sozinho. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo; os fluxos de login Discord e de chave Hubcap sao os mesmos.
+
+### Configuracoes: Geral
+
+- Card Hubcap (`SettingsHubcapSection`): pilula de status `Ativa` / `Expirando em breve` / `Expirada` / `Sem chave configurada` (`HubcapKeyState`, cor por `ResourceKeyToBrush`), selo de dias restantes, data exata de validade e cota diaria usado/limite com barra de progresso. Acoes Atualizar / Trocar chave / Limpar; "Trocar chave" abre a caixa de chave sem apagar a atual e Cancelar a fecha. Salvar uma chave nova limpa o cache de status, para o card nao mostrar a validade da chave antiga. O aviso de expiracao continua.
+- Card Discord (`SettingsAccountSection`): avatar com anel de destaque, indicador de sessao, selo "Discord / Conectado" e Sair; desconectado, so o CTA e a caixa de codigo.
+- Idioma: icone de globo, codigo ativo em selo (`PT-BR`, `LanguageOption.Code`) e itens com nome nativo + codigo; a nota de reinicio continua. Iniciar com o Windows e Minimizar para a bandeja ganham icone (`RowIconTileStyle`) e `RowDividerStyle`.
+
+### Configuracoes: Instalacao e Rede
+
+- Linhas de instalacao com icone e pilula de estado (`StatusPillStyle`); o FastFetch mostra "Desligado por padrao".
+- DNS de fallback vira um seletor de cards (`DnsModePicker`, `SelectDnsMode`) no lugar do ComboBox; o valor salvo e o mesmo.
+- Steam e Saves em cards separados. O caminho da Steam ganha selo de deteccao automatica ou manual e fica numa linha propria acima dos botoes (um `WrapPanel` em coluna `Auto` nao quebra e espremia a caixa em 560 px).
+- Pastas de save personalizadas viram cards de linha: pilula de App ID, caminho cortado com tooltip do caminho inteiro, botao Remover e barra de adicionar; sem pastas, uma linha de estado vazio (`HasNoCustomSaveFolders`).
+- `SettingsView.xaml` fica com as secoes extraidas (`SettingsAccountSection`, `SettingsHubcapSection`, `SettingsNetworkSection`, `SettingsSteamSection` reescrita); a regiao Hubcap do `SettingsViewModel` vai para o parcial `SettingsViewModel.Hubcap.cs`. `RowIconTileStyle` e `StatusPillStyle` em `Controls.xaml`; tetos `DesignFoundationTests` seguem 1 / 52 / 2. 17 chaves novas nos 30 `.resx` (973 por arquivo, 0 pendentes).
+
+### FastFetch desligado por padrao
+
+- O padrao ja era `false` em `Settings`; o que ligava o FastFetch era `DownloadViewModel.ProtocolInstall` (instalacao via `luatools://`), que gravava `FastFetch = true` nas configuracoes. Agora a instalacao por protocolo busca o manifest so naquela chamada (`_autoFetchOnce`) e nao persiste nada; uma escolha salva pelo usuario (ligado ou desligado) e respeitada.
+- Onboarding: "Aplicar configuracoes recomendadas" (marcado por padrao) instalava o AmethystTool e gravava `FastFetch = true`. Agora so instala o AmethystTool; o FastFetch fica desligado ate o usuario ligar o toggle. `Onboarding_Recommended_Detail` perde o trecho "FastFetch ligado" nos 30 `.resx` (mesma chave, sem chave nova). Guarda em `PersistenceTests.Onboarding_recommended_settings_never_turn_FastFetch_on` (le o fonte: o caminho real para e reinicia a Steam).
+
+### Testes
+
+- `PersistenceTests.FastFetch_is_off_unless_the_user_saved_it_on`, `HomeAddAndPanelsUiTests.AddVm_ProtocolInstall_never_persists_FastFetch`, `SettingsPanelUiTests` (card Hubcap nos 5 estados e em 560 / 1068 px, card Discord, codigo do idioma, aba Instalacao e Rede em 560 / 1068 px com a caixa da Steam acima de 60% da largura, e `CompiledBaml` das 5 views nas 2 larguras) e `The_1_10_2_entry_names_what_that_release_was_about`; `ViewSplitTests` e `ViewLoadSmokeTests` cobrem as 3 secoes novas e `HubcapKeyInputMarkupTests` le `SettingsHubcapSection.xaml`. Total 3.808 (3.769 + 39).
+- `/csharp-review` do redesign: 0 CRITICAL/HIGH. 5 MEDIAS corrigidas: Cancelar ou Limpar durante a validacao cancelam o comando e a resposta atrasada nao salva mais a chave; um refresh que volta depois de Limpar ou Trocar nao pinta os numeros da chave antiga (confere se a chave salva ainda e a mesma); `_autoFetchOnce` e armado logo antes do fetch e consumido na primeira linha de `FetchAsync`, entao um Fetch manual durante `GetDetailsAsync` ou dois links `luatools://` seguidos nao herdam a flag; `LanguageOption.ToString()` devolve o nome do idioma (leitor de tela e busca por digitacao no seletor com `ItemTemplate`); a linha de status da chave Hubcap sai da area de entrada e aparece com a chave salva, mostrando chave recusada ou offline quando o refresh falha sem numeros na tela (e o aviso de DPAPI). BAIXAS corrigidas: o refresh renotifica os rotulos que dependem do relogio e `LiveSetting` passa da borda para o texto da pilula de status. Mantidas: chaves `Settings_HubcapKeyOk`/`Settings_HubcapKeyOkExpiry` sem uso (remove-las mexe nos 30 `.resx` sem ganho), guarda de `UnsetValue` no `EqualityMulti` (pre-existente, sem caminho que o dispare) e o selo de sessao do Discord, que reflete `IsRealUser` como antes. Novos: `HubcapCardRaceTests` (6) e `AddVm_ProtocolInstall_auto_downloads_that_install_only`. Total 3.815 (3.808 + 7); 3.816 com a guarda do onboarding.
+
 ## 1.10.1 — 2026-12-06 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.10.0` publica (que segue como `Latest`). Pareia com o motor `AmethystTool v1.8.1` e traz os 2 fixes do upstream triados em 2026-12-05. Nenhuma request de rede nova, nenhuma URL nova alem da release oficial `v1.8.1` do `AmethystTool`, nenhum pacote NuGet novo.

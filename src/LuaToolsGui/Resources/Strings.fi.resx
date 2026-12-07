@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Kirjaudu sisään avataksesi pelien ja korjausten lisäämisen.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Kirjauduttu sisään ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Ota suositellut asetukset käyttöön</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Tila: AmethystTool · FastFetch päällä</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Tila: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Asenna kuuluisa lisäosamme</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Lisää "Add via LuaTools" -painikkeen Steamin kauppasivuille.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Kyllä kiitos</value></data>
@@ -1033,4 +1033,21 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Pelejä ei löytynyt</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Tarkista kirjoitusasu, liitä App ID tai Steam/SteamDB-linkki tai tuo .zip/.lua alta (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Valitse tämä peli</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Aktiivinen</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Vanhenee pian</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Vanhentunut</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Avainta ei ole määritetty</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>{0} päivää jäljellä</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>1 päivä jäljellä</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Vanhenee tänään</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Voimassa {0} asti</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Vanhenemispäivää ei ilmoitettu</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Päiväkiintiö</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} tänään</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Vaihda avain</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Yhdistetty</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Istunto aktiivinen</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Oletuksena pois</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>TALLENNUKSET</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Ei vielä omia kansioita.</value></data>
 </root>

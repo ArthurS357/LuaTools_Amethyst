@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Conectează-te pentru a debloca adăugarea de jocuri și remedieri.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Conectat ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Aplică setările recomandate</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mod: AmethystTool · FastFetch activat</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mod: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Instalează faimosul nostru plugin</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Adaugă butonul „Add via LuaTools” pe paginile din magazinul Steam.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Da, te rog</value></data>
@@ -1033,4 +1033,21 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Nu s-au găsit jocuri</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Verifică ortografia, lipește un App ID sau un link Steam/SteamDB ori importă mai jos un .zip/.lua (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Selectează acest joc</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Activă</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Expiră în curând</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Expirată</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Nicio cheie configurată</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Mai sunt {0} zile</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Mai este 1 zi</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Expiră azi</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Valabilă până la {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Nicio dată de expirare raportată</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Cotă zilnică</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} azi</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Schimbă cheia</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Conectat</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Sesiune activă</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Dezactivat implicit</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>SALVĂRI</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Încă nu există foldere personalizate.</value></data>
 </root>

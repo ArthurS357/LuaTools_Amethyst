@@ -400,6 +400,50 @@ public sealed partial class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposabl
     // ── 2. Add (DownloadViewModel + DownloadView + subcontrols) ──────────────
 
     [Fact]
+    public async Task AddVm_ProtocolInstall_never_persists_FastFetch()
+    {
+        // 1.10.2: a luatools://install link used to set FastFetch = true, which saved it, so one click left
+        // auto-download on for every later search. FastFetch is off by default; only the toggle turns it on.
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Handler.DetailsJson = "not json"; // details fail: the install stops before any download
+        var vm = env.CreateDownloadVm();
+        env.Settings.FastFetch.Should().BeFalse("FastFetch is off by default");
+
+        string? outcome = null;
+        await vm.ProtocolInstall(999_999_993, (message, _) => outcome = message);
+
+        outcome.Should().NotBeNull("the silent variant always reports back");
+        vm.FastFetch.Should().BeFalse("the protocol install auto-fetches for that run only");
+        env.Settings.FastFetch.Should().BeFalse("a luatools:// link must not change the saved setting");
+        new SettingsService(Path.Combine(_root, "settings")).FastFetch.Should().BeFalse("nothing was written to settings.json either");
+    }
+
+    [Fact]
+    public async Task AddVm_ProtocolInstall_auto_downloads_that_install_only()
+    {
+        // The link still auto-picks a source (here none is downloadable: no Hubcap key, no availability
+        // lookup), and the next manual Fetch is back to listing sources because FastFetch stays off.
+        Directory.CreateDirectory(_root);
+        var env = new TestEnv(_root, host);
+        env.Settings.EnableSourceAvailabilityChecks = false;
+        env.Handler.DetailsJson = """{"999999993":{"success":true,"data":{"name":"Test Game","steam_appid":999999993,"type":"game","genres":[{"description":"Action"}]}}}""";
+        var vm = env.CreateDownloadVm();
+
+        string? outcome = null;
+        await vm.ProtocolInstall(999_999_993, (message, _) => outcome = message);
+
+        outcome.Should().Be(Resources.Strings.Add_FastFetch_NoSource, "the protocol install took the auto-download branch");
+        vm.SourcesLoaded.Should().BeFalse();
+        env.Settings.FastFetch.Should().BeFalse();
+
+        await vm.FetchCommand.ExecuteAsync(null);
+
+        vm.Error.Should().BeNull("a manual fetch after a protocol install does not auto-download");
+        vm.SourcesLoaded.Should().BeTrue();
+    }
+
+    [Fact]
     public async Task AddVm_SearchAndFeaturedArt_DecodesInMemoryWithoutPersistingCapsulesOrMarkingMissing()
     {
         Directory.CreateDirectory(_root);

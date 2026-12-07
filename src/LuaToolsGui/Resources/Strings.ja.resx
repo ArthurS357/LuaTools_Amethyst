@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>サインインして、ゲームや修正の追加を解放しましょう。</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>サインイン済み ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>推奨設定を適用</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>モード: AmethystTool · FastFetch オン</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>モード: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>人気のプラグインをインストール</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Steam ストアページに「Add via LuaTools」ボタンを追加します。</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>はい、お願いします</value></data>
@@ -1033,4 +1033,21 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Add_NoResults_Title" xml:space="preserve"><value>ゲームが見つかりません</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>綴りを確認するか、App ID または Steam/SteamDB リンクを貼り付けるか、下で .zip/.lua をインポートしてください (Ctrl+V)。</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>このゲームを選択</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>有効</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>まもなく期限切れ</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>期限切れ</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>キー未設定</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>残り {0} 日</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>残り 1 日</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>本日期限切れ</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>{0} まで有効</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>有効期限の情報なし</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>1 日の上限</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>本日 {0} / {1}</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>キーを変更</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · 接続済み</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>セッション有効</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>既定でオフ</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>セーブ</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>カスタムフォルダーはまだありません。</value></data>
 </root>

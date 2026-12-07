@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Συνδεθείτε για να ξεκλειδώσετε την προσθήκη παιχνιδιών και διορθώσεων.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Συνδεθήκατε ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Εφαρμογή προτεινόμενων ρυθμίσεων</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Λειτουργία: AmethystTool · FastFetch ενεργό</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Λειτουργία: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Εγκατάσταση του διάσημου πρόσθετού μας</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Προσθέτει το κουμπί «Add via LuaTools» στις σελίδες του Steam Store.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Ναι, παρακαλώ</value></data>
@@ -1033,4 +1033,21 @@ SHA-256 {3}
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Δεν βρέθηκαν παιχνίδια</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Ελέγξτε την ορθογραφία, επικολλήστε ένα App ID ή έναν σύνδεσμο Steam/SteamDB, ή εισαγάγετε ένα .zip/.lua παρακάτω (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Επιλογή αυτού του παιχνιδιού</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Ενεργό</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Λήγει σύντομα</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Έληξε</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Δεν έχει οριστεί κλειδί</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Απομένουν {0} ημέρες</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Απομένει 1 ημέρα</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Λήγει σήμερα</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Ισχύει έως {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Δεν αναφέρθηκε ημερομηνία λήξης</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Ημερήσιο όριο</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} σήμερα</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Αλλαγή κλειδιού</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Συνδεδεμένο</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Ενεργή συνεδρία</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Απενεργοποιημένο από προεπιλογή</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>ΑΠΟΘΗΚΕΥΣΕΙΣ</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Δεν υπάρχουν ακόμη προσαρμοσμένοι φάκελοι.</value></data>
 </root>

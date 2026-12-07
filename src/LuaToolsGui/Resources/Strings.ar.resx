@@ -167,7 +167,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>سجّل الدخول لفتح إضافة الألعاب والإصلاحات.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>تم تسجيل الدخول ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>تطبيق الإعدادات الموصى بها</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>الوضع: AmethystTool · تشغيل FastFetch</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>الوضع: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>تثبيت إضافتنا الشهيرة</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>يضيف زر "Add via LuaTools" إلى صفحات متجر Steam.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>نعم من فضلك</value></data>
@@ -1059,4 +1059,21 @@ SHA-256 {3}
   <data name="Add_NoResults_Title" xml:space="preserve"><value>لم يتم العثور على ألعاب</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>تحقق من الإملاء، أو الصق App ID أو رابط Steam/SteamDB، أو استورد ملف .zip/.lua أدناه (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>اختر هذه اللعبة</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>ينتهي قريبًا</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>منتهي</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>لا يوجد مفتاح مُعد</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>متبقٍّ {0} يوم</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>متبقٍّ يوم واحد</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>ينتهي اليوم</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>صالح حتى {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>لم يُبلَّغ عن تاريخ انتهاء</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>الحصة اليومية</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} اليوم</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>استبدال المفتاح</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · متصل</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>الجلسة نشطة</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>متوقف افتراضيًا</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>ملفات الحفظ</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>لا توجد مجلدات مخصصة بعد.</value></data>
 </root>

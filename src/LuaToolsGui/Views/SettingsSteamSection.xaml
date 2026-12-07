@@ -11,13 +11,16 @@
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
+    <!-- Settings → Install & Network: the Steam card (path + where it came from) and, apart from it, the Saves card
+         (backup folder + per-game custom folders, 1.10.2). Inherits SettingsViewModel from SettingsView. -->
     <StackPanel>
+        <!-- ── Steam ── -->
         <StackPanel Margin="{DynamicResource SpaceTop24}" Orientation="Horizontal">
             <ui:SymbolIcon
                 VerticalAlignment="Center"
                 FontSize="{DynamicResource FontSizeBody}"
                 Foreground="{StaticResource AccentBrush}"
-                Symbol="Folder24" />
+                Symbol="Games24" />
             <TextBlock
                 Margin="{DynamicResource SpaceLeft8}"
                 VerticalAlignment="Center"
@@ -26,146 +29,231 @@
                 Style="{StaticResource TextBody}"
                 Text="{x:Static res:Strings.Settings_Section_Steam}" />
         </StackPanel>
+        <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource RowIconTileStyle}">
+                        <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="Folder24" />
+                    </Border>
+                    <WrapPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}" VerticalAlignment="Center">
+                        <TextBlock
+                            Margin="{DynamicResource SpaceRight12}"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource TextBodyStrong}"
+                            Text="{x:Static res:Strings.Settings_SteamLocation}" />
+                        <!-- Where the path came from: the registry (auto), the user (custom) or nowhere. -->
+                        <Border
+                            x:Name="SteamSourcePill"
+                            AutomationProperties.Name="{Binding SteamSource}"
+                            Style="{StaticResource StatusPillStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Symbol="Edit24"
+                                    Visibility="{Binding IsSteamOverridden, Converter={StaticResource BoolToVis}}" />
+                                <ui:SymbolIcon
+                                    FontSize="{DynamicResource FontSizeCaption}"
+                                    Foreground="{StaticResource SuccessBrush}"
+                                    Symbol="CheckmarkCircle24"
+                                    Visibility="{Binding IsSteamOverridden, Converter={StaticResource InverseBoolToVis}}" />
+                                <TextBlock Margin="{DynamicResource SpaceLeft4}" Text="{Binding SteamSource}" />
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                </Grid>
+                <!-- Path on its own line, actions wrap under it: a WrapPanel in an Auto column never wraps (1.10.0 audit). -->
+                <ui:TextBox
+                    Margin="{DynamicResource SpaceTop12}"
+                    AutomationProperties.Name="{x:Static res:Strings.Settings_SteamLocation}"
+                    IsReadOnly="True"
+                    Text="{Binding SteamPath, Mode=OneWay}"
+                    ToolTip="{Binding SteamPath}" />
+                <WrapPanel Margin="{DynamicResource SpaceTop8}">
+                    <ui:Button
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        AutomationProperties.HelpText="{x:Static res:Strings.Settings_SteamLocation}"
+                        Command="{Binding OverrideSteamFolderCommand}"
+                        Content="{x:Static res:Strings.Settings_Change}"
+                        Icon="{ui:SymbolIcon FolderSwap24}" />
+                    <ui:Button
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        AutomationProperties.HelpText="{x:Static res:Strings.Settings_SteamLocation}"
+                        Command="{Binding OpenSteamFolderCommand}"
+                        Content="{x:Static res:Strings.Settings_Open}"
+                        Icon="{ui:SymbolIcon FolderOpen24}" />
+                    <ui:Button
+                        Margin="{DynamicResource SpaceWrapGap8}"
+                        AutomationProperties.HelpText="{x:Static res:Strings.Settings_SteamLocation}"
+                        Command="{Binding ClearSteamOverrideCommand}"
+                        Content="{x:Static res:Strings.Settings_ResetToAuto}"
+                        Visibility="{Binding IsSteamOverridden, Converter={StaticResource BoolToVis}}" />
+                </WrapPanel>
+                <TextBlock
+                    Margin="{DynamicResource SpaceTop8}"
+                    AutomationProperties.LiveSetting="Polite"
+                    Foreground="{StaticResource DangerBrush}"
+                    Style="{StaticResource TextCaption}"
+                    Text="{Binding SteamWarning}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding SteamWarning, Converter={StaticResource NullToCollapsed}}" />
+            </StackPanel>
+        </Border>
+
+        <!-- ── Saves ── -->
+        <StackPanel Margin="{DynamicResource SpaceTop24}" Orientation="Horizontal">
+            <ui:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="{DynamicResource FontSizeBody}"
+                Foreground="{StaticResource AccentBrush}"
+                Symbol="Save24" />
+            <TextBlock
+                Margin="{DynamicResource SpaceLeft8}"
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TextMutedBrush}"
+                Style="{StaticResource TextBody}"
+                Text="{x:Static res:Strings.Settings_Section_Saves}" />
+        </StackPanel>
         <Border
             Margin="{DynamicResource SpaceTop8}"
             Padding="{DynamicResource SpaceNone}"
             Style="{StaticResource CardStyle}">
             <StackPanel>
                 <StackPanel Margin="{DynamicResource SpaceAll16}">
-                    <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_SteamLocation}" />
-                    <Grid Margin="{DynamicResource SpaceTop8}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <ui:TextBox
-                            IsReadOnly="True"
-                            Text="{Binding SteamPath, Mode=OneWay}" />
-                        <ui:Button
-                            Grid.Column="1"
-                            Margin="{DynamicResource SpaceLeft8}"
-                            Command="{Binding OverrideSteamFolderCommand}"
-                            Content="{x:Static res:Strings.Settings_Change}" />
-                        <ui:Button
-                            Grid.Column="2"
-                            Margin="{DynamicResource SpaceLeft8}"
-                            Command="{Binding OpenSteamFolderCommand}"
-                            Content="{x:Static res:Strings.Settings_Open}"
-                            Icon="{ui:SymbolIcon FolderOpen24}" />
-                        <ui:Button
-                            Grid.Column="3"
-                            Margin="{DynamicResource SpaceLeft8}"
-                            Command="{Binding ClearSteamOverrideCommand}"
-                            Content="{x:Static res:Strings.Settings_ResetToAuto}"
-                            Visibility="{Binding IsSteamOverridden, Converter={StaticResource BoolToVis}}" />
-                    </Grid>
+                    <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_SaveBackupFolder}" />
                     <TextBlock
-                        Margin="{DynamicResource SpaceTop8}"
-                        Foreground="{StaticResource TextDimBrush}"
+                        Margin="{DynamicResource SpaceTop4}"
                         Style="{StaticResource TextCaption}"
-                        Text="{Binding SteamSource}" />
-                    <TextBlock
+                        Text="{x:Static res:Strings.Settings_SaveBackupFolder_Hint}"
+                        TextWrapping="Wrap" />
+                    <!-- Path on its own line, actions wrap under it: a WrapPanel in an Auto column never wraps (1.10.0 audit). -->
+                    <ui:TextBox
                         Margin="{DynamicResource SpaceTop8}"
-                        Foreground="{StaticResource DangerBrush}"
-                        Style="{StaticResource TextCaption}"
-                        Text="{Binding SteamWarning}"
-                        Visibility="{Binding SteamWarning, Converter={StaticResource NullToCollapsed}}" />
-                </StackPanel>
-
-                <Border Style="{StaticResource RowDividerStyle}" />
-
-                <StackPanel Margin="{DynamicResource SpaceAll16}">
-                    <TextBlock
-                        Style="{StaticResource TextBodyStrong}"
-                        Text="{x:Static res:Strings.Settings_SaveBackupFolder}" />
-                    <Grid Margin="{DynamicResource SpaceTop8}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <ui:TextBox
-                            IsReadOnly="True"
-                            Text="{Binding SaveBackupFolder, Mode=OneWay}" />
+                        AutomationProperties.Name="{x:Static res:Strings.Settings_SaveBackupFolder}"
+                        IsReadOnly="True"
+                        Text="{Binding SaveBackupFolder, Mode=OneWay}"
+                        ToolTip="{Binding SaveBackupFolder}" />
+                    <WrapPanel Margin="{DynamicResource SpaceTop8}">
                         <ui:Button
-                            Grid.Column="1"
-                            Margin="{DynamicResource SpaceLeft8}"
+                            Margin="{DynamicResource SpaceWrapGap8}"
+                            AutomationProperties.HelpText="{x:Static res:Strings.Settings_SaveBackupFolder}"
                             Command="{Binding ChangeSaveBackupFolderCommand}"
-                            Content="{x:Static res:Strings.Settings_Change}" />
+                            Content="{x:Static res:Strings.Settings_Change}"
+                            Icon="{ui:SymbolIcon FolderSwap24}" />
                         <ui:Button
-                            Grid.Column="2"
-                            Margin="{DynamicResource SpaceLeft8}"
+                            Margin="{DynamicResource SpaceWrapGap8}"
+                            AutomationProperties.HelpText="{x:Static res:Strings.Settings_SaveBackupFolder}"
                             Command="{Binding OpenSaveBackupFolderCommand}"
                             Content="{x:Static res:Strings.Settings_Open}"
                             Icon="{ui:SymbolIcon FolderOpen24}" />
                         <ui:Button
-                            Grid.Column="3"
-                            Margin="{DynamicResource SpaceLeft8}"
+                            Margin="{DynamicResource SpaceWrapGap8}"
+                            AutomationProperties.HelpText="{x:Static res:Strings.Settings_SaveBackupFolder}"
                             Command="{Binding ResetSaveBackupFolderCommand}"
                             Content="{x:Static res:Strings.Settings_ResetToAuto}"
                             Visibility="{Binding IsSaveBackupFolderCustom, Converter={StaticResource BoolToVis}}" />
-                    </Grid>
-                    <TextBlock
-                        Margin="{DynamicResource SpaceTop8}"
-                        Style="{StaticResource TextCaption}"
-                        Text="{x:Static res:Strings.Settings_SaveBackupFolder_Hint}" />
+                    </WrapPanel>
                 </StackPanel>
 
                 <Border Style="{StaticResource RowDividerStyle}" />
 
                 <StackPanel Margin="{DynamicResource SpaceAll16}">
-                    <TextBlock
-                        Style="{StaticResource TextBodyStrong}"
-                        Text="{x:Static res:Strings.Settings_CustomSaveFolders}" />
+                    <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_CustomSaveFolders}" />
                     <TextBlock
                         Margin="{DynamicResource SpaceTop4}"
                         Style="{StaticResource TextCaption}"
-                        Text="{x:Static res:Strings.Settings_CustomSaveFolders_Hint}" />
-                    <ItemsControl Margin="{DynamicResource SpaceTop8}" ItemsSource="{Binding CustomSaveFolders}">
+                        Text="{x:Static res:Strings.Settings_CustomSaveFolders_Hint}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="CustomSaveFoldersEmpty"
+                        Margin="{DynamicResource SpaceTop8}"
+                        Foreground="{StaticResource TextDimBrush}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{x:Static res:Strings.Settings_CustomSaveFolders_Empty}"
+                        Visibility="{Binding HasNoCustomSaveFolders, Converter={StaticResource BoolToVis}}" />
+                    <!-- One row card per folder: AppID pill, the path (trimmed, full path in the tooltip), Remove. -->
+                    <ItemsControl
+                        x:Name="CustomSaveFolderList"
+                        Margin="{DynamicResource SpaceTop8}"
+                        AutomationProperties.Name="{x:Static res:Strings.Settings_CustomSaveFolders}"
+                        Focusable="False"
+                        ItemsSource="{Binding CustomSaveFolders}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Grid Margin="{DynamicResource SpaceTop4}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock
-                                        MinWidth="80"
-                                        VerticalAlignment="Center"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        Text="{Binding AppId}" />
-                                    <TextBlock
-                                        Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        FontSize="{DynamicResource FontSizeCaption}"
-                                        Text="{Binding Path}"
-                                        TextTrimming="CharacterEllipsis"
-                                        ToolTip="{Binding Path}" />
-                                    <ui:Button
-                                        Grid.Column="2"
-                                        Margin="{DynamicResource SpaceLeft8}"
-                                        Command="{Binding DataContext.RemoveCustomSaveFolderCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                        CommandParameter="{Binding}"
-                                        Content="{x:Static res:Strings.Settings_CustomSaveFolders_Remove}" />
-                                </Grid>
+                                <Border
+                                    Margin="{DynamicResource SpaceBottom8}"
+                                    Padding="{DynamicResource SpaceAll8}"
+                                    Background="{StaticResource SurfaceGhostBrush}"
+                                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusMedium}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource ShortcutHintStyle}">
+                                            <TextBlock Text="{Binding AppId}" />
+                                        </Border>
+                                        <Grid
+                                            Grid.Column="1"
+                                            Margin="{DynamicResource SpaceLeft12}"
+                                            VerticalAlignment="Center">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ui:SymbolIcon
+                                                FontSize="{DynamicResource FontSizeBody}"
+                                                Foreground="{StaticResource TextMutedBrush}"
+                                                Symbol="Folder24" />
+                                            <TextBlock
+                                                x:Name="CustomSaveFolderPath"
+                                                Grid.Column="1"
+                                                Margin="{DynamicResource SpaceLeft8}"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource TextCaption}"
+                                                Text="{Binding Path}"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="NoWrap"
+                                                ToolTip="{Binding Path}" />
+                                        </Grid>
+                                        <ui:Button
+                                            Grid.Column="2"
+                                            Margin="{DynamicResource SpaceLeft8}"
+                                            AutomationProperties.HelpText="{Binding Path}"
+                                            Command="{Binding DataContext.RemoveCustomSaveFolderCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}"
+                                            Content="{x:Static res:Strings.Settings_CustomSaveFolders_Remove}"
+                                            Icon="{ui:SymbolIcon Delete24}" />
+                                    </Grid>
+                                </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <Grid Margin="{DynamicResource SpaceTop8}">
+                    <Grid Margin="{DynamicResource SpaceTop4}">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="140" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <ui:TextBox
+                            x:Name="NewCustomSaveAppIdBox"
+                            MinWidth="160"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_CustomSaveFolders_AppId}"
+                            Icon="{ui:SymbolIcon NumberSymbol24}"
                             PlaceholderText="{x:Static res:Strings.Settings_CustomSaveFolders_AppId}"
                             Text="{Binding NewCustomSaveAppId, UpdateSourceTrigger=PropertyChanged}" />
                         <ui:Button
                             Grid.Column="1"
                             Margin="{DynamicResource SpaceLeft8}"
+                            VerticalAlignment="Center"
                             Command="{Binding AddCustomSaveFolderCommand}"
                             Content="{x:Static res:Strings.Settings_CustomSaveFolders_Add}"
                             Icon="{ui:SymbolIcon FolderAdd24}" />
@@ -176,6 +264,7 @@
                         Foreground="{StaticResource DangerBrush}"
                         Style="{StaticResource TextCaption}"
                         Text="{Binding CustomSaveFolderError}"
+                        TextWrapping="Wrap"
                         Visibility="{Binding CustomSaveFolderError, Converter={StaticResource NullToCollapsed}}" />
                 </StackPanel>
             </StackPanel>

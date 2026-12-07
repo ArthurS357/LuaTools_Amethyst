@@ -7,7 +7,7 @@ namespace LuaToolsGui.ViewModels;
 
 /// <summary>
 /// First-run welcome overlay. Shown once (gated by <see cref="CacheService.OnboardingComplete"/>) over the
-/// whole app: offers Discord sign-in, "apply recommended settings" (AmethystTool + FastFetch) and
+/// whole app: offers Discord sign-in, "apply recommended settings" (AmethystTool; FastFetch stays off) and
 /// "install the plugin", then applies the chosen actions on "Let's go!" and dismisses.
 ///
 /// <para>
@@ -133,7 +133,8 @@ public partial class OnboardingViewModel : ObservableObject
 
             if (applyRecommended)
             {
-                _settings.FastFetch = true;
+                // 1.10.2: no FastFetch here. Auto-downloading from the first source is the user's own toggle,
+                // never a side effect of a pre-checked first-run box.
                 var (ok, error) = await _amethyst.InstallAsync(null);
                 if (!ok)
                     _toast.Show(Resources.Strings.Onboarding_Title, error ?? "", error: true);

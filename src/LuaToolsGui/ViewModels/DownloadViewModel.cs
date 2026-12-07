@@ -288,14 +288,18 @@ public partial class DownloadViewModel : ObservableObject
 
     /// <summary>
     /// Called by the protocol handler for luatools://install/&lt;appid&gt;. Seeds the app, fetches details,
-    /// enables FastFetch, and auto-fires the download. When <paramref name="onComplete"/> is supplied
-    /// (the silent variant) the whole fetch→download→install chain runs headless and the final outcome
-    /// is reported back via the callback (message, isError) so the caller can pop a tray notification.
+    /// auto-picks the best source for THIS install only, and auto-fires the download. When
+    /// <paramref name="onComplete"/> is supplied (the silent variant) the whole fetch→download→install chain
+    /// runs headless and the final outcome is reported back via the callback (message, isError) so the caller
+    /// can pop a tray notification.
+    /// <para>
+    /// It used to set <see cref="FastFetch"/>, which persists: one luatools:// link left FastFetch on for every
+    /// later search. FastFetch is off by default and only the user's toggle turns it on.
+    /// </para>
     /// </summary>
     public async Task ProtocolInstall(long appId, Action<string, bool>? onComplete = null)
     {
         _silentInstall = onComplete is not null;
-        FastFetch = true;
         _suppressSearch = true;
         SearchText = appId.ToString();
         _suppressSearch = false;
@@ -317,7 +321,12 @@ public partial class DownloadViewModel : ObservableObject
         }
 
         if (HasDetails)
+        {
+            // Armed right before the fetch and consumed by its first line (all on the dispatcher), so a manual
+            // Fetch during GetDetailsAsync or a second protocol install never sees another call's flag.
+            _autoFetchOnce = true;
             await FetchCommand.ExecuteAsync(null);
+        }
 
         // In FastFetch the chain (fetch → download → install) completes inline by the time we get here,
         // and the overwrite overlay is skipped in silent mode — so the outcome is fully settled. Report
@@ -332,12 +341,16 @@ public partial class DownloadViewModel : ObservableObject
         }
     }
 
+    /// <summary>One protocol install's auto-download, without touching the saved FastFetch setting.
+    /// Set just before <see cref="FetchCommand"/> and cleared by the first line of <see cref="FetchAsync"/>.</summary>
+    private bool _autoFetchOnce;
+
     // ── Steam-plugin headless add (reflected over HTTP; no window) ────
     /// <summary>Headless add driven by the Steam store plugin. Seeds the appid and runs the SAME
     /// FetchAsync pipeline the app UI uses (dynamic sources + Hubcap synth + key-gating + usage +
     /// FastFetch auto-download). The plugin polls state via the HTTP server and, when FastFetch is
     /// off, picks a source with <see cref="DownloadSourceByNameAsync"/>. Unlike ProtocolInstall this
-    /// does NOT force FastFetch — it respects the user's setting so the plugin popup matches the app.</summary>
+    /// does NOT auto-download — it respects the user's FastFetch so the plugin popup matches the app.</summary>
     public async Task StartPluginAddAsync(long appId)
     {
         _silentInstall = true; // headless: no surfaced window to confirm an overwrite on
@@ -793,6 +806,8 @@ public partial class DownloadViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanFetch))]
     private async Task FetchAsync()
     {
+        bool autoDownload = FastFetch || _autoFetchOnce;
+        _autoFetchOnce = false;
         if (Details is null) return;
         // DLC info is login-only; manifest source checking is public (guests allowed).
         if (Details.IsDlc && await PromptSignInIfGuestAsync(Resources.Strings.Add_SignIn_Dlc)) return;
@@ -830,7 +845,7 @@ public partial class DownloadViewModel : ObservableObject
 
                 await ApplyHubcapStateAsync(ct);
 
-                if (FastFetch)
+                if (autoDownload)
                 {
                     var best = Sources.FirstOrDefault(s => s.CanDownload);
                     if (best is null)

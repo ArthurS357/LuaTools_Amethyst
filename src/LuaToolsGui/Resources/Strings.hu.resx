@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Jelentkezz be a játékok és javítások hozzáadásának feloldásához.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Bejelentkezve ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Ajánlott beállítások alkalmazása</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mód: AmethystTool · FastFetch bekapcsolva</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mód: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Híres bővítményünk telepítése</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Hozzáadja az „Add via LuaTools” gombot a Steam áruház oldalaihoz.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Igen, kérem</value></data>
@@ -1033,4 +1033,21 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Nem található játék</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Ellenőrizd a helyesírást, illessz be egy App ID-t vagy Steam/SteamDB-linket, vagy importálj lent egy .zip/.lua fájlt (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Játék kiválasztása</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Aktív</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Hamarosan lejár</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Lejárt</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Nincs beállított kulcs</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>{0} nap van hátra</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>1 nap van hátra</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Ma lejár</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Érvényes eddig: {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Nincs megadott lejárati dátum</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Napi keret</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} ma</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Kulcs cseréje</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Csatlakozva</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Munkamenet aktív</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Alapértelmezés szerint ki</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>MENTÉSEK</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Még nincsenek egyéni mappák.</value></data>
 </root>

@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Đăng nhập để mở khóa thêm trò chơi và bản sửa lỗi.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Đã đăng nhập ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Áp dụng cài đặt được đề xuất</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Chế độ: AmethystTool · Bật FastFetch</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Chế độ: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Cài đặt plugin nổi tiếng của chúng tôi</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Thêm nút "Add via LuaTools" vào các trang cửa hàng Steam.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Vâng</value></data>
@@ -1033,4 +1033,21 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Không tìm thấy trò chơi</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Kiểm tra chính tả, dán App ID hoặc liên kết Steam/SteamDB, hoặc nhập tệp .zip/.lua bên dưới (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Chọn trò chơi này</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Đang hoạt động</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Sắp hết hạn</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Đã hết hạn</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Chưa cấu hình khóa</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Còn {0} ngày</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Còn 1 ngày</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Hết hạn hôm nay</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Có hiệu lực đến {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Không có ngày hết hạn</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Hạn mức hằng ngày</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} hôm nay</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Thay khóa</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Đã kết nối</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Phiên đang hoạt động</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Tắt theo mặc định</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>SAVE</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Chưa có thư mục tùy chỉnh.</value></data>
 </root>

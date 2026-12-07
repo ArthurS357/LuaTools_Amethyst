@@ -1,0 +1,235 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.SettingsHubcapSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- Settings → General → Hubcap (1.10.2): status header (state, days left, validity), daily quota with the
+         key's actions, and the paste-and-validate row for a first key or a replacement. Inherits SettingsViewModel. -->
+    <StackPanel>
+        <StackPanel Margin="{DynamicResource SpaceTop24}" Orientation="Horizontal">
+            <ui:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="{DynamicResource FontSizeBody}"
+                Foreground="{StaticResource AccentBrush}"
+                Symbol="Key24" />
+            <TextBlock
+                Margin="{DynamicResource SpaceLeft8}"
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TextMutedBrush}"
+                Style="{StaticResource TextBody}"
+                Text="{x:Static res:Strings.Settings_Section_Hubcap}" />
+        </StackPanel>
+        <Border
+            x:Name="HubcapCard"
+            Margin="{DynamicResource SpaceTop8}"
+            Padding="{DynamicResource SpaceNone}"
+            Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <!-- Status header: what the key is doing right now, readable at a glance. -->
+                <Grid Margin="{DynamicResource SpaceAll16}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border VerticalAlignment="Top" Style="{StaticResource RowIconTileStyle}">
+                        <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="Key24" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="{DynamicResource SpaceLeft12}">
+                        <TextBlock
+                            Style="{StaticResource TextBodyStrong}"
+                            Text="{x:Static res:Strings.Settings_HubcapKey}"
+                            TextWrapping="Wrap" />
+                        <WrapPanel Margin="{DynamicResource SpaceTop8}">
+                            <Border
+                                x:Name="HubcapStatusPill"
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                AutomationProperties.Name="{Binding HubcapStatusLabel}"
+                                BorderBrush="{Binding HubcapStatusBrushKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                Style="{StaticResource StatusPillStyle}">
+                                <!-- LiveRegion hooks TextBlocks only: the announcement lives on the text, not the pill. -->
+                                <TextBlock
+                                    x:Name="HubcapStatusText"
+                                    AutomationProperties.LiveSetting="Polite"
+                                    Foreground="{Binding HubcapStatusBrushKey, Converter={StaticResource ResourceKeyToBrush}}"
+                                    Text="{Binding HubcapStatusLabel}" />
+                            </Border>
+                            <Border
+                                x:Name="HubcapDaysPill"
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                AutomationProperties.Name="{Binding HubcapDaysLabel}"
+                                Style="{StaticResource StatusPillStyle}"
+                                Visibility="{Binding HubcapDaysLabel, Converter={StaticResource NullToCollapsed}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon
+                                        FontSize="{DynamicResource FontSizeCaption}"
+                                        Foreground="{StaticResource TextMutedBrush}"
+                                        Symbol="CalendarClock24" />
+                                    <TextBlock
+                                        x:Name="HubcapDaysText"
+                                        Margin="{DynamicResource SpaceLeft4}"
+                                        Text="{Binding HubcapDaysLabel}" />
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                        <TextBlock
+                            x:Name="HubcapValidUntil"
+                            Style="{StaticResource TextBody}"
+                            Text="{Binding HubcapValidUntilText}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HubcapValidUntilText, Converter={StaticResource NullToCollapsed}}" />
+                        <!-- Outside the input row on purpose: a rejected saved key, an offline refresh and the DPAPI
+                             session-only note must show while the key is configured and the input is closed. -->
+                        <TextBlock
+                            x:Name="HubcapKeyStatusText"
+                            Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.LiveSetting="Polite"
+                            Foreground="{Binding HubcapKeyStatusColor, Converter={StaticResource ResourceKeyToBrush}}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding HubcapKeyStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HubcapKeyStatus, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Configured: expiry warning, daily quota and the key's actions. -->
+                <StackPanel Visibility="{Binding HubcapIsKeyConfigured, Converter={StaticResource BoolToVis}}">
+                    <Border Style="{StaticResource RowDividerStyle}" />
+                    <StackPanel Margin="{DynamicResource SpaceAll16}">
+                        <Border
+                            Margin="{DynamicResource SpaceBottom12}"
+                            Padding="{DynamicResource SpaceAll8}"
+                            Background="{StaticResource SurfaceGhostBrush}"
+                            BorderBrush="{Binding HubcapExpiryWarningColor, Converter={StaticResource ResourceKeyToBrush}}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusMedium}"
+                            Visibility="{Binding HubcapExpiryWarning, Converter={StaticResource NullToCollapsed}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Top"
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    Foreground="{Binding HubcapExpiryWarningColor, Converter={StaticResource ResourceKeyToBrush}}"
+                                    Symbol="Warning24" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    AutomationProperties.LiveSetting="Polite"
+                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                    Style="{StaticResource TextCaption}"
+                                    Text="{Binding HubcapExpiryWarning}"
+                                    TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{x:Static res:Strings.Settings_Hubcap_DailyQuota}" />
+                            <TextBlock
+                                x:Name="HubcapUsageText"
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft12}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.LiveSetting="Polite"
+                                Style="{StaticResource TextBodyStrong}"
+                                Text="{Binding HubcapUsageLabel}" />
+                        </Grid>
+                        <ProgressBar
+                            x:Name="HubcapUsageBar"
+                            Height="6"
+                            Margin="{DynamicResource SpaceTop8}"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_Hubcap_DailyQuota}"
+                            IsIndeterminate="{Binding HubcapStatsPending}"
+                            Maximum="1"
+                            Minimum="0"
+                            Value="{Binding HubcapUsagePercent, Mode=OneWay}" />
+
+                        <WrapPanel Margin="{DynamicResource SpaceTop12}">
+                            <ui:Button
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                Appearance="Secondary"
+                                Command="{Binding RefreshHubcapStatsCommand}"
+                                Content="{x:Static res:Strings.Settings_HubcapRefresh}"
+                                Icon="{ui:SymbolIcon ArrowSync24}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                Appearance="Secondary"
+                                Command="{Binding BeginReplaceHubcapKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_Hubcap_ReplaceKey}"
+                                Icon="{ui:SymbolIcon KeyReset24}"
+                                Visibility="{Binding IsReplacingHubcapKey, Converter={StaticResource InverseBoolToVis}}" />
+                            <ui:Button
+                                Margin="{DynamicResource SpaceWrapGap8}"
+                                Appearance="Danger"
+                                Command="{Binding ClearHubcapKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_HubcapClear}"
+                                Icon="{ui:SymbolIcon Dismiss24}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Paste-and-validate: the first key, or a replacement (the saved key keeps working until this one validates). -->
+                <StackPanel Visibility="{Binding ShowHubcapKeyInput, Converter={StaticResource BoolToVis}}">
+                    <Border Style="{StaticResource RowDividerStyle}" />
+                    <StackPanel Margin="{DynamicResource SpaceAll16}">
+                        <TextBlock
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Settings_HubcapKey_Hint}"
+                            TextWrapping="Wrap" />
+                        <Grid Margin="{DynamicResource SpaceTop8}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:PasswordBox
+                                x:Name="HubcapKeyBox"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_HubcapKey}"
+                                FontFamily="Consolas"
+                                Password="{Binding HubcapKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                PlaceholderText="{x:Static res:Strings.Settings_HubcapKeyPlaceholder}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                Appearance="Primary"
+                                Command="{Binding ValidateAndSaveHubcapKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_HubcapValidate}"
+                                IsEnabled="{Binding CanEditHubcapKey}" />
+                            <ui:Button
+                                Grid.Column="2"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                Command="{Binding CancelReplaceHubcapKeyCommand}"
+                                Content="{x:Static res:Strings.Builds_Action_Cancel}"
+                                Visibility="{Binding IsReplacingHubcapKey, Converter={StaticResource BoolToVis}}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop8}"
+                            Foreground="{StaticResource TextDimBrush}"
+                            Style="{StaticResource TextCaption}">
+                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
+                            <Hyperlink Command="{Binding OpenHubcapCommand}" Foreground="{StaticResource AccentBrush}">hubcapmanifest.com</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

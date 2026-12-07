@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Войдите, чтобы разблокировать добавление игр и фиксов.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Выполнен вход ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Применить рекомендуемые настройки</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Режим: AmethystTool · FastFetch включён</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Режим: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Установить наш знаменитый плагин</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Добавляет кнопку «Add via LuaTools» на страницы магазина Steam.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Да, пожалуйста</value></data>
@@ -1033,4 +1033,21 @@ SHA-256 {3}
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Игры не найдены</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Проверьте написание, вставьте App ID или ссылку Steam/SteamDB либо импортируйте .zip/.lua ниже (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Выбрать эту игру</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Активен</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Скоро истечёт</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Истёк</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Ключ не настроен</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Осталось дней: {0}</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Остался 1 день</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Истекает сегодня</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Действует до {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Дата истечения не указана</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Дневная квота</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} сегодня</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Заменить ключ</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Подключено</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Сеанс активен</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>По умолчанию выключено</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>СОХРАНЕНИЯ</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Пользовательских папок пока нет.</value></data>
 </root>

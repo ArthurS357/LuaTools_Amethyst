@@ -91,6 +91,38 @@ public sealed class PersistenceTests : IDisposable
         new SettingsService(_dir).EffectiveSaveBackupFolder.Should().Be(SettingsService.DefaultSaveBackupFolder);
     }
 
+    [Theory]
+    [InlineData("""{ "FastFetch": true }""", true)]
+    [InlineData("""{ "FastFetch": false }""", false)]
+    [InlineData("""{ "AutoUpdateApps": true }""", false)]
+    public void FastFetch_is_off_unless_the_user_saved_it_on(string json, bool expected)
+    {
+        File.WriteAllText(SettingsFile, json);
+
+        new SettingsService(_dir).FastFetch.Should().Be(expected,
+            "FastFetch defaults to off and an explicit choice in settings.json is kept as written");
+    }
+
+    [Fact]
+    public void Onboarding_recommended_settings_never_turn_FastFetch_on()
+    {
+        // 1.10.2: the first-run "Apply recommended settings" box is pre-checked and used to set FastFetch = true.
+        // Its apply path stops and restarts the real Steam, so this pins the source instead of running it.
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "LuaToolsGui.sln"))) dir = dir.Parent;
+        string src = Path.Combine(dir!.FullName, "src", "LuaToolsGui");
+
+        File.ReadAllText(Path.Combine(src, "ViewModels", "OnboardingViewModel.cs"))
+            .Should().NotMatchRegex(@"FastFetch\s*=", "only the user's toggle turns FastFetch on");
+        foreach (string resx in Directory.GetFiles(Path.Combine(src, "Resources"), "Strings*.resx"))
+        {
+            string text = File.ReadAllText(resx);
+            int at = text.IndexOf("\"Onboarding_Recommended_Detail\"", StringComparison.Ordinal);
+            text.Substring(at, text.IndexOf("</data>", at, StringComparison.Ordinal) - at)
+                .Should().NotContain("FastFetch", $"{Path.GetFileName(resx)} must not promise FastFetch on");
+        }
+    }
+
     [Fact]
     public void Defaults_apply_when_nothing_was_ever_set()
     {

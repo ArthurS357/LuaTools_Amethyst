@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.10.1");
+        AppVersion.Current.Should().Be("1.10.2");
     }
 
     [Fact]
@@ -53,6 +53,26 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_10_2_entry_names_what_that_release_was_about()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.10.2");
+        entry.Released.Should().Be("2026-12-06");
+        entry.Summary.Should().ContainEquivalentOf("Internal build");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("Hubcap card");               // status, days left, expiry, quota
+        text.Should().ContainEquivalentOf("days left");
+        text.Should().ContainEquivalentOf("Replace key");               // add / replace / clear flow
+        text.Should().ContainEquivalentOf("Discord · Connected");       // account card
+        text.Should().ContainEquivalentOf("FastFetch is off by default");
+        text.Should().ContainEquivalentOf("luatools://install");        // no longer persists FastFetch
+        text.Should().ContainEquivalentOf("Apply recommended settings"); // onboarding no longer turns it on
+        text.Should().ContainEquivalentOf("DNS fallback");
+        text.Should().ContainEquivalentOf("custom save folder");
+        text.Should().ContainEquivalentOf("No new network request");    // fork policy
     }
 
     [Fact]

@@ -1040,4 +1040,21 @@ public static class Strings
     public static string Settings_ManifestBackup_RowExchange_Desc => Get(nameof(Settings_ManifestBackup_RowExchange_Desc));
     public static string Manage_ToolsSection_Header => Get(nameof(Manage_ToolsSection_Header));
     public static string Shortcuts_Desc_Paste => Get(nameof(Shortcuts_Desc_Paste));
+    public static string Settings_Hubcap_Status_Active => Get(nameof(Settings_Hubcap_Status_Active));
+    public static string Settings_Hubcap_Status_ExpiringSoon => Get(nameof(Settings_Hubcap_Status_ExpiringSoon));
+    public static string Settings_Hubcap_Status_Expired => Get(nameof(Settings_Hubcap_Status_Expired));
+    public static string Settings_Hubcap_Status_NoKey => Get(nameof(Settings_Hubcap_Status_NoKey));
+    public static string Settings_Hubcap_DaysLeft => Get(nameof(Settings_Hubcap_DaysLeft));
+    public static string Settings_Hubcap_OneDayLeft => Get(nameof(Settings_Hubcap_OneDayLeft));
+    public static string Settings_Hubcap_ExpiresToday => Get(nameof(Settings_Hubcap_ExpiresToday));
+    public static string Settings_Hubcap_ValidUntil => Get(nameof(Settings_Hubcap_ValidUntil));
+    public static string Settings_Hubcap_NoExpiry => Get(nameof(Settings_Hubcap_NoExpiry));
+    public static string Settings_Hubcap_DailyQuota => Get(nameof(Settings_Hubcap_DailyQuota));
+    public static string Settings_Hubcap_UsageToday => Get(nameof(Settings_Hubcap_UsageToday));
+    public static string Settings_Hubcap_ReplaceKey => Get(nameof(Settings_Hubcap_ReplaceKey));
+    public static string Settings_Account_ConnectedBadge => Get(nameof(Settings_Account_ConnectedBadge));
+    public static string Settings_Account_SessionActive => Get(nameof(Settings_Account_SessionActive));
+    public static string Settings_FastFetch_DefaultOff => Get(nameof(Settings_FastFetch_DefaultOff));
+    public static string Settings_Section_Saves => Get(nameof(Settings_Section_Saves));
+    public static string Settings_CustomSaveFolders_Empty => Get(nameof(Settings_CustomSaveFolders_Empty));
 }

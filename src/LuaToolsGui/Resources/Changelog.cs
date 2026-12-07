@@ -29,6 +29,16 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.10.2", "2026-12-06",
+            "Internal build: redesigns the General and Install & Network settings and keeps FastFetch off unless you turn it on.",
+            [
+                "Hubcap card: a status pill (Active, Expiring soon, Expired or No key configured), the days left, the exact expiry date and today's quota (used / limit) with its bar, above Refresh, Replace key and Clear. A replacement key is checked before it is saved, and the old one keeps working until then.",
+                "Account card: your Discord avatar with an accent ring and a session dot, your name and e-mail, a Discord · Connected badge and Sign out; as a guest, one Sign in with Discord button and the /login code box.",
+                "Language shows the active code (PT-BR, EN...) as a badge and each option with its native name and code; Start with Windows and Minimize to tray get their own icon rows.",
+                "FastFetch is off by default and says so. A luatools://install link no longer turns it on for good: it downloads that one game and leaves your setting as it was. The first-run \"Apply recommended settings\" installs AmethystTool and no longer turns FastFetch on.",
+                "Install & Network: DNS fallback (Cloudflare DoH) as three option cards, Steam and Saves in separate cards (the Steam path shows whether it was detected from the registry or set by you), and each custom save folder as a row with its AppID, the trimmed path (full path on hover) and Remove.",
+                "No new network request.",
+            ]),
         new("1.10.1", "2026-12-06",
             "Internal build: pairs with the AmethystTool v1.8.1 engine, pinned to its SHA-256, brings two fixes from upstream (Steam no longer holds the app folder open, and a failed update check says so) and redesigns the Add page.",
             [

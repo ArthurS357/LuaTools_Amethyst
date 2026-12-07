@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Oyun ve düzeltme eklemeyi açmak için giriş yapın.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Giriş yapıldı ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Önerilen ayarları uygula</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mod: AmethystTool · FastFetch açık</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mod: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Ünlü eklentimizi yükle</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Steam mağaza sayfalarına "Add via LuaTools" düğmesini ekler.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Evet, lütfen</value></data>
@@ -1033,4 +1033,21 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Oyun bulunamadı</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Yazımı kontrol edin, bir App ID veya Steam/SteamDB bağlantısı yapıştırın ya da aşağıdan .zip/.lua içe aktarın (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Bu oyunu seç</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Yakında sona eriyor</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Süresi doldu</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Yapılandırılmış anahtar yok</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>{0} gün kaldı</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>1 gün kaldı</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Bugün sona eriyor</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>{0} tarihine kadar geçerli</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Bitiş tarihi bildirilmedi</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Günlük kota</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>Bugün {0} / {1}</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Anahtarı değiştir</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Bağlı</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Oturum etkin</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Varsayılan olarak kapalı</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>KAYITLAR</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Henüz özel klasör yok.</value></data>
 </root>

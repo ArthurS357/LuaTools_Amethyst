@@ -24,6 +24,7 @@ namespace LuaToolsGui.Tests;
 /// </summary>
 public class HubcapKeyInputMarkupTests
 {
+    // The key card moved out of SettingsView.xaml into its own control in 1.10.2.
     private static string SettingsViewXaml()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -31,7 +32,7 @@ public class HubcapKeyInputMarkupTests
             dir = dir.Parent;
         string root = dir?.FullName
             ?? throw new DirectoryNotFoundException("LuaToolsGui.sln not found above the test output.");
-        return File.ReadAllText(Path.Combine(root, "src", "LuaToolsGui", "Views", "SettingsView.xaml"));
+        return File.ReadAllText(Path.Combine(root, "src", "LuaToolsGui", "Views", "SettingsHubcapSection.xaml"));
     }
 
     [Fact]

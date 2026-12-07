@@ -1,0 +1,248 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.SettingsAccountSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- Settings → General → Account (1.10.2): the Discord session, or the sign-in call to action. The bot code
+         box (CodeBox) is focused from SettingsView's code-behind. Inherits SettingsViewModel. -->
+    <StackPanel>
+        <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
+            <ui:SymbolIcon
+                VerticalAlignment="Center"
+                FontSize="{DynamicResource FontSizeBody}"
+                Foreground="{StaticResource AccentBrush}"
+                Symbol="Person24" />
+            <TextBlock
+                Margin="{DynamicResource SpaceLeft8}"
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource TextMutedBrush}"
+                Style="{StaticResource TextBody}"
+                Text="{x:Static res:Strings.Settings_Section_Account}" />
+        </StackPanel>
+        <Border Margin="{DynamicResource SpaceTop8}" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <!-- Signed in -->
+                <StackPanel x:Name="SignedInPanel" Visibility="{Binding IsRealUser, Converter={StaticResource BoolToVis}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <!-- Avatar with an accent ring and a session dot. -->
+                        <Grid Width="48" Height="48" VerticalAlignment="Center">
+                            <Ellipse
+                                Stroke="{StaticResource AccentBrush}"
+                                StrokeThickness="2">
+                                <Ellipse.Fill>
+                                    <ImageBrush ImageSource="{Binding AvatarUrl}" Stretch="UniformToFill" />
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <Ellipse
+                                x:Name="SessionDot"
+                                Width="12"
+                                Height="12"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_Account_SessionActive}"
+                                Fill="{StaticResource SuccessBrush}"
+                                Stroke="{StaticResource SurfaceCardBrush}"
+                                StrokeThickness="2"
+                                ToolTip="{x:Static res:Strings.Settings_Account_SessionActive}" />
+                        </Grid>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceLeft12}"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource TextSubtitle}"
+                                Text="{Binding DisplayName}"
+                                TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                Foreground="{StaticResource TextMutedBrush}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{Binding Email}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{Binding Email}" />
+                            <Border
+                                x:Name="ConnectedBadge"
+                                Margin="{DynamicResource SpaceTop4}"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource BadgePillStyle}">
+                                <TextBlock Text="{x:Static res:Strings.Settings_Account_ConnectedBadge}" />
+                            </Border>
+                        </StackPanel>
+                        <ui:Button
+                            Grid.Column="2"
+                            Margin="{DynamicResource SpaceLeft12}"
+                            VerticalAlignment="Center"
+                            Command="{Binding SignOutCommand}"
+                            Content="{x:Static res:Strings.Settings_SignOut}"
+                            Icon="{ui:SymbolIcon SignOut24}" />
+                    </Grid>
+
+                    <Border
+                        Margin="{DynamicResource SpaceTop12}"
+                        Padding="{DynamicResource SpaceAll12}"
+                        Background="{StaticResource WarningTintBrush}"
+                        BorderBrush="{StaticResource WarningOutlineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource RadiusMedium}"
+                        Visibility="{Binding ShowBotLinkBanner, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_BotLink_Title}" />
+                                    <TextBlock
+                                        Margin="{DynamicResource SpaceTop4}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{x:Static res:Strings.Settings_BotLink_Body}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <ui:Button
+                                    Grid.Column="1"
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Top"
+                                    Command="{Binding DismissBotBannerCommand}"
+                                    Content="{x:Static res:Strings.Settings_BotLink_Dismiss}" />
+                            </Grid>
+                            <StackPanel Margin="{DynamicResource SpaceTop12}" Orientation="Horizontal">
+                                <ui:TextBox
+                                    Width="120"
+                                    CharacterCasing="Upper"
+                                    MaxLength="6"
+                                    PlaceholderText="{x:Static res:Strings.Settings_BotCode_Placeholder}"
+                                    Text="{Binding CodeInput, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:Button
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    Command="{Binding SignInWithCodeCommand}"
+                                    Content="{x:Static res:Strings.Settings_BotCode_Redeem}"
+                                    Icon="{ui:SymbolIcon Link24}"
+                                    IsEnabled="{Binding CanRedeemCode}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="{DynamicResource SpaceTop8}"
+                                AutomationProperties.LiveSetting="Assertive"
+                                Foreground="{StaticResource DangerBrush}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{Binding CodeError}"
+                                Visibility="{Binding CodeError, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Guest -->
+                <StackPanel x:Name="GuestPanel" Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
+                    <Border
+                        Margin="{DynamicResource SpaceBottom12}"
+                        Padding="{DynamicResource SpaceAll12}"
+                        Background="{StaticResource InfoTintBrush}"
+                        BorderBrush="{StaticResource InfoOutlineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource RadiusMedium}"
+                        Visibility="{Binding LoginRequiredMessage, Converter={StaticResource NullToCollapsed}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    FontSize="{DynamicResource FontSizeSubtitle}"
+                                    Foreground="{StaticResource InfoBrush}"
+                                    Symbol="Info24" />
+                                <TextBlock
+                                    Margin="{DynamicResource SpaceLeft8}"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.LiveSetting="Polite"
+                                    Style="{StaticResource TextBody}"
+                                    Text="{Binding LoginRequiredMessage}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft8}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_BotLink_Dismiss}"
+                                Command="{Binding DismissLoginRequiredCommand}"
+                                Content="✕"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{x:Static res:Strings.Settings_BotLink_Dismiss}" />
+                        </Grid>
+                    </Border>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource RowIconTileStyle}">
+                            <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="PersonCircle24" />
+                        </Border>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="{DynamicResource SpaceLeft12}"
+                            VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_BrowsingAsGuest}" />
+                            <TextBlock
+                                Style="{StaticResource TextCaption}"
+                                Text="{x:Static res:Strings.Settings_GuestHint}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:Button
+                            Grid.Column="2"
+                            Margin="{DynamicResource SpaceLeft12}"
+                            VerticalAlignment="Center"
+                            Appearance="Primary"
+                            Command="{Binding SignInCommand}"
+                            Content="{x:Static res:Strings.Settings_SignInDiscord}"
+                            Icon="{ui:SymbolIcon Person24}" />
+                    </Grid>
+
+                    <Border Margin="{DynamicResource SpaceTop12}" Style="{StaticResource RowDividerStyle}" />
+                    <TextBlock
+                        Margin="{DynamicResource SpaceTop12}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{x:Static res:Strings.Settings_BotCode_Hint}"
+                        TextWrapping="Wrap" />
+                    <StackPanel Margin="{DynamicResource SpaceTop8}" Orientation="Horizontal">
+                        <ui:TextBox
+                            x:Name="CodeBox"
+                            Width="120"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_BotCode_Placeholder}"
+                            CharacterCasing="Upper"
+                            MaxLength="6"
+                            PlaceholderText="{x:Static res:Strings.Settings_BotCode_Placeholder}"
+                            Text="{Binding CodeInput, UpdateSourceTrigger=PropertyChanged}" />
+                        <ui:Button
+                            Margin="{DynamicResource SpaceLeft8}"
+                            Command="{Binding SignInWithCodeCommand}"
+                            Content="{x:Static res:Strings.Settings_BotCode_Redeem}"
+                            Icon="{ui:SymbolIcon Key24}"
+                            IsEnabled="{Binding CanRedeemCode}" />
+                    </StackPanel>
+                    <TextBlock
+                        Margin="{DynamicResource SpaceTop8}"
+                        AutomationProperties.LiveSetting="Assertive"
+                        Foreground="{StaticResource DangerBrush}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{Binding CodeError}"
+                        Visibility="{Binding CodeError, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

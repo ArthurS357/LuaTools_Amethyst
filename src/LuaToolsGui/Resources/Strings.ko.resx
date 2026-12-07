@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>로그인하여 게임 및 수정 추가 기능을 잠금 해제하세요.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>로그인됨 ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>권장 설정 적용</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>모드: AmethystTool · FastFetch 켜짐</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>모드: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>우리의 유명한 플러그인 설치</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Steam 상점 페이지에 "Add via LuaTools" 버튼을 추가합니다.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>네, 좋아요</value></data>
@@ -1033,4 +1033,21 @@ Steam\config\stplug-in의 활성 .lua 파일만 삭제됩니다. 이 중 {1}개 
   <data name="Add_NoResults_Title" xml:space="preserve"><value>게임을 찾을 수 없습니다</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>철자를 확인하거나 App ID 또는 Steam/SteamDB 링크를 붙여넣거나, 아래에서 .zip/.lua를 가져오세요 (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>이 게임 선택</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>곧 만료</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>만료됨</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>설정된 키 없음</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>{0}일 남음</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>1일 남음</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>오늘 만료</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>{0}까지 유효</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>만료일 정보 없음</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>일일 할당량</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>오늘 {0} / {1}</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>키 변경</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · 연결됨</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>세션 활성</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>기본값: 꺼짐</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>세이브</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>아직 사용자 지정 폴더가 없습니다.</value></data>
 </root>

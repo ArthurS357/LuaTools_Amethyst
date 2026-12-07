@@ -10,7 +10,17 @@ namespace LuaToolsGui.ViewModels;
 
 /// <summary>A selectable UI language. <see cref="Tag"/> is the BCP-47 tag ("en", "zh-Hans") or null for
 /// "follow the system display language".</summary>
-public record LanguageOption(string Display, string? Tag);
+public record LanguageOption(string Display, string? Tag)
+{
+    /// <summary>Short code for the language badge ("PT-BR", "EN"). "System default" shows the language it
+    /// resolves to, by the same rule the app applies at startup.</summary>
+    public string Code => (Tag ?? Program.MatchOsLanguage(System.Globalization.CultureInfo.InstalledUICulture))
+        .ToUpperInvariant();
+
+    /// <summary>The picker uses an ItemTemplate, so ComboBox.Text (what UIA reads out and what type-to-search
+    /// matches) falls back to ToString: keep it the language name, not the record's member dump.</summary>
+    public override string ToString() => Display;
+}
 
 /// <summary>A selectable accent ramp. <see cref="Id"/> matches <c>Themes.AccentPalette.Id</c> and is what
 /// settings.json persists; <see cref="Display"/> is localised and must never be stored.</summary>
@@ -161,6 +171,13 @@ public partial class SettingsViewModel : ObservableObject
     partial void OnSelectedDnsModeChanged(DnsModeOption value)
     {
         if (value is not null) _settings.DnsMode = value.Mode;
+    }
+
+    /// <summary>One of the DNS option cards was picked.</summary>
+    [RelayCommand]
+    private void SelectDnsMode(DnsModeOption? option)
+    {
+        if (option is not null) SelectedDnsMode = option;
     }
 
     // ── Startup behavior ────────────────────────────────────────────
@@ -326,84 +343,6 @@ public partial class SettingsViewModel : ObservableObject
         AppliedAccentId = palette.Id;
         ApplyAccentPalette?.Invoke(palette);
     }
-
-    // ── Hubcap API key ──────────────────────────────────────────────
-    /// <summary>The key the user is typing/pasting. Starts blank — the saved key is never shown back.</summary>
-    [ObservableProperty] private string _hubcapKeyInput = "";
-
-    /// <summary>Status line under the key box (usage/expiry on success, or an error). Null = hidden.</summary>
-    [ObservableProperty] private string? _hubcapKeyStatus;
-
-    /// <summary>Colour for the status line: red on error, green on success. Holds a theme resource KEY
-    /// (resolved by ResourceKeyToBrushConverter), not a literal — see Themes/Colors.xaml.</summary>
-    [ObservableProperty] private string _hubcapKeyStatusColor = "SuccessBrush";
-    /// <summary>True when a key is saved in settings (drives the "Clear" button + "configured" label).</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowHubcapStats))]
-    [NotifyPropertyChangedFor(nameof(HubcapStatsPending))]
-    [NotifyPropertyChangedFor(nameof(HubcapStatsText))]
-    private bool _hubcapIsKeyConfigured;
-
-    /// <summary>True while validating (disables the buttons via <see cref="CanEditHubcapKey"/>).</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanEditHubcapKey))]
-    private bool _isValidatingHubcapKey;
-
-    public bool CanEditHubcapKey => !IsValidatingHubcapKey;
-
-    [ObservableProperty] private bool _isRefreshingHubcapStats;
-
-    /// <summary>Latest stats for the saved key. Null = not loaded / no key / error.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HubcapStatsDisplay))]
-    [NotifyPropertyChangedFor(nameof(HubcapStatsText))]
-    [NotifyPropertyChangedFor(nameof(HubcapStatsPending))]
-    [NotifyPropertyChangedFor(nameof(HubcapUsagePercent))]
-    [NotifyPropertyChangedFor(nameof(ShowHubcapStats))]
-    [NotifyPropertyChangedFor(nameof(HubcapExpiryWarning))]
-    [NotifyPropertyChangedFor(nameof(HubcapExpiryWarningColor))]
-    private HubcapStats? _hubcapStats;
-
-    /// <summary>"12 / 25 requests today" or "12 / 25 requests today · expires 2026-08-15".</summary>
-    public string? HubcapStatsDisplay =>
-        HubcapStats is not null ? FormatHubcapStats(HubcapStats) : null;
-
-    /// <summary>Progress bar fill 0.0–1.0.</summary>
-    public double HubcapUsagePercent =>
-        HubcapStats is { DailyLimit: > 0 } ? (double)HubcapStats.DailyUsage / HubcapStats.DailyLimit : 0;
-
-    /// <summary>Show the usage card whenever a key is configured. It renders a loading state until stats
-    /// arrive — never blank — so the section can't look broken while the fetch is in flight or after a
-    /// transient failure (the key input is collapsed once configured, so this card is the only content).</summary>
-    public bool ShowHubcapStats => HubcapIsKeyConfigured;
-
-    /// <summary>Stats not yet loaded for a configured key → show the "Loading…" placeholder + indeterminate bar.</summary>
-    public bool HubcapStatsPending => HubcapIsKeyConfigured && HubcapStats is null;
-
-    /// <summary>Placeholder text shown until real stats load.</summary>
-    public string HubcapStatsText => HubcapStatsDisplay ?? Resources.Strings.Common_Loading;
-
-    /// <summary>
-    /// Expiry state of the saved key, or null when there is nothing to say.
-    ///
-    /// <para>
-    /// Null covers three distinct situations that all warrant the same silence: no key, a stats call that
-    /// has not landed (or failed, which leaves <see cref="HubcapStats"/> null), and a key Hubcap reports
-    /// no expiry for. A warning about a key that is actually fine is worse than no warning at all — it
-    /// teaches the user to ignore the one that matters — so anything short of a parsed date shows nothing.
-    /// </para>
-    /// </summary>
-    private HubcapKeyExpiry? Expiry =>
-        HubcapStats is { } stats ? HubcapKeyExpiry.Evaluate(stats.ApiKeyExpiresAt, DateTimeOffset.UtcNow) : null;
-
-    /// <summary>The unprompted expiry warning, or null to show nothing. Drives both the wording and, via
-    /// NullToCollapsed, whether the row is on screen at all — one property, so the two cannot disagree.</summary>
-    public string? HubcapExpiryWarning => Expiry is { IsWarning: true } e ? DescribeExpiry(e) : null;
-
-    /// <summary>Theme resource KEY for the warning row (resolved by ResourceKeyToBrushConverter, same as
-    /// <see cref="HubcapKeyStatusColor"/>). Red once the key is dead, amber while it still works.</summary>
-    public string HubcapExpiryWarningColor =>
-        Expiry is { HasExpired: true } ? "DangerBrush" : "WarningBrush";
 
     /// <summary>Set by App so the guest "Sign in" button can run the Discord flow.</summary>
     public Func<Task>? RequestSignIn { get; set; }
@@ -609,7 +548,11 @@ public partial class SettingsViewModel : ObservableObject
     {
         CustomSaveFolders.Clear();
         foreach (var (appId, path) in _settings.AllCustomSaveFolders()) CustomSaveFolders.Add(new CustomSaveFolderRow(appId, path));
+        OnPropertyChanged(nameof(HasNoCustomSaveFolders));
     }
+
+    /// <summary>Drives the "no custom folders yet" line above the add bar.</summary>
+    public bool HasNoCustomSaveFolders => CustomSaveFolders.Count == 0;
 
     private bool CanAddCustomSaveFolder() => long.TryParse(NewCustomSaveAppId.Trim(), out long id) && id > 0;
 
@@ -670,134 +613,4 @@ public partial class SettingsViewModel : ObservableObject
         // same value, so no feedback loop.
         FastFetch = _settings.FastFetch;
     }
-
-    /// <summary>Re-fetch usage stats for the saved key. Silent no-op if no key is saved.</summary>
-    [RelayCommand]
-    private async Task RefreshHubcapStatsAsync(CancellationToken ct)
-    {
-        string? key = _settings.HubcapApiKey;
-        if (string.IsNullOrEmpty(key)) return;
-
-        IsRefreshingHubcapStats = true;
-        try
-        {
-            // A refresh that fails leaves the previous numbers up rather than blanking the card: stale
-            // usage is more useful than none, and the card is the only content once a key is configured.
-            var result = await _hubcap.GetStatsAsync(key, ct);
-            if (result is HubcapResult<HubcapStats>.Ok ok) HubcapStats = ok.Value;
-        }
-        catch (OperationCanceledException)
-        {
-            // Command re-run or cancelled — keep whatever stats are on screen rather than blanking them.
-        }
-        catch (Exception ex)
-        {
-            AppLog.Log($"Settings: Hubcap stats load failed: {ex.GetType().Name}: {ex.Message}");
-            HubcapStats = null;
-        }
-        finally
-        {
-            IsRefreshingHubcapStats = false;
-        }
-    }
-
-    /// <summary>Validate the typed key (format first, then a live stats call) and, if good, save it.</summary>
-    [RelayCommand]
-    private async Task ValidateAndSaveHubcapKeyAsync(CancellationToken ct)
-    {
-        string key = HubcapKeyInput.Trim();
-
-        if (!HubcapService.IsValidKeyFormat(key))
-        {
-            ShowHubcapStatus(Resources.Strings.Settings_HubcapKeyBad, isError: true);
-            return;
-        }
-
-        IsValidatingHubcapKey = true;
-        try
-        {
-            var result = await _hubcap.GetStatsAsync(key, ct);
-            if (result is not HubcapResult<HubcapStats>.Ok ok)
-            {
-                // The reason the result type exists. Saying "invalid key" for what was actually a dropped
-                // connection is what made users delete a working credential and go hunting for a new one.
-                ShowHubcapStatus(DescribeKeyFailure(result), isError: true);
-                return;
-            }
-
-            _settings.HubcapApiKey = key;
-            HubcapIsKeyConfigured = true;
-            HubcapKeyInput = "";
-            HubcapKeyStatus = null;
-            HubcapStats = ok.Value;
-            // DPAPI failed: the key works this session but was not written to disk. Say so.
-            if (_settings.HubcapKeyIsSessionOnly)
-                ShowHubcapStatus(Resources.Strings.Settings_HubcapKeySessionOnly, isError: true);
-        }
-        catch (OperationCanceledException)
-        {
-            // Cancelled mid-validation — nothing was saved, so just drop back to the input with no message.
-        }
-        finally
-        {
-            IsValidatingHubcapKey = false;
-        }
-    }
-
-    /// <summary>Forget the saved key and reset the status line.</summary>
-    [RelayCommand]
-    private void ClearHubcapKey()
-    {
-        _settings.HubcapApiKey = null;
-        // Availability answers were given for the key being removed. Leaving them cached would let the
-        // next key — or no key at all — inherit the previous one's view of what's downloadable.
-        _hubcap.ClearStatusCache();
-        HubcapIsKeyConfigured = false;
-        HubcapKeyInput = "";
-        HubcapKeyStatus = null;
-        HubcapStats = null;
-    }
-
-    /// <summary>Why a key check failed, in the user's language. Only reached for non-Ok results, so the
-    /// Ok arm is unreachable rather than merely unused — hence its throw.</summary>
-    private static string DescribeKeyFailure(HubcapResult<HubcapStats> result) => result switch
-    {
-        HubcapResult<HubcapStats>.Unauthorized => Resources.Strings.Settings_HubcapKeyRejected,
-        HubcapResult<HubcapStats>.Offline => Resources.Strings.Settings_HubcapKeyOffline,
-        HubcapResult<HubcapStats>.RateLimited => Resources.Strings.Settings_HubcapKeyRateLimited,
-        // NotFound and Failed both mean Hubcap answered but not with stats — the key itself is not
-        // implicated, so the wording stays the old non-committal one rather than blaming it.
-        _ => Resources.Strings.Settings_HubcapKeyError,
-    };
-
-    private void ShowHubcapStatus(string text, bool isError)
-    {
-        HubcapKeyStatus = text;
-        HubcapKeyStatusColor = isError ? "DangerBrush" : "SuccessBrush";
-    }
-
-    /// <summary>Wording for a key that is expired or nearly so. Only reached for <c>IsWarning</c> states,
-    /// so the "plenty of time left" case has no arm here rather than an unused one.</summary>
-    private static string DescribeExpiry(HubcapKeyExpiry expiry) => expiry switch
-    {
-        { HasExpired: true } => string.Format(Resources.Strings.Settings_HubcapExpiryExpired, expiry.ExpiresOn),
-        // Under 24 hours left. "expires in 0 days" is what the plural arm would produce, which is why this
-        // is a separate string rather than a special case of it.
-        { DaysRemaining: 0 } => string.Format(Resources.Strings.Settings_HubcapExpiryToday, expiry.ExpiresOn),
-        _ => string.Format(Resources.Strings.Settings_HubcapExpirySoon, expiry.DaysRemaining, expiry.ExpiresOn),
-    };
-
-    /// <summary>"4/10 today" — appends "· expires yyyy-MM-dd" when the key has an expiry.
-    ///
-    /// <para>
-    /// Goes through <see cref="HubcapKeyExpiry"/> rather than parsing the timestamp itself. It used to call
-    /// <c>DateTimeOffset.TryParse</c> with default styles on a value Hubcap sends without an offset, so the
-    /// date rendered here could differ by a day from the date the warning row is reasoning about.
-    /// </para>
-    /// </summary>
-    private static string FormatHubcapStats(HubcapStats stats) =>
-        HubcapKeyExpiry.Evaluate(stats.ApiKeyExpiresAt, DateTimeOffset.UtcNow) is { } expiry
-            ? string.Format(Resources.Strings.Settings_HubcapKeyOkExpiry,
-                stats.DailyUsage, stats.DailyLimit, expiry.ExpiresOn)
-            : string.Format(Resources.Strings.Settings_HubcapKeyOk, stats.DailyUsage, stats.DailyLimit);
 }

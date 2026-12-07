@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Přihlaste se a odemkněte přidávání her a oprav.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Přihlášeno ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Použít doporučená nastavení</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Režim: AmethystTool · FastFetch zapnutý</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Režim: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Nainstalovat náš slavný plugin</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Přidá tlačítko „Add via LuaTools“ na stránky obchodu Steam.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Ano, prosím</value></data>
@@ -1033,4 +1033,21 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Nebyly nalezeny žádné hry</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Zkontrolujte pravopis, vložte App ID nebo odkaz Steam/SteamDB, nebo níže importujte .zip/.lua (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Vybrat tuto hru</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Aktivní</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Brzy vyprší</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Vypršel</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Žádný klíč nenastaven</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Zbývá dní: {0}</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Zbývá 1 den</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Vyprší dnes</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Platný do {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Datum vypršení nebylo uvedeno</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Denní kvóta</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} dnes</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Vyměnit klíč</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Připojeno</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Relace aktivní</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Ve výchozím stavu vypnuto</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>ULOŽENÉ HRY</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Zatím žádné vlastní složky.</value></data>
 </root>

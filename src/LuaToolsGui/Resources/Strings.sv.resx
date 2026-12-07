@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Logga in för att låsa upp att lägga till spel och fixar.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Inloggad ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Tillämpa rekommenderade inställningar</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Läge: AmethystTool · FastFetch på</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Läge: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Installera vårt berömda plugin</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Lägger till knappen "Add via LuaTools" på Steams butikssidor.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Ja tack</value></data>
@@ -1033,4 +1033,21 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Inga spel hittades</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Kontrollera stavningen, klistra in ett App-ID eller en Steam/SteamDB-länk, eller importera en .zip/.lua nedan (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Välj det här spelet</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Går snart ut</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Utgången</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Ingen nyckel konfigurerad</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>{0} dagar kvar</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>1 dag kvar</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Går ut i dag</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Giltig till {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Inget utgångsdatum angivet</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Daglig kvot</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} i dag</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Byt nyckel</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Ansluten</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Session aktiv</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Av som standard</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>SPARFILER</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Inga anpassade mappar än.</value></data>
 </root>

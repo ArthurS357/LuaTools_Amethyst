@@ -64,7 +64,7 @@ public partial class SettingsView : UserControl
             _vm.SelectedCategory = SettingsCategory.General;
             UpdateLayout(); // the panel was collapsed: measure it first, or BringIntoView has nothing to scroll to
         }
-        CodeBox.BringIntoView();
-        CodeBox.Focus();
+        AccountSection.CodeBox.BringIntoView();
+        AccountSection.CodeBox.Focus();
     }
 }

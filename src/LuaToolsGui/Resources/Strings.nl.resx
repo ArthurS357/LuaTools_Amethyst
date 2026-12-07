@@ -158,7 +158,7 @@
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Meld je aan om het toevoegen van games en fixes te ontgrendelen.</value></data>
   <data name="Onboarding_SignedIn" xml:space="preserve"><value>Aangemeld ✓</value></data>
   <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Aanbevolen instellingen toepassen</value></data>
-  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Modus: AmethystTool · FastFetch aan</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Modus: AmethystTool</value></data>
   <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Installeer onze beroemde plug-in</value></data>
   <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Voegt de knop "Add via LuaTools" toe aan Steam-winkelpagina's.</value></data>
   <data name="Onboarding_Yes" xml:space="preserve"><value>Ja, graag</value></data>
@@ -1033,4 +1033,21 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Add_NoResults_Title" xml:space="preserve"><value>Geen games gevonden</value></data>
   <data name="Add_NoResults_Hint" xml:space="preserve"><value>Controleer de spelling, plak een App-ID of een Steam/SteamDB-link, of importeer hieronder een .zip/.lua (Ctrl+V).</value></data>
   <data name="Add_SelectGame" xml:space="preserve"><value>Deze game selecteren</value></data>
+  <data name="Settings_Hubcap_Status_Active" xml:space="preserve"><value>Actief</value></data>
+  <data name="Settings_Hubcap_Status_ExpiringSoon" xml:space="preserve"><value>Verloopt binnenkort</value></data>
+  <data name="Settings_Hubcap_Status_Expired" xml:space="preserve"><value>Verlopen</value></data>
+  <data name="Settings_Hubcap_Status_NoKey" xml:space="preserve"><value>Geen sleutel ingesteld</value></data>
+  <data name="Settings_Hubcap_DaysLeft" xml:space="preserve"><value>Nog {0} dagen</value></data>
+  <data name="Settings_Hubcap_OneDayLeft" xml:space="preserve"><value>Nog 1 dag</value></data>
+  <data name="Settings_Hubcap_ExpiresToday" xml:space="preserve"><value>Verloopt vandaag</value></data>
+  <data name="Settings_Hubcap_ValidUntil" xml:space="preserve"><value>Geldig tot {0}</value></data>
+  <data name="Settings_Hubcap_NoExpiry" xml:space="preserve"><value>Geen vervaldatum opgegeven</value></data>
+  <data name="Settings_Hubcap_DailyQuota" xml:space="preserve"><value>Daglimiet</value></data>
+  <data name="Settings_Hubcap_UsageToday" xml:space="preserve"><value>{0} / {1} vandaag</value></data>
+  <data name="Settings_Hubcap_ReplaceKey" xml:space="preserve"><value>Sleutel vervangen</value></data>
+  <data name="Settings_Account_ConnectedBadge" xml:space="preserve"><value>Discord · Verbonden</value></data>
+  <data name="Settings_Account_SessionActive" xml:space="preserve"><value>Sessie actief</value></data>
+  <data name="Settings_FastFetch_DefaultOff" xml:space="preserve"><value>Standaard uit</value></data>
+  <data name="Settings_Section_Saves" xml:space="preserve"><value>OPGESLAGEN SPELLEN</value></data>
+  <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Nog geen aangepaste mappen.</value></data>
 </root>
