@@ -892,6 +892,7 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Precisam de atenção: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>A cópia de segurança de manifests falhou</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} foi instalado, mas a cópia de segurança falhou: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Cópia de segurança de manifests de {0} guardada.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Instalado a partir da cópia de segurança</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>A fonte falhou, por isso {0} foi instalado a partir da sua cópia de segurança de manifests.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Remover jogo…</value></data>

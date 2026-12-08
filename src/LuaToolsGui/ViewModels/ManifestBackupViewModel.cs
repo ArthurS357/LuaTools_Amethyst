@@ -327,8 +327,5 @@ public sealed partial class ManifestBackupViewModel : ObservableObject
         CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_ImportResult,
         s.Imported, s.Promoted, s.Existing, s.Refused);
 
-    internal static string Describe(ManifestBackupSummary s) => string.Format(
-        CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_Result,
-        s.Count(ManifestBackupChange.New), s.Count(ManifestBackupChange.Updated),
-        s.Count(ManifestBackupChange.Unchanged), s.Failed, s.WithoutManifests.Count);
+    internal static string Describe(ManifestBackupSummary s) => ManifestBackupService.Describe(s);
 }

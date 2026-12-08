@@ -509,14 +509,14 @@ public sealed partial class ManifestBackupTests : IDisposable
 
     // ── Service + view model ────────────────────────────────────────
 
-    private (SettingsService Settings, ManifestBackupService Service) CreateService()
+    private (SettingsService Settings, ManifestBackupService Service) CreateService(ToastService? toasts = null)
     {
         var settings = new SettingsService(Path.Combine(_dir, "svc")) { SteamPathOverride = _steamRoot };
         var steam = new SteamService(settings);
         var installer = new LuaInstaller(steam, settings, new CacheService(Path.Combine(_dir, "svc-cache")),
             new LuaVault(() => steam.StPlugInDir, Path.Combine(_dir, "svc-vault")));
         var appList = new SteamAppListCache(Path.Combine(_dir, "applist.json"), new System.Net.Http.HttpClientHandler());
-        return (settings, new ManifestBackupService(settings, steam, installer, appList, new ToastService()));
+        return (settings, new ManifestBackupService(settings, steam, installer, appList, toasts ?? new ToastService()));
     }
 
     [Fact]
@@ -1669,5 +1669,220 @@ public sealed partial class ManifestBackupTests : IDisposable
             .Replace("\"creationTimeUtc\"", "\"unusedLegacyField\"", StringComparison.Ordinal);
         File.WriteAllText(Path.Combine(AppDir, ManifestBackupStore.MetadataFileName), legacy);
         ManifestBackupStore.ReadMetadata(AppDir, AppId)!.Manifests.Single().CreationTimeUtc.Should().BeNull();
+    }
+
+    // ── 1.10.6: success toast, catch-up pass, batch log ─────────────
+
+    private sealed class RecordingToast : ToastService
+    {
+        private readonly List<(string Title, string Message, bool Error)> _shown = [];
+
+        public (string Title, string Message, bool Error)[] Shown
+        {
+            get { lock (_shown) return [.. _shown]; }
+        }
+
+        public override void Show(string title, string message, bool error = false, TimeSpan? duration = null)
+        {
+            lock (_shown) _shown.Add((title, message, error));
+        }
+    }
+
+    private (SettingsService Settings, ManifestBackupService Service, RecordingToast Toast) ConfiguredService(string? folder = null)
+    {
+        var toast = new RecordingToast();
+        var (settings, service) = CreateService(toast);
+        settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        settings.ManifestBackupFolder = folder ?? _dest;
+        return (settings, service, toast);
+    }
+
+    private static async Task PostInstall(ManifestBackupService service)
+    {
+        service.OnInstalled(AppId);
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        while (service.IsBusyWith(AppId) && DateTime.UtcNow < deadline) await Task.Delay(20);
+        service.IsBusyWith(AppId).Should().BeFalse();
+    }
+
+    /// <summary>A vault path on a drive letter nothing is mounted on, or null when every letter is taken.</summary>
+    private static string? OfflineFolder() =>
+        Enumerable.Range('D', 23).Select(c => (char)c).Where(c => !Directory.Exists($"{c}:\\"))
+            .Select(c => $@"{c}:\BackupManifest").FirstOrDefault();
+
+    private static (string, string, bool) SavedToast => (
+        Resources.Strings.Settings_ManifestBackup_Title,
+        string.Format(System.Globalization.CultureInfo.CurrentCulture, Resources.Strings.ManifestBackup_Toast_Saved, AppId.ToString()),
+        false);
+
+    [Fact]
+    public async Task Post_install_toasts_a_new_or_updated_game_and_stays_silent_when_unchanged()
+    {
+        var (_, service, toast) = ConfiguredService();
+        using var _ = service;
+        WriteLua("addappid(386940)");
+
+        await PostInstall(service); // new
+        toast.Shown.Should().Equal(SavedToast);
+
+        await PostInstall(service); // unchanged
+        toast.Shown.Should().HaveCount(1);
+
+        WriteLua("addappid(386940)\n-- changed");
+        await PostInstall(service); // updated
+        toast.Shown.Should().Equal(SavedToast, SavedToast);
+    }
+
+    [Fact]
+    public async Task Post_install_failure_shows_only_the_error_toast()
+    {
+        var (_, service, toast) = ConfiguredService();
+        using var _ = service;
+
+        await PostInstall(service); // no lua in stplug-in
+
+        toast.Shown.Should().ContainSingle()
+            .Which.Should().Match<(string Title, string Message, bool Error)>(
+                t => t.Error && t.Title == Resources.Strings.ManifestBackup_Toast_Failed_Title);
+        service.DriveRetry.IsCompleted.Should().BeTrue("the drive is there, so there is nothing to wait for");
+    }
+
+    [Fact]
+    public async Task The_catch_up_pass_does_nothing_while_backup_is_off()
+    {
+        var toast = new RecordingToast();
+        var (_, service) = CreateService(toast);
+        using var _ = service;
+        WriteLua("addappid(386940)");
+
+        await service.CatchUpAsync();
+
+        toast.Shown.Should().BeEmpty();
+        Directory.Exists(_dest).Should().BeFalse();
+        service.DriveRetry.IsCompleted.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task The_catch_up_pass_toasts_the_totals_only_when_something_was_saved()
+    {
+        var (_, service, toast) = ConfiguredService();
+        using var _ = service;
+        WriteLua("addappid(386940)");
+
+        await service.CatchUpAsync();
+        await service.CatchUpAsync();
+
+        toast.Shown.Should().Equal((Resources.Strings.Settings_ManifestBackup_Title,
+            ManifestBackupViewModel.Describe(new ManifestBackupSummary(
+                [new ManifestBackupOutcome(AppId, ManifestBackupChange.New, 0, null)])),
+            false));
+    }
+
+    [Fact]
+    public async Task An_offline_drive_at_startup_is_only_logged_and_the_wait_ends_on_shutdown()
+    {
+        if (OfflineFolder() is not { } offline) return; // every letter mounted: nothing to simulate
+        var (_, service, toast) = ConfiguredService(offline);
+        WriteLua("addappid(386940)");
+
+        await service.CatchUpAsync();
+
+        toast.Shown.Should().BeEmpty();
+        TestLogRedirect.ReadLog().Should().Contain("WARN manifest backup: background pass failed: IOException");
+        service.DriveRetry.IsCompleted.Should().BeFalse();
+        service.Dispose();
+        await service.DriveRetry.WaitAsync(TimeSpan.FromSeconds(15));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task A_drive_that_comes_back_is_caught_up(bool alreadyInVault)
+    {
+        if (OfflineFolder() is not { } offline) return;
+        WriteLua("addappid(386940)");
+        if (alreadyInVault) BackupAll();
+        var (settings, service, toast) = ConfiguredService(offline);
+        using var _ = service;
+        service.DriveRetryInterval = TimeSpan.FromMilliseconds(20);
+
+        await PostInstall(service);
+        toast.Shown.Should().ContainSingle().Which.Error.Should().BeTrue();
+        service.DriveRetry.IsCompleted.Should().BeFalse();
+
+        settings.ManifestBackupFolder = _dest; // the configured destination is reachable again
+        await service.DriveRetry.WaitAsync(TimeSpan.FromSeconds(15));
+
+        File.Exists(ZipPath).Should().BeTrue();
+        toast.Shown.Skip(1).Should().HaveCount(alreadyInVault ? 0 : 1)
+            .And.OnlyContain(t => !t.Error && t.Title == Resources.Strings.Settings_ManifestBackup_Title);
+    }
+
+    [Fact]
+    public async Task The_catch_up_pass_waits_for_a_running_install_and_keeps_games_busy_meanwhile()
+    {
+        var settings = new SettingsService(Path.Combine(_dir, "busy"))
+        {
+            SteamPathOverride = _steamRoot,
+            ManifestBackupMode = ManifestBackupMode.LocalFolder,
+            ManifestBackupFolder = _dest,
+        };
+        var steam = new SteamService(settings);
+        var installer = new LuaInstaller(steam, settings, new CacheService(Path.Combine(_dir, "busy-cache")),
+            new LuaVault(() => steam.StPlugInDir, Path.Combine(_dir, "busy-vault")));
+        using var service = new ManifestBackupService(settings, steam, installer,
+            new SteamAppListCache(Path.Combine(_dir, "busy-applist.json"), new System.Net.Http.HttpClientHandler()),
+            new RecordingToast());
+        using var installing = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        installer.Installed += _ => { installing.Set(); release.Wait(TimeSpan.FromSeconds(15)); }; // inside the lock
+
+        string zip = Path.Combine(_dir, "busy.zip");
+        using (var a = ZipFile.Open(zip, ZipArchiveMode.Create))
+        using (var w = new StreamWriter(a.CreateEntry($"{AppId}.lua").Open()))
+            w.Write("addappid(386940)");
+        var install = Task.Run(() => installer.InstallZip(zip, AppId));
+        installing.Wait(TimeSpan.FromSeconds(15)).Should().BeTrue();
+
+        var catchUp = service.CatchUpAsync();
+        await Task.Delay(300);
+        catchUp.IsCompleted.Should().BeFalse();
+        service.IsBusyWith(620).Should().BeTrue("cleanup refuses every game while the batch holds the vault");
+        File.Exists(ZipPath).Should().BeFalse();
+
+        release.Set();
+        await install;
+        await catchUp.WaitAsync(TimeSpan.FromSeconds(15));
+        File.Exists(ZipPath).Should().BeTrue();
+        service.IsBusyWith(620).Should().BeFalse();
+    }
+
+    [Fact]
+    public void A_pass_without_the_app_list_keeps_the_stored_game_name()
+    {
+        WriteLua("addappid(386940)");
+        BackupAll(); // names the game "Test Game"
+        WriteLua("addappid(386940)\n-- changed");
+
+        ManifestBackupStore.BackupOne(AppId, StPlugIn, DepotCache, _dest, name: null)
+            .Change.Should().Be(ManifestBackupChange.Updated);
+
+        ManifestBackupStore.ReadMetadata(AppDir, AppId)!.Name.Should().Be("Test Game");
+    }
+
+    [Fact]
+    public async Task The_batch_logs_its_totals_and_each_failed_game()
+    {
+        var (_, service, _) = ConfiguredService();
+        using var __ = service;
+        for (long id = 990001; id <= 990007; id++)
+            File.WriteAllText(Path.Combine(StPlugIn, $"{id}.lua"), $"addappid({id})");
+        File.WriteAllText(Path.Combine(StPlugIn, "990666.lua"), "os.execute(\"x\")");
+
+        await service.BackupAllAsync(null, CancellationToken.None);
+
+        var log = TestLogRedirect.ReadLog();
+        log.Should().Contain("manifest backup: batch: 7 new, 0 updated, 0 unchanged, 1 failed, 7 without manifests");
+        log.Should().Contain("WARN manifest backup: batch: 990666 failed:");
     }
 }

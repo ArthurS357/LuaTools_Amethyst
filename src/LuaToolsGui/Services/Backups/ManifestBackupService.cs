@@ -44,7 +44,11 @@ public sealed record ManifestCoverage(int Installed, IReadOnlyList<long> Missing
 /// network: the backup is built from the lua in stplug-in and the manifests already in depotcache.</para>
 ///
 /// <para><b>A backup never breaks an install.</b> The post-install pass runs on its own thread after the install
-/// has finished; any failure is logged and shown as a warning toast, and the installed game is left alone.</para>
+/// has finished; any failure is logged and shown as a warning toast, and the installed game is left alone.
+/// A game that is new or changed in the vault gets a short confirmation toast; an unchanged one is silent.</para>
+///
+/// <para><b>Missed backups are caught up</b> by <see cref="CatchUpAsync"/>: once at startup, and again when a
+/// destination drive that was offline comes back.</para>
 /// </remarks>
 public sealed class ManifestBackupService : IDisposable
 {
@@ -163,11 +167,14 @@ public sealed class ManifestBackupService : IDisposable
             await EnterGateAsync(linked.Token);
             try
             {
-                return await Task.Run(() =>
-                    ActiveFolder is { } dest
-                        ? ManifestBackupStore.BackupAll(plug, depot, dest, _appList.GetName, progress, linked.Token)
-                        : null,
-                    linked.Token);
+                var summary = await Task.Run(() =>
+                {
+                    if (ActiveFolder is not { } dest) return null;
+                    _installer.WaitForInstallsToSettle(linked.Token); // let a running install finish extracting
+                    return ManifestBackupStore.BackupAll(plug, depot, dest, _appList.GetName, progress, linked.Token);
+                }, linked.Token);
+                if (summary is not null) LogSummary(summary);
+                return summary;
             }
             finally
             {
@@ -176,6 +183,75 @@ public sealed class ManifestBackupService : IDisposable
             }
         }
         finally { Interlocked.Decrement(ref _batchRuns); }
+    }
+
+    private static void LogSummary(ManifestBackupSummary s)
+    {
+        AppLog.Log($"manifest backup: batch: {s.Count(ManifestBackupChange.New)} new, " +
+                   $"{s.Count(ManifestBackupChange.Updated)} updated, {s.Count(ManifestBackupChange.Unchanged)} unchanged, " +
+                   $"{s.Failed} failed, {s.WithoutManifests.Count} without manifests");
+        foreach (var g in s.Games.Where(static g => g.Failed))
+            AppLog.Log($"WARN manifest backup: batch: {g.AppId} failed: {g.Error}");
+    }
+
+    /// <summary>The batch totals as the user reads them (Settings status line and the catch-up toast).</summary>
+    internal static string Describe(ManifestBackupSummary s) => string.Format(
+        CultureInfo.CurrentCulture, Resources.Strings.Settings_ManifestBackup_Result,
+        s.Count(ManifestBackupChange.New), s.Count(ManifestBackupChange.Updated),
+        s.Count(ManifestBackupChange.Unchanged), s.Failed, s.WithoutManifests.Count);
+
+    /// <summary>
+    /// Unattended "back up everything": at startup and once the vault's drive is back. Speaks only when
+    /// something was saved; failures go to the log. Never throws. Goes through <see cref="BackupAllAsync"/>, so
+    /// it holds the pass gate and game cleanup sees every game as busy while it runs.
+    /// </summary>
+    public async Task CatchUpAsync()
+    {
+        try
+        {
+            if (await BackupAllAsync(null, ShutdownToken) is not { } summary) return;
+            if (summary.Failed > 0) RetryWhenDriveReturns();
+            if (summary.Count(ManifestBackupChange.New) + summary.Count(ManifestBackupChange.Updated) > 0)
+                Toast(Resources.Strings.Settings_ManifestBackup_Title, Describe(summary), duration: TimeSpan.FromSeconds(6));
+        }
+        catch (OperationCanceledException)
+        {
+            // App shutting down.
+        }
+        catch (Exception ex)
+        {
+            AppLog.Log($"WARN manifest backup: background pass failed: {ex.GetType().Name}: {ex.Message}");
+            RetryWhenDriveReturns();
+        }
+    }
+
+    /// <summary>The pending "wait for the drive, then catch up" task; completed when none is waiting.</summary>
+    internal Task DriveRetry { get; private set; } = Task.CompletedTask;
+
+    /// <remarks>ponytail: polling once a minute; a device-arrival notification if the delay ever matters.</remarks>
+    internal TimeSpan DriveRetryInterval { get; set; } = TimeSpan.FromMinutes(1);
+
+    private int _waitingForDrive;
+
+    private bool IsDriveOffline() =>
+        IsConfigured && !ManifestBackupStore.IsDriveAvailable(_settings.ManifestBackupFolder!);
+
+    /// <summary>After a pass failed: if that is because the drive is gone, wait for it (one waiter at a time).</summary>
+    private void RetryWhenDriveReturns()
+    {
+        var ct = ShutdownToken;
+        if (ct.IsCancellationRequested || !IsDriveOffline() || Interlocked.Exchange(ref _waitingForDrive, 1) == 1) return;
+        DriveRetry = Task.Run(async () =>
+        {
+            try
+            {
+                do await Task.Delay(DriveRetryInterval, ct);
+                while (IsDriveOffline());
+            }
+            catch (OperationCanceledException) { return; }
+            finally { Volatile.Write(ref _waitingForDrive, 0); }
+            await CatchUpAsync();
+        }, CancellationToken.None);
     }
 
     /// <summary><see cref="LuaInstaller.Installed"/> handler: queue a background backup of that game.</summary>
@@ -193,6 +269,7 @@ public sealed class ManifestBackupService : IDisposable
         var ct = ShutdownToken;
         try
         {
+            ManifestBackupOutcome outcome;
             // Gate FIRST (async, no thread held), then the blocking barrier: a burst of installs parks at most
             // one pool thread on the install lock instead of one per install.
             await EnterGateAsync(ct);
@@ -203,15 +280,22 @@ public sealed class ManifestBackupService : IDisposable
                 if (ActiveFolder is not { } dest || _steam.StPlugInDir is not { } plug || _steam.DepotCacheDir is not { } depot)
                     return;
 
-                var outcome = ManifestBackupStore.BackupOne(appId, plug, depot, dest, _appList.GetName(appId));
-                if (outcome.Error is { } error) Warn(appId, error);
-                else
-                {
-                    InvalidateCatalog();
-                    AppLog.Log($"manifest backup: {appId} {outcome.Change} ({outcome.ManifestCount} manifest(s))");
-                }
+                outcome = ManifestBackupStore.BackupOne(appId, plug, depot, dest, _appList.GetName(appId));
+                if (!outcome.Failed) InvalidateCatalog();
             }
             finally { _gate.Release(); }
+
+            // Reported outside the gate: ToastService marshals synchronously to the UI thread.
+            if (outcome.Error is { } error)
+            {
+                RetryWhenDriveReturns();
+                Warn(appId, error);
+                return;
+            }
+            AppLog.Log($"manifest backup: {appId} {outcome.Change} ({outcome.ManifestCount} manifest(s))");
+            if (outcome.Change is ManifestBackupChange.New or ManifestBackupChange.Updated)
+                Toast(Resources.Strings.Settings_ManifestBackup_Title,
+                    string.Format(CultureInfo.CurrentCulture, Resources.Strings.ManifestBackup_Toast_Saved, NameOf(appId)));
         }
         catch (OperationCanceledException)
         {
@@ -219,6 +303,7 @@ public sealed class ManifestBackupService : IDisposable
         }
         catch (Exception ex)
         {
+            RetryWhenDriveReturns();
             Warn(appId, ex.Message); // a thread-pool task: an escaping exception would go unobserved
         }
         finally
@@ -616,16 +701,17 @@ public sealed class ManifestBackupService : IDisposable
     private void Warn(long appId, string error)
     {
         AppLog.Log($"WARN manifest backup: {appId} failed (install kept): {error}");
-        try
-        {
-            string name = _appList.GetName(appId) ?? appId.ToString(CultureInfo.InvariantCulture);
-            _toasts.Show(Resources.Strings.ManifestBackup_Toast_Failed_Title,
-                string.Format(CultureInfo.CurrentCulture, Resources.Strings.ManifestBackup_Toast_Failed, name, error),
-                error: true, duration: TimeSpan.FromSeconds(8));
-        }
-        catch (Exception ex)
-        {
-            AppLog.Log($"manifest backup: warning toast failed: {ex.GetType().Name}: {ex.Message}");
-        }
+        Toast(Resources.Strings.ManifestBackup_Toast_Failed_Title,
+            string.Format(CultureInfo.CurrentCulture, Resources.Strings.ManifestBackup_Toast_Failed, NameOf(appId), error),
+            error: true, duration: TimeSpan.FromSeconds(8));
+    }
+
+    private string NameOf(long appId) => _appList.GetName(appId) ?? appId.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>Called from fire-and-forget tasks, so it must never throw itself.</summary>
+    private void Toast(string title, string message, bool error = false, TimeSpan? duration = null)
+    {
+        try { _toasts.Show(title, message, error, duration); }
+        catch (Exception ex) { AppLog.Log($"manifest backup: toast failed: {ex.GetType().Name}: {ex.Message}"); }
     }
 }

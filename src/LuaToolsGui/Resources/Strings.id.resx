@@ -892,6 +892,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Perlu perhatian: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Cadangan manifest gagal</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} sudah terpasang, tetapi pencadangannya gagal: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Cadangan manifest untuk {0} tersimpan.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Dipasang dari cadangan</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>Sumber gagal, jadi {0} dipasang dari cadangan manifest Anda.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Hapus game…</value></data>

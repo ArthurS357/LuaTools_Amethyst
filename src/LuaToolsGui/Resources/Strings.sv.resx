@@ -892,6 +892,7 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Behöver åtgärdas: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Manifest-säkerhetskopian misslyckades</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} installerades, men säkerhetskopian misslyckades: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Manifest-säkerhetskopian av {0} har sparats.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Installerat från säkerhetskopia</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>Källan misslyckades, så {0} installerades från din manifest-säkerhetskopia.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Ta bort spel…</value></data>

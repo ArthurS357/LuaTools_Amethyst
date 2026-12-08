@@ -899,6 +899,7 @@ public static class Strings
     public static string Settings_ManifestBackup_VerifyAttention => Get(nameof(Settings_ManifestBackup_VerifyAttention));
     public static string ManifestBackup_Toast_Failed_Title => Get(nameof(ManifestBackup_Toast_Failed_Title));
     public static string ManifestBackup_Toast_Failed => Get(nameof(ManifestBackup_Toast_Failed));
+    public static string ManifestBackup_Toast_Saved => Get(nameof(ManifestBackup_Toast_Saved));
     public static string ManifestBackup_Toast_Restored_Title => Get(nameof(ManifestBackup_Toast_Restored_Title));
     public static string ManifestBackup_Toast_Restored => Get(nameof(ManifestBackup_Toast_Restored));
     public static string Manage_RemoveGame => Get(nameof(Manage_RemoveGame));

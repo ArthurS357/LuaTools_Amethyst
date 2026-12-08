@@ -253,7 +253,7 @@ public static class ManifestBackupStore
 
             // metadata.json goes LAST: it is the commit marker. A crash before it leaves the old metadata, whose
             // zip hash no longer matches, so a restore refuses the half-written state instead of trusting it.
-            var meta = new ManifestBackupMetadata(ManifestBackupMetadata.CurrentSchema, appId, name,
+            var meta = new ManifestBackupMetadata(ManifestBackupMetadata.CurrentSchema, appId, name ?? stored?.Name,
                 DateTime.UtcNow, luaSha, zipSha, recorded,
                 ZipSizeBytes: zipSize, ManifestCount: recorded.Count, HasManifests: recorded.Count > 0);
             WriteCommitMarker(Path.Combine(appDir, MetadataFileName), JsonSerializer.Serialize(meta, Json));
@@ -835,9 +835,13 @@ public static class ManifestBackupStore
             throw new ArgumentException("The manifest backup folder is not an acceptable destination.", nameof(destRoot));
         // An unmounted drive (Google Drive not running, USB disk unplugged) fails the pass once, up front, instead
         // of every game failing with a path error.
-        if (Path.GetPathRoot(destRoot) is { Length: > 0 } root && !Directory.Exists(root))
+        if (!IsDriveAvailable(destRoot))
             throw new IOException("The manifest backup folder's drive is not available (offline or not mounted).");
     }
+
+    /// <summary>False while the destination's drive (or share) is not mounted.</summary>
+    internal static bool IsDriveAvailable(string destRoot) =>
+        Path.GetPathRoot(destRoot) is not { Length: > 0 } root || Directory.Exists(root);
 
     /// <summary>True for a symlink or junction. Deliberately NOT every reparse point: OneDrive / Google Drive
     /// placeholders are reparse points too (cloud tags), and a synced folder is the main use of this feature.</summary>

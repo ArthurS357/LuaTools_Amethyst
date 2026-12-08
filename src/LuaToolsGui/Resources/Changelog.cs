@@ -29,6 +29,16 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.10.6", "2026-12-08",
+            "Internal build: the manifest backup now tells you when it saves a game, and catches up on backups it missed.",
+            [
+                "A short notice confirms when the backup of a newly installed or changed game is saved. An unchanged game stays silent, and a failure still warns you.",
+                "When the app starts it runs one background backup pass over your installed games, after first-run setup and the startup Steam check. It speaks only if something new or changed was saved.",
+                "If the backup drive is offline, the app waits for it and catches up when it comes back. At startup this is only written to the log.",
+                "Because of the catch-up pass, a lua you edited or switched in Builds is saved to the vault the next time the app starts, as pressing Back up already did.",
+                "Every full backup now writes its totals to the log.",
+                "No new network request.",
+            ]),
         new("1.10.5", "2026-12-07",
             "Public release: everything since 1.10.0 (the 1.10.1 to 1.10.3 internal builds): the AmethystTool v1.8.1 engine, a redesigned Add page and Settings, an offline health scan, and a security, performance and accessibility pass.",
             [

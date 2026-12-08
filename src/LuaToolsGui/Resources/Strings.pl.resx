@@ -892,6 +892,7 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Wymagają uwagi: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Kopia manifestów nie powiodła się</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>Gra {0} została zainstalowana, ale jej kopia nie powiodła się: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Zapisano kopię manifestów gry {0}.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Zainstalowano z kopii</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>Źródło zawiodło, więc gra {0} została zainstalowana z Twojej kopii manifestów.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Usuń grę…</value></data>

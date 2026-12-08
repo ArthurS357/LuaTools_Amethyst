@@ -892,6 +892,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Требуют внимания: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Не удалось создать резервную копию манифестов</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} установлена, но создать её резервную копию не удалось: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Резервная копия манифестов для {0} сохранена.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Установлено из резервной копии</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>Источник не сработал, поэтому {0} установлена из вашей резервной копии манифестов.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Удалить игру…</value></data>

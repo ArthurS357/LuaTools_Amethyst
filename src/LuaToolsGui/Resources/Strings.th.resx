@@ -892,6 +892,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>ต้องตรวจสอบ: {0}</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>สำรองข้อมูล manifest ล้มเหลว</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>ติดตั้ง {0} แล้ว แต่การสำรองข้อมูลล้มเหลว: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>บันทึกข้อมูลสำรอง manifest ของ {0} แล้ว</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>ติดตั้งจากข้อมูลสำรอง</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>แหล่งที่มาล้มเหลว จึงติดตั้ง {0} จากข้อมูลสำรอง manifest ของคุณ</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>ลบเกม…</value></data>

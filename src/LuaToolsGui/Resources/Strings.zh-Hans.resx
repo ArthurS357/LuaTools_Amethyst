@@ -912,6 +912,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>需要处理：{0}。</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>清单备份失败</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} 已安装，但备份失败：{1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>已保存 {0} 的清单备份。</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>已从备份安装</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>下载源失败，已从你的清单备份安装 {0}。</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>移除游戏…</value></data>

@@ -918,6 +918,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>تحتاج إلى انتباه: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>فشل النسخ الاحتياطي لملفات manifest</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>تم تثبيت {0}، لكن نسخها الاحتياطي فشل: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>تم حفظ النسخة الاحتياطية لملفات manifest الخاصة بـ {0}.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>تم التثبيت من النسخة الاحتياطية</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>فشل المصدر، لذا تم تثبيت {0} من نسختك الاحتياطية لملفات manifest.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>إزالة اللعبة…</value></data>

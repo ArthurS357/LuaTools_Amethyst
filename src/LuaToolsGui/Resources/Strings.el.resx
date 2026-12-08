@@ -892,6 +892,7 @@ SHA-256 {3}
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Χρειάζονται προσοχή: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Το αντίγραφο ασφαλείας manifest απέτυχε</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>Το {0} εγκαταστάθηκε, αλλά το αντίγραφό του απέτυχε: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Το αντίγραφο ασφαλείας manifest για το {0} αποθηκεύτηκε.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Εγκαταστάθηκε από αντίγραφο</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>Η πηγή απέτυχε, οπότε το {0} εγκαταστάθηκε από το αντίγραφο ασφαλείας manifest.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Κατάργηση παιχνιδιού…</value></data>

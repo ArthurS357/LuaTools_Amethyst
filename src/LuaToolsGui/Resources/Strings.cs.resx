@@ -892,6 +892,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Vyžaduje pozornost: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Záloha manifestů selhala</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} byla nainstalována, ale její záloha selhala: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Záloha manifestů pro {0} byla uložena.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Nainstalováno ze zálohy</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>Zdroj selhal, proto byla {0} nainstalována z vaší zálohy manifestů.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Odebrat hru…</value></data>

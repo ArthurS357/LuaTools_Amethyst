@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.10.6 · 2026-12-08 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.10.5` publica (que segue como `Latest`). Corrige a falta de retorno do backup de manifests e recupera backups perdidos. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.
+
+### Backup de manifests
+
+- **Aviso de sucesso apos instalar:** um toast confirma o backup quando o jogo e novo ou mudou no cofre. Jogo inalterado fica mudo; falha continua com o toast de erro. Chave nova `ManifestBackup_Toast_Saved` (30 idiomas).
+- **Recuperacao em segundo plano:** uma passada de backup geral roda na inicializacao (depois do fluxo inicial da Steam e do primeiro uso) e quando o drive de destino volta apos ficar offline (checagem a cada 1 minuto). Toast so quando ha novos ou atualizados; drive offline no inicio vai so para o log.
+- **Efeito a conhecer:** um `.lua` editado ou trocado na aba Builds passa a ir para o cofre na proxima inicializacao, como o botao *Fazer backup* ja fazia.
+- **Log:** todo backup geral grava uma linha com novos, atualizados, inalterados, falhas e jogos sem manifest, mais uma linha por jogo que falhou.
+- O backup geral agora espera uma instalacao em andamento terminar antes de ler a `stplug-in`.
+
 ## 1.10.5 · 2026-12-07 (release publica, `Latest`)
 
 Release publica que sucede a `v1.10.0`: consolida as builds internas `1.10.1`, `1.10.2` e `1.10.3` (detalhadas abaixo). Nao existe `1.10.4`. Nenhuma request de rede nova, nenhum pacote NuGet novo; a unica URL de download que muda e a do pacote oficial do `AmethystTool v1.8.1`.

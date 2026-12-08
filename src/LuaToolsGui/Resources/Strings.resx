@@ -927,6 +927,7 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Settings_ManifestBackup_VerifyAttention" xml:space="preserve"><value>Needs attention: {0}.</value></data>
   <data name="ManifestBackup_Toast_Failed_Title" xml:space="preserve"><value>Manifest backup failed</value></data>
   <data name="ManifestBackup_Toast_Failed" xml:space="preserve"><value>{0} was installed, but its backup failed: {1}</value></data>
+  <data name="ManifestBackup_Toast_Saved" xml:space="preserve"><value>Manifest backup saved for {0}.</value></data>
   <data name="ManifestBackup_Toast_Restored_Title" xml:space="preserve"><value>Installed from backup</value></data>
   <data name="ManifestBackup_Toast_Restored" xml:space="preserve"><value>The source failed, so {0} was installed from your manifest backup.</value></data>
   <data name="Manage_RemoveGame" xml:space="preserve"><value>Remove game…</value></data>

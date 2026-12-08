@@ -320,28 +320,55 @@ public partial class App : Application
 
             // Wait until first-run onboarding completes before scanning so fresh installs do not
             // store a pre-onboarding report; re-scan quietly once onboarding finishes.
-            if (main.Onboarding.IsOpen || !cache.OnboardingComplete)
-            {
-                void OnOnboardingChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
-                {
-                    if (e.PropertyName == nameof(OnboardingViewModel.IsOpen)
-                        && !main.Onboarding.IsOpen
-                        && cache.OnboardingComplete)
-                    {
-                        main.Onboarding.PropertyChanged -= OnOnboardingChanged;
-                        _ = healthScan.RunStartupScanAsync(isBlocked);
-                    }
-                }
-                main.Onboarding.PropertyChanged += OnOnboardingChanged;
-                return;
-            }
-
-            await healthScan.RunStartupScanAsync(isBlocked);
+            await AfterOnboardingAsync(main, cache, () => healthScan.RunStartupScanAsync(isBlocked));
         }
         catch (Exception ex)
         {
             AppLog.Log($"startup: local health scan failed: {ex.GetType().Name}: {ex.Message}");
         }
+    }
+
+    /// <summary>Back up whatever an earlier session missed (drive offline, app closed mid-backup), once the
+    /// startup Steam flow has settled and never on top of onboarding. Nothing happens while backup is off.</summary>
+    private async Task RunStartupManifestBackupAsync(MainViewModel main, Task startupSteamFlow, bool windowShown)
+    {
+        try
+        {
+            await startupSteamFlow;
+            var backups = _host.Services.GetRequiredService<Services.Backups.ManifestBackupService>();
+            if (!backups.IsConfigured) return;
+            await AfterOnboardingAsync(main, _host.Services.GetRequiredService<CacheService>(), async () =>
+            {
+                // Names for new backups. Only with the window up, where Home loads the list anyway and this joins
+                // that load: a tray start must not gain a network request.
+                if (windowShown) await _host.Services.GetRequiredService<SteamAppListCache>().EnsureLoadedAsync();
+                // Off the UI thread: probing an offline network share can block for its whole timeout.
+                await Task.Run(backups.CatchUpAsync);
+            });
+        }
+        catch (Exception ex)
+        {
+            AppLog.Log($"startup: manifest backup pass failed: {ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
+    /// <summary>Run <paramref name="run"/> now, or once first-run onboarding completes.</summary>
+    private static Task AfterOnboardingAsync(MainViewModel main, CacheService cache, Func<Task> run)
+    {
+        if (!main.Onboarding.IsOpen && cache.OnboardingComplete) return run();
+
+        void OnOnboardingChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(OnboardingViewModel.IsOpen)
+                && !main.Onboarding.IsOpen
+                && cache.OnboardingComplete)
+            {
+                main.Onboarding.PropertyChanged -= OnOnboardingChanged;
+                _ = run();
+            }
+        }
+        main.Onboarding.PropertyChanged += OnOnboardingChanged;
+        return Task.CompletedTask;
     }
 
     /// <summary>Set by OnStartup to <see cref="RunUpdateFlowAsync"/> so non-UI callers (e.g. the
@@ -1375,6 +1402,8 @@ public partial class App : Application
             && Program.StartupUrl is not null
             && !_host.Services.GetRequiredService<SettingsService>().WantsResidentTrayApp;
 
+        // Stays completed on a silent start, which runs no Steam flow.
+        Task startupSteamFlow = Task.CompletedTask;
         if (silentStartup)
         {
             window.StartSilent();
@@ -1387,11 +1416,15 @@ public partial class App : Application
             // Stop Steam, run setup if there is any, then offer Steam back. Deliberately NOT awaited: the
             // stop has a ten-second grace period, and blocking startup on it would delay the protocol
             // handler and the update flow below behind a window the user can already see and click.
-            Task startupSteamFlow = RunStartupSteamFlowAsync(window, main);
+            startupSteamFlow = RunStartupSteamFlowAsync(window, main);
 
             // Background 100% offline local health scan (runs once the Steam flow settles).
             _ = RunStartupHealthScanAsync(window, main, healthScanVm, startupSteamFlow);
         }
+
+        // Manifest backup catch-up. A one-shot silent install exits right after, so it skips this.
+        if (!_exitAfterSilentInstall)
+            _ = RunStartupManifestBackupAsync(main, startupSteamFlow, windowShown: !silentStartup);
 
         if (url is not null)
             HandleProtocolUrl(url);

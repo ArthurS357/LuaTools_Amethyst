@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.10.5");
+        AppVersion.Current.Should().Be("1.10.6");
     }
 
     [Fact]
@@ -53,6 +53,21 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_10_6_entry_names_the_backup_notice_and_catch_up()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.10.6");
+        entry.Released.Should().Be("2026-12-08");
+        entry.Summary.Should().ContainEquivalentOf("Internal build");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("unchanged game stays silent");
+        text.Should().ContainEquivalentOf("background backup pass");
+        text.Should().ContainEquivalentOf("drive is offline");
+        text.Should().ContainEquivalentOf("Builds");                    // what the pass also picks up
+        text.Should().ContainEquivalentOf("No new network request");
     }
 
     [Fact]
