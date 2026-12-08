@@ -26,10 +26,14 @@ public sealed record ManifestBackupRestoreResult(
 /// <summary>Installed games against the vault: how many are installed and which have no backup yet.</summary>
 public sealed record ManifestCoverage(int Installed, IReadOnlyList<long> Missing)
 {
+    /// <summary>"Steamworks Common Redistributables": Steam installs it beside the games, but it is a bundle of
+    /// runtimes with no game to back up and no package the exporter could build.</summary>
+    private const long SteamworksRedistributables = 228980;
+
     public static ManifestCoverage From(IEnumerable<long> installed, IEnumerable<long> backedUp)
     {
         var have = backedUp.ToHashSet();
-        var all = installed.Distinct().ToList();
+        var all = installed.Where(static id => id != SteamworksRedistributables).Distinct().ToList();
         return new(all.Count, [.. all.Where(id => !have.Contains(id)).Order()]);
     }
 }
@@ -646,9 +650,14 @@ public sealed class ManifestBackupService : IDisposable
         {
             if (ActiveFolder is not { } dest) return null;
             var (games, failed) = new SteamLibraryService(_steam).ScanFullyInstalled();
-            if (failed && games.Count == 0) return null;
-            return ManifestCoverage.From(games.Select(static g => g.AppId),
+            var coverage = ManifestCoverage.From(games.Select(static g => g.AppId),
                 ManifestBackupStore.LoadOrScanIndex(dest).Games.Select(static g => g.AppId));
+            // A partial read that found no game is "unknown", not "nothing is missing".
+            if (failed && coverage.Installed == 0) return null;
+            if (coverage.Missing.Count > 0)
+                AppLog.Log($"manifest backup: coverage: {coverage.Missing.Count} of {coverage.Installed} installed " +
+                           $"game(s) without a backup: {string.Join(", ", coverage.Missing)}");
+            return coverage;
         }, linked.Token);
     }
 

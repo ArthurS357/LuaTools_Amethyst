@@ -37,6 +37,7 @@ public static class Changelog
                 "If the backup drive is offline, the app waits for it and catches up when it comes back. At startup this is only written to the log.",
                 "Because of the catch-up pass, a lua you edited or switched in Builds is saved to the vault the next time the app starts, as pressing Back up already did.",
                 "Every full backup now writes its totals to the log.",
+                "Verify no longer reports Steamworks Common Redistributables (228980) as an installed game without a backup, and the App IDs of games that really are missing are written to the log.",
                 "No new network request.",
             ]),
         new("1.10.5", "2026-12-07",

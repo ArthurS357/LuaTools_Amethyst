@@ -67,6 +67,7 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("background backup pass");
         text.Should().ContainEquivalentOf("drive is offline");
         text.Should().ContainEquivalentOf("Builds");                    // what the pass also picks up
+        text.Should().ContainEquivalentOf("228980");                    // redistributables are not a game
         text.Should().ContainEquivalentOf("No new network request");
     }
 

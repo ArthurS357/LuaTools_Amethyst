@@ -11,6 +11,7 @@ Build interna sobre a `v1.10.5` publica (que segue como `Latest`). Corrige a fal
 - **Efeito a conhecer:** um `.lua` editado ou trocado na aba Builds passa a ir para o cofre na proxima inicializacao, como o botao *Fazer backup* ja fazia.
 - **Log:** todo backup geral grava uma linha com novos, atualizados, inalterados, falhas e jogos sem manifest, mais uma linha por jogo que falhou.
 - O backup geral agora espera uma instalacao em andamento terminar antes de ler a `stplug-in`.
+- **Falso positivo na verificacao do cofre:** o `228980` (*Steamworks Common Redistributables*) nao conta mais como jogo instalado sem backup nem entra no *gerar faltantes*. Quando ha jogos de fato sem backup, os AppIDs vao para o log.
 
 ## 1.10.5 · 2026-12-07 (release publica, `Latest`)
 

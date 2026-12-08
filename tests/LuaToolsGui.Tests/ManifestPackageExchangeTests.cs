@@ -436,6 +436,46 @@ public sealed class ManifestPackageExchangeTests : IDisposable
         TestLogRedirect.ReadLog().Should().NotContainEquivalentOf(_key);
     }
 
+    [Fact]
+    public void Coverage_ignores_the_steamworks_redistributables() =>
+        ManifestCoverage.From([228980, 10], [10]).Should().BeEquivalentTo(new ManifestCoverage(1, []));
+
+    [Fact]
+    public async Task Installed_redistributables_are_neither_counted_nor_packaged_but_a_real_game_still_is()
+    {
+        var (settings, service, steamRoot) = CreateService();
+        settings.ManifestBackupFolder = _vault;
+        settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        InstallGame(steamRoot, 228980, 228981, "228981007"); // appmanifest_228980.acf, no backup
+        InstallGame(steamRoot, 1245620, 1245621, "8394016352118216370");
+        var vm = new ManifestBackupViewModel(settings, service);
+
+        await vm.VerifyCommand.ExecuteAsync(null);
+
+        vm.Missing.Should().Equal(1245620);
+        vm.Status.Should().Contain(ManifestBackupViewModel.Describe(new ManifestCoverage(1, [1245620])));
+        TestLogRedirect.ReadLog().Should()
+            .Contain("manifest backup: coverage: 1 of 1 installed game(s) without a backup: 1245620");
+
+        await vm.GenerateMissingCommand.ExecuteAsync(null);
+
+        vm.Missing.Should().BeEmpty();
+        vm.Status.Should().Be(string.Format(CultureInfo.CurrentCulture,
+            LuaToolsGui.Resources.Strings.Settings_ManifestBackup_GenerateResult, 1, 0));
+        TestLogRedirect.ReadLog().Should().NotContain("local package for 228980");
+    }
+
+    [Fact]
+    public async Task A_partial_library_read_with_only_the_redistributables_is_unknown_not_covered()
+    {
+        var (settings, service, steamRoot) = CreateService(); // no libraryfolders.vdf: the scan is flagged partial
+        settings.ManifestBackupFolder = _vault;
+        settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+        InstallGame(steamRoot, 228980, 228981, "228981007");
+
+        (await service.GetCoverageAsync(CancellationToken.None)).Should().BeNull();
+    }
+
     private void InstallGame(string steamRoot, long app, long depot, string gid)
     {
         File.WriteAllText(Path.Combine(steamRoot, "steamapps", $"appmanifest_{app}.acf"), $$"""
@@ -457,7 +497,7 @@ public sealed class ManifestPackageExchangeTests : IDisposable
             """);
         File.WriteAllBytes(Path.Combine(steamRoot, "depotcache", $"{depot}_{gid}.manifest"),
             TestManifests.Build(depot, ulong.Parse(gid, CultureInfo.InvariantCulture), firstFilename: "g" + gid));
-        // Only the last game's depot key: the earlier one in each test is already backed up.
+        // Only the last game's depot key: the earlier one in each test is never packaged.
         File.WriteAllText(Path.Combine(steamRoot, "config", "config.vdf"), $$"""
             "InstallConfigStore"
             {
