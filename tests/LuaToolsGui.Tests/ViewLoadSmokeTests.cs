@@ -37,6 +37,7 @@ public class ViewLoadSmokeTests(ThemeHost host)
     [InlineData("FixesMakeFixOverlay")]
     [InlineData("FixesListView")]
     [InlineData("DownloadsView")]
+    [InlineData("GamesHubView")]
     [InlineData("ModeView")]
     [InlineData("PluginView")]
     [InlineData("ExtensionsView")]

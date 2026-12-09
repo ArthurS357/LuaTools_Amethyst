@@ -946,6 +946,8 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Wygląd</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Zwiń pasek boczny</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Rozwiń pasek boczny</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Ukryj nagłówek</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Pokaż nagłówek</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Rozszerzenia</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Zarządzaj silnikiem odblokowywania Steam i wtyczką strony sklepu.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nazwa (Z–A)</value></data>
@@ -979,7 +981,7 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Szybko nawiguj i obsługuj LuaTools Amethyst za pomocą klawiatury.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Nawigacja i okno</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Bieżąca karta i akcje</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Przełączanie między 8 głównymi kartami paska bocznego</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Przełączanie między 6 głównymi kartami paska bocznego</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Otwórz Ustawienia</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Rozwiń lub zwiń pasek boczny</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Otwórz lub zamknij to zestawienie skrótów</value></data>
@@ -1105,4 +1107,6 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool nie jest zainstalowany w katalogu Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Nie można odczytać plików silnika będących w użyciu: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Pliki główne AmethystTool są obecne, ale brakuje narzędzi konserwacyjnych w tools/: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Gry</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Wyszukuj i dodawaj gry, śledź aktywne pobierania i zarządzaj zainstalowaną biblioteką.</value></data>
 </root>

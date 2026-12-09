@@ -981,6 +981,8 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Collapse sidebar</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expand sidebar</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Hide header</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Show header</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensions</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Manage the Steam unlock backend and the Store-page plugin.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Name (Z–A)</value></data>
@@ -1014,7 +1016,7 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Quickly navigate and control LuaTools Amethyst from the keyboard.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigation &amp; window</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Current tab &amp; actions</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Switch between the 8 main sidebar tabs</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Switch between the 6 main sidebar tabs</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Open Settings</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Expand or collapse the sidebar</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Open or close this shortcuts reference</value></data>
@@ -1140,4 +1142,6 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool is not installed in Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Could not read engine file(s) while in use: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool payload is present, but maintenance CLIs in tools/ are missing: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Games</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Search and add games, track active downloads, and manage your installed library.</value></data>
 </root>

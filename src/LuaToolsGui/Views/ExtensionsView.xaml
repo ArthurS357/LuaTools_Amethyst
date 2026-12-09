@@ -24,14 +24,41 @@
             <StackPanel
                 x:Name="ContentHost"
                 MaxWidth="960"
-                Margin="{DynamicResource SpaceAll16}">
-                <HeaderedContentControl
-                    Margin="{DynamicResource SpaceBottom12}"
-                    Header="{x:Static res:Strings.Nav_Extensions}"
-                    Style="{StaticResource PageHeaderStyle}"
-                    Tag="{x:Static res:Strings.Extensions_Subtitle}" />
+                Style="{StaticResource HubHeaderHostStyle}">
+                <!-- [title + subtitle | "Hub · Tab" strip][hide / show]: the toggle stays in place in both states. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <HeaderedContentControl
+                        x:Name="HubTitle"
+                        Margin="{DynamicResource SpaceBottom12}"
+                        Header="{x:Static res:Strings.Nav_Extensions}"
+                        Style="{StaticResource PageHeaderStyle}"
+                        Tag="{x:Static res:Strings.Extensions_Subtitle}"
+                        Visibility="{Binding IsHeaderCollapsed, Converter={StaticResource InverseBoolToVis}}" />
+                    <TextBlock
+                        x:Name="CompactHeaderText"
+                        Style="{StaticResource HubHeaderCompactTitleStyle}"
+                        Text="{Binding CompactHeaderText}"
+                        Visibility="{Binding IsHeaderCollapsed, Converter={StaticResource BoolToVis}}" />
+                    <ui:Button
+                        x:Name="HeaderToggleButton"
+                        Command="{Binding ToggleHeaderCommand}"
+                        Style="{StaticResource HubHeaderToggleButtonStyle}"
+                        ToolTip="{Binding HeaderToggleLabel}">
+                        <Grid>
+                            <ui:SymbolIcon Symbol="ChevronUp24" Visibility="{Binding IsHeaderCollapsed, Converter={StaticResource InverseBoolToVis}}" />
+                            <ui:SymbolIcon Symbol="ChevronDown24" Visibility="{Binding IsHeaderCollapsed, Converter={StaticResource BoolToVis}}" />
+                        </Grid>
+                    </ui:Button>
+                </Grid>
 
-                <Border Style="{StaticResource TabBarContainerStyle}">
+                <Border
+                    x:Name="TabBar"
+                    Style="{StaticResource TabBarContainerStyle}"
+                    Visibility="{Binding IsHeaderCollapsed, Converter={StaticResource InverseBoolToVis}}">
                     <WrapPanel>
                         <RadioButton
                             x:Name="TabMode"

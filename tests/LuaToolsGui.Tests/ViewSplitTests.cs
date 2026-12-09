@@ -70,6 +70,7 @@ public class ViewSplitTests(ThemeHost host)
     [InlineData("FixesListView.xaml")]
     [InlineData("KeyboardShortcutsOverlay.xaml")]
     [InlineData("DownloadsView.xaml")]
+    [InlineData("GamesHubView.xaml")]
     [InlineData("PluginView.xaml")]
     [InlineData("ExtensionsView.xaml")]
     [InlineData("AboutView.xaml")]

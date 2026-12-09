@@ -37,10 +37,12 @@ public sealed class AmethystHealthScanTests(ThemeHost host) : IDisposable
     private sealed class StubPageProvider : IServiceProvider
     {
         public UserControl Home { get; } = new();
+        public UserControl Games { get; } = new();
         public UserControl Manage { get; } = new();
 
         public object? GetService(Type serviceType) =>
             serviceType == typeof(HomeView) ? Home
+            : serviceType == typeof(GamesHubView) ? Games
             : serviceType == typeof(ManageView) ? Manage
             : null;
     }

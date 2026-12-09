@@ -1466,6 +1466,8 @@ public sealed partial class HomeAddAndPanelsUiTests(ThemeHost host) : IDisposabl
 
         appCs.Should().Contain("HomeViewModel>().Confirm = confirm");
         appCs.Should().Contain("PluginViewModel>().Confirm = confirm");
+        appCs.Should().Contain("AddSingleton<GamesHubViewModel>");
+        appCs.Should().Contain("AddSingleton<GamesHubView>");
         appCs.Should().Contain("AddSingleton<ExtensionsViewModel>");
         appCs.Should().Contain("AddSingleton<ExtensionsView>");
         appCs.Should().Contain("home.NavigateToAdd");

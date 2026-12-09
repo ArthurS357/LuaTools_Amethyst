@@ -52,6 +52,18 @@
                 <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
             </Style>
 
+            <!-- Hide / show toggle at the top right of a hub header (Games, Extensions). Stays put in both states,
+                 so keyboard focus survives the switch; its name and ToolTip say which way it goes. -->
+            <Style
+                x:Key="HubHeaderToggleButtonStyle"
+                BasedOn="{StaticResource IconButtonStyle}"
+                TargetType="ui:Button">
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="Margin" Value="{DynamicResource SpaceLeft8}" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            </Style>
+
             <!-- App ID pill (Add page, 1.10.1): the id as text, one click copies it. An IconButtonStyle, so its accessible
                  name is its ToolTip ("Copy App ID") and the id itself goes in HelpText at the call site. -->
             <Style

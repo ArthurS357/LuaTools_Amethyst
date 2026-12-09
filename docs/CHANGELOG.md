@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.10.8 · 2026-12-09 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.10.5` publica (que segue como `Latest`; `1.10.6` e `1.10.7` tambem sao internas). Consolida as abas **Adicionar** (`DownloadView`), **Gerenciar** (`ManageView`) e **Downloads** (`DownloadsView`) na secao unificada **Jogos** (`GamesHubView` / `GamesHubViewModel`), no mesmo padrao visual de **Extensoes** (`ExtensionsView`), e da aos dois hubs um cabecalho que pode ser ocultado. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 4 chaves novas de idioma (`Nav_Games`, `Games_Subtitle`, `Hub_Header_Hide` e `Hub_Header_Show`, 30 `.resx` x 1.032 chaves, mais `Shortcuts_Desc_NavTabs` atualizado de 8 para 6).
+
+### Navegacao unificada (Jogos)
+
+- **Barra lateral mais limpa (`MainWindow.xaml`):** os 3 itens separados (`Adicionar`, `Downloads`, `Gerenciar`) passam a formar o item unico **Jogos** (`GamesNavItem`, com atalho `Ctrl+2`), reduzindo a sidebar principal para 6 itens (`Ctrl+1..6`, com `Ctrl+,` mantido em Configuracoes e `KeyboardShortcutsOverlay` atualizado).
+- **Hub segmentado (`GamesHubView` / `GamesHubViewModel`):** barra superior no padrao `TabBarContainerStyle` / `TabBarItemStyle` com as 3 caixinhas **Adicionar**, **Gerenciar** e **Downloads**, nessa ordem (enum `GamesTab`, ordem visual e de `Tab`), preservando os sub-paineis em memoria (`AddHost`, `ManageHost`, `DownloadsHost`) para manter busca, filtros, pagina atual e fila intactos ao alternar. A caixinha **Downloads**, agora a terceira, exibe badge/contador dinamico (`DownloadsCountBadge`, limite `99+`) ligado a `DownloadQueue.ActiveCount`.
+- **Deep links, atalhos e overlays preservados:** `MainWindow.NavigateToAdd()`, `NavigateToDownloads()` e `NavigateToManage()` selecionam a caixinha correta dentro de `GamesHubView`, mantendo os redirecionamentos da Home, links de fila em Adicionar, `BuildsDetailPane` (*Gerenciar* com abertura de detalhe e *Downloads*), *Atualizar* em Gerenciar, links `luatools://` e atualizacao automatica de `WireRemovedRefresh`. `ManageViewModel.LoadAsync()` passa a coalescer varreduras concorrentes via `_inFlightLoad` para evitar corrida entre `IsVisibleChanged` e `OpenDetailForAppIdAsync`; uma chamada que chega durante a varredura (`Installed`, `Removed`, deep link) pede mais uma passada (`_reloadRequested`), porque a varredura em curso pode ter listado `stplug-in` antes da mudanca, e quem aguarda recebe a biblioteca ja com ela. `Ctrl+K`, `F5`/`Ctrl+R`, `Ctrl+V` e `Esc` (incluindo foco na barra de abas e deteccao via `HasAnyOpenInPageOverlay`) continuam operando integralmente.
+- **Tetos `DesignFoundationTests`:** `0 / 39 / 0` (era `0 / 40 / 0`, apos remover a margem literal do cabecalho de `ManageView`).
+
+### Cabecalho ocultavel (Jogos e Extensoes)
+
+- **Mesmo padrao nos dois hubs:** um botao discreto no canto superior direito do cabecalho (`HeaderToggleButton`, estilo `HubHeaderToggleButtonStyle` sobre `IconButtonStyle`) oculta titulo, subtitulo e caixinhas. No lugar fica uma faixa de uma linha (`HubHeaderCompactTitleStyle`, ex.: *Jogos · Gerenciar*) com o mesmo botao para mostrar de novo em 1 clique, sem sobrepor os sub-paineis. A faixa (`HubHeaderHostStyle`, margem `SpaceX16Y4`) devolve mais de 80 px de altura util em `760x560`.
+- **Acessibilidade:** o nome acessivel e o `ToolTip` do botao dizem o que o clique faz (`Hub_Header_Hide` / `Hub_Header_Show`, 30 idiomas), o botao fica no mesmo lugar nos dois estados (o foco de teclado sobrevive a troca) e o texto da faixa e o glifo passam de 4,5:1 nas 4 paletas.
+- **Persistencia:** `SettingsService.GamesHeaderCollapsed` e `ExtensionsHeaderCollapsed`, independentes, padrao `false` (gravados como `null` quando desligados, como `SidebarCollapsed`).
+
+### Gerenciar
+
+- **Uma linha a menos:** *Substituicoes de inicializacao* e *Atualizar* saem da linha propria (vazia a esquerda desde que o titulo foi para o hub) e entram na mesma linha da busca e dos filtros, que ja desce sob a busca abaixo de 720 px (`SettingsRowActionsStyle`).
+- **Recarga por troca de aba, nao por visibilidade (`/csharp-review`, MEDIUM):** `ManageView` e `DownloadView` deixam de recarregar em `IsVisibleChanged`, que tambem dispara quando a janela volta da bandeja (o padrao e minimizar para a bandeja) e fazia Gerenciar perder selecao e pagina. `GamesHubView` chama `ShowAsTabAsync` / `ShowAsTab` so quando a caixinha muda; o primeiro show segue pelo `Loaded` de cada sub-painel. Mostrar a pagina usa `LoadAsync(rescanIfRunning: false)` e entra na varredura em curso sem pedir outra passada.
+- **Falha de leitura de `stplug-in` (`/csharp-review`, LOW):** `IOException` / `UnauthorizedAccessException` durante a varredura (`ScanTilesAsync`) vai ao log e mantem a biblioteca atual, em vez de lancar para todos os chamadores que entraram na mesma carga.
+- **Downloads com o cabecalho oculto (`/csharp-review`, MEDIUM):** a faixa compacta nomeia os downloads ativos em qualquer caixinha (*Jogos · Gerenciar · Downloads · 3*), ja que o badge some junto com as caixinhas.
+
+### Testes
+
+- 4.101 testes verdes (+19 em relacao aos 4.082 da `1.10.7`): nova suite `GamesHubPanelUiTests` (ordem *Adicionar, Gerenciar, Downloads* e cabecalho ocultavel com ganho de altura e persistencia, junto de `ExtensionsPanelUiTests` via `HubHeaderAssert`) (`CompiledBaml`, contraste WCAG AA nas 4 paletas, preservacao de estado, badge dinamico, redirecionamentos, `Ctrl+K`, `F5`/`Ctrl+R`, overlays e `Esc`), mais atualizacao de `DownloadsPageTests`, `SidebarCollapseTests`, `ShellShortcutsAndUpdateBadgesTests`, `AmethystHealthScanTests`, `ViewLoadSmokeTests`, `ViewSplitTests`, `HomeAddAndPanelsUiTests`, `DesignFoundationTests` (`0 / 39 / 0`) e `ChangelogTests`.
+
 ## 1.10.7 · 2026-12-09 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.10.5` publica (que segue como `Latest`; a `1.10.6` tambem e interna). Fecha os achados de uma auditoria funcional somente leitura de 10 frentes: 2 MEDIUM e 3 LOW corrigidos, mais 2 itens que a auditoria deixou abertos. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 1 chave nova de idioma (`Plugin_Err_OperationInProgress`, 30 `.resx` x 1.028 chaves).

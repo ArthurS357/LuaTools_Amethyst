@@ -946,6 +946,8 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Aspect</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Restrânge bara laterală</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Extinde bara laterală</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Ascunde antetul</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Afișează antetul</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensii</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Gestionează motorul de deblocare Steam și pluginul paginii magazinului.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nume (Z–A)</value></data>
@@ -979,7 +981,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navigați și controlați rapid LuaTools Amethyst de la tastatură.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigare și fereastră</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Fila curentă și acțiuni</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Comutați între cele 8 file principale ale barei laterale</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Comutați între cele 6 file principale ale barei laterale</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Deschideți Setările</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Extindeți sau restrângeți bara laterală</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Deschideți sau închideți acest ghid de comenzi rapide</value></data>
@@ -1105,4 +1107,6 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool nu este instalat în Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Nu s-au putut citi fișierele motorului cât timp sunt utilizate: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Fișierele AmethystTool sunt prezente, dar lipsesc instrumentele de mentenanță din tools/: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Jocuri</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Căutați și adăugați jocuri, urmăriți descărcările active și gestionați biblioteca instalată.</value></data>
 </root>

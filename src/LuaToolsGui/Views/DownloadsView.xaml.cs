@@ -20,6 +20,7 @@ public partial class DownloadsView : UserControl, IRefreshableView
         DataContext = _viewModel = viewModel;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        IsVisibleChanged += OnIsVisibleChanged;
         ListsHost.SizeChanged += (_, _) => UpdateQueueCap();
     }
 
@@ -39,6 +40,13 @@ public partial class DownloadsView : UserControl, IRefreshableView
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        if (!IsVisible) return;
+        UpdateQueueCap();
+    }
+
+    private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (!IsLoaded || e.NewValue is not true) return;
         UpdateQueueCap();
     }
 

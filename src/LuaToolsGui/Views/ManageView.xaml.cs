@@ -23,31 +23,39 @@ public partial class ManageView : UserControl, ISearchFocusable, IRefreshableVie
         // Re-scan stplug-in each time the page is shown (lua files change as games are added).
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
-        PreviewKeyDown += (_, e) =>
+        PreviewKeyDown += (_, e) => TryHandleEscape(e);
+    }
+
+    internal void TryHandleEscape(System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Handled || e.Key != System.Windows.Input.Key.Escape)
+            return;
+
+        if (_viewModel.IsDetailOpen)
         {
-            if (e.Key != System.Windows.Input.Key.Escape)
-                return;
-
-            if (_viewModel.IsDetailOpen)
+            if (!_viewModel.IsRemoving)
             {
-                if (!_viewModel.IsRemoving)
-                {
-                    e.Handled = true;
-                    _viewModel.CloseDetailCommand.Execute(null);
-                }
-                return;
+                e.Handled = true;
+                _viewModel.CloseDetailCommand.Execute(null);
             }
+            return;
+        }
 
-            ISearchFocusable.TryClearFocusedSearch(SearchBox, e);
-        };
+        ISearchFocusable.TryClearFocusedSearch(SearchBox, e);
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
-        await _viewModel.LoadAsync();
+        if (!IsVisible) return;
+        await ShowAsTabAsync();
     }
+
+    /// <summary>The Games hub switched to this tab (or loaded on it). Not tied to IsVisibleChanged: a window
+    /// restored from the tray turns visible again too, and a re-scan there would drop the selection and page.
+    /// Joins a running scan without asking for another pass: showing the page changes no lua file.</summary>
+    internal Task ShowAsTabAsync() => _viewModel.LoadAsync(rescanIfRunning: false);
 
     private void OnUnloaded(object sender, RoutedEventArgs e) =>
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;

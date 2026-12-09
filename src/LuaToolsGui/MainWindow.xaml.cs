@@ -200,7 +200,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     /// F1 toggles the keyboard shortcuts reference modal (Esc closes it);
     /// F5 / Ctrl+R refreshes the active tab when its Refresh command can execute;
     /// Ctrl+B toggles the sidebar; Ctrl+K focuses the current page's search (or jumps to Add);
-    /// Ctrl+1..Ctrl+8 (top row or NumPad) navigate to the 8 primary sidebar pages in menu order;
+    /// Ctrl+1..Ctrl+6 (top row or NumPad) navigate to the 6 primary sidebar pages in menu order;
     /// Ctrl+, opens Settings. Requires exact modifier matching, leaving Ctrl+C/V/A
     /// and all editing keys untouched. Returns true only when the shortcut actually ran — the caller marks
     /// the key handled on that and nothing else. Blocked while a modal is up: a dialog window, the first-run
@@ -269,20 +269,18 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         }
 
         NavigateToAdd();
-        (_services.GetService(typeof(DownloadView)) as ISearchFocusable)?.FocusSearch();
+        (_services.GetService(typeof(GamesHubView)) as ISearchFocusable)?.FocusSearch();
         return true;
     }
 
     internal static Type? PageForNavigationShortcut(Key key) => key switch
     {
         Key.D1 or Key.NumPad1 => typeof(HomeView),
-        Key.D2 or Key.NumPad2 => typeof(DownloadView),
-        Key.D3 or Key.NumPad3 => typeof(DownloadsView),
-        Key.D4 or Key.NumPad4 => typeof(ManageView),
-        Key.D5 or Key.NumPad5 => typeof(BuildsView),
-        Key.D6 or Key.NumPad6 => typeof(FixesView),
-        Key.D7 or Key.NumPad7 => typeof(ExtensionsView),
-        Key.D8 or Key.NumPad8 => typeof(AboutView),
+        Key.D2 or Key.NumPad2 => typeof(GamesHubView),
+        Key.D3 or Key.NumPad3 => typeof(BuildsView),
+        Key.D4 or Key.NumPad4 => typeof(FixesView),
+        Key.D5 or Key.NumPad5 => typeof(ExtensionsView),
+        Key.D6 or Key.NumPad6 => typeof(AboutView),
         Key.OemComma => typeof(SettingsView),
         _ => null,
     };
@@ -376,14 +374,22 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     // close has to ask for shutdown itself instead of relying on the window count.
     void ITrayWindow.Shutdown() => Application.Current.Shutdown();
 
-    /// <summary>Switch to the Add page (used by the Manage page's "Update" action).</summary>
-    public void NavigateToAdd() => RootNavigation.Navigate(typeof(DownloadView));
+    /// <summary>Switch to the unified Games hub on the requested tab.</summary>
+    public void NavigateToGames(GamesTab tab)
+    {
+        if (DataContext is MainViewModel vm)
+            vm.Games.SelectedTab = tab;
+        RootNavigation.Navigate(typeof(GamesHubView));
+    }
 
-    /// <summary>Switch to Manage (used by Home's "recently added" cards). Caller opens the detail.</summary>
-    public void NavigateToManage() => RootNavigation.Navigate(typeof(ManageView));
+    /// <summary>Switch to the Add tab inside Games (used by the Manage page's "Update" action).</summary>
+    public void NavigateToAdd() => NavigateToGames(GamesTab.Add);
 
-    /// <summary>Switch to Downloads (used by the Depots page's "sent to Downloads" notice).</summary>
-    public void NavigateToDownloads() => RootNavigation.Navigate(typeof(DownloadsView));
+    /// <summary>Switch to Manage inside Games (used by Home's "recently added" cards). Caller opens the detail.</summary>
+    public void NavigateToManage() => NavigateToGames(GamesTab.Manage);
+
+    /// <summary>Switch to Downloads inside Games (used by the Depots page's "sent to Downloads" notice).</summary>
+    public void NavigateToDownloads() => NavigateToGames(GamesTab.Downloads);
 
     /// <summary>Switch to Builds (used by the Manage flyout's "Manage Build"). Caller selects the game.</summary>
     public void NavigateToBuilds() => RootNavigation.Navigate(typeof(BuildsView));

@@ -145,7 +145,7 @@
                                         Grid.Column="1"
                                         Margin="{DynamicResource SpaceLeft12}"
                                         Style="{StaticResource ShortcutHintStyle}">
-                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+1..8" />
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+1..6" />
                                     </Border>
                                 </Grid>
 

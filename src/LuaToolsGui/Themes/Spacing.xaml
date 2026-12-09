@@ -52,6 +52,9 @@
     <!-- ── Wrap gap (a WrapPanel child: room to its right AND below, so a wrapped line never touches, 1.10.1) ── -->
     <Thickness x:Key="SpaceWrapGap8">0,0,8,8</Thickness>
 
+    <!-- Hub header hidden to its one-line strip (Games, Extensions): keeps the 16 px side gutter, drops the height. -->
+    <Thickness x:Key="SpaceX16Y4">16,4,16,4</Thickness>
+
     <!-- ── Corners ────────────────────────────────────────────────────────────────── -->
     <CornerRadius x:Key="RadiusSmall">4</CornerRadius>    <!-- chips, badges, inputs -->
     <CornerRadius x:Key="RadiusMedium">8</CornerRadius>   <!-- buttons, list rows, inner panels -->

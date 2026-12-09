@@ -35,13 +35,22 @@ public partial class DownloadView : UserControl, ISearchFocusable
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        _viewModel.SyncFastFetch();
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         _importPanelShown = _viewModel.ShowImportPanel;
+        if (!IsVisible) return;
+        _viewModel.SyncFastFetch();
         // Installed / in the offline vault badges: a fresh local snapshot each time the page appears.
         _ = _viewModel.RefreshOwnershipAsync();
         Motion.AnimateEntrance(ContentHost, fromY: 8, duration: Motion.ViewTransitionDuration);
+    }
+
+    /// <summary>The Games hub switched to this tab. Not tied to IsVisibleChanged, which a tray restore fires too.</summary>
+    internal void ShowAsTab()
+    {
+        _viewModel.SyncFastFetch();
+        _ = _viewModel.RefreshOwnershipAsync();
+        Motion.AnimateEntrance(ContentHost, fromY: 6, duration: Motion.ModeSwitchDuration);
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e) =>
@@ -74,6 +83,11 @@ public partial class DownloadView : UserControl, ISearchFocusable
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
+        if (!e.Handled) TryHandleKey(e);
+    }
+
+    internal void TryHandleKey(KeyEventArgs e)
+    {
         if (e.Handled) return;
 
         if (ShouldPasteFiles(e.Key, Keyboard.Modifiers, e.IsRepeat, ClipboardHasFiles, IsModalOpen))

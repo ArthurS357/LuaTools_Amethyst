@@ -946,6 +946,8 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Tampilan</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Ciutkan bilah sisi</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Perluas bilah sisi</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Sembunyikan tajuk</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Tampilkan tajuk</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Ekstensi</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Kelola mesin pembuka kunci Steam dan plugin halaman toko.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nama (Z–A)</value></data>
@@ -979,7 +981,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navigasi dan kendalikan LuaTools Amethyst dengan cepat dari keyboard.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigasi &amp; jendela</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Tab saat ini &amp; tindakan</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Beralih di antara 8 tab utama bilah sisi</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Beralih di antara 6 tab utama bilah sisi</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Buka Pengaturan</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Luaskan atau ciutkan bilah sisi</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Buka atau tutup referensi pintasan ini</value></data>
@@ -1105,4 +1107,6 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool tidak terpasang di Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Tidak dapat membaca file engine saat sedang digunakan: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Payload AmethystTool ada, tetapi alat pemeliharaan di tools/ tidak ditemukan: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Game</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Cari dan tambahkan game, pantau unduhan aktif, dan kelola pustaka yang terpasang.</value></data>
 </root>

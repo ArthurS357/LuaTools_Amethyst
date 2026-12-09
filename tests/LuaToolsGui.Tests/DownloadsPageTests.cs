@@ -141,8 +141,9 @@ public class DownloadsPageTests
     [Fact]
     public void The_page_is_reachable_from_the_nav_rail()
     {
-        Source("MainWindow.xaml").Should().Contain("views:DownloadsView");
-        Source("MainWindow.xaml").Should().Contain("Nav_Downloads");
+        Source("MainWindow.xaml").Should().Contain("views:GamesHubView");
+        Source("MainWindow.xaml").Should().Contain("Nav_Games");
+        Source("Views", "GamesHubView.xaml").Should().Contain("Nav_Downloads");
         HasPublicMember(typeof(MainWindow), "NavigateToDownloads").Should().BeTrue();
     }
 

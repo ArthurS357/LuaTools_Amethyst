@@ -177,7 +177,7 @@ public sealed class ExtensionsPanelUiTests(ThemeHost host) : IDisposable
         var amethystVm = new AmethystToolViewModel(amethystSvc, toast);
         var modeVm = new ModeViewModel(unlocker, toast, steam, modeRemoval, amethystVm);
         var pluginVm = new PluginViewModel(pluginSvc, toast);
-        var extensionsVm = new ExtensionsViewModel();
+        var extensionsVm = new ExtensionsViewModel(settings: settings);
 
         var modeView = new ModeView(modeVm);
         var pluginView = new PluginView(pluginVm);
@@ -247,6 +247,55 @@ public sealed class ExtensionsPanelUiTests(ThemeHost host) : IDisposable
         {
             host.On(_ =>
             {
+                window?.Close();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+        }
+    }
+
+    [Fact]
+    public void Extensions_header_hides_to_one_line_gives_height_back_and_persists()
+    {
+        Directory.CreateDirectory(_root);
+        Window? window = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                var panel = Build();
+                panel.Extensions.IsHeaderCollapsed.Should().BeFalse("default: expanded");
+                var shown = window = Offscreen(panel.View, 760, 560);
+                shown.Show();
+                void Pump()
+                {
+                    shown.UpdateLayout();
+                    Flush();
+                    shown.UpdateLayout();
+                }
+                Pump();
+
+                HubHeaderAssert.TogglesAndGivesBackHeight(
+                    panel.View, "ModeHost", $"{LuaToolsGui.Resources.Strings.Nav_Extensions} · {LuaToolsGui.Resources.Strings.Nav_Mode}",
+                    Pump);
+
+                panel.Extensions.ToggleHeaderCommand.Execute(null);
+                panel.Extensions.SelectedTab = ExtensionsTab.Plugin;
+                panel.Extensions.CompactHeaderText.Should().Be(
+                    $"{LuaToolsGui.Resources.Strings.Nav_Extensions} · {LuaToolsGui.Resources.Strings.Nav_Plugin}");
+
+                var reread = new SettingsService(Path.Combine(_root, "settings"));
+                reread.ExtensionsHeaderCollapsed.Should().BeTrue("the choice survives a restart");
+                reread.GamesHeaderCollapsed.Should().BeFalse("each hub keeps its own choice");
+                new ExtensionsViewModel(settings: reread).IsHeaderCollapsed.Should().BeTrue();
+            });
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                LuaToolsGui.App.ApplyAccentPalette(AccentPalette.Amethyst);
                 window?.Close();
                 Motion.AnimationsEnabledProvider = originalMotion;
             });

@@ -170,6 +170,7 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
     private sealed class Pages(Func<Type, object?>? resolveOverride = null) : IServiceProvider
     {
         public UserControl Home { get; } = new();
+        public SearchPage Games { get; } = new();
         public SearchPage Add { get; } = new();
         public UserControl Downloads { get; } = new();
         public SearchPage Manage { get; } = new();
@@ -182,6 +183,7 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
         public object? GetService(Type serviceType) =>
             resolveOverride?.Invoke(serviceType) ?? (
             serviceType == typeof(HomeView) ? Home
+            : serviceType == typeof(GamesHubView) ? Games
             : serviceType == typeof(DownloadView) ? Add
             : serviceType == typeof(DownloadsView) ? Downloads
             : serviceType == typeof(ManageView) ? Manage
@@ -355,6 +357,7 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
     [Fact]
     public void Every_page_with_a_search_box_exposes_it_to_Ctrl_K()
     {
+        typeof(ISearchFocusable).IsAssignableFrom(typeof(GamesHubView)).Should().BeTrue("GamesHubView forwards Ctrl+K to the active sub-panel");
         foreach (var page in new[] { typeof(DownloadView), typeof(ManageView), typeof(BuildsView), typeof(FixesView) })
         {
             typeof(ISearchFocusable).IsAssignableFrom(page).Should().BeTrue($"{page.Name} has a search box");
@@ -409,33 +412,34 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                 vm.IsSidebarCollapsed.Should().BeFalse();
                 s.Settings.SidebarCollapsed.Should().BeFalse();
 
-                // Ctrl+K on a page without search: go to Add, then focus its box once it has loaded.
+                // Ctrl+K on a page without search: go to Games (Add tab), then focus its box once it has loaded.
                 window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeTrue();
                 Pump(window);
-                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(DownloadView));
-                pages.Add.FocusCalls.Should().Be(1);
-                pages.Add.Box.IsFocused.Should().BeTrue("Ctrl+K lands in Add's search box");
-                pages.Add.Box.SelectedText.Should().Be("last query", "typing replaces the last query");
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(GamesHubView));
+                vm.Games.SelectedTab.Should().Be(GamesTab.Add);
+                pages.Games.FocusCalls.Should().Be(1);
+                pages.Games.Box.IsFocused.Should().BeTrue("Ctrl+K lands in Add's search box");
+                pages.Games.Box.SelectedText.Should().Be("last query", "typing replaces the last query");
 
                 // Ctrl+K on a page with search: focus it there, no navigation.
-                window.NavigateToManage();
+                window.NavigateToBuilds();
                 Pump(window);
                 window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeTrue();
                 Pump(window);
-                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
-                pages.Manage.FocusCalls.Should().Be(1);
-                pages.Add.FocusCalls.Should().Be(1);
-                pages.Manage.Box.IsFocused.Should().BeTrue();
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(BuildsView));
+                pages.Builds.FocusCalls.Should().Be(1);
+                pages.Games.FocusCalls.Should().Be(1);
+                pages.Builds.Box.IsFocused.Should().BeTrue();
 
                 // A page confirmation overlay is up: both shortcuts stay off, nothing changes.
-                pages.Manage.Scrim.Visibility = Visibility.Visible;
+                pages.Builds.Scrim.Visibility = Visibility.Visible;
                 Pump(window);
                 window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeFalse();
                 window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeFalse();
                 vm.IsSidebarCollapsed.Should().BeFalse();
-                pages.Manage.FocusCalls.Should().Be(1);
+                pages.Builds.FocusCalls.Should().Be(1);
 
-                pages.Manage.Scrim.Visibility = Visibility.Collapsed;
+                pages.Builds.Scrim.Visibility = Visibility.Collapsed;
                 Pump(window);
                 window.HandleShellShortcut(Key.B, ModifierKeys.Control).Should().BeTrue();
                 vm.IsSidebarCollapsed.Should().BeTrue();
@@ -504,7 +508,7 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
     }
 
     [Fact]
-    public void Ctrl_1_to_8_and_Ctrl_comma_navigate_all_pages_respect_guards_and_ignore_repeat_or_extra_modifiers()
+    public void Ctrl_1_to_6_and_Ctrl_comma_navigate_all_pages_respect_guards_and_ignore_repeat_or_extra_modifiers()
     {
         Directory.CreateDirectory(_root);
         MainWindow? window = null;
@@ -534,16 +538,14 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                 Type[] expectedOrder =
                 [
                     typeof(HomeView),
-                    typeof(DownloadView),
-                    typeof(DownloadsView),
-                    typeof(ManageView),
+                    typeof(GamesHubView),
                     typeof(BuildsView),
                     typeof(FixesView),
                     typeof(ExtensionsView),
                     typeof(AboutView),
                 ];
 
-                // Top-row D1..D8 (starting from Settings so 1 -> HomeView actually switches page)
+                // Top-row D1..D6 (starting from Settings so 1 -> HomeView actually switches page)
                 window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeTrue();
                 Pump(window);
                 window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(SettingsView));
@@ -556,7 +558,7 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                     window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(expectedOrder[i]);
                 }
 
-                // NumPad1..NumPad8 + Ctrl+, from non-Home page
+                // NumPad1..NumPad6 + Ctrl+, from non-Home page
                 for (int i = expectedOrder.Length - 1; i >= 0; i--)
                 {
                     Key numKey = Key.NumPad1 + i;
@@ -564,6 +566,12 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                     Pump(window);
                     window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(expectedOrder[i]);
                 }
+
+                // Removed sidebar positions 7 and 8 are no longer mapped.
+                window.HandleShellShortcut(Key.D7, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.D8, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.NumPad7, ModifierKeys.Control).Should().BeFalse();
+                window.HandleShellShortcut(Key.NumPad8, ModifierKeys.Control).Should().BeFalse();
 
                 window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeTrue();
                 Pump(window);
@@ -578,30 +586,30 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                              ModifierKeys.Alt,
                          })
                 {
-                    window.HandleShellShortcut(Key.D4, badMods).Should().BeFalse();
-                    window.HandleShellShortcut(Key.NumPad4, badMods).Should().BeFalse();
+                    window.HandleShellShortcut(Key.D2, badMods).Should().BeFalse();
+                    window.HandleShellShortcut(Key.NumPad2, badMods).Should().BeFalse();
                     window.HandleShellShortcut(Key.OemComma, badMods).Should().BeFalse();
                 }
 
-                window.HandlePreviewKeyDown(Key.D4, ModifierKeys.Control, isRepeat: true).Should().BeFalse();
+                window.HandlePreviewKeyDown(Key.D2, ModifierKeys.Control, isRepeat: true).Should().BeFalse();
                 window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(SettingsView));
 
                 // Blocked by page modal scrim
-                window.HandleShellShortcut(Key.D4, ModifierKeys.Control).Should().BeTrue();
+                window.HandleShellShortcut(Key.D2, ModifierKeys.Control).Should().BeTrue();
                 Pump(window);
-                pages.Manage.Scrim.Visibility = Visibility.Visible;
+                pages.Games.Scrim.Visibility = Visibility.Visible;
                 Pump(window);
                 window.HandleShellShortcut(Key.D1, ModifierKeys.Control).Should().BeFalse();
                 window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeFalse();
-                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
-                pages.Manage.Scrim.Visibility = Visibility.Collapsed;
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(GamesHubView));
+                pages.Games.Scrim.Visibility = Visibility.Collapsed;
                 Pump(window);
 
                 // Blocked by onboarding overlay
                 onboarding.IsOpen = true;
                 window.HandleShellShortcut(Key.D1, ModifierKeys.Control).Should().BeFalse();
                 window.HandleShellShortcut(Key.OemComma, ModifierKeys.Control).Should().BeFalse();
-                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(GamesHubView));
             });
         }
         finally
@@ -809,7 +817,7 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                 window.Show();
                 Pump(window);
 
-                window.HandleShellShortcut(Key.D6, ModifierKeys.Control).Should().BeTrue();
+                window.HandleShellShortcut(Key.D4, ModifierKeys.Control).Should().BeTrue();
                 Pump(window);
                 window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(FixesView));
 
@@ -849,7 +857,7 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
     [Fact]
     public async Task Refreshable_views_wire_F5_and_Ctrl_R_respect_CanExecute_and_block_under_modals()
     {
-        foreach (var page in new[] { typeof(HomeView), typeof(ManageView), typeof(BuildsView), typeof(FixesView), typeof(DownloadsView), typeof(ExtensionsView) })
+        foreach (var page in new[] { typeof(HomeView), typeof(GamesHubView), typeof(ManageView), typeof(BuildsView), typeof(FixesView), typeof(DownloadsView), typeof(ExtensionsView) })
             typeof(IRefreshableView).IsAssignableFrom(page).Should().BeTrue($"{page.Name} supports keyboard refresh");
         foreach (var page in new[] { typeof(DownloadView), typeof(AboutView), typeof(SettingsView) })
             typeof(IRefreshableView).IsAssignableFrom(page).Should().BeFalse($"{page.Name} has no page-level refresh");
@@ -1125,10 +1133,11 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                 NcHitTest(window, titleBar, new Point(titleBar.ActualWidth / 2, titleBar.ActualHeight / 2))
                     .Should().Be(HtCaption, "the rest of the title bar must still drag the window");
 
-                // Navigate to Manage so we can verify search text & focus behavior behind the modal.
+                // Navigate to Games (Manage tab) so we can verify search text & focus behavior behind the modal.
                 window.NavigateToManage();
                 Pump(window);
-                pages.Manage.Box.Focus();
+                mainVm.Games.SelectedTab.Should().Be(GamesTab.Manage);
+                pages.Games.Box.Focus();
                 Pump(window);
 
                 // F1 opens the modal, moves focus inside it, traps Tab with Cycle, and fits the viewport.
@@ -1151,15 +1160,15 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                 window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeFalse();
                 window.HandleShellShortcut(Key.F5, ModifierKeys.None).Should().BeFalse();
                 window.HandleShellShortcut(Key.R, ModifierKeys.Control).Should().BeFalse();
-                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(ManageView));
+                window.RootNavigation.SelectedItem!.TargetPageType.Should().Be(typeof(GamesHubView));
 
                 // Esc closes the modal and restores focus to the prior control without clearing search.
                 window.HandleShellShortcut(Key.Escape, ModifierKeys.None).Should().BeTrue();
                 Pump(window);
                 mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
                 window.ShortcutsOverlay.Visibility.Should().Be(Visibility.Collapsed);
-                pages.Manage.Box.IsKeyboardFocusWithin.Should().BeTrue("closing via Esc restores prior focus");
-                pages.Manage.Box.Text.Should().Be("last query");
+                pages.Games.Box.IsKeyboardFocusWithin.Should().BeTrue("closing via Esc restores prior focus");
+                pages.Games.Box.Text.Should().Be("last query");
 
                 // TitleBar button opens, second F1 closes and restores focus to the button.
                 window.ShortcutsHelpButton.Focus();
@@ -1184,11 +1193,11 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
                 mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
 
                 // Blocked when another modal/flyout or onboarding is already open.
-                pages.Manage.Scrim.Visibility = Visibility.Visible;
+                pages.Games.Scrim.Visibility = Visibility.Visible;
                 Pump(window);
                 window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeFalse();
                 mainVm.IsKeyboardShortcutsOpen.Should().BeFalse();
-                pages.Manage.Scrim.Visibility = Visibility.Collapsed;
+                pages.Games.Scrim.Visibility = Visibility.Collapsed;
                 Pump(window);
 
                 onboarding.IsOpen = true;

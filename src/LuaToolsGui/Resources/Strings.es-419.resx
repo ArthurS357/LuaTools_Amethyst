@@ -946,6 +946,8 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Apariencia</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Contraer barra lateral</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandir barra lateral</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Ocultar encabezado</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Mostrar encabezado</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensiones</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Administra el motor de desbloqueo de Steam y el complemento de la página de la tienda.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nombre (Z–A)</value></data>
@@ -979,7 +981,7 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navega y controla LuaTools Amethyst rápidamente desde el teclado.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navegación y ventana</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Pestaña actual y acciones</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Cambiar entre las 8 pestañas principales de la barra lateral</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Cambiar entre las 6 pestañas principales de la barra lateral</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Abrir Configuración</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Expandir o contraer la barra lateral</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Abrir o cerrar esta referencia de atajos</value></data>
@@ -1105,4 +1107,6 @@ Esto elimina solo los archivos .lua activos de Steam\config\stplug-in. {1} de es
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool no está instalado en Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>No se pudieron leer archivo(s) del motor porque están en uso: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>El payload de AmethystTool está presente, pero faltan herramientas de mantenimiento en tools/: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Juegos</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Busca y agrega juegos, sigue las descargas activas y gestiona tu biblioteca instalada.</value></data>
 </root>

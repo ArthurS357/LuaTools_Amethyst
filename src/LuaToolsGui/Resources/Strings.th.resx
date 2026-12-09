@@ -946,6 +946,8 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>รูปลักษณ์</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>ยุบแถบด้านข้าง</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>ขยายแถบด้านข้าง</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>ซ่อนส่วนหัว</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>แสดงส่วนหัว</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>ส่วนขยาย</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>จัดการเอนจินปลดล็อก Steam และปลั๊กอินหน้าร้านค้า</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>ชื่อ (Z–A)</value></data>
@@ -979,7 +981,7 @@ SHA-256 {3}
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>นำทางและควบคุม LuaTools Amethyst อย่างรวดเร็วด้วยแป้นพิมพ์</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>การนำทางและหน้าต่าง</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>แท็บปัจจุบันและการทำงาน</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>สลับระหว่างแท็บหลักทั้ง 8 ในแถบด้านข้าง</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>สลับระหว่างแท็บหลักทั้ง 6 ในแถบด้านข้าง</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>เปิดการตั้งค่า</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>ขยายหรือยุบแถบด้านข้าง</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>เปิดหรือปิดหน้าต่างอ้างอิงแป้นพิมพ์ลัดนี้</value></data>
@@ -1105,4 +1107,6 @@ SHA-256 {3}
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>ยังไม่ได้ติดตั้ง AmethystTool ใน Steam</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>ไม่สามารถอ่านไฟล์เอนจินขณะที่กำลังถูกใช้งานได้: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>พบไฟล์หลักของ AmethystTool แต่ขาดเครื่องมือบำรุงรักษาใน tools/: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>เกม</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>ค้นหาและเพิ่มเกม ติดตามการดาวน์โหลดที่กำลังทำงาน และจัดการคลังเกมที่ติดตั้งไว้</value></data>
 </root>

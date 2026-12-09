@@ -29,6 +29,17 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.10.8", "2026-12-09",
+            "Internal build: unifies Add, Manage and Downloads into one Games hub with segmented tabs.",
+            [
+                "Games page: Add, Manage and Downloads now share one Games entry on the sidebar with three segmented tabs at the top, in that order, keeping your active search, filters, page and download queue intact when switching between them.",
+                "Downloads tab badge: shows the live count of queued and active downloads right on the Downloads tab button.",
+                "Hide header: a button at the top right of Games and Extensions hides the title, subtitle and tabs down to one line that names the open tab, giving that height to the list below. One click brings it back, and each page remembers your choice.",
+                "Manage: search, filters, Launch overrides and Refresh share one row, and a game installed or removed while the library is being read shows up without pressing Refresh.",
+                "Shortcuts and deep links preserved: sidebar shortcuts move to Ctrl+1..6 (Ctrl+, stays Settings), Ctrl+K focuses search in the active Games sub-panel (or jumps to Add), F5 / Ctrl+R refreshes Downloads and Manage, Ctrl+V still pastes files on Add, and Esc closes overlays and the Manage detail flyout first.",
+                "All internal redirects (Home quick actions, queued Downloads links, Builds Manage button, Manage Update, and luatools:// links) open Games directly on the matching tab.",
+                "No new network request.",
+            ]),
         new("1.10.7", "2026-12-09",
             "Internal build: a functional hardening pass. Two installs can no longer collide, and Home, Manage and the Start with Windows switch now match what really happened.",
             [

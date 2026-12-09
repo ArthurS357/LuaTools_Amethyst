@@ -167,28 +167,11 @@
                         </ui:NavigationViewItem.Icon>
                     </ui:NavigationViewItem>
                     <ui:NavigationViewItem
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Add}"
-                        Content="{x:Static res:Strings.Nav_Add}"
-                        TargetPageType="{x:Type views:DownloadView}"
-                        ToolTip="{x:Static res:Strings.Nav_Add}">
-                        <ui:NavigationViewItem.Icon>
-                            <ui:SymbolIcon Symbol="Add24" />
-                        </ui:NavigationViewItem.Icon>
-                    </ui:NavigationViewItem>
-                    <ui:NavigationViewItem
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Downloads}"
-                        Content="{x:Static res:Strings.Nav_Downloads}"
-                        TargetPageType="{x:Type views:DownloadsView}"
-                        ToolTip="{x:Static res:Strings.Nav_Downloads}">
-                        <ui:NavigationViewItem.Icon>
-                            <ui:SymbolIcon Symbol="ArrowDownload24" />
-                        </ui:NavigationViewItem.Icon>
-                    </ui:NavigationViewItem>
-                    <ui:NavigationViewItem
-                        AutomationProperties.Name="{x:Static res:Strings.Nav_Manage}"
-                        Content="{x:Static res:Strings.Nav_Manage}"
-                        TargetPageType="{x:Type views:ManageView}"
-                        ToolTip="{x:Static res:Strings.Nav_Manage}">
+                        x:Name="GamesNavItem"
+                        AutomationProperties.Name="{Binding Games.GamesNavLabel}"
+                        Content="{x:Static res:Strings.Nav_Games}"
+                        TargetPageType="{x:Type views:GamesHubView}"
+                        ToolTip="{Binding Games.GamesNavLabel}">
                         <ui:NavigationViewItem.Icon>
                             <ui:SymbolIcon Symbol="Games24" />
                         </ui:NavigationViewItem.Icon>

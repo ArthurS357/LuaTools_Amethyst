@@ -90,6 +90,11 @@ public class AppSettings
     // is omitted when false.
     public bool? SidebarCollapsed { get; set; }
 
+    // Games / Extensions hub header hidden down to a one-line strip. Nullable so "never set" (→ expanded)
+    // is omitted when false.
+    public bool? GamesHeaderCollapsed { get; set; }
+    public bool? ExtensionsHeaderCollapsed { get; set; }
+
     // The user's own Hubcap (hubcapmanifest.com) API key. Null = not configured; key-gated sources stay
     // locked until set. NOTE: this is the ON-DISK form — a DPAPI-protected blob prefixed "dpapi:", not the
     // raw "smm_…" key. Always go through SettingsService.HubcapApiKey, which handles protect/unprotect and
@@ -541,6 +546,20 @@ public sealed class SettingsService
         set { _settings.SidebarCollapsed = value ? true : null; Save(); }
     }
 
+    /// <summary>When true, the Games hub opens with its title, subtitle and tabs hidden (default OFF).</summary>
+    public bool GamesHeaderCollapsed
+    {
+        get => _settings.GamesHeaderCollapsed ?? false;
+        set { _settings.GamesHeaderCollapsed = value ? true : null; Save(); }
+    }
+
+    /// <summary>When true, the Extensions hub opens with its title, subtitle and tabs hidden (default OFF).</summary>
+    public bool ExtensionsHeaderCollapsed
+    {
+        get => _settings.ExtensionsHeaderCollapsed ?? false;
+        set { _settings.ExtensionsHeaderCollapsed = value ? true : null; Save(); }
+    }
+
     /// <summary>When true, the app is registered to launch on Windows sign-in (default OFF).</summary>
     public bool StartWithWindows
     {
@@ -747,6 +766,8 @@ public sealed class SettingsService
             && _settings.AccentColor is null
             && _settings.EnableGlassmorphism is null
             && _settings.SidebarCollapsed is null
+            && _settings.GamesHeaderCollapsed is null
+            && _settings.ExtensionsHeaderCollapsed is null
             && _settings.HubcapApiKey is null
             && _settings.StartWithWindows is null
             && _settings.MinimizeToTray is null

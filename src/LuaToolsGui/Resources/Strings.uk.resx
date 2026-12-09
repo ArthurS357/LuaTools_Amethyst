@@ -946,6 +946,8 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Оформлення</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Згорнути бічну панель</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Розгорнути бічну панель</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Сховати заголовок</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Показати заголовок</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Розширення</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Керування рушієм розблокування Steam і плагіном сторінки крамниці.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Назва (Я–А)</value></data>
@@ -979,7 +981,7 @@ SHA-256 {3}
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Швидка навігація та керування LuaTools Amethyst з клавіатури.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Навігація та вікно</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Поточна вкладка та дії</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Перемикання між 8 основними вкладками бічної панелі</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Перемикання між 6 основними вкладками бічної панелі</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Відкрити Налаштування</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Розгорнути або згорнути бічну панель</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Відкрити або закрити цю довідку клавіш</value></data>
@@ -1105,4 +1107,6 @@ SHA-256 {3}
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool не встановлено у Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Не вдалося прочитати файли рушія під час використання: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Файли AmethystTool наявні, але в tools/ відсутні утиліти обслуговування: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Ігри</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Шукайте й додавайте ігри, відстежуйте активні завантаження та керуйте встановленою бібліотекою.</value></data>
 </root>

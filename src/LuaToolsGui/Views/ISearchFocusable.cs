@@ -20,9 +20,15 @@ public interface ISearchFocusable
     /// </summary>
     static void Focus(TextBox box)
     {
-        if (box.IsLoaded)
+        if (box.IsLoaded && box.IsVisible)
         {
             Apply(box);
+            return;
+        }
+
+        if (box.IsLoaded)
+        {
+            box.Dispatcher.BeginInvoke(DispatcherPriority.Input, () => Apply(box));
             return;
         }
 

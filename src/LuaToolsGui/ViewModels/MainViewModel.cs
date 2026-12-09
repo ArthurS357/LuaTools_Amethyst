@@ -55,6 +55,9 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _isSigningIn;
     [ObservableProperty] private string? _signInError;
 
+    /// <summary>Owner of the unified Games tabs (Add, Downloads, Manage) and active downloads badge.</summary>
+    public GamesHubViewModel Games { get; }
+
     /// <summary>Owner of the Mode/Plugin update dots; the Extensions sidebar dot reads it.</summary>
     public ExtensionsViewModel Extensions { get; }
 
@@ -78,7 +81,7 @@ public partial class MainViewModel : ObservableObject
 
     public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding,
         SettingsService? settings = null, ExtensionsViewModel? extensions = null, UpdateService? updates = null,
-        HealthScanViewModel? healthScan = null)
+        HealthScanViewModel? healthScan = null, GamesHubViewModel? games = null)
     {
         _auth = auth;
         _steam = steam;
@@ -86,6 +89,7 @@ public partial class MainViewModel : ObservableObject
         _isSidebarCollapsed = settings?.SidebarCollapsed ?? false;
         Onboarding = onboarding;
         HealthScan = healthScan ?? new HealthScanViewModel();
+        Games = games ?? new GamesHubViewModel();
         _auth.AuthStateChanged += () => IsGuest = _auth.IsGuest;
 
         Extensions = extensions ?? new ExtensionsViewModel();

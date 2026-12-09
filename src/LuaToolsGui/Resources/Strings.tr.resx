@@ -946,6 +946,8 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Görünüm</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Kenar çubuğunu daralt</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Kenar çubuğunu genişlet</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Başlığı gizle</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Başlığı göster</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Uzantılar</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Steam kilit açma motorunu ve mağaza sayfası eklentisini yönetin.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Ad (Z–A)</value></data>
@@ -979,7 +981,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>LuaTools Amethyst'i klavyeden hızlıca gezin ve kontrol edin.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Gezinme ve pencere</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Geçerli sekme ve eylemler</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Kenar çubuğundaki 8 ana sekme arasında geçiş yapın</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Kenar çubuğundaki 6 ana sekme arasında geçiş yapın</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Ayarları açın</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Kenar çubuğunu genişletin veya daraltın</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Bu kısayol başvurusunu açın veya kapatın</value></data>
@@ -1105,4 +1107,6 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool, Steam içinde yüklü değil.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kullanımda olan motor dosya(ları) okunamadı: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool dosyaları mevcut ancak tools/ içindeki bakım araçları eksik: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Oyunlar</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Oyun arayın ve ekleyin, etkin indirmeleri takip edin ve yüklü kütüphanenizi yönetin.</value></data>
 </root>

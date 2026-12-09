@@ -972,6 +972,8 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>المظهر</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>طي الشريط الجانبي</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>توسيع الشريط الجانبي</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>إخفاء الترويسة</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>إظهار الترويسة</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>الإضافات</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>إدارة محرك فتح Steam وإضافة صفحة المتجر.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>الاسم (ي–أ)</value></data>
@@ -1005,7 +1007,7 @@ SHA-256 {3}
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>تنقّل وتحكّم في LuaTools Amethyst بسرعة من لوحة المفاتيح.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>التنقل والنافذة</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>التبويب الحالي والإجراءات</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>التبديل بين التبويبات الرئيسية الثمانية في الشريط الجانبي</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>التبديل بين التبويبات الرئيسية الست في الشريط الجانبي</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>فتح الإعدادات</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>توسيع الشريط الجانبي أو طيه</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>فتح أو إغلاق مرجع الاختصارات هذا</value></data>
@@ -1131,4 +1133,6 @@ SHA-256 {3}
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>أداة AmethystTool غير مثبتة في Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>تعذّر قراءة ملفات المحرك أثناء الاستخدام: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>ملفات AmethystTool الأساسية موجودة، لكن أدوات الصيانة في tools/ مفقودة: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>الألعاب</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>ابحث عن الألعاب وأضفها، وتابع التنزيلات النشطة، وأدر مكتبتك المثبتة.</value></data>
 </root>

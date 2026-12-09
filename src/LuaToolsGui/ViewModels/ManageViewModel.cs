@@ -991,10 +991,47 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         ApplyFilter(); // rebuild the (filtered) grid in one pass — reliable virtualized refresh
     }
 
-    /// <summary>Scan config\stplug-in for &lt;appid&gt;.lua files. Called when the page is shown.</summary>
-    public async Task LoadAsync()
+    private Task? _inFlightLoad;
+    private bool _reloadRequested;
+
+    /// <summary>Scan config\stplug-in for &lt;appid&gt;.lua files. Called when the page is shown.
+    /// A call made while a scan runs joins it. With <paramref name="rescanIfRunning"/> (callers that just changed
+    /// stplug-in: install, remove, cleanup, Refresh) it also asks for one more pass, since the running scan may have
+    /// listed the folder before that change; a page being shown changes nothing and passes false. UI thread only.</summary>
+    public Task LoadAsync(bool rescanIfRunning = true)
     {
-        if (IsLoading) return;
+        if (_inFlightLoad is { IsCompleted: false } running)
+        {
+            _reloadRequested |= rescanIfRunning;
+            return running;
+        }
+
+        var task = LoadLoopAsync();
+        if (!task.IsCompleted)
+            _inFlightLoad = task;
+        return task;
+    }
+
+    private async Task LoadLoopAsync()
+    {
+        try
+        {
+            do
+            {
+                _reloadRequested = false;
+                await LoadCoreAsync();
+            }
+            while (_reloadRequested);
+        }
+        finally
+        {
+            _reloadRequested = false;
+            _inFlightLoad = null;
+        }
+    }
+
+    private async Task LoadCoreAsync()
+    {
         IsLoading = true;
         try
         {
@@ -1019,21 +1056,18 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
             // Bulk game-name list (downloaded once, cached) — gives every game a name with no rate limit.
             await _appList.EnsureLoadedAsync();
 
-            var tiles = await Task.Run(() =>
-                LuaInstaller.EnumerateInstalled(dir) // shared scan rule (skips Steamtools.lua etc.)
-                    .Select(f =>
-                    {
-                        var info = new FileInfo(f.Path);
-                        string? name = _appList.GetName(f.AppId) ?? ParseLuaName(f.Path) ?? _appInfo.GetCached(f.AppId)?.Name;
-                        // Warm filter metadata off the UI thread so PopulateFilterOptions / ApplyFilter hit RAM only.
-                        _appInfo.GetFilterData(f.AppId);
-                        bool placeholder = name is null;
-                        // Base = when added to the folder; if edited since (LastWrite later), use that — newer is more relevant.
-                        var added = info.LastWriteTime > info.CreationTime ? info.LastWriteTime : info.CreationTime;
-                        return new LuaTileViewModel(f.AppId, f.Path, added, name ?? string.Format(Resources.Strings.Common_AppFallback, f.AppId), placeholder);
-                    })
-                    .OrderByDescending(t => t.AddedAt)
-                    .ToList());
+            List<LuaTileViewModel> tiles;
+            try
+            {
+                tiles = await ScanTilesAsync(dir);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // The folder vanished or got locked between Exists and the listing: keep the library as it is
+                // instead of failing every caller that joined this scan.
+                AppLog.Log($"manage: scan failed: {ex.GetType().Name}: {ex.Message}");
+                return;
+            }
 
             foreach (var t in tiles) t.SelectionChanged = RecountSelection;
             _all = tiles;
@@ -1050,6 +1084,24 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
             IsLoading = false;
         }
     }
+
+    /// <summary>List stplug-in off the UI thread and build one tile per installed lua, newest first.</summary>
+    private Task<List<LuaTileViewModel>> ScanTilesAsync(string dir) =>
+        Task.Run(() =>
+            LuaInstaller.EnumerateInstalled(dir) // shared scan rule (skips Steamtools.lua etc.)
+                .Select(f =>
+                {
+                    var info = new FileInfo(f.Path);
+                    string? name = _appList.GetName(f.AppId) ?? ParseLuaName(f.Path) ?? _appInfo.GetCached(f.AppId)?.Name;
+                    // Warm filter metadata off the UI thread so PopulateFilterOptions / ApplyFilter hit RAM only.
+                    _appInfo.GetFilterData(f.AppId);
+                    bool placeholder = name is null;
+                    // Base = when added to the folder; if edited since (LastWrite later), use that — newer is more relevant.
+                    var added = info.LastWriteTime > info.CreationTime ? info.LastWriteTime : info.CreationTime;
+                    return new LuaTileViewModel(f.AppId, f.Path, added, name ?? string.Format(Resources.Strings.Common_AppFallback, f.AppId), placeholder);
+                })
+                .OrderByDescending(t => t.AddedAt)
+                .ToList());
 
     /// <summary>
     /// Warm cover FILES for the whole library in the background (download only — no decode, no UI),

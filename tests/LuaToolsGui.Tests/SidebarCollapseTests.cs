@@ -203,7 +203,7 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 AssertFooterButtonVisible(mainWindow, mainWindow.RestartSteamNavItem);
                 AssertFooterButtonVisible(mainWindow, mainWindow.SettingsNavItem);
 
-                // Collapsed sidebar hides PaneFooter cleanly (zero height, no green dot Ellipse) and keeps 8 items with unified Extensions.
+                // Collapsed sidebar hides PaneFooter cleanly (zero height, no green dot Ellipse) and keeps 6 items with unified Games and Extensions.
                 var paneFooter = mainWindow.RootNavigation.PaneFooter as UIElement;
                 paneFooter.Should().NotBeNull();
                 paneFooter!.IsVisible.Should().BeFalse("collapsed rail must not show PaneFooter or a status dot");
@@ -214,7 +214,11 @@ public sealed class SidebarCollapseTests(ThemeHost host) : IDisposable
                 var navItems = mainWindow.RootNavigation.MenuItems
                     .OfType<Wpf.Ui.Controls.NavigationViewItem>()
                     .ToList();
-                navItems.Should().HaveCount(8, "Mode and Plugin are unified into Extensions");
+                navItems.Should().HaveCount(6, "Add/Downloads/Manage are unified into Games and Mode/Plugin into Extensions");
+                navItems.Should().Contain(i => i.TargetPageType == typeof(GamesHubView));
+                navItems.Should().NotContain(i => i.TargetPageType == typeof(DownloadView));
+                navItems.Should().NotContain(i => i.TargetPageType == typeof(DownloadsView));
+                navItems.Should().NotContain(i => i.TargetPageType == typeof(ManageView));
                 navItems.Should().Contain(i => i.TargetPageType == typeof(ExtensionsView));
                 navItems.Should().NotContain(i => i.TargetPageType == typeof(ModeView));
                 navItems.Should().NotContain(i => i.TargetPageType == typeof(PluginView));

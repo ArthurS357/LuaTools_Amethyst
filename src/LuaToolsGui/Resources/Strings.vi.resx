@@ -946,6 +946,8 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Giao diện</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Thu gọn thanh bên</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Mở rộng thanh bên</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Ẩn tiêu đề</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Hiện tiêu đề</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Tiện ích mở rộng</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Quản lý công cụ mở khóa Steam và plugin trang cửa hàng.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Tên (Z–A)</value></data>
@@ -979,7 +981,7 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Điều hướng và điều khiển LuaTools Amethyst nhanh chóng bằng bàn phím.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Điều hướng &amp; cửa sổ</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Tab hiện tại &amp; thao tác</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Chuyển đổi giữa 8 tab chính ở thanh bên</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Chuyển đổi giữa 6 tab chính ở thanh bên</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Mở Cài đặt</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Mở rộng hoặc thu gọn thanh bên</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Mở hoặc đóng bảng tham chiếu phím tắt này</value></data>
@@ -1105,4 +1107,6 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool chưa được cài đặt trong Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Không thể đọc tệp engine khi đang được sử dụng: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Đã có tệp chính của AmethystTool, nhưng thiếu công cụ bảo trì trong tools/: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Trò chơi</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Tìm kiếm và thêm trò chơi, theo dõi các lượt tải xuống đang chạy và quản lý thư viện đã cài đặt.</value></data>
 </root>

@@ -946,6 +946,8 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Vormgeving</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Zijbalk samenvouwen</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Zijbalk uitvouwen</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Koptekst verbergen</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Koptekst weergeven</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensies</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Beheer de Steam-ontgrendelingsengine en de winkelpagina-plug-in.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Naam (Z–A)</value></data>
@@ -979,7 +981,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navigeer en bedien LuaTools Amethyst snel met het toetsenbord.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigatie en venster</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Huidig tabblad en acties</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Schakelen tussen de 8 hoofdtabbladen in de zijbalk</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Schakelen tussen de 6 hoofdtabbladen in de zijbalk</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Instellingen openen</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Zijbalk uitvouwen of samenvouwen</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Dit sneltoetsenoverzicht openen of sluiten</value></data>
@@ -1105,4 +1107,6 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool is niet geïnstalleerd in Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kan engine-bestand(en) in gebruik niet lezen: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool-payload is aanwezig, maar onderhoudstools in tools/ ontbreken: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Games</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Zoek en voeg games toe, volg actieve downloads en beheer je geïnstalleerde bibliotheek.</value></data>
 </root>

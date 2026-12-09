@@ -1,5 +1,6 @@
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Services;
 
 namespace LuaToolsGui.ViewModels;
@@ -18,10 +19,14 @@ public sealed partial class ExtensionsViewModel : ObservableObject
     /// The update dots read the status checks the app already makes (Home tile, Plugin page, Mode card,
     /// startup warm-up) through the services' <c>UpdateAvailabilityChanged</c>: no request of their own, and
     /// a successful install clears them through the refresh it already runs. Both services are optional so
-    /// a page test can build the panel without them; no service, no dot.
+    /// a page test can build the panel without them; no service, no dot. No <paramref name="settings"/>: the
+    /// header starts expanded and the choice is not saved.
     /// </summary>
-    public ExtensionsViewModel(AmethystToolService? amethyst = null, PluginInstallerService? plugin = null)
+    public ExtensionsViewModel(AmethystToolService? amethyst = null, PluginInstallerService? plugin = null,
+        SettingsService? settings = null)
     {
+        _settings = settings;
+        _isHeaderCollapsed = settings?.ExtensionsHeaderCollapsed ?? false;
         if (amethyst is not null)
             amethyst.UpdateAvailabilityChanged += available => OnUi(() => HasModeUpdate = available);
         if (plugin is not null)
@@ -31,7 +36,30 @@ public sealed partial class ExtensionsViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsModeTab))]
     [NotifyPropertyChangedFor(nameof(IsPluginTab))]
+    [NotifyPropertyChangedFor(nameof(CompactHeaderText))]
     private ExtensionsTab _selectedTab = ExtensionsTab.Mode;
+
+    private readonly SettingsService? _settings;
+
+    /// <summary>Title, subtitle and tabs hidden down to one line (saved in settings.json).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HeaderToggleLabel))]
+    private bool _isHeaderCollapsed;
+
+    partial void OnIsHeaderCollapsedChanged(bool value)
+    {
+        if (_settings is not null) _settings.ExtensionsHeaderCollapsed = value;
+    }
+
+    [RelayCommand]
+    private void ToggleHeader() => IsHeaderCollapsed = !IsHeaderCollapsed;
+
+    /// <summary>Accessible name / tooltip of the hide / show button: says what a click does.</summary>
+    public string HeaderToggleLabel => IsHeaderCollapsed ? Resources.Strings.Hub_Header_Show : Resources.Strings.Hub_Header_Hide;
+
+    /// <summary>The one-line strip shown while the header is hidden: "Extensions · Plugin".</summary>
+    public string CompactHeaderText =>
+        $"{Resources.Strings.Nav_Extensions} · {(IsPluginTab ? Resources.Strings.Nav_Plugin : Resources.Strings.Nav_Mode)}";
 
     public bool IsModeTab
     {

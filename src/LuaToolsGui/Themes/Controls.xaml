@@ -365,6 +365,28 @@
         <Setter Property="TextElement.FontWeight" Value="SemiBold" />
     </Style>
 
+    <!-- ── Hub header (Games & Extensions, 1.10.8) ─────────────────────────────────── -->
+
+    <!-- The header block of a hub (title, subtitle, tab bar). Its DataContext exposes IsHeaderCollapsed: hidden,
+         the block shrinks to one line (HubHeaderCompactTitleStyle + the toggle) with the same side gutter. -->
+    <Style x:Key="HubHeaderHostStyle" TargetType="StackPanel">
+        <Setter Property="Margin" Value="{DynamicResource SpaceAll16}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsHeaderCollapsed}" Value="True">
+                <Setter Property="Margin" Value="{DynamicResource SpaceX16Y4}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- "Games · Manage": the active tab, shown in place of the title while the header is hidden. -->
+    <Style x:Key="HubHeaderCompactTitleStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
     <!-- ── Segmented tab bar (Settings & Extensions) ──────────────────────────────── -->
 
     <Style x:Key="TabBarContainerStyle" TargetType="Border">

@@ -21,6 +21,8 @@ public static class Strings
 
     // ── Navigation ──
     public static string Nav_Home => Get(nameof(Nav_Home));
+    public static string Nav_Games => Get(nameof(Nav_Games));
+    public static string Games_Subtitle => Get(nameof(Games_Subtitle));
     public static string Nav_Add => Get(nameof(Nav_Add));
     public static string Nav_Manage => Get(nameof(Nav_Manage));
     public static string Nav_Builds => Get(nameof(Nav_Builds));
@@ -953,6 +955,8 @@ public static class Strings
     public static string Settings_Tab_Appearance => Get(nameof(Settings_Tab_Appearance));
     public static string Nav_Sidebar_Collapse => Get(nameof(Nav_Sidebar_Collapse));
     public static string Nav_Sidebar_Expand => Get(nameof(Nav_Sidebar_Expand));
+    public static string Hub_Header_Hide => Get(nameof(Hub_Header_Hide));
+    public static string Hub_Header_Show => Get(nameof(Hub_Header_Show));
     public static string Manage_Sort_NameZA => Get(nameof(Manage_Sort_NameZA));
     public static string Manage_Sort_AppId => Get(nameof(Manage_Sort_AppId));
     public static string Common_ClearSearch => Get(nameof(Common_ClearSearch));

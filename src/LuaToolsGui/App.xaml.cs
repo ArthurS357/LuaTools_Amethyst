@@ -183,6 +183,7 @@ public partial class App : Application
                 services.AddSingleton<ModeViewModel>();
                 services.AddSingleton<FixesViewModel>();
                 services.AddSingleton<PluginViewModel>();
+                services.AddSingleton<GamesHubViewModel>();
                 services.AddSingleton<ExtensionsViewModel>();
                 services.AddSingleton<AboutViewModel>();
                 services.AddSingleton<OnboardingViewModel>();
@@ -193,6 +194,7 @@ public partial class App : Application
                 services.AddSingleton<DownloadView>();
                 services.AddSingleton<DownloadsView>();
                 services.AddSingleton<ManageView>();
+                services.AddSingleton<GamesHubView>();
                 services.AddSingleton<BuildsView>();
                 services.AddSingleton<ModeView>();
                 services.AddSingleton<FixesView>();

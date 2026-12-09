@@ -966,6 +966,8 @@ SHA-256 {3}
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>外观</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>折叠侧边栏</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>展开侧边栏</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>隐藏页眉</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>显示页眉</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>扩展</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>管理 Steam 解锁引擎和商店页面插件。</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>名称 (Z–A)</value></data>
@@ -999,7 +1001,7 @@ SHA-256 {3}
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>使用键盘快速导航和控制 LuaTools Amethyst。</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>导航与窗口</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>当前标签页与操作</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>在侧边栏的 8 个主标签页间切换</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>在侧边栏的 6 个主标签页间切换</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>打开设置</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>展开或收起侧边栏</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>打开或关闭此快捷键参考</value></data>
@@ -1125,4 +1127,6 @@ SHA-256 {3}
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>Steam 中未安装 AmethystTool。</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>无法读取正在使用中的引擎文件：{0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool 主文件存在，但 tools/ 中缺少维护工具：{0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>游戏</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>搜索并添加游戏、跟踪活动下载并管理已安装的游戏库。</value></data>
 </root>

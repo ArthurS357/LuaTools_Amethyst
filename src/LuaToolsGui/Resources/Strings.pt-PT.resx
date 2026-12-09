@@ -946,6 +946,8 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Aspeto</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Recolher barra lateral</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Expandir barra lateral</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Ocultar cabeçalho</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Mostrar cabeçalho</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Extensões</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Gira o motor de desbloqueio do Steam e o plugin da página da loja.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Nome (Z–A)</value></data>
@@ -979,7 +981,7 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Navegue e controle o LuaTools Amethyst rapidamente pelo teclado.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navegação e janela</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Separador atual e ações</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Alternar entre os 8 separadores principais da barra lateral</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Alternar entre os 6 separadores principais da barra lateral</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Abrir Definições</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Expandir ou recolher a barra lateral</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Abrir ou fechar esta referência de atalhos</value></data>
@@ -1105,4 +1107,6 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>O AmethystTool não está instalado no Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Não foi possível ler ficheiro(s) do motor por estarem em utilização: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>O payload do AmethystTool está presente, mas faltam CLIs de manutenção em tools/: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Jogos</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Pesquise e adicione jogos, acompanhe transferências ativas e gira a sua biblioteca instalada.</value></data>
 </root>

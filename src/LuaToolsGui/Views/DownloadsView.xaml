@@ -443,11 +443,14 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <HeaderedContentControl
+        <!-- Subview description (page header lives in GamesHubView) -->
+        <TextBlock
             Grid.Row="0"
-            Header="{x:Static res:Strings.Downloads_Title}"
-            Style="{StaticResource PageHeaderStyle}"
-            Tag="{x:Static res:Strings.Downloads_Subtitle}" />
+            Margin="{DynamicResource SpaceBottom12}"
+            Foreground="{StaticResource TextMutedBrush}"
+            Style="{StaticResource TextBody}"
+            Text="{x:Static res:Strings.Downloads_Subtitle}"
+            TextWrapping="Wrap" />
 
         <!-- Empty state: nothing queued AND nothing in history. -->
         <HeaderedContentControl

@@ -29,31 +29,14 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Header -->
-        <HeaderedContentControl
-            Grid.Row="0"
-            Header="{x:Static res:Strings.Manage_Title}"
-            Style="{StaticResource PageHeaderStyle}">
-            <StackPanel Orientation="Horizontal">
-                <ui:Button
-                    Margin="0,0,8,0"
-                    Command="{Binding ShowLaunchOverridesCommand}"
-                    Content="{x:Static res:Strings.Launch_Overrides_Title}" />
-                <ui:Button
-                    Command="{Binding RefreshCommand}"
-                    Content="{x:Static res:Strings.Manage_Refresh}"
-                    Icon="{ui:SymbolIcon ArrowSync24}" />
-            </StackPanel>
-        </HeaderedContentControl>
-
-        <!-- Search + Quick clear + Filter counter + Sort + View mode toggle + Filters toggle -->
+        <!-- Search + Quick clear + Filter counter + Sort + View mode toggle + Filters toggle + Overrides + Refresh.
+             One row: the page header lives in GamesHubView, so the actions no longer get a row of their own. -->
         <!-- [search][controls]: the controls drop under the search box below 720 px. -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -118,12 +101,22 @@
                     Command="{Binding ToggleFilterPanelCommand}"
                     Content="{x:Static res:Strings.Manage_Filters}"
                     Icon="{ui:SymbolIcon Filter24}" />
+                <ui:Button
+                    Margin="{DynamicResource SpaceWrapGap8}"
+                    Command="{Binding ShowLaunchOverridesCommand}"
+                    Content="{x:Static res:Strings.Launch_Overrides_Title}" />
+                <ui:Button
+                    x:Name="RefreshButton"
+                    Margin="{DynamicResource SpaceWrapGap8}"
+                    Command="{Binding RefreshCommand}"
+                    Content="{x:Static res:Strings.Manage_Refresh}"
+                    Icon="{ui:SymbolIcon ArrowSync24}" />
             </WrapPanel>
         </Grid>
 
         <!-- Collapsible filter panel -->
         <Border
-            Grid.Row="2"
+            Grid.Row="1"
             Margin="{DynamicResource SpaceTop8}"
             Style="{StaticResource CardStyle}"
             Visibility="{Binding IsFilterPanelOpen, Converter={StaticResource BoolToVis}}">
@@ -192,7 +185,7 @@
 
         <!-- Virtualized Grid / Steam-style List container (zero extra I/O when toggling mode) -->
         <Grid
-            Grid.Row="3"
+            Grid.Row="2"
             Margin="{DynamicResource SpaceTop12}"
             Visibility="{Binding ShowItems, Converter={StaticResource BoolToVis}}">
             <vwp:VirtualizingItemsControl
@@ -478,7 +471,7 @@
 
         <!-- Loading state (first run downloads the Steam app list) -->
         <ContentControl
-            Grid.Row="3"
+            Grid.Row="2"
             Style="{StaticResource LoadingStateStyle}"
             Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
             <TextBlock Text="{x:Static res:Strings.Manage_LoadingGames}" />
@@ -486,14 +479,14 @@
 
         <!-- Empty state -->
         <HeaderedContentControl
-            Grid.Row="3"
+            Grid.Row="2"
             Header="{Binding EmptyMessage}"
             Style="{StaticResource EmptyStateStyle}"
             Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
 
         <!-- Selection action bar: floats at the bottom while one or more tiles are selected -->
         <Border
-            Grid.Row="3"
+            Grid.Row="2"
             Margin="0,0,0,16"
             Padding="8,8,12,8"
             HorizontalAlignment="Center"
@@ -534,7 +527,7 @@
         <!-- Pager bar: page numbers centered in the remaining width, results-per-page in its own Auto column at
              the right (separate columns, so the two never overlap on a narrow window). Shown once tiles are present. -->
         <Grid
-            Grid.Row="4"
+            Grid.Row="3"
             Margin="0,12,0,2"
             Visibility="{Binding ShowItems, Converter={StaticResource BoolToVis}}">
             <Grid.ColumnDefinitions>
@@ -660,7 +653,7 @@
         <!-- Detail flyout: dim scrim + slide-in panel from the right (ManageDetailFlyout) -->
         <views:ManageDetailFlyout
             Grid.Row="0"
-            Grid.RowSpan="5"
+            Grid.RowSpan="4"
             Margin="-8,-16,-16,-8"
             Visibility="{Binding IsDetailOpen, Converter={StaticResource BoolToVis}}" />
     </Grid>

@@ -946,6 +946,8 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Settings_Tab_Appearance" xml:space="preserve"><value>Utseende</value></data>
   <data name="Nav_Sidebar_Collapse" xml:space="preserve"><value>Skjul sidefelt</value></data>
   <data name="Nav_Sidebar_Expand" xml:space="preserve"><value>Utvid sidefelt</value></data>
+  <data name="Hub_Header_Hide" xml:space="preserve"><value>Skjul toppfelt</value></data>
+  <data name="Hub_Header_Show" xml:space="preserve"><value>Vis toppfelt</value></data>
   <data name="Nav_Extensions" xml:space="preserve"><value>Utvidelser</value></data>
   <data name="Extensions_Subtitle" xml:space="preserve"><value>Administrer Steam-opplåsingsmotoren og butikkside-programtillegget.</value></data>
   <data name="Manage_Sort_NameZA" xml:space="preserve"><value>Navn (Å – A)</value></data>
@@ -979,7 +981,7 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Shortcuts_Subtitle" xml:space="preserve"><value>Naviger og styr LuaTools Amethyst raskt fra tastaturet.</value></data>
   <data name="Shortcuts_Section_Navigation" xml:space="preserve"><value>Navigasjon og vindu</value></data>
   <data name="Shortcuts_Section_Page" xml:space="preserve"><value>Gjeldende fane og handlinger</value></data>
-  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Bytt mellom de 8 hovedfanene i sidepanelet</value></data>
+  <data name="Shortcuts_Desc_NavTabs" xml:space="preserve"><value>Bytt mellom de 6 hovedfanene i sidepanelet</value></data>
   <data name="Shortcuts_Desc_Settings" xml:space="preserve"><value>Åpne Innstillinger</value></data>
   <data name="Shortcuts_Desc_Sidebar" xml:space="preserve"><value>Utvid eller skjul sidepanelet</value></data>
   <data name="Shortcuts_Desc_Help" xml:space="preserve"><value>Åpne eller lukk denne snarveisoversikten</value></data>
@@ -1105,4 +1107,6 @@ Dette sletter bare de aktive .lua-filene fra Steam\config\stplug-in. {1} av diss
   <data name="Health_Check_Engine_NotInstalled" xml:space="preserve"><value>AmethystTool er ikke installert i Steam.</value></data>
   <data name="Health_Check_Engine_Locked" xml:space="preserve"><value>Kunne ikke lese motorfil(er) mens de er i bruk: {0}</value></data>
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool-filer er til stede, men vedlikeholdsverktøy i tools/ mangler: {0}</value></data>
+  <data name="Nav_Games" xml:space="preserve"><value>Spill</value></data>
+  <data name="Games_Subtitle" xml:space="preserve"><value>Søk etter og legg til spill, følg aktive nedlastinger og administrer det installerte biblioteket ditt.</value></data>
 </root>

@@ -146,10 +146,13 @@
                 MaxWidth="1040"
                 Margin="{DynamicResource SpaceAll16}">
 
-                <HeaderedContentControl
-                    Header="{x:Static res:Strings.Add_Title}"
-                    Style="{StaticResource PageHeaderStyle}"
-                    Tag="{x:Static res:Strings.Add_Subtitle}" />
+                <!-- Subview description (page header lives in GamesHubView) -->
+                <TextBlock
+                    Margin="{DynamicResource SpaceBottom12}"
+                    Foreground="{StaticResource TextMutedBrush}"
+                    Style="{StaticResource TextBody}"
+                    Text="{x:Static res:Strings.Add_Subtitle}"
+                    TextWrapping="Wrap" />
 
                 <!-- Elevated search + above-the-fold inline file/link import card -->
                 <Border Style="{StaticResource CardStyle}">
