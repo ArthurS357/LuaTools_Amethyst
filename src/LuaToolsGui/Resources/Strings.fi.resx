@@ -1054,7 +1054,7 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Ei vielä omia kansioita.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOLIN TILA</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystToolin ja Steamin kunto</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Tarkistaa paikallisen Steam-koontiversion, AmethystTool v1.8.1 -tiedostot tools/-kansiossa ja Steamin juuressa sekä viimeisimmät lokit (100 % offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Tarkistaa paikallisen Steam-koontiversion, AmethystTool v1.8.3 -tiedostot tools/-kansiossa ja Steamin juuressa sekä viimeisimmät lokit (100 % offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Tarkista kunto nyt</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Skannataan…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Näytä viimeisin tulos</value></data>
@@ -1069,7 +1069,7 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Viimeisin tarkistus: ei suoritettu tässä istunnossa</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Viimeisin tarkistus: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Paikallinen kuntotarkistus valmis</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline-diagnostiikka Steamille ja AmethystTool v1.8.1:lle</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline-diagnostiikka Steamille ja AmethystTool v1.8.3:lle</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Kaikki näyttää olevan kunnossa. Steamin koontiversio, AmethystTool-tiedostot ja viimeisimmät lokit ovat virheettömiä.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Kaikki näyttää olevan kunnossa. Paikallinen vertailutaso tallennettiin tälle Steam-koontiversiolle tulevien Valve-päivitysten automaattista tunnistusta varten.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Steamin binäärit muuttuivat edellisen terveen skannauksen jälkeen ({0} → {1}). Jos hookit tai lataukset epäonnistuvat, tarkista tarvitseeko AmethystTool uudelleentarkistuksen.</value></data>
@@ -1081,7 +1081,7 @@ Tämä poistaa vain aktiiviset .lua-tiedostot kansiosta Steam\config\stplug-in. 
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Koontiversio {0} tallennettu paikalliseksi terveeksi vertailutasoksi.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam muuttui versiosta {0} versioon {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Koontiversio {0} tarkistettu (vertailutasoa ei tallennettu, koska toinen tarkistus epäonnistui).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 -eheys</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.3 -eheys</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steamin juuren tiedostot ja ylläpitotyökalut ({0}) ovat tallella ja ehjiä.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Puuttuvat tai vioittuneet moottoritiedostot: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Moottoritiedostoja ei voi tarkistaa ilman kelvollista Steam-kansiota.</value></data>

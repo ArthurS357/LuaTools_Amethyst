@@ -67,6 +67,10 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("drain pass failed");          // CEF log noise
         text.Should().ContainEquivalentOf("Remove game on Depots");      // Home and Manage refresh
         text.Should().ContainEquivalentOf("Start with Windows");
+        text.Should().ContainEquivalentOf("AmethystTool v1.8.3");       // engine pairing
+        text.Should().ContainEquivalentOf("9D50836A");                  // compiled-in pin
+        text.Should().ContainEquivalentOf("xpcall");                    // v1.8.3 lua sandbox
+        text.Should().ContainEquivalentOf("64 hex digits");             // addappid key rule
         text.Should().ContainEquivalentOf("No new network request");
         (entry.Summary + text).Should().NotContain("\u2014", "the interface text drops long dashes");
     }

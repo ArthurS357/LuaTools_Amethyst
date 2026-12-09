@@ -296,7 +296,7 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Runs the 100% offline local health scan (Steam build × AmethystTool v1.8.1 × engine logs) in the
+    /// Runs the 100% offline local health scan (Steam build × AmethystTool v1.8.3 × engine logs) in the
     /// background after the startup Steam flow settles, never racing Steam shutdown/relaunch or overlapping
     /// onboarding, Startup Guard prompts, or open in-page modals.
     /// </summary>

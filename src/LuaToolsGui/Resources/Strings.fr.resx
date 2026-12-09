@@ -1054,7 +1054,7 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Aucun dossier personnalisé pour l'instant.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>SANTÉ D’AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>État d’AmethystTool et Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Vérifie la version locale de Steam, les fichiers d’AmethystTool v1.8.1 dans tools/ et à la racine Steam, ainsi que les journaux récents du moteur (100 % hors ligne).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Vérifie la version locale de Steam, les fichiers d’AmethystTool v1.8.3 dans tools/ et à la racine Steam, ainsi que les journaux récents du moteur (100 % hors ligne).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Vérifier l’état maintenant</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Analyse en cours…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Voir le dernier résultat</value></data>
@@ -1069,7 +1069,7 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Dernière vérification : pas encore effectuée dans cette session</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Dernière vérification : {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Analyse locale terminée</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnostic hors ligne pour Steam et AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnostic hors ligne pour Steam et AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Tout semble sain. La version de Steam, les fichiers d’AmethystTool et les journaux récents ne montrent aucune anomalie.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Tout semble sain. Référence locale enregistrée pour cette version de Steam afin de détecter automatiquement les futures mises à jour de Valve.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Les binaires Steam ont changé depuis la dernière analyse saine ({0} → {1}). En cas de souci de hook ou de téléchargement, vérifiez si AmethystTool doit être revalidé.</value></data>
@@ -1081,7 +1081,7 @@ Cela supprime uniquement les fichiers .lua actifs de Steam\config\stplug-in. {1}
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Version {0} enregistrée comme référence locale saine.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam est passé de {0} à {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Version {0} inspectée (référence non enregistrée car une autre vérification a échoué).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Intégrité d’AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Intégrité d’AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Les fichiers à la racine de Steam et les outils de maintenance ({0}) sont présents et intacts.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Fichier(s) du moteur manquant(s) ou corrompu(s) : {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Impossible d’inspecter les fichiers du moteur sans dossier Steam valide.</value></data>

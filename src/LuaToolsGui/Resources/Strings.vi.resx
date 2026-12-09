@@ -1054,7 +1054,7 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Chưa có thư mục tùy chỉnh.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>SỨC KHỎE AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Tình trạng AmethystTool &amp; Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Kiểm tra cục bộ bản dựng Steam, tệp AmethystTool v1.8.1 trong tools/ và thư mục gốc Steam cùng nhật ký gần đây của engine (100% ngoại tuyến).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Kiểm tra cục bộ bản dựng Steam, tệp AmethystTool v1.8.3 trong tools/ và thư mục gốc Steam cùng nhật ký gần đây của engine (100% ngoại tuyến).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Kiểm tra ngay</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Đang quét…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Xem kết quả gần nhất</value></data>
@@ -1069,7 +1069,7 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Lần kiểm tra cuối: chưa chạy trong phiên này</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Lần kiểm tra cuối: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Quét sức khỏe cục bộ hoàn tất</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Chẩn đoán ngoại tuyến cho Steam và AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Chẩn đoán ngoại tuyến cho Steam và AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Mọi thứ đều ổn. Bản dựng Steam, tệp AmethystTool và nhật ký gần đây không có dấu hiệu hỏng.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Mọi thứ đều ổn. Đã lưu mốc chuẩn cục bộ cho bản dựng Steam này để tự động phát hiện các bản cập nhật Valve sau này.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Các tệp nhị phân của Steam đã thay đổi kể từ lần quét ổn định gần nhất ({0} → {1}). Nếu hook hoặc tải xuống gặp lỗi, hãy kiểm tra lại AmethystTool.</value></data>
@@ -1081,7 +1081,7 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Đã ghi nhận bản dựng {0} làm mốc chuẩn ổn định cục bộ.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam đã thay đổi từ {0} sang {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Đã kiểm tra bản dựng {0} (chưa lưu mốc chuẩn vì một kiểm tra khác bị lỗi).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Tính toàn vẹn AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Tính toàn vẹn AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Các tệp ở thư mục gốc Steam và công cụ bảo trì ({0}) đều có mặt và nguyên vẹn.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Tệp engine bị thiếu hoặc hỏng: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Không thể kiểm tra tệp engine khi chưa có thư mục Steam hợp lệ.</value></data>

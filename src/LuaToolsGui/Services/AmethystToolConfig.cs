@@ -110,8 +110,9 @@ internal static partial class AmethystToolConfig
     /// <exception cref="FormatException">The section is defined inline or by root-level dotted keys.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="section"/> is not one the app owns. Only
     /// <see cref="Section"/> and <see cref="ShadowSection"/> are written; the engine's <c>cloud</c> and
-    /// <c>inject</c> tables (v1.8.1 ships its cloud table disabled) stay as the payload or the user left
-    /// them, and nothing else may be added to the engine's config from here.</exception>
+    /// <c>inject</c> tables (compiled out of a default v1.8.3 build), the <c>update</c> table it no longer reads
+    /// and the <c>http</c> timeouts it clamps itself stay as the payload or the user left them, and nothing
+    /// else may be added to the engine's config from here.</exception>
     internal static string SetBool(string toml, string section, string key, bool enabled)
     {
         ArgumentNullException.ThrowIfNull(toml);

@@ -1054,7 +1054,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Nog geen aangepaste mappen.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL-STATUS</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Status van AmethystTool &amp; Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Controleert lokaal je Steam-build, AmethystTool v1.8.1-bestanden in tools/ en de Steam-hoofdmap en recente engine-logs (100% offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Controleert lokaal je Steam-build, AmethystTool v1.8.3-bestanden in tools/ en de Steam-hoofdmap en recente engine-logs (100% offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Status nu controleren</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Bezig met scannen…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Laatste resultaat bekijken</value></data>
@@ -1069,7 +1069,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Laatste controle: nog niet uitgevoerd in deze sessie</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Laatste controle: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Lokale statusscan voltooid</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnose voor Steam en AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnose voor Steam en AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Alles ziet er gezond uit. Steam-build, AmethystTool-bestanden en recente logs tonen geen problemen.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Alles ziet er gezond uit. Lokale basislijn opgeslagen voor deze Steam-build om toekomstige Valve-updates automatisch te herkennen.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Steam-bestanden zijn gewijzigd sinds de laatste gezonde scan ({0} → {1}). Als hooks of downloads falen, controleer of AmethystTool opnieuw gevalideerd moet worden.</value></data>
@@ -1081,7 +1081,7 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Build {0} opgeslagen als lokale gezonde basislijn.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam is gewijzigd van {0} naar {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Build {0} gecontroleerd (basislijn nog niet opgeslagen omdat een andere controle mislukte).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integriteit van AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integriteit van AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Bestanden in de Steam-map en onderhoudshulpprogramma's ({0}) zijn aanwezig en intact.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Ontbrekend(e) of beschadigd(e) engine-bestand(en): {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Kan engine-bestanden niet controleren zonder geldige Steam-map.</value></data>

@@ -1054,7 +1054,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Henüz özel klasör yok.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL SAĞLIĞI</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool ve Steam sağlığı</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Yerel Steam sürümünü, tools/ ve Steam kök dizinindeki AmethystTool v1.8.1 dosyalarını ve son motor günlüklerini denetler (%100 çevrimdışı).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Yerel Steam sürümünü, tools/ ve Steam kök dizinindeki AmethystTool v1.8.3 dosyalarını ve son motor günlüklerini denetler (%100 çevrimdışı).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Sağlığı şimdi denetle</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Taranıyor…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Son sonucu görüntüle</value></data>
@@ -1069,7 +1069,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Son kontrol: bu oturumda henüz çalıştırılmadı</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Son kontrol: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Yerel sağlık taraması tamamlandı</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam ve AmethystTool v1.8.1 için çevrimdışı tanılama</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam ve AmethystTool v1.8.3 için çevrimdışı tanılama</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Her şey sağlıklı görünüyor. Steam sürümü, AmethystTool dosyaları ve son günlüklerde bozulma belirtisi yok.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Her şey sağlıklı görünüyor. Gelecekteki Valve güncellemelerini otomatik algılamak için bu Steam sürümünün yerel referansı kaydedildi.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Son sağlıklı taramadan bu yana Steam ikili dosyaları değişti ({0} → {1}). Hook veya indirmeler bozulursa AmethystTool’un yeniden doğrulanması gerekip gerekmediğini kontrol edin.</value></data>
@@ -1081,7 +1081,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Sürüm {0} yerel sağlıklı referans olarak kaydedildi.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam {0} sürümünden {1} sürümüne değişti.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Sürüm {0} incelendi (başka bir denetim başarısız olduğu için referans henüz kaydedilmedi).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 bütünlüğü</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.3 bütünlüğü</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steam kök dizinindeki dosyalar ve bakım araçları ({0}) mevcut ve sağlam.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Eksik veya bozuk motor dosyaları: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Geçerli bir Steam klasörü olmadan motor dosyaları incelenemez.</value></data>

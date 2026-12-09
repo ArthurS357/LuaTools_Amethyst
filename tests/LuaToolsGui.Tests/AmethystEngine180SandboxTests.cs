@@ -13,6 +13,8 @@ namespace LuaToolsGui.Tests;
 /// lua the GUI writes may use them. The GUI never writes [cloud] or [[inject]] into amethysttool.toml (v1.8.1
 /// ships [cloud] disabled and no [[inject]]). v1.8.1 keeps the sandbox and gives the network and the
 /// manifest-code callbacks only to the user's own stplug-in\manifest.lua, which the GUI never touches.
+/// v1.8.3 (Lua 5.5.0) also removes collectgarbage and xpcall, refuses __gc and __close in setmetatable, drops an
+/// addappid key that is not 64 hex digits and reads no [update] table; the GUI's screen and writers follow.
 /// </summary>
 public sealed partial class AmethystEngine180SandboxTests
 {
@@ -121,7 +123,8 @@ public sealed partial class AmethystEngine180SandboxTests
         // The only sections the GUI edits are the carried switches, and the one writer refuses any other.
         new[] { AmethystToolConfig.Section, AmethystToolConfig.ShadowSection }
             .Should().BeEquivalentTo(["compatibility", "shadow"]);
-        foreach (string section in new[] { "cloud", "inject", "Cloud" })
+        // update: read by no v1.8.3 build. http: its timeouts (0..600000 ms) are the payload's, clamped by the engine.
+        foreach (string section in new[] { "cloud", "inject", "Cloud", "update", "http", "lua" })
             FluentActions.Invoking(() => AmethystToolConfig.SetBool("[compatibility]\n", section, "enabled", true))
                 .Should().Throw<ArgumentOutOfRangeException>(section);
 
@@ -136,7 +139,80 @@ public sealed partial class AmethystEngine180SandboxTests
                                         && !f.EndsWith(Path.Combine("Resources", "Changelog.cs"), StringComparison.OrdinalIgnoreCase)))
         {
             string text = File.ReadAllText(file);
-            text.Should().NotContain("[cloud]", file).And.NotContain("[[inject]]", file);
+            text.Should().NotContain("[cloud]", file).And.NotContain("[[inject]]", file).And.NotContain("[update]", file);
         }
+    }
+
+    [Fact]
+    public void Switches_the_gui_writes_leave_the_engine_sections_and_timeouts_byte_for_byte()
+    {
+        const string toml =
+            "[http]\r\ntimeout_recv_ms = 10000\r\n\r\n[compatibility]\r\ndenuvo_aliases = false\r\n\r\n[shadow]\r\nrecord = false\r\n";
+
+        string written = AmethystToolConfig.SetBool(
+            AmethystToolConfig.SetDenuvoAliases(toml, true), AmethystToolConfig.ShadowSection, "record", true);
+
+        written.Should().Be(
+            "[http]\r\ntimeout_recv_ms = 10000\r\n\r\n[compatibility]\r\ndenuvo_aliases = true\r\n\r\n[shadow]\r\nrecord = true\r\n");
+    }
+
+    // ── v1.8.3 sandbox (Lua 5.5.0) ──
+
+    [Theory]
+    [InlineData("collectgarbage(\"stop\")", "collectgarbage")]
+    [InlineData("local gc = collectgarbage", "collectgarbage")]
+    [InlineData("xpcall(f, print)", "xpcall")]
+    [InlineData("local x = xpcall", "xpcall")]
+    [InlineData("setmetatable({}, { __gc = function() end })", "setmetatable")]
+    [InlineData("local mt = { __gc = function() while true do end end }", "__gc")]
+    [InlineData("local mt = { __close = function() end }", "__close")]
+    [InlineData("mt.__close = f", "__close")]
+    public void Manifest_screen_refuses_what_the_v183_sandbox_removed_or_refuses(string line, string named)
+    {
+        var result = LuaManifestValidator.Screen($"addappid(480)\n{line}");
+
+        result.Rejected.Should().BeTrue(line);
+        result.Reason.Should().Contain($"'{named}'");
+    }
+
+    [Theory]
+    [InlineData("addappid(481, 1, \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789ABCDEF\")", 0)]
+    [InlineData("addappid(481, 1, '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')", 0)]
+    [InlineData("addappid(481)", 0)]
+    [InlineData("addappid(481, 1)", 0)]
+    [InlineData("addappid(481, 1, \"0123456789abcdef0123456789abcdef\")", 1)]
+    [InlineData("addappid(481, 1, \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg\")", 1)]
+    [InlineData("addappid(481, 1, \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0\")", 1)]
+    [InlineData("addappid(481, 1, \"\")", 1)]
+    [InlineData("addappid(481, 1, \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')", 1)]
+    public void Addappid_key_that_v183_would_drop_is_flagged_not_rejected(string line, int flagged)
+    {
+        // v1.8.3 adds the depot without a key that is not exactly 64 hex digits, so the install still goes ahead.
+        var result = LuaManifestValidator.Screen($"addappid(480)\n{line}");
+
+        result.Rejected.Should().BeFalse(line);
+        result.UnrecognizedLines.Should().Be(flagged, line);
+    }
+
+    [Theory]
+    [InlineData("my__gc_cache(1)")]
+    [InlineData("xpcall_count(1)")]
+    [InlineData("__closed(1)")]
+    [InlineData("-- xpcall, __gc and __close are gone in v1.8.3")]
+    [InlineData("--[[ collectgarbage() ]]")]
+    public void Longer_names_and_comments_that_mention_the_v183_removals_are_accepted(string line)
+    {
+        LuaManifestValidator.Screen($"addappid(480)\n{line}").Rejected.Should().BeFalse(line);
+    }
+
+    [Fact]
+    public void Generated_package_lua_keys_are_exactly_what_v183_stores()
+    {
+        string lua = SteamLocalPackageExporter.BuildLua(1245620, [new(1245621, "7059372066914733000", null)],
+            new Dictionary<long, string> { [1245621] = Key });
+
+        var result = LuaManifestValidator.Screen(lua);
+        result.Rejected.Should().BeFalse();
+        result.UnrecognizedLines.Should().Be(0, "every key the generator writes is 64 hex digits");
     }
 }

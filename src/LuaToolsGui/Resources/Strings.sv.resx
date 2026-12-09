@@ -1054,7 +1054,7 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Inga anpassade mappar än.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL-HÄLSA</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool &amp; Steam-status</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Kontrollerar din lokala Steam-version, AmethystTool v1.8.1-filer i tools/ och Steam-mappen samt senaste motorloggarna (100 % offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Kontrollerar din lokala Steam-version, AmethystTool v1.8.3-filer i tools/ och Steam-mappen samt senaste motorloggarna (100 % offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Kontrollera status nu</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Skannar…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Visa senaste resultat</value></data>
@@ -1069,7 +1069,7 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Senaste kontroll: inte körd under den här sessionen än</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Senaste kontroll: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Lokal hälsoskanning slutförd</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offlinediagnostik för Steam och AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offlinediagnostik för Steam och AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Allt ser friskt ut. Steam-version, AmethystTool-filer och senaste loggar visar inga tecken på fel.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Allt ser friskt ut. Lokal referens sparad för denna Steam-version så att framtida Valve-uppdateringar upptäcks automatiskt.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Steams binärfiler har ändrats sedan senaste friska skanning ({0} → {1}). Om hooks eller hämtningar krånglar bör du kontrollera AmethystTool.</value></data>
@@ -1081,7 +1081,7 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Version {0} registrerad som lokal frisk referens.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam ändrades från {0} till {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Version {0} granskad (referens inte sparad än eftersom en annan kontroll misslyckades).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritet för AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritet för AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Filer i Steams rotmapp och underhållsverktyg ({0}) finns på plats och är hela.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Saknade eller skadade motorfiler: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Kan inte granska motorfiler utan en giltig Steam-mapp.</value></data>

@@ -352,7 +352,7 @@ public static partial class FixAnalyzer
 
         if (direct.UnrecognizedLines > 0)
             findings.Add(new(FixFindingKind.UnrecognizedLuaLines, false,
-                $"{direct.UnrecognizedLines} line(s) are not known manifest directives", entryName));
+                $"{direct.UnrecognizedLines} line(s) are not known manifest directives or carry an addappid key the engine drops", entryName));
 
         return new FixAnalysis(findings);
     }

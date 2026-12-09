@@ -1054,7 +1054,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>カスタムフォルダーはまだありません。</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL の健全性</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool と Steam の健全性</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>ローカルの Steam ビルド、tools/ および Steam ルート内の AmethystTool v1.8.1 ファイル、最近のエンジンログを検査します（100% オフライン）。</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>ローカルの Steam ビルド、tools/ および Steam ルート内の AmethystTool v1.8.3 ファイル、最近のエンジンログを検査します（100% オフライン）。</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>今すぐチェック</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>スキャン中…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>前回の結果を表示</value></data>
@@ -1069,7 +1069,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Health_LastScan_Never" xml:space="preserve"><value>最終チェック：このセッションでは未実行</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>最終チェック：{0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>ローカル健全性スキャン完了</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam と AmethystTool v1.8.1 のオフライン診断</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam と AmethystTool v1.8.3 のオフライン診断</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>すべて正常です。Steam ビルド、AmethystTool ファイル、最近のログに異常はありません。</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>すべて正常です。今後の Valve 更新を自動検出するため、この Steam ビルドのローカルベースラインを保存しました。</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>前回の正常なスキャン以降、Steam バイナリが変更されました（{0} → {1}）。フックやダウンロードに不具合がある場合は再検証を確認してください。</value></data>
@@ -1081,7 +1081,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>ビルド {0} をローカルの正常ベースラインとして記録しました。</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam が {0} から {1} に変更されました。</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>ビルド {0} を検査しました（別のチェックが失敗したためベースラインは未保存）。</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 の整合性</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.3 の整合性</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steam ルートのファイルとメンテナンスツール（{0}）が存在し、破損していません。</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>不足または破損したエンジンファイル：{0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>有効な Steam フォルダーがないためエンジンファイルを検査できません。</value></data>

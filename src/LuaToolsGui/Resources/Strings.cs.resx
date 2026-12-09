@@ -1054,7 +1054,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Zatím žádné vlastní složky.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>STAV AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Stav AmethystTool a Steamu</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Místně zkontroluje sestavení Steamu, soubory AmethystTool v1.8.1 v tools/ a kořeni Steamu i nedávné protokoly jádra (100% offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Místně zkontroluje sestavení Steamu, soubory AmethystTool v1.8.3 v tools/ a kořeni Steamu i nedávné protokoly jádra (100% offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Zkontrolovat stav nyní</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Kontroluji…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Zobrazit poslední výsledek</value></data>
@@ -1069,7 +1069,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Poslední kontrola: v této relaci ještě neproběhla</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Poslední kontrola: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Místní kontrola stavu dokončena</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnostika pro Steam a AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnostika pro Steam a AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Vše vypadá v pořádku. Sestavení Steamu, soubory AmethystTool a nedávné protokoly nevykazují žádné potíže.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Vše vypadá v pořádku. Místní výchozí stav pro toto sestavení Steamu byl uložen pro automatickou detekci budoucích aktualizací Valve.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Binární soubory Steamu se od poslední bezchybné kontroly změnily ({0} → {1}). Pokud selhávají hooky nebo stahování, ověřte potřebu kontroly AmethystTool.</value></data>
@@ -1081,7 +1081,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Sestavení {0} bylo uloženo jako místní zdravý výchozí stav.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam se změnil z {0} na {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Sestavení {0} zkontrolováno (výchozí stav nebyl uložen, protože jiná kontrola selhala).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integrita AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integrita AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Soubory v kořenové složce Steamu a nástroje údržby ({0}) jsou přítomny a neporušené.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Chybějící nebo poškozené soubory jádra: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Soubory jádra nelze zkontrolovat bez platné složky Steamu.</value></data>

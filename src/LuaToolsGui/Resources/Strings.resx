@@ -1089,7 +1089,7 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>No custom folders yet.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL HEALTH</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool &amp; Steam health</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Checks your local Steam build, AmethystTool v1.8.1 files in tools/ and the Steam root, and recent engine logs (100% offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Checks your local Steam build, AmethystTool v1.8.3 files in tools/ and the Steam root, and recent engine logs (100% offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Check health now</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Scanning…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>View last result</value></data>
@@ -1104,7 +1104,7 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Last check: not run yet in this session</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Last check: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Local health scan completed</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnostics for Steam and AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnostics for Steam and AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Everything looks healthy. Steam build, AmethystTool files and recent logs show no signs of breakage.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Everything looks healthy. Local baseline saved for this Steam build so future Valve updates are detected automatically.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Steam binaries changed since your last healthy scan ({0} → {1}). If hooks or downloads misbehave, confirm whether AmethystTool needs a re-check or auto-migration.</value></data>
@@ -1116,7 +1116,7 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Build {0} recorded as the local healthy baseline.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam changed from {0} to {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Build {0} inspected (baseline not saved yet because another check failed).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 integrity</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.3 integrity</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Payload in Steam root and maintenance tools ({0}) are present and intact.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Missing or corrupted engine file(s): {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Cannot inspect engine files without a valid Steam folder.</value></data>

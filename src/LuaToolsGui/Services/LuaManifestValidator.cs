@@ -6,7 +6,8 @@ namespace LuaToolsGui.Services;
 /// <summary>Outcome of screening a manifest lua before it is installed.</summary>
 /// <param name="Rejected">True when the file must not be installed.</param>
 /// <param name="Reason">Why it was rejected (null when accepted).</param>
-/// <param name="UnrecognizedLines">Lines that are neither blank, a comment, nor a known manifest call.
+/// <param name="UnrecognizedLines">Lines that are neither blank, a comment, nor a known manifest call, plus keyed
+/// <c>addappid</c> lines whose key is not 64 hex digits (the engine drops that key).
 /// Not a rejection on its own — just something worth recording.</param>
 internal readonly record struct LuaScreenResult(bool Rejected, string? Reason, int UnrecognizedLines)
 {
@@ -46,13 +47,16 @@ internal static partial class LuaManifestValidator
         "loadstring", "loadfile", "dofile", "require", "rawset", "rawget", "setmetatable", "getmetatable",
         "package.loadlib", "package.cpath", "package.path",
         "debug.getinfo", "debug.sethook", "debug.setupvalue",
-        "collectgarbage", "_G", "_ENV", "getfenv", "setfenv",
+        "collectgarbage", "xpcall", "_G", "_ENV", "getfenv", "setfenv",
         // AmethystTool v1.8.1 gives these only to stplug-in\manifest.lua, the user's own file, which this app
         // never writes (every install is <appid>.lua). A pack that names them is either written for an older
         // engine that let every lua reach the network, or is trying to register a manifest-code callback
         // (ignored outside manifest.lua since v1.8.1). Neither belongs in a manifest this app installs.
         // A denylist, not a sandbox: a name built at run time (_G/_ENV are refused for that reason) is the engine's to stop.
         "http_get", "http_post", "fetch_manifest_code", "fetch_manifest_code_ex",
+        // v1.8.3 refuses a metatable with these (a finalizer or close handler ran outside the CPU budget).
+        // setmetatable is already refused above; naming them gives the reason even for a table built elsewhere.
+        "__gc", "__close",
     ];
 
     /// <summary>Any index into a library the AmethystTool sandbox (v1.8.0 and later) does not open (<c>os</c>, <c>io</c>,
@@ -70,6 +74,16 @@ internal static partial class LuaManifestValidator
         @"^\s*(addappid|setManifestid|adddlc|addlicense|adddepot|addtoken|seteticketurl)\s*\(",
         RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex KnownDirectiveRegex();
+
+    /// <summary>A keyed <c>addappid(id, n, "key")</c> whose key is not exactly 64 hex digits. AmethystTool v1.8.3
+    /// ignores such a key and adds the depot without it, so the line is counted as unrecognised (logged), not
+    /// rejected: the rest of the manifest still works.
+    /// ponytail: sees only a quoted literal key in the line's first call; a [[long]] or concatenated key goes
+    /// uncounted (log only, never a rejection). Parse the call if a real manifest ever writes one that way.</summary>
+    [GeneratedRegex(
+        @"^\s*addappid\s*\(\s*\d+\s*,\s*\d+\s*,\s*(?<q>[""'])(?![0-9a-fA-F]{64}\k<q>)",
+        RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
+    private static partial Regex MalformedKeyRegex();
 
     /// <summary>Bare `load(` / `pcall(` style dynamic execution, as a whole word.</summary>
     [GeneratedRegex(@"\b(load|pcall|xpcall|dofile)\s*\(", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
@@ -119,7 +133,7 @@ internal static partial class LuaManifestValidator
                         $"uses '{(removed.Groups["lib"].Success ? removed.Groups["lib"].Value : removed.Groups["fn"].Value)}', " +
                         "which the AmethystTool sandbox removed");
 
-                if (!KnownDirectiveRegex().IsMatch(line)) unrecognized++;
+                if (!KnownDirectiveRegex().IsMatch(line) || MalformedKeyRegex().IsMatch(line)) unrecognized++;
             }
 
             // The same rules over the whole text: Lua lets a line break sit between `os` and `.execute`, or

@@ -205,7 +205,7 @@ public sealed class AmethystHealthScanTests(ThemeHost host) : IDisposable
         var h = CreateHealthyHarness();
         string dllPath = Path.Combine(h.SteamDir, "AmethystTool.dll");
         h.Manifests.RecordExclusive(new InstalledPlugin(
-            PluginIds.AmethystTool, "v1.8.1", DateTimeOffset.UtcNow,
+            PluginIds.AmethystTool, "v1.8.3", DateTimeOffset.UtcNow,
             [new InstalledFile("AmethystTool.dll", AssetIntegrity.Sha256OfFile(dllPath))]));
 
         // Simulate corrupted/replaced DLL and invalid UTF-8 in amethysttool.toml

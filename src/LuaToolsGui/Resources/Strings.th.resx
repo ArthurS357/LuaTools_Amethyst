@@ -1054,7 +1054,7 @@ SHA-256 {3}
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>ยังไม่มีโฟลเดอร์ที่กำหนดเอง</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>สถานะ AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>สถานะสุขภาพของ AmethystTool และ Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>ตรวจสอบรุ่น Steam ในเครื่อง ความสมบูรณ์ของไฟล์ AmethystTool v1.8.1 ใน tools/ และโฟลเดอร์ Steam รวมถึงบันทึกล่าสุดของเอนจิน (ออฟไลน์ 100%)</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>ตรวจสอบรุ่น Steam ในเครื่อง ความสมบูรณ์ของไฟล์ AmethystTool v1.8.3 ใน tools/ และโฟลเดอร์ Steam รวมถึงบันทึกล่าสุดของเอนจิน (ออฟไลน์ 100%)</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>ตรวจสอบสถานะตอนนี้</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>กำลังสแกน…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>ดูผลลัพธ์ล่าสุด</value></data>
@@ -1069,7 +1069,7 @@ SHA-256 {3}
   <data name="Health_LastScan_Never" xml:space="preserve"><value>ตรวจสอบล่าสุด: ยังไม่ได้เรียกใช้ในเซสชันนี้</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>ตรวจสอบล่าสุด: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>สแกนสถานะในเครื่องเสร็จสมบูรณ์</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>การวินิจฉัยแบบออฟไลน์สำหรับ Steam และ AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>การวินิจฉัยแบบออฟไลน์สำหรับ Steam และ AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>ทุกอย่างปกติดี รุ่น Steam ไฟล์ AmethystTool และบันทึกล่าสุดไม่พบสัญญาณความเสียหาย</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>ทุกอย่างปกติดี บันทึกค่าฐานในเครื่องสำหรับ Steam รุ่นนี้แล้ว เพื่อตรวจจับการอัปเดตจาก Valve ในอนาคตโดยอัตโนมัติ</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>ไฟล์ไบนารีของ Steam เปลี่ยนแปลงตั้งแต่การสแกนปกติครั้งล่าสุด ({0} → {1}) หาก hook หรือการดาวน์โหลดขัดข้อง ให้ตรวจสอบว่า AmethystTool ต้องตรวจสอบซ้ำหรือไม่</value></data>
@@ -1081,7 +1081,7 @@ SHA-256 {3}
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>บันทึกรุ่น {0} เป็นค่าฐานที่ปกติในเครื่องแล้ว</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam เปลี่ยนจาก {0} เป็น {1}</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>ตรวจสอบรุ่น {0} แล้ว (ยังไม่บันทึกค่าฐานเนื่องจากการตรวจสอบอื่นล้มเหลว)</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>ความสมบูรณ์ของ AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>ความสมบูรณ์ของ AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>ไฟล์ในโฟลเดอร์หลักของ Steam และเครื่องมือบำรุงรักษา ({0}) อยู่ครบและสมบูรณ์</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>ไฟล์เอนจินสูญหายหรือเสียหาย: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>ไม่สามารถตรวจสอบไฟล์เอนจินได้หากไม่มีโฟลเดอร์ Steam ที่ถูกต้อง</value></data>

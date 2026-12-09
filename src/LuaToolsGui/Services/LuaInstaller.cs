@@ -169,7 +169,7 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
         if (screen.UnrecognizedLines > 0)
             AppLog.Log(
                 $"lua screen: {Path.GetFileName(dest)} has {screen.UnrecognizedLines} unrecognized line(s) " +
-                "— installed anyway (not a known manifest directive)");
+                "— installed anyway (not a known manifest directive, or an addappid key the engine drops)");
 
         if (AutoUpdate && !forceLocked)
             AtomicFile.WriteAllText(dest, CommentOutManifestPins(lua));

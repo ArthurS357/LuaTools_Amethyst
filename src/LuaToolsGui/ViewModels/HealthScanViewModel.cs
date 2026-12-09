@@ -7,7 +7,7 @@ using LuaToolsGui.Services;
 namespace LuaToolsGui.ViewModels;
 
 /// <summary>
-/// Coordinates the 100% offline local health scan (Steam build × AmethystTool v1.8.1 × engine logs),
+/// Coordinates the 100% offline local health scan (Steam build × AmethystTool v1.8.3 × engine logs),
 /// the Settings → Maintenance status card, and the completion pop-up overlay.
 /// </summary>
 public sealed partial class HealthScanViewModel : ObservableObject, IDisposable

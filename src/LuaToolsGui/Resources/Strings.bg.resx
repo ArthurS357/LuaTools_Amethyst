@@ -1054,7 +1054,7 @@ SHA-256 {3}
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Все още няма персонализирани папки.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>СЪСТОЯНИЕ НА AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Състояние на AmethystTool и Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Проверява локалната версия на Steam, файловете на AmethystTool v1.8.1 в tools/ и папката на Steam и последните логове на двигателя (100% офлайн).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Проверява локалната версия на Steam, файловете на AmethystTool v1.8.3 в tools/ и папката на Steam и последните логове на двигателя (100% офлайн).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Провери състоянието сега</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Сканиране…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Виж последния резултат</value></data>
@@ -1069,7 +1069,7 @@ SHA-256 {3}
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Последна проверка: не е стартирана в тази сесия</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Последна проверка: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Локалната проверка завърши</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Офлайн диагностика за Steam и AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Офлайн диагностика за Steam и AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Всичко изглежда изправно. Версията на Steam, файловете на AmethystTool и последните логове нямат признаци на срив.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Всичко изглежда изправно. Запазена е локална база за тази версия на Steam за автоматично засичане на бъдещи обновления от Valve.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Изпълнимите файлове на Steam са променени след последната изправна проверка ({0} → {1}). При проблеми с hook или изтегляния проверете дали AmethystTool се нуждае от превалидиране.</value></data>
@@ -1081,7 +1081,7 @@ SHA-256 {3}
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Версия {0} е записана като локална изправна база.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam се промени от {0} на {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Версия {0} е проверена (базата не е записана, тъй като друга проверка се провали).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Цялост на AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Цялост на AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Файловете в главната папка на Steam и инструментите за поддръжка ({0}) са налични и цели.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Липсващи или повредени файлове на двигателя: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Файловете на двигателя не могат да се проверят без валидна папка на Steam.</value></data>

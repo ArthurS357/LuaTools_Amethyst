@@ -1074,7 +1074,7 @@ SHA-256 {3}
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>尚无自定义文件夹。</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL 运行健康</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool 与 Steam 健康状态</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>纯本地检查当前 Steam 版本、tools/ 与 Steam 根目录中的 AmethystTool v1.8.1 文件完整性以及近期引擎日志（100% 离线）。</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>纯本地检查当前 Steam 版本、tools/ 与 Steam 根目录中的 AmethystTool v1.8.3 文件完整性以及近期引擎日志（100% 离线）。</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>立即检查健康状态</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>正在扫描…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>查看上次结果</value></data>
@@ -1089,7 +1089,7 @@ SHA-256 {3}
   <data name="Health_LastScan_Never" xml:space="preserve"><value>上次检查：本次会话尚未运行</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>上次检查：{0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>本地健康扫描已完成</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam 与 AmethystTool v1.8.1 离线诊断</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam 与 AmethystTool v1.8.3 离线诊断</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>一切正常。Steam 版本、AmethystTool 文件与近期日志均未发现异常。</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>一切正常。已保存当前 Steam 版本的本地基线，后续 Valve 更新将自动检测。</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>自上次健康扫描以来，Steam 二进制文件已发生变化（{0} → {1}）。若 Hook 或下载异常，请确认是否需要重新校验或迁移。</value></data>
@@ -1101,7 +1101,7 @@ SHA-256 {3}
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>已将版本 {0} 记录为本地健康基线。</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam 已从 {0} 变更为 {1}。</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>已检查版本 {0}（因另一项检查未通过，暂未保存基线）。</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 完整性</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.3 完整性</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steam 根目录载荷与维护工具（{0}）均已就绪且完整。</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>缺少或已损坏的引擎文件：{0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>未配置有效 Steam 目录，无法检查引擎文件。</value></data>

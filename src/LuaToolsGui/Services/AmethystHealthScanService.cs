@@ -409,7 +409,7 @@ internal static partial class AmethystHealthLogAnalyzer
 }
 
 /// <summary>
-/// 100% offline local health scanner for Steam binaries, AmethystTool v1.8.1 files/tools, and recent
+/// 100% offline local health scanner for Steam binaries, AmethystTool v1.8.3 files/tools, and recent
 /// engine logs. Never performs network requests and never writes inside the Steam folder.
 /// </summary>
 public class AmethystHealthScanService

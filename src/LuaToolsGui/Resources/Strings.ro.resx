@@ -1054,7 +1054,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Încă nu există foldere personalizate.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>STAREA AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Starea AmethystTool și Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Verifică local versiunea Steam, integritatea fișierelor AmethystTool v1.8.1 din tools/ și rădăcina Steam și jurnalele recente ale motorului (100% offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Verifică local versiunea Steam, integritatea fișierelor AmethystTool v1.8.3 din tools/ și rădăcina Steam și jurnalele recente ale motorului (100% offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Verifică starea acum</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Se scanează…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Vezi ultimul rezultat</value></data>
@@ -1069,7 +1069,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Ultima verificare: nerulată în această sesiune</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Ultima verificare: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Scanarea locală de stare a fost finalizată</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnosticare offline pentru Steam și AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnosticare offline pentru Steam și AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Totul pare sănătos. Versiunea Steam, fișierele AmethystTool și jurnalele recente nu arată semne de defecțiune.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Totul pare sănătos. Baza de referință locală a fost salvată pentru această versiune Steam pentru a detecta automat viitoarele actualizări Valve.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Binarele Steam s-au schimbat de la ultima scanare sănătoasă ({0} → {1}). Dacă hook-urile sau descărcările eșuează, verifică dacă AmethystTool necesită revalidare.</value></data>
@@ -1081,7 +1081,7 @@ Aceasta șterge doar fișierele .lua active din Steam\config\stplug-in. {1} dint
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Versiunea {0} a fost înregistrată ca bază de referință locală sănătoasă.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam s-a schimbat de la {0} la {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Versiunea {0} inspectată (baza nu a fost salvată deoarece o altă verificare a eșuat).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritatea AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritatea AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Fișierele din rădăcina Steam și instrumentele de mentenanță ({0}) sunt prezente și intacte.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Fișiere ale motorului lipsă sau corupte: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Nu se pot inspecta fișierele motorului fără un folder Steam valid.</value></data>

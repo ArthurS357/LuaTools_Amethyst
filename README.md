@@ -325,19 +325,21 @@ Three things about it are worth knowing before you press it:
   `AmethystTool-backup-<timestamp>\` inside your Steam folder *before* the replacement is written. The
   Mode page tells you which folder. That includes `amethysttool.toml`: reinstalling replaces the config,
   and your previous one is in that folder.
-- **An unverifiable release is refused, not installed.** The pinned `v1.8.1` archive
-  (`AmethystTool-v1.8.1.zip`) must match the SHA-256 compiled into the app
-  (`79b47de93f7d783ec6904b29ab8b05d0a2f55e350e0954a3adb7b9c92a368adb`), whatever the release metadata says;
+- **An unverifiable release is refused, not installed.** The pinned `v1.8.3` archive
+  (`AmethystTool-v1.8.3.zip`) must match the SHA-256 compiled into the app
+  (`9d50836a2b9b05d9ed3a5eb423c978b8ee697c9966339c3a9b4ffc6b368bb467`), whatever the release metadata says;
   any other release needs the SHA-256 GitHub itself publishes for the asset (a digest served by a mirror is
   refused). If it is missing or does not match, the install stops. There is no setting to turn the check off.
-- **The engine's Lua sandbox (v1.8.1).** AmethystTool v1.8.1 loads only `base`, `coroutine`, `table`,
-  `string`, `math` and `utf8`; `os`, `io`, `package`, `debug`, `require`, `load`, `dofile` and `loadfile`
-  are gone. `http_get`, `http_post`, `fetch_manifest_code` and `fetch_manifest_code_ex` exist only for your
+- **The engine's Lua sandbox (v1.8.3, Lua 5.5.0).** AmethystTool v1.8.3 loads only `base`, `coroutine`, `table`,
+  `string`, `math` and `utf8`; `os`, `io`, `package`, `debug`, `require`, `load`, `dofile`, `loadfile`,
+  `collectgarbage` and `xpcall` are gone (`pcall` stays), `setmetatable` refuses `__gc` and `__close`, a script
+  gets 5 s of CPU per call and 128 MB of memory, and `addappid` keeps a key only if it is exactly 64 hex digits.
+  The manifest screen refuses those names too and logs a keyed `addappid` whose key the engine would drop. `http_get`, `http_post`, `fetch_manifest_code` and `fetch_manifest_code_ex` exist only for your
   own `config\stplug-in\manifest.lua`; a game's `<appid>.lua` sees `nil`, reaches another file's global only
   as `_G.name`, and calls a `string` extension as `string.x(s)`, not `s:x()`. The lua this app generates uses
   only `addappid` and `setManifestid`, the manifest screen refuses any lua that names those four functions,
-  and the app never lists, replaces or removes `manifest.lua`. Its default `amethysttool.toml` ships
-  `[cloud]` disabled and no `[[inject]]`; the app never writes either section.
+  and the app never lists, replaces or removes `manifest.lua`. A default v1.8.3 build compiles `[cloud]` and
+  `[[inject]]` out and reads no `[update]` table; the app never writes any of them, nor the `[http]` timeouts.
 
 ### Uninstalling a plugin or a Mode
 
@@ -662,6 +664,9 @@ In the 1.10.7 internal build (`main`, no release yet):
   a game from the store page or from Depots refreshes Home and Manage by itself, the log no longer repeats a CEF
   bridge error while a store tab reloads, and Start with Windows reverts and explains itself when Windows refuses
   it, and is registered again at startup if its saved "on" lost its entry.
+- **AmethystTool v1.8.3.** The engine pin moves to `v1.8.3` (SHA-256 `9D50836A...6B368BB467`), and the manifest
+  screen follows its Lua 5.5.0 sandbox: `collectgarbage`, `xpcall`, `__gc` and `__close` are refused, and a keyed
+  `addappid` whose key is not 64 hex digits is logged.
 
 The 1.10.6 internal build before it:
 

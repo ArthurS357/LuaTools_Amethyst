@@ -1054,7 +1054,7 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Brak folderów niestandardowych.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>STAN AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Stan AmethystTool i Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Sprawdza lokalnie kompilację Steam, pliki AmethystTool v1.8.1 w tools/ i katalogu głównym Steam oraz ostatnie logi silnika (100% offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Sprawdza lokalnie kompilację Steam, pliki AmethystTool v1.8.3 w tools/ i katalogu głównym Steam oraz ostatnie logi silnika (100% offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Sprawdź stan teraz</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Skanowanie…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Zobacz ostatni wynik</value></data>
@@ -1069,7 +1069,7 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Ostatnie sprawdzenie: nie uruchomiono w tej sesji</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Ostatnie sprawdzenie: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Lokalne skanowanie stanu zakończone</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnostyka offline dla Steam i AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnostyka offline dla Steam i AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Wszystko wygląda prawidłowo. Kompilacja Steam, pliki AmethystTool i ostatnie logi nie wykazują błędów.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Wszystko wygląda prawidłowo. Zapisano lokalny punkt odniesienia dla tej wersji Steam, aby automatycznie wykrywać przyszłe aktualizacje Valve.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Pliki binarne Steam zmieniły się od ostatniego poprawnego skanu ({0} → {1}). Jeśli hooki lub pobieranie zawiodą, sprawdź ponowną walidację AmethystTool.</value></data>
@@ -1081,7 +1081,7 @@ Spowoduje to usunięcie wyłącznie aktywnych plików .lua z Steam\config\stplug
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Kompilacja {0} zapisana jako lokalny prawidłowy punkt odniesienia.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam zmienił się z {0} na {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Kompilacja {0} sprawdzona (punkt odniesienia nie został zapisany, ponieważ inne sprawdzenie nie powiodło się).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integralność AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integralność AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Pliki w folderze Steam i narzędzia konserwacyjne ({0}) są obecne i nienaruszone.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Brakujące lub uszkodzone pliki silnika: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Nie można sprawdzić plików silnika bez prawidłowego folderu Steam.</value></data>

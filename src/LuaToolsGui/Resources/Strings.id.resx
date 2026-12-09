@@ -1054,7 +1054,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Belum ada folder khusus.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>KESEHATAN AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Kesehatan AmethystTool &amp; Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Memeriksa build Steam lokal, integritas file AmethystTool v1.8.1 di tools/ dan direktori utama Steam, serta log mesin terbaru (100% luring).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Memeriksa build Steam lokal, integritas file AmethystTool v1.8.3 di tools/ dan direktori utama Steam, serta log mesin terbaru (100% luring).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Periksa kesehatan sekarang</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Memindai…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Lihat hasil terakhir</value></data>
@@ -1069,7 +1069,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Pemeriksaan terakhir: belum dijalankan di sesi ini</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Pemeriksaan terakhir: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Pemindaian kesehatan lokal selesai</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnostik luring untuk Steam dan AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnostik luring untuk Steam dan AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Semuanya terlihat sehat. Build Steam, file AmethystTool, dan log terbaru tidak menunjukkan tanda kerusakan.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Semuanya terlihat sehat. Baseline lokal disimpan untuk build Steam ini agar pembaruan Valve mendatang terdeteksi otomatis.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Biner Steam berubah sejak pemindaian sehat terakhir ({0} → {1}). Jika hook atau unduhan bermasalah, periksa apakah AmethystTool perlu validasi ulang.</value></data>
@@ -1081,7 +1081,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Build {0} dicatat sebagai baseline sehat lokal.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam berubah dari {0} ke {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Build {0} diperiksa (baseline belum disimpan karena pemeriksaan lain gagal).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritas AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integritas AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>File di direktori utama Steam dan alat pemeliharaan ({0}) tersedia dan utuh.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>File mesin hilang atau rusak: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Tidak dapat memeriksa file mesin tanpa folder Steam yang valid.</value></data>

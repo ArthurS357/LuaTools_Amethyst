@@ -1054,7 +1054,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Még nincsenek egyéni mappák.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL ÁLLAPOT</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool és Steam állapota</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Helyileg ellenőrzi a Steam buildet, az AmethystTool v1.8.1 fájljait a tools/ és a Steam gyökérmappájában, valamint a friss naplókat (100% offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Helyileg ellenőrzi a Steam buildet, az AmethystTool v1.8.3 fájljait a tools/ és a Steam gyökérmappájában, valamint a friss naplókat (100% offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Állapot ellenőrzése most</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Vizsgálat…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Utolsó eredmény megtekintése</value></data>
@@ -1069,7 +1069,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Utolsó ellenőrzés: még nem futott ebben a munkamenetben</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Utolsó ellenőrzés: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Helyi állapotvizsgálat kész</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnosztika a Steamhez és az AmethystTool v1.8.1-hez</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Offline diagnosztika a Steamhez és az AmethystTool v1.8.3-hez</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Minden rendben van. A Steam build, az AmethystTool fájlok és a friss naplók nem mutatnak hibát.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Minden rendben van. A helyi alapvonal elmentve ehhez a Steam buildhez a későbbi Valve-frissítések automatikus észleléséhez.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>A Steam binárisai megváltoztak az utolsó egészséges vizsgálat óta ({0} → {1}). Ha a hookok vagy letöltések hibáznak, ellenőrizze az AmethystTool érvényességét.</value></data>
@@ -1081,7 +1081,7 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>A(z) {0} build rögzítve lett helyi egészséges alapvonalként.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>A Steam megváltozott: {0} → {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>A(z) {0} build ellenőrizve (az alapvonal még nem menthető, mert egy másik ellenőrzés sikertelen volt).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 integritás</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.3 integritás</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>A Steam gyökerében lévő fájlok és a karbantartó eszközök ({0}) megvannak és épek.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Hiányzó vagy sérült motorfájl(ok): {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Érvényes Steam mappa nélkül a motorfájlok nem ellenőrizhetők.</value></data>

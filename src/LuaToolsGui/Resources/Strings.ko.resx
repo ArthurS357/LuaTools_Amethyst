@@ -1054,7 +1054,7 @@ Steam\config\stplug-in의 활성 .lua 파일만 삭제됩니다. 이 중 {1}개 
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>아직 사용자 지정 폴더가 없습니다.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>AMETHYSTTOOL 상태</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>AmethystTool 및 Steam 상태</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>로컬 Steam 빌드, tools/ 및 Steam 루트의 AmethystTool v1.8.1 파일 무결성, 최근 엔진 로그를 검사합니다(100% 오프라인).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>로컬 Steam 빌드, tools/ 및 Steam 루트의 AmethystTool v1.8.3 파일 무결성, 최근 엔진 로그를 검사합니다(100% 오프라인).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>지금 상태 확인</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>검사 중…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>마지막 결과 보기</value></data>
@@ -1069,7 +1069,7 @@ Steam\config\stplug-in의 활성 .lua 파일만 삭제됩니다. 이 중 {1}개 
   <data name="Health_LastScan_Never" xml:space="preserve"><value>마지막 확인: 이번 세션에서 아직 실행되지 않음</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>마지막 확인: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>로컬 상태 검사 완료</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam 및 AmethystTool v1.8.1 오프라인 진단</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Steam 및 AmethystTool v1.8.3 오프라인 진단</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>모두 정상입니다. Steam 빌드, AmethystTool 파일 및 최근 로그에 이상이 없습니다.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>모두 정상입니다. 향후 Valve 업데이트를 자동 감지하도록 이 Steam 빌드의 로컬 기준선을 저장했습니다.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>마지막 정상 검사 이후 Steam 바이너리가 변경되었습니다({0} → {1}). 후크나 다운로드에 문제가 있으면 AmethystTool 재확인이 필요한지 확인하세요.</value></data>
@@ -1081,7 +1081,7 @@ Steam\config\stplug-in의 활성 .lua 파일만 삭제됩니다. 이 중 {1}개 
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>빌드 {0}을(를) 로컬 정상 기준선으로 기록했습니다.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>Steam이 {0}에서 {1}(으)로 변경되었습니다.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>빌드 {0}을(를) 검사했습니다(다른 검사 실패로 기준선은 아직 저장되지 않음).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.1 무결성</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>AmethystTool v1.8.3 무결성</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Steam 루트 파일과 유지 관리 도구({0})가 모두 정상적으로 존재합니다.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>누락되거나 손상된 엔진 파일: {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>유효한 Steam 폴더가 없어 엔진 파일을 검사할 수 없습니다.</value></data>

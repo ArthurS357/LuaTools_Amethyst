@@ -1054,7 +1054,7 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="Settings_CustomSaveFolders_Empty" xml:space="preserve"><value>Nenhuma pasta personalizada ainda.</value></data>
   <data name="Health_Section_Title" xml:space="preserve"><value>SAÚDE DO AMETHYSTTOOL</value></data>
   <data name="Health_Card_Title" xml:space="preserve"><value>Saúde do AmethystTool × Steam</value></data>
-  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Inspeciona a build local da Steam, a integridade do AmethystTool v1.8.1 em tools/ e na pasta da Steam, e os logs recentes do motor (100% offline).</value></data>
+  <data name="Health_Card_Subtitle" xml:space="preserve"><value>Inspeciona a build local da Steam, a integridade do AmethystTool v1.8.3 em tools/ e na pasta da Steam, e os logs recentes do motor (100% offline).</value></data>
   <data name="Health_Btn_ScanNow" xml:space="preserve"><value>Verificar saúde agora</value></data>
   <data name="Health_Btn_Scanning" xml:space="preserve"><value>Verificando…</value></data>
   <data name="Health_Btn_ViewLast" xml:space="preserve"><value>Ver último resultado</value></data>
@@ -1069,7 +1069,7 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="Health_LastScan_Never" xml:space="preserve"><value>Último scan: ainda não executado nesta sessão</value></data>
   <data name="Health_LastScan_At" xml:space="preserve"><value>Último scan: {0}</value></data>
   <data name="Health_Popup_Title" xml:space="preserve"><value>Scan de saúde local concluído</value></data>
-  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnóstico offline da Steam e do AmethystTool v1.8.1</value></data>
+  <data name="Health_Popup_Subtitle" xml:space="preserve"><value>Diagnóstico offline da Steam e do AmethystTool v1.8.3</value></data>
   <data name="Health_Summary_Healthy" xml:space="preserve"><value>Tudo saudável. A build da Steam, os arquivos do AmethystTool e os logs recentes não mostram sinais de quebra.</value></data>
   <data name="Health_Summary_HealthyFirstRun" xml:space="preserve"><value>Tudo saudável. Baseline local salvo para esta build da Steam para detectar futuras atualizações da Valve automaticamente.</value></data>
   <data name="Health_Summary_SteamUpdated" xml:space="preserve"><value>Os binários da Steam mudaram desde o último scan saudável ({0} → {1}). Se hooks ou downloads falharem, confira se o AmethystTool precisa de revalidação ou auto-migração.</value></data>
@@ -1081,7 +1081,7 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="Health_Check_Steam_FirstBaseline" xml:space="preserve"><value>Build {0} registrada como baseline saudável local.</value></data>
   <data name="Health_Check_Steam_Updated" xml:space="preserve"><value>A Steam mudou de {0} para {1}.</value></data>
   <data name="Health_Check_Steam_NoBaseline" xml:space="preserve"><value>Build {0} inspecionada (baseline ainda não salvo porque outra verificação falhou).</value></data>
-  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integridade do AmethystTool v1.8.1</value></data>
+  <data name="Health_Check_Engine_Title" xml:space="preserve"><value>Integridade do AmethystTool v1.8.3</value></data>
   <data name="Health_Check_Engine_Healthy" xml:space="preserve"><value>Payload na raiz da Steam e ferramentas de manutenção ({0}) presentes e íntegros.</value></data>
   <data name="Health_Check_Engine_MissingOrCorrupt" xml:space="preserve"><value>Arquivo(s) do motor ausente(s) ou corrompido(s): {0}</value></data>
   <data name="Health_Check_Engine_NoSteam" xml:space="preserve"><value>Não é possível verificar os arquivos do motor sem uma pasta da Steam válida.</value></data>

@@ -38,6 +38,8 @@ public static class Changelog
                 "The log no longer fills with \"CEF bridge: drain pass failed\" while a store tab reloads.",
                 "Removing a game from the store page, or with Remove game on Depots, now refreshes Home and Manage by itself.",
                 "Start with Windows: if Windows refuses the change, the switch goes back and a notice says why, instead of staying on with nothing registered. A saved \"on\" whose entry went missing is registered again when the app starts.",
+                "AmethystTool v1.8.3 is the pinned engine: it installs only when the archive matches the compiled-in SHA-256 9D50836A...6B368BB467. Update the engine on the Extensions page.",
+                "The manifest screen follows the v1.8.3 lua sandbox: a lua that names collectgarbage, xpcall, __gc or __close is refused, and an addappid key that is not 64 hex digits (which the engine drops) is written to the log.",
                 "No new network request.",
             ]),
         new("1.10.6", "2026-12-08",
