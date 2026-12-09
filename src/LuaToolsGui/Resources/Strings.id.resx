@@ -669,6 +669,7 @@ Paksa tutup? Apa pun yang belum disimpan Steam bisa hilang. Pilih Tidak untuk me
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Unduhan {0} dari sumber ini menunjuk ke luar repositorinya sendiri, jadi ditolak.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Sumber ini tidak menerbitkan SHA-256 untuk {0}, sehingga isinya tidak dapat dibuktikan.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} ditolak oleh pemeriksaan keamanan: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Operasi plugin lain sedang berlangsung. Tunggu hingga selesai, lalu coba lagi.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Memasang dari {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versi {1} · {2} file
 SHA-256 {3}

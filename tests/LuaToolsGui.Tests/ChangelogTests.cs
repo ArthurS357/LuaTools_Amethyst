@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.10.6");
+        AppVersion.Current.Should().Be("1.10.7");
     }
 
     [Fact]
@@ -53,6 +53,22 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_10_7_entry_names_the_hardening_fixes_and_stays_an_internal_build()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.10.7");
+        entry.Released.Should().Be("2026-12-09");
+        entry.Summary.Should().ContainEquivalentOf("Internal build");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("one at a time");              // overwrite dialog and plugin install
+        text.Should().ContainEquivalentOf("drain pass failed");          // CEF log noise
+        text.Should().ContainEquivalentOf("Remove game on Depots");      // Home and Manage refresh
+        text.Should().ContainEquivalentOf("Start with Windows");
+        text.Should().ContainEquivalentOf("No new network request");
+        (entry.Summary + text).Should().NotContain("\u2014", "the interface text drops long dashes");
     }
 
     [Fact]

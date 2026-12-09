@@ -669,6 +669,7 @@ Afsluiten forceren? Alles wat Steam nog niet heeft opgeslagen kan verloren gaan.
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>De download voor {0} van deze bron verwijst buiten de eigen repository en is daarom geweigerd.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Deze bron publiceert geen SHA-256 voor {0}, dus de inhoud kon niet worden aangetoond.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} is geweigerd door de veiligheidscontrole: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Er is al een andere plug-inbewerking bezig. Wacht tot deze klaar is en probeer het opnieuw.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Installeren vanuit {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versie {1} · {2} bestand(en)
 SHA-256 {3}

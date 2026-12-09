@@ -669,6 +669,7 @@ Wymusić zamknięcie? Wszystko, czego Steam jeszcze nie zapisał, może zostać 
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Pobieranie {0} z tego źródła wskazuje poza jego własne repozytorium, więc zostało odrzucone.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>To źródło nie publikuje SHA-256 dla {0}, więc nie dało się potwierdzić jego zawartości.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} został odrzucony przez kontrolę bezpieczeństwa: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Inna operacja wtyczki jest już w toku. Poczekaj na jej zakończenie i spróbuj ponownie.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Instalowanie z {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · wersja {1} · {2} plik(ów)
 SHA-256 {3}

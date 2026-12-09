@@ -669,6 +669,7 @@ Vynutit zavření? Vše, co Steam ještě neuložil, může být ztraceno. Zvolt
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Stažení {0} z tohoto zdroje míří mimo jeho vlastní repozitář, proto bylo odmítnuto.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Tento zdroj nepublikuje SHA-256 pro {0}, takže se jeho obsah nepodařilo ověřit.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} bylo odmítnuto bezpečnostní kontrolou: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Již probíhá jiná operace s pluginem. Počkejte na její dokončení a zkuste to znovu.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Instalace z {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · verze {1} · {2} soubor(ů)
 SHA-256 {3}

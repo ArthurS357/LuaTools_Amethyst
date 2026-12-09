@@ -550,6 +550,7 @@ This deletes the .lua files from Steam\config\stplug-in. Restart Steam afterward
   <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>{0} failed hash verification.</value></data>
   <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>plugin.zip did not contain public/luatools.js.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} was refused by the safety check: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Another plugin operation is already in progress. Wait for it to finish, then try again.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Installing from {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · version {1} · {2} file(s)
 SHA-256 {3}

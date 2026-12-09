@@ -1036,6 +1036,11 @@ public partial class App : Application
         var main = _host.Services.GetRequiredService<MainViewModel>();
         var settingsVm = _host.Services.GetRequiredService<SettingsViewModel>();
 
+        // A saved "Start with Windows" whose Run entry is missing is registered again. Off the UI thread and
+        // swallowed inside, so a registry that refuses can neither delay nor break the start.
+        var startupSettings = _host.Services.GetRequiredService<SettingsService>();
+        _ = Task.Run(() => SettingsViewModel.ReconcileRunKey(startupSettings));
+
         // The accent, unlike the language, repaints live — no relaunch prompt. Fired by clicking a
         // palette swatch card in Settings → Appearance.
         settingsVm.ApplyAccentPalette = ApplyAccentPalette;
@@ -1184,6 +1189,9 @@ public partial class App : Application
 
         // Same idea, different subject: confirm the BINARY is the fork. Silent on an Amethyst build.
         VerifyBuildIdentity(toast);
+
+        settingsVm.ReportError = message =>
+            toast.Show(LuaToolsGui.Resources.Strings.Settings_Title, message, error: true);
 
         // Language changed → persistent toast offering an immediate relaunch.
         settingsVm.RequestRestartPrompt = () => Dispatcher.Invoke(() =>
@@ -1381,6 +1389,8 @@ public partial class App : Application
                 await home.RefreshLibraryAsync();
         });
 
+        WireRemovedRefresh(luaInstaller, manage, home, Dispatcher);
+
         // Handle a protocol URL from the command line (first launch) or from a temp file left by a
         // second instance that exited before the signal listener was wired up.
         string? url = Program.StartupUrl ?? ProtocolService.TryReadPending();
@@ -1530,6 +1540,30 @@ public partial class App : Application
         {
             Shutdown();
         }
+    }
+
+    /// <summary>Subscribes Home and Manage to live refreshes whenever a game's lua is removed outside those pages.</summary>
+    internal static Action<long> WireRemovedRefresh(
+        LuaInstaller installer,
+        ManageViewModel manage,
+        HomeViewModel home,
+        System.Windows.Threading.Dispatcher dispatcher)
+    {
+        Action<long> handler = removedAppId => _ = dispatcher.InvokeAsync(async () =>
+        {
+            try
+            {
+                if (manage.SelectedTile?.AppId == removedAppId && !manage.IsRemoving)
+                    manage.SelectedTile = null;
+                await Task.WhenAll(manage.LoadAsync(), home.RefreshLibraryAsync());
+            }
+            catch (Exception ex)
+            {
+                AppLog.Log($"remove: UI refresh failed: {ex.GetType().Name}: {ex.Message}");
+            }
+        });
+        installer.Removed += handler;
+        return handler;
     }
 
     /// <summary>Route a luatools:// protocol URL to the appropriate page and action.</summary>

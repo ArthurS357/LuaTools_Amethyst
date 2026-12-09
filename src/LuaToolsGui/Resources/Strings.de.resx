@@ -669,6 +669,7 @@ Beenden erzwingen? Alles, was Steam noch nicht gespeichert hat, kann verloren ge
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Der Download für {0} aus dieser Quelle zeigt außerhalb ihres eigenen Repositorys und wurde deshalb abgelehnt.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Diese Quelle veröffentlicht keinen SHA-256 für {0}, daher ließ sich der Inhalt nicht belegen.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} wurde von der Sicherheitsprüfung abgelehnt: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Ein anderer Plugin-Vorgang läuft bereits. Warte, bis er abgeschlossen ist, und versuche es dann erneut.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Installation von {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · Version {1} · {2} Datei(en)
 SHA-256 {3}

@@ -718,6 +718,7 @@ Forçar o fechamento? Tudo que a Steam ainda não salvou pode ser perdido. Escol
   <data name="Home_Privacy_UpdatesOff" xml:space="preserve"><value>Autoatualização desligada: esta versão não busca nada por conta própria</value></data>
   <data name="Home_Privacy_UpdatesOn" xml:space="preserve"><value>Autoatualização ligada: as versões são verificadas ao iniciar</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} foi recusado pela verificação de segurança: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Outra operação do plugin já está em andamento. Aguarde terminar e tente de novo.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Instalando de {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versão {1} · {2} arquivo(s)
 SHA-256 {3}

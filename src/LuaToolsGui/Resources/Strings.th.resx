@@ -669,6 +669,7 @@
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>ลิงก์ดาวน์โหลด {0} ของแหล่งที่มานี้ชี้ออกนอกที่เก็บของตัวเอง จึงถูกปฏิเสธ</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>แหล่งที่มานี้ไม่เผยแพร่ SHA-256 สำหรับ {0} จึงพิสูจน์เนื้อหาไม่ได้</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} ถูกการตรวจสอบความปลอดภัยปฏิเสธ: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>มีการดำเนินการปลั๊กอินอื่นกำลังทำงานอยู่แล้ว โปรดรอให้เสร็จแล้วลองอีกครั้ง</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>กำลังติดตั้งจาก {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · เวอร์ชัน {1} · {2} ไฟล์
 SHA-256 {3}

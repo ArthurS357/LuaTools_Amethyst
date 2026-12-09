@@ -669,6 +669,7 @@
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Η λήψη του {0} από αυτή την πηγή δείχνει εκτός του δικού της αποθετηρίου, οπότε απορρίφθηκε.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Αυτή η πηγή δεν δημοσιεύει SHA-256 για το {0}, οπότε το περιεχόμενό του δεν μπόρεσε να αποδειχθεί.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>Το {0} απορρίφθηκε από τον έλεγχο ασφαλείας: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Μια άλλη λειτουργία του πρόσθετου βρίσκεται ήδη σε εξέλιξη. Περιμένετε να ολοκληρωθεί και δοκιμάστε ξανά.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Εγκατάσταση από {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · έκδοση {1} · {2} αρχείο/α
 SHA-256 {3}

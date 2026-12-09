@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.10.7 · 2026-12-09 (build interna, sem tag nem release)
+
+Build interna sobre a `v1.10.5` publica (que segue como `Latest`; a `1.10.6` tambem e interna). Fecha os achados de uma auditoria funcional somente leitura de 10 frentes: 2 MEDIUM e 3 LOW corrigidos, mais 2 itens que a auditoria deixou abertos. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 1 chave nova de idioma (`Plugin_Err_OperationInProgress`, 30 `.resx` x 1.028 chaves).
+
+### Aba Adicionar
+
+- **Gate de sobrescrita serializado (MEDIUM):** a fila nao tem limite de downloads, entao duas atualizacoes de jogos ja instalados chegavam juntas ao dialogo de confirmacao. O segundo sobrescrevia o `TaskCompletionSource` pendente do primeiro, que ficava para sempre em *Aguardando confirmacao*, e o titulo usava o jogo aberto na pagina, nao o do download. Agora `DownloadViewModel._confirmTurn` (`SemaphoreSlim`) da um turno por vez ao overlay, o titulo usa o nome capturado ao enfileirar, cancelar um download so fecha o overlay dele e um download cancelado enquanto espera e recusado. O `.lua` instalado e relido depois da espera.
+
+### Plugin
+
+- **Lock exclusivo de instalacao (MEDIUM):** Inicio, pagina Plugin e o auto-update ao abrir a Steam tem cada um a sua flag de ocupado, entao instalar, trocar a fonte e desinstalar podiam gravar ao mesmo tempo o mesmo slot do loader e a mesma pasta de frontend. `PluginInstallerService.RunExclusiveAsync` recusa a segunda operacao com a chave dedicada `Plugin_Err_OperationInProgress` (30 idiomas) em vez de enfileirar. `AutoUpdateAsync` desiste antes de checar status ou mostrar o toast quando ha operacao em curso; a proxima abertura da Steam tenta de novo.
+
+### Ponte e interface
+
+- **Ruido no log (LOW):** a coleta de pedidos da ponte CEF le `(window.Millennium||{})._pending`, entao uma aba da loja recarregando (ainda sem o polyfill) deixa de gravar "CEF bridge: drain pass failed" a cada ciclo (192 linhas em tres dias).
+- **`/remove` atualiza a UI (LOW):** `LuaInstaller.Removed` e disparado pela rota; o `App` recarrega Gerenciar e Inicio.
+- **Remover jogo em Depots (item aberto da auditoria):** `BuildsViewModel.RemoveGame` dispara o mesmo `Removed` quando o `.lua` ao vivo foi apagado (inclusive em falha parcial), entao Inicio e Gerenciar atualizam sem `F5`. Recebe o `LuaInstaller` por parametro opcional do construtor.
+- **Iniciar com Windows (LOW + item aberto):** se o Windows recusa a gravacao no `Run`, o botao volta e um toast diz por que (a configuracao nao e salva como ligada); a chave `Run` ausente passa a ser criada. Na inicializacao, um `StartWithWindows` salvo como ligado com a entrada `LuaTools` ausente e registrado de novo em segundo plano, so adicionando (nunca remove) e engolindo qualquer excecao do registro.
+
+### Testes
+
+- 4.031 testes na `1.10.6`, 4.056 na `1.10.7`: `OverwriteConfirmGateTests`, `PluginOperationGateTests`, `StartWithWindowsTests` (inclui a reconciliacao, com o registro substituido por fakes), `Audit1107UiTests` (`CompiledBaml` cobrindo fila de overlays de sobrescrita no Adicionar e atualizacao automatica de Inicio/Gerenciar apos remocao em Depots), casos novos em `CefInjectorPairingTests` (Node real), `HttpServerRoutesTests`, `PluginAutoUpdateGateTests`, `GameCleanupAndDepotsUiTests` e `ChangelogTests`.
+
 ## 1.10.6 · 2026-12-08 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.10.5` publica (que segue como `Latest`). Corrige a falta de retorno do backup de manifests e recupera backups perdidos. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo.

@@ -669,6 +669,7 @@ Forcer la fermeture ? Tout ce que Steam n’a pas encore enregistré risque d’
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Le téléchargement de {0} proposé par cette source pointe hors de son propre dépôt ; il a donc été refusé.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Cette source ne publie pas de SHA-256 pour {0}, son contenu n’a donc pas pu être prouvé.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} a été refusé par le contrôle de sécurité : {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Une autre opération d'extension est déjà en cours. Attendez qu'elle se termine, puis réessayez.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Installation depuis {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · version {1} · {2} fichier(s)
 SHA-256 {3}

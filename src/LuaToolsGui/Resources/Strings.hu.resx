@@ -669,6 +669,7 @@ Erőltetett bezárás? Minden, amit a Steam még nem mentett el, elveszhet. Vál
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Ennek a forrásnak a(z) {0} letöltése a saját tárolóján kívülre mutat, ezért elutasítottuk.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Ez a forrás nem közöl SHA-256 értéket ehhez: {0}, így a tartalom nem igazolható.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>A(z) {0} elutasítva a biztonsági ellenőrzésen: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Egy másik bővítményművelet már folyamatban van. Várd meg, amíg befejeződik, majd próbáld újra.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Telepítés innen: {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · {1}. verzió · {2} fájl
 SHA-256 {3}

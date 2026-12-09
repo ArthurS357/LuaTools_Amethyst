@@ -652,6 +652,7 @@ public class HttpServerService : IHostedService
                 File.Delete(path);
                 var disabled = Path.Combine(Path.GetDirectoryName(path)!, $"{appId}.lua.disabled");
                 if (File.Exists(disabled)) File.Delete(disabled);
+                _installer.NotifyRemoved(appId);
                 return (200, Json(new { success = true, deleted = new[] { path }, count = 1 }));
             }
             return (200, Json(new { success = true, deleted = Array.Empty<string>(), count = 0 }));

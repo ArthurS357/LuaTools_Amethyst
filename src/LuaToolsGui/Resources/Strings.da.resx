@@ -669,6 +669,7 @@ Gennemtving lukning? Alt, som Steam endnu ikke har gemt, kan gå tabt. Vælg Nej
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Denne kildes download af {0} peger uden for dens eget repositorium, så den blev afvist.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Denne kilde udgiver ikke en SHA-256 for {0}, så indholdet kunne ikke bevises.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} blev afvist af sikkerhedstjekket: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>En anden plugin-handling er allerede i gang. Vent, til den er færdig, og prøv igen.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Installerer fra {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · version {1} · {2} fil(er)
 SHA-256 {3}

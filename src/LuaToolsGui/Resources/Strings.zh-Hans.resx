@@ -689,6 +689,7 @@
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>此源中 {0} 的下载指向其自有存储库之外，因此被拒绝。</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>此源没有发布 {0} 的 SHA-256，因此无法证明其内容。</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} 被安全检查拒绝：{1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>另一项插件操作正在进行中。请等待完成后再试。</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>正在从 {0} 安装</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · 版本 {1} · {2} 个文件
 SHA-256 {3}

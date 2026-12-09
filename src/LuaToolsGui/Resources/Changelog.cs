@@ -29,6 +29,17 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.10.7", "2026-12-09",
+            "Internal build: a functional hardening pass. Two installs can no longer collide, and Home, Manage and the Start with Windows switch now match what really happened.",
+            [
+                "Add page: when two downloads replace games that are already installed, the confirmation opens one at a time, each under its own game's name. Before, the second took over the first one's dialog and left it waiting forever.",
+                "Cancelling one of those downloads closes only its own dialog, and a download cancelled while it waits for its turn is declined.",
+                "Plugin: installing, switching the source and uninstalling now run one at a time. If another of them is still running you get a notice instead of two of them writing the same Steam files, and the automatic update simply tries again on the next Steam start.",
+                "The log no longer fills with \"CEF bridge: drain pass failed\" while a store tab reloads.",
+                "Removing a game from the store page, or with Remove game on Depots, now refreshes Home and Manage by itself.",
+                "Start with Windows: if Windows refuses the change, the switch goes back and a notice says why, instead of staying on with nothing registered. A saved \"on\" whose entry went missing is registered again when the app starts.",
+                "No new network request.",
+            ]),
         new("1.10.6", "2026-12-08",
             "Internal build: the manifest backup now tells you when it saves a game, and catches up on backups it missed.",
             [

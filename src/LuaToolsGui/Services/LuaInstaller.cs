@@ -40,6 +40,16 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     /// background thread, so handlers must marshal to the UI thread.</summary>
     public event Action<long>? Installed;
 
+    /// <summary>Raised (with the appid) after a lua is deleted outside the app's own pages (the store-page
+    /// bridge's /remove), so Home and Manage drop the game. May fire on a background thread.</summary>
+    public event Action<long>? Removed;
+
+    internal void NotifyRemoved(long appId)
+    {
+        try { Removed?.Invoke(appId); }
+        catch (Exception ex) { AppLog.Log($"remove: a Removed subscriber threw: {ex.GetType().Name}: {ex.Message}"); /* the file is already gone */ }
+    }
+
     /// <summary>
     /// Block until no install is in flight. <see cref="Installed"/> fires mid-<see cref="InstallZip"/> (right
     /// after the lua, before the remaining manifests are extracted), so a subscriber that reads the result —

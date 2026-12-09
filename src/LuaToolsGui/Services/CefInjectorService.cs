@@ -284,8 +284,10 @@ public class CefInjectorService : IHostedService
     {
         try
         {
+            // (window.Millennium||{}): a tab that is reloading has no polyfill yet. Without the guard the page
+            // threw, the CDP error envelope came back instead of an array, and every such tick logged a failure.
             var pendingJson = await evaluate(
-                "JSON.stringify(Object.keys(window.Millennium._pending||{}).map(function(k){var r=window.Millennium._pending[k];return{id:k,m:r.method,a:JSON.stringify(r.args),t:r.ts||0}}))");
+                "JSON.stringify(Object.keys((window.Millennium||{})._pending||{}).map(function(k){var r=window.Millennium._pending[k];return{id:k,m:r.method,a:JSON.stringify(r.args),t:r.ts||0}}))");
 
             if (!string.IsNullOrWhiteSpace(pendingJson))
                 foreach (var req in JsonSerializer.Deserialize<List<PendingRequest>>(pendingJson, JsonOpts) ?? [])

@@ -33,6 +33,7 @@ public sealed class HttpServerRoutesTests : IDisposable
     private readonly HttpClient _http = new();
     private readonly string _baseUrl;
     private readonly string _luaPath;
+    private readonly LuaInstaller _installer;
 
     public HttpServerRoutesTests()
     {
@@ -46,7 +47,7 @@ public sealed class HttpServerRoutesTests : IDisposable
         var cache = new CacheService(Path.Combine(_dir, "cache"));
         var steam = new SteamService(settings);
         var vault = new LuaVault(() => steam.StPlugInDir, Path.Combine(_dir, "vault"));
-        var installer = new LuaInstaller(steam, settings, cache, vault);
+        var installer = _installer = new LuaInstaller(steam, settings, cache, vault);
         var server = new HttpServerService(installer, steam, cache,
             new ServiceCollection().BuildServiceProvider(), NullLogger<HttpServerService>.Instance)
         {
@@ -189,6 +190,33 @@ public sealed class HttpServerRoutesTests : IDisposable
 
         res.StatusCode.Should().Be(HttpStatusCode.OK);
         File.Exists(_luaPath).Should().BeFalse();
+    }
+
+    /// <summary>Audit 1.10.6: a removal from the store page must reach the app, or Home and Manage keep
+    /// listing a game whose lua is gone until the next manual refresh.</summary>
+    [Fact]
+    public async Task A_removal_tells_the_app_which_game_left()
+    {
+        File.WriteAllText(_luaPath, "addappid(730)\n");
+        var removed = new List<long>();
+        _installer.Removed += removed.Add;
+
+        using var res = await Send(HttpMethod.Post, "/remove/730", token: true);
+
+        res.StatusCode.Should().Be(HttpStatusCode.OK);
+        removed.Should().Equal(AppId);
+    }
+
+    [Fact]
+    public async Task Removing_a_game_that_is_not_installed_announces_nothing()
+    {
+        var removed = new List<long>();
+        _installer.Removed += removed.Add;
+
+        using var res = await Send(HttpMethod.Post, "/remove/730", token: true);
+
+        res.StatusCode.Should().Be(HttpStatusCode.OK);
+        removed.Should().BeEmpty();
     }
 
     [Fact]

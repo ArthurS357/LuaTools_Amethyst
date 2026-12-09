@@ -62,6 +62,7 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         public GameCleanupService Cleanup { get; }
         public ManageViewModel ManageVm { get; }
         public BuildsViewModel BuildsVm { get; }
+        public LuaInstaller Installer { get; }
 
         public Env(string root, ThemeHost host)
         {
@@ -109,7 +110,7 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
             var notice = new InsecureTransportNotice(Settings, Toast);
             var api = new LuaToolsApiClient(auth, appInfo, covers, notice, Settings);
             var hubcap = new HubcapService(handler, TimeSpan.FromSeconds(5));
-            var installer = new LuaInstaller(Steam, Settings, Cache, Vault);
+            var installer = Installer = new LuaInstaller(Steam, Settings, Cache, Vault);
             var depotTool = new DepotDownloaderService(gh, Steam, auth, Cache, api, installer);
             var backupSvc = new Services.Backups.ManifestBackupService(Settings, Steam, installer, appList, Toast);
             var queue = host.On(_ => new DownloadQueue(Cache));
@@ -122,7 +123,8 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
             ManageVm = new ManageViewModel(
                 Steam, appList, appInfo, covers, Toast, Settings, steamless, launcher, Library, Vault, Cleanup);
             BuildsVm = new BuildsViewModel(
-                Steam, Vault, appList, appInfo, covers, depotInfo, depotTool, Toast, Settings, queue, jobs, Cleanup);
+                Steam, Vault, appList, appInfo, covers, depotInfo, depotTool, Toast, Settings, queue, jobs, Cleanup,
+                installer: installer);
         }
 
         /// <summary>The busy probe <see cref="Cleanup"/> asks (download/install/backup in flight); tests flip it.</summary>
@@ -431,6 +433,52 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
         env.BuildsVm.RemoveGameCommand.Execute(env.BuildsVm.Items.Single(g => g.AppId == 400));
 
         File.Exists(Path.Combine(env.PlugDir, "400.lua")).Should().BeTrue();
+    }
+
+    /// <summary>Audit 1.10.6 follow-up: removing a game on Depots deletes its live lua like the store-page
+    /// /remove does, so Home and Manage must hear about it through the same <c>Removed</c> event.</summary>
+    [Fact]
+    public async Task BuildsVm_RemoveGame_TellsTheAppTheGameLeft()
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        var removed = new List<long>();
+        env.Installer.Removed += removed.Add;
+        await env.BuildsVm.LoadAsync();
+        env.BuildsVm.ConfirmRemoveGame = (_, _) => true;
+
+        env.BuildsVm.RemoveGameCommand.Execute(env.BuildsVm.Items.Single(g => g.AppId == 400));
+
+        removed.Should().Equal(400L);
+    }
+
+    [Fact]
+    public async Task BuildsVm_RemoveGame_DeclinedOrBlocked_AnnouncesNothing()
+    {
+        using var env = NewEnv();
+        env.WriteLua(400, "addappid(400)");
+        var removed = new List<long>();
+        env.Installer.Removed += removed.Add;
+        await env.BuildsVm.LoadAsync();
+        var tile = env.BuildsVm.Items.Single(g => g.AppId == 400);
+
+        env.BuildsVm.ConfirmRemoveGame = (_, _) => false;
+        env.BuildsVm.RemoveGameCommand.Execute(tile);
+        env.IsBusy = static _ => true;
+        env.BuildsVm.ConfirmRemoveGame = (_, _) => true;
+        env.BuildsVm.RemoveGameCommand.Execute(tile);
+
+        removed.Should().BeEmpty("nothing was deleted, so nothing left");
+    }
+
+    [Fact]
+    public void A_removal_counts_as_the_game_leaving_only_when_the_live_lua_was_deleted()
+    {
+        BuildsViewModel.LiveLuaDeleted(new GameRemoval.Removed(Live: true, LooseBuilds: 0, Vault: false)).Should().BeTrue();
+        BuildsViewModel.LiveLuaDeleted(new GameRemoval.Failed("locked", new GameRemoval.Removed(true, 0, false))).Should().BeTrue("a partial purge still deleted it");
+        BuildsViewModel.LiveLuaDeleted(new GameRemoval.Removed(Live: false, LooseBuilds: 2, Vault: true)).Should().BeFalse("saved builds are not in Home or Manage");
+        BuildsViewModel.LiveLuaDeleted(new GameRemoval.Failed("locked", null)).Should().BeFalse();
+        BuildsViewModel.LiveLuaDeleted(new GameRemoval.NothingToRemove()).Should().BeFalse();
     }
 
     // ── Live WPF Resource & Layout Smoke Tests ────────────────────────────────

@@ -669,6 +669,7 @@
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>このソースの {0} のダウンロードが自身のリポジトリ外を指しているため、拒否されました。</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>このソースは {0} の SHA-256 を公開していないため、内容を証明できませんでした。</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} はセーフティチェックで拒否されました: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>別のプラグイン操作がすでに進行中です。完了してからもう一度お試しください。</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>{0} からインストール中</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · バージョン {1} · {2} ファイル
 SHA-256 {3}

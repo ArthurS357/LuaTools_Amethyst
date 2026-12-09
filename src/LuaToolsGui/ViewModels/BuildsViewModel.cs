@@ -169,6 +169,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     private readonly ToastService _toast;
     private readonly SettingsService _settings;
     private readonly GameCleanupService _cleanup;
+    private readonly LuaInstaller? _installer;
     private readonly SteamLibraryService _library;
 
     private List<LuaTileViewModel> _allGames = [];
@@ -182,9 +183,10 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         DepotDownloaderService depotTool, ToastService toast,
         SettingsService settings,
         Services.Downloads.DownloadQueue queue, Services.Downloads.ManifestJobFactory jobs,
-        GameCleanupService cleanup, SteamLibraryService? library = null)
+        GameCleanupService cleanup, SteamLibraryService? library = null, LuaInstaller? installer = null)
     {
         _cleanup = cleanup;
+        _installer = installer;
         _library = library ?? new SteamLibraryService(steam);
         _queue = queue;
         _jobs = jobs;
@@ -651,6 +653,11 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
 
         var result = _vault.ForgetGame(tile.AppId);
 
+        // The live lua is the game's entry in Home and Manage: tell them it left, the same way the store-page
+        // /remove does, instead of leaving the row up until the next manual refresh. A partial failure counts
+        // when the live lua was already gone.
+        if (LiveLuaDeleted(result)) _installer?.NotifyRemoved(tile.AppId);
+
         // The list is rebuilt for every outcome, including a failure: a partial purge still changed what
         // is on disk, and leaving the stale row up would misreport it.
         _allGames = _allGames.Where(g => g.AppId != tile.AppId).ToList();
@@ -679,6 +686,9 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
                 break;
         }
     }
+
+    internal static bool LiveLuaDeleted(GameRemoval result) =>
+        result is GameRemoval.Removed { Live: true } or GameRemoval.Failed { Partial.Live: true };
 
     /// <summary>Force a fresh scan of stplug-in, discarding any in-flight load.</summary>
     private Task ReloadAsync()

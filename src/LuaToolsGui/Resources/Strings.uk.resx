@@ -669,6 +669,7 @@
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Завантаження {0} із цього джерела вказує за межі його власного репозиторію, тому його відхилено.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Це джерело не публікує SHA-256 для {0}, тож вміст не вдалося підтвердити.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} відхилено перевіркою безпеки: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Інша операція з плагіном уже виконується. Дочекайтеся завершення й спробуйте ще раз.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Встановлення з {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · версія {1} · файлів: {2}
 SHA-256 {3}

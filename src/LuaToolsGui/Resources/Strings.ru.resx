@@ -669,6 +669,7 @@
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Загрузка {0} из этого источника указывает за пределы его собственного репозитория, поэтому она отклонена.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Этот источник не публикует SHA-256 для {0}, поэтому подлинность содержимого не удалось подтвердить.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} отклонён проверкой безопасности: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Другая операция с плагином уже выполняется. Дождитесь завершения и повторите попытку.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Установка из {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · версия {1} · файлов: {2}
 SHA-256 {3}

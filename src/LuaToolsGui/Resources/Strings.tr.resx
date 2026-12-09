@@ -669,6 +669,7 @@ Zorla kapatılsın mı? Steam'in henüz kaydetmediği her şey kaybolabilir. Ça
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Bu kaynaktaki {0} indirmesi kendi deposunun dışını gösteriyor, bu yüzden reddedildi.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Bu kaynak {0} için SHA-256 yayımlamıyor, bu yüzden içeriği kanıtlanamadı.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0}, güvenlik denetimi tarafından reddedildi: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Başka bir eklenti işlemi zaten sürüyor. Bitmesini bekleyip yeniden deneyin.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>{0} kaynağından yükleniyor</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · sürüm {1} · {2} dosya
 SHA-256 {3}

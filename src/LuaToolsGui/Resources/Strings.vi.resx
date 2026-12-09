@@ -669,6 +669,7 @@ Buộc đóng? Mọi thứ Steam chưa lưu có thể bị mất. Chọn Không 
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Liên kết tải {0} của nguồn này trỏ ra ngoài kho của chính nó nên đã bị từ chối.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Nguồn này không công bố SHA-256 cho {0} nên không thể chứng minh nội dung của nó.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} bị kiểm tra an toàn từ chối: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Một thao tác plugin khác đang chạy. Hãy đợi hoàn tất rồi thử lại.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Đang cài đặt từ {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · phiên bản {1} · {2} tệp
 SHA-256 {3}

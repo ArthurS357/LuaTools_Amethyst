@@ -64,6 +64,24 @@ public sealed class PluginAutoUpdateGateTests : IDisposable
     }
 
     [Fact]
+    public async Task Gate_on_while_another_plugin_operation_runs_neither_checks_nor_announces()
+    {
+        var spy = new Spy(Settings(autoUpdate: true), Status(updateAvailable: true));
+        var release = new TaskCompletionSource<(bool ok, string? error)>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var running = spy.RunExclusiveAsync(() => release.Task);
+        bool announced = false;
+
+        bool applied = await spy.AutoUpdateAsync(beforeInstall: _ => announced = true);
+
+        applied.Should().BeFalse();
+        announced.Should().BeFalse("no \"updating\" toast for an update that cannot start");
+        spy.StatusCalls.Should().Be(0);
+        spy.InstallCalls.Should().Be(0);
+        release.SetResult((true, null));
+        await running;
+    }
+
+    [Fact]
     public async Task Gate_on_with_an_update_available_installs_once_and_announces_it_first()
     {
         var spy = new Spy(Settings(autoUpdate: true), Status(updateAvailable: true));

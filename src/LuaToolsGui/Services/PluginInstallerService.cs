@@ -541,8 +541,30 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
     /// instead of it.
     /// </para>
     /// </summary>
-    public async Task<(bool ok, string? error)> InstallSourceAsync(
-        PluginSource target, IProgress<double?>? progress, CancellationToken ct = default)
+    public Task<(bool ok, string? error)> InstallSourceAsync(
+        PluginSource target, IProgress<double?>? progress, CancellationToken ct = default) =>
+        RunExclusiveAsync(() => InstallSourceCoreAsync(target, progress, ct));
+
+    /// <summary>
+    /// One install, source switch or uninstall at a time. Home, the Plugin page and the Steam-open auto-update
+    /// each keep their own busy flag, so without this two of them could write the same Steam-root loader slot
+    /// and frontend folder at once. A request made while another runs is refused, not queued: the running one
+    /// is already doing what was asked, and the user sees why nothing started.
+    /// </summary>
+    internal async Task<(bool ok, string? error)> RunExclusiveAsync(Func<Task<(bool ok, string? error)>> operation)
+    {
+        if (!_operationGate.Wait(0)) return (false, BusyText);
+        try { return await operation(); }
+        finally { _operationGate.Release(); }
+    }
+
+    private readonly SemaphoreSlim _operationGate = new(1, 1);
+
+    /// <summary>Why a plugin operation was refused: another one is still running.</summary>
+    internal static string BusyText => Resources.Strings.Plugin_Err_OperationInProgress;
+
+    private async Task<(bool ok, string? error)> InstallSourceCoreAsync(
+        PluginSource target, IProgress<double?>? progress, CancellationToken ct)
     {
         if (SteamDir is not { } steamDir) return (false, Resources.Strings.Plugin_Err_SteamNotFound);
 
@@ -849,10 +871,14 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
     public async Task<bool> AutoUpdateAsync(CancellationToken ct = default, Action<PluginStatus>? beforeInstall = null)
     {
         if (!settings.PluginAutoUpdate) return false;
+        // An install or uninstall is running: it would refuse this one anyway, after the status call and the
+        // "updating" toast had already gone out. The next Steam open checks again.
+        if (_operationGate.CurrentCount == 0) return false;
         try
         {
             var st = await GetStatusAsync(force: true, ct);
             if (!st.UpdateAvailable) return false; // not installed, offline, or already current
+            if (_operationGate.CurrentCount == 0) return false;
             beforeInstall?.Invoke(st);
             // Scoped to this call's async flow: restored when AutoUpdateAsync returns, invisible to an
             // install the user starts meanwhile.
@@ -867,7 +893,10 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
     }
 
     // ── Uninstall ──
-    public Task<(bool ok, string? error)> UninstallAsync(CancellationToken ct = default)
+    public Task<(bool ok, string? error)> UninstallAsync(CancellationToken ct = default) =>
+        RunExclusiveAsync(() => UninstallCoreAsync(ct));
+
+    private Task<(bool ok, string? error)> UninstallCoreAsync(CancellationToken ct)
     {
         return Task.Run(async () =>
         {

@@ -1020,12 +1020,14 @@ public partial class DownloadViewModel : ObservableObject
         LastDownload = null;
         InstallStatus = null;
         long appId = Details.AppId;
+        // Captured now: by the time the download reaches the gate the page may be showing another game.
+        string gameName = Details.Name;
 
         var job = _jobs.CreateManifestJob(
-            appId, source.Name, source.NeedsKey, Details.Name,
+            appId, source.Name, source.NeedsKey, gameName,
             // A silent/headless install has no surfaced window to confirm on, so it overwrites — the same
             // rule the inline path used, just expressed as "this job has no gate".
-            confirm: _silentInstall ? null : (file, _, gateCt) => ConfirmOverwriteAsync(file, appId, gateCt),
+            confirm: _silentInstall ? null : (file, _, gateCt) => ConfirmOverwriteAsync(file, appId, gameName, gateCt),
             onFinished: (item, result) => ReportQueued(item, result, source.NeedsKey),
             onReveal: () => NavigateToAdd?.Invoke());
 
@@ -1104,12 +1106,34 @@ public partial class DownloadViewModel : ObservableObject
     /// Answers true without asking in the two cases where there is nothing to weigh — no lua installed for
     /// this game, or a download that cannot be parsed into a diff. Both used to install directly from
     /// inside this method; letting the gate return instead keeps a single install path.
+    /// <para>The queue runs every download at once, so two updates can arrive here together. Each waits for
+    /// its turn on the one overlay (<see cref="_confirmTurn"/>); before that, the second took the overlay
+    /// over and the first never got an answer. A download cancelled while it waits is declined.</para>
     /// </remarks>
-    private async Task<bool> ConfirmOverwriteAsync(DownloadedFile file, long appId, CancellationToken ct)
+    internal async Task<bool> ConfirmOverwriteAsync(DownloadedFile file, long appId, string gameName, CancellationToken ct)
     {
         string? oldLuaPath = _installer.ReadInstalledLua(appId);
         if (oldLuaPath is null) return true; // nothing to overwrite
 
+        try { await _confirmTurn.WaitAsync(ct); }
+        catch (OperationCanceledException) { return false; }
+        try
+        {
+            // Read again: the installed lua may have been removed while this download waited its turn.
+            oldLuaPath = _installer.ReadInstalledLua(appId);
+            return oldLuaPath is null || await ShowOverwriteDiffAsync(file, appId, oldLuaPath, gameName, ct);
+        }
+        finally { _confirmTurn.Release(); }
+    }
+
+    /// <summary>One overwrite overlay at a time: it holds a single diff and a single pending answer.</summary>
+    private readonly SemaphoreSlim _confirmTurn = new(1, 1);
+
+    /// <summary>Build the before/after diff, show it, and wait for the answer. Runs only while holding
+    /// <see cref="_confirmTurn"/>, so the overlay fields below belong to this download alone.</summary>
+    private async Task<bool> ShowOverwriteDiffAsync(
+        DownloadedFile file, long appId, string oldLuaPath, string gameName, CancellationToken ct)
+    {
         var oldLua = LuaFileParser.Parse(oldLuaPath, appId);
         // Bare-lua downloads (no zip wrapper) are parsed directly so the diff still works for those sources.
         var newLua = IsZip(file.FilePath)
@@ -1128,7 +1152,8 @@ public partial class DownloadViewModel : ObservableObject
             .SelectMany(e => new[] { e.Id, depots.GetValueOrDefault(e.Id)?.DlcAppId ?? e.Id }));
         DiffAdded = diff.Added.Select(ToDiffRow).ToList();
         DiffRemoved = diff.Removed.Select(ToDiffRow).ToList();
-        ConfirmTitle = string.Format(Resources.Strings.Add_Confirm_Replace, Details?.Name ?? appId.ToString());
+        ConfirmTitle = string.Format(Resources.Strings.Add_Confirm_Replace,
+            string.IsNullOrWhiteSpace(gameName) ? appId.ToString() : gameName);
         ConfirmNoChanges = diff.HasChanges ? null : Resources.Strings.Add_Confirm_NoChanges;
 
         var gate = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -1139,7 +1164,8 @@ public partial class DownloadViewModel : ObservableObject
         // answering for an item that no longer exists.
         using var registration = ct.Register(() =>
         {
-            IsConfirmingOverwrite = false;
+            // Only this download's overlay comes down: another one may already be on screen.
+            if (ReferenceEquals(_pendingConfirm, gate)) IsConfirmingOverwrite = false;
             gate.TrySetResult(false);
         });
 

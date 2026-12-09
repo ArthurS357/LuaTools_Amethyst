@@ -187,21 +187,60 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>Launch the app on Windows sign-in (writes HKCU …\Run). Persisted via SettingsService.</summary>
     [ObservableProperty] private bool _startWithWindows;
 
+    /// <summary>Set by App: show an error toast for a change Settings could not apply.</summary>
+    public Action<string>? ReportError { get; set; }
+
+    /// <summary>Writes (true) or clears (false) the Run value; throws when Windows refuses. Test seam.</summary>
+    internal Action<bool> WriteRunKey { get; init; } = WriteRunKeyToRegistry;
+
     partial void OnStartWithWindowsChanged(bool value)
     {
-        _settings.StartWithWindows = value;
-        try
+        try { WriteRunKey(value); }
+        catch (Exception ex)
         {
-            using var key = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: true);
-            if (key is null) return;
-            if (value)
-                // --minimized: start silently in the tray on sign-in so it just serves the
-                // local backend (127.0.0.1:6767) for the Steam plugin without stealing focus.
-                key.SetValue(RunValueName, $"\"{Environment.ProcessPath}\" --minimized");
-            else
-                key.DeleteValue(RunValueName, throwOnMissingValue: false);
+            AppLog.Log($"Settings: run-at-startup registry write failed: {ex.GetType().Name}: {ex.Message}");
+            // Not applied: put the toggle back so it shows what Windows will really do at sign-in, and say why.
+            // Before, the switch stayed on (and was saved on) while nothing was registered.
+            _startWithWindows = !value;
+            OnPropertyChanged(nameof(StartWithWindows));
+            ReportError?.Invoke(string.Format(Resources.Strings.Amethyst_Setting_Toast_Failed, ex.Message));
+            return;
         }
-        catch (Exception ex) { AppLog.Log($"Settings: run-at-startup registry write failed: {ex.GetType().Name}: {ex.Message}"); /* registry write blocked — setting is still saved, just not applied this run */ }
+        _settings.StartWithWindows = value;
+    }
+
+    /// <summary>
+    /// At startup: a saved "Start with Windows" whose Run entry is missing (an older build saved it while the
+    /// registry write was failing silently, or something cleaned the key) is registered again. It only ever
+    /// adds: an entry that is present is left alone, and a saved "off" never touches the key. Best effort: a
+    /// registry that refuses is logged and must never delay or break the start.
+    /// </summary>
+    internal static void ReconcileRunKey(bool saved, Func<bool> isRegistered, Action<bool> write)
+    {
+        if (!saved) return;
+        try { if (!isRegistered()) write(true); }
+        catch (Exception ex) { AppLog.Log($"Settings: run-at-startup reconcile failed: {ex.GetType().Name}: {ex.Message}"); /* the saved choice stays; the toggle retries next start */ }
+    }
+
+    internal static bool IsRunKeyRegistered()
+    {
+        using var key = Registry.CurrentUser.OpenSubKey(RunKeyPath);
+        return key?.GetValue(RunValueName) is not null;
+    }
+
+    internal static void ReconcileRunKey(SettingsService settings) =>
+        ReconcileRunKey(settings.StartWithWindows, IsRunKeyRegistered, WriteRunKeyToRegistry);
+
+    private static void WriteRunKeyToRegistry(bool enable)
+    {
+        // CreateSubKey, not OpenSubKey: a missing Run key used to make this a silent no-op.
+        using var key = Registry.CurrentUser.CreateSubKey(RunKeyPath, writable: true);
+        if (enable)
+            // --minimized: start silently in the tray on sign-in so it just serves the
+            // local backend (127.0.0.1:6767) for the Steam plugin without stealing focus.
+            key.SetValue(RunValueName, $"\"{Environment.ProcessPath}\" --minimized");
+        else
+            key.DeleteValue(RunValueName, throwOnMissingValue: false);
     }
 
     /// <summary>Minimize to the system tray instead of the taskbar. Persisted via SettingsService.</summary>

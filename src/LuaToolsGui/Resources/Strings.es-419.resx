@@ -669,6 +669,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>La descarga de {0} de esta fuente apunta fuera de su propio repositorio, así que se rechazó.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Esta fuente no publica SHA-256 para {0}, así que no se pudo comprobar su contenido.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} fue rechazado por la verificación de seguridad: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Ya hay otra operación del complemento en curso. Espera a que termine y vuelve a intentarlo.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Instalando desde {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versión {1} · {2} archivo(s)
 SHA-256 {3}

@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.10.5](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.5)** (2026-12-07) · The `main` branch is **1.10.6** (2026-12-08), an internal build that has no release or tag yet · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.10.5](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.10.5)** (2026-12-07) · The `main` branch is **1.10.7** (2026-12-09), an internal build that has no release or tag yet · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 ### Checking which build you are running
 
@@ -655,7 +655,15 @@ Public in 1.10.5 (built in the 1.10.1 to 1.10.3 internal builds):
 - **Cards and headers.** Manage and Depots grid cards have one uniform width, matching Fixes, and the game header on a
   Depots page wraps flush with the title.
 
-In the 1.10.6 internal build (`main`, no release yet):
+In the 1.10.7 internal build (`main`, no release yet):
+
+- **Functional hardening.** Two overwrite confirmations on the Add page open one at a time under their own game's
+  name, and plugin install, source switch and uninstall run one at a time (a second request gets a notice). Removing
+  a game from the store page or from Depots refreshes Home and Manage by itself, the log no longer repeats a CEF
+  bridge error while a store tab reloads, and Start with Windows reverts and explains itself when Windows refuses
+  it, and is registered again at startup if its saved "on" lost its entry.
+
+The 1.10.6 internal build before it:
 
 - **Manifest backup feedback and catch-up.** A notice confirms each new or changed game saved after an install. The
   app also runs one background backup pass when it starts, and again when an offline backup drive comes back; it

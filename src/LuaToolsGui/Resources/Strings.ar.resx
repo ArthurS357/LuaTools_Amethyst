@@ -695,6 +695,7 @@
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>رابط تنزيل {0} من هذا المصدر يشير إلى خارج مستودعه الخاص، لذلك رُفض.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>لا ينشر هذا المصدر قيمة SHA-256 للملف {0}، لذا تعذّر إثبات محتواه.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>رُفض {0} بواسطة فحص الأمان: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>هناك عملية أخرى للإضافة قيد التنفيذ بالفعل. انتظر حتى تنتهي ثم حاول مجددًا.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>جارٍ التثبيت من {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · الإصدار {1} · {2} ملف
 SHA-256 {3}

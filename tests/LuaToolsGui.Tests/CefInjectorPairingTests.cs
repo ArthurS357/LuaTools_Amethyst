@@ -139,6 +139,25 @@ public class CefInjectorPairingTests
     private static string? AnsweredAppid(JsonElement results, string name) =>
         results.GetProperty(name).GetProperty("v").TryGetProperty("appid", out var a) ? a.GetString() : null;
 
+    /// <summary>Audit 1.10.6: a reloading store tab has no polyfill yet. The pickup must read it as "nothing
+    /// pending", not throw in the page and log "drain pass failed" every tick (192 times in three days).</summary>
+    [NodeFact]
+    public async Task A_tab_without_the_polyfill_drains_as_empty_instead_of_failing()
+    {
+        using var page = new NodePage();
+        var answers = new List<string>();
+        async Task<string> Eval(string expression)
+        {
+            string answer = await page.Eval(expression);
+            answers.Add(answer);
+            return answer;
+        }
+
+        await CefInjectorService.DrainPendingAsync(Eval, (_, _) => Task.FromResult("{}"), new TabBridge());
+
+        answers.Should().ContainSingle().Which.Should().Be("[]", "no polyfill means nothing pending, not a page error");
+    }
+
     [NodeFact]
     public async Task A_request_that_times_out_mid_batch_does_not_shift_the_other_answers()
     {

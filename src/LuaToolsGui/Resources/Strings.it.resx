@@ -669,6 +669,7 @@ Forzare la chiusura? Tutto ciò che Steam non ha ancora salvato potrebbe andare 
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Il download di {0} offerto da questa fonte punta fuori dal suo repository, quindi è stato rifiutato.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Questa fonte non pubblica uno SHA-256 per {0}, quindi non è stato possibile verificarne il contenuto.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} è stato rifiutato dal controllo di sicurezza: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>È già in corso un'altra operazione del plugin. Attendi il completamento e riprova.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Installazione da {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versione {1} · {2} file
 SHA-256 {3}

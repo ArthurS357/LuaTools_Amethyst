@@ -669,6 +669,7 @@ Forçar o encerramento? Tudo o que a Steam ainda não guardou pode perder-se. Es
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>A transferência de {0} desta fonte aponta para fora do repositório dela, por isso foi recusada.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Esta fonte não publica SHA-256 para {0}, por isso não foi possível comprovar o conteúdo.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} foi recusado pela verificação de segurança: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Já está em curso outra operação do plugin. Aguarde que termine e tente novamente.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>A instalar a partir de {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versão {1} · {2} ficheiro(s)
 SHA-256 {3}

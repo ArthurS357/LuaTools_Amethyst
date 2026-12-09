@@ -669,6 +669,7 @@ Tvinge lukking? Alt Steam ikke har lagret ennå, kan gå tapt. Velg Nei for å l
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Denne kildens nedlasting av {0} peker utenfor sitt eget repositorium, så den ble avvist.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Denne kilden publiserer ingen SHA-256 for {0}, så innholdet kunne ikke bekreftes.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} ble avvist av sikkerhetskontrollen: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>En annen programtilleggshandling pågår allerede. Vent til den er ferdig, og prøv igjen.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Installerer fra {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versjon {1} · {2} fil(er)
 SHA-256 {3}

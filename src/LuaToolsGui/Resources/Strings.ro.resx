@@ -669,6 +669,7 @@ Forțezi închiderea? Tot ce nu a salvat încă Steam se poate pierde. Alege Nu 
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Descărcarea pentru {0} din această sursă indică în afara propriului depozit, așa că a fost refuzată.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Această sursă nu publică SHA-256 pentru {0}, deci conținutul nu a putut fi dovedit.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>{0} a fost refuzat de verificarea de securitate: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>O altă operațiune a pluginului este deja în curs. Așteaptă să se termine și încearcă din nou.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Se instalează din {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versiunea {1} · {2} fișier(e)
 SHA-256 {3}

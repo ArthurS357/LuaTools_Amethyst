@@ -669,6 +669,7 @@ Pakotetaanko sulkeminen? Kaikki, mitä Steam ei ole vielä tallentanut, voi kado
   <data name="Plugin_SourceErr_ForeignAssetUrl" xml:space="preserve"><value>Tämän lähteen {0}-lataus osoittaa sen oman arkiston ulkopuolelle, joten se hylättiin.</value></data>
   <data name="Plugin_SourceErr_NoDigest" xml:space="preserve"><value>Tämä lähde ei julkaise SHA-256-tiivistettä kohteelle {0}, joten sisältöä ei voitu todentaa.</value></data>
   <data name="Plugin_Err_ArchiveRejected" xml:space="preserve"><value>Turvatarkistus hylkäsi kohteen {0}: {1}</value></data>
+  <data name="Plugin_Err_OperationInProgress" xml:space="preserve"><value>Toinen laajennustoiminto on jo käynnissä. Odota, että se valmistuu, ja yritä uudelleen.</value></data>
   <data name="Download_Notice_Title" xml:space="preserve"><value>Asennetaan lähteestä {0}</value></data>
   <data name="Download_Notice_Body" xml:space="preserve"><value>{0} · versio {1} · {2} tiedosto(a)
 SHA-256 {3}
