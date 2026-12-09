@@ -12,12 +12,15 @@ public partial class GamesHubView : UserControl, ISearchFocusable, IRefreshableV
     private readonly DownloadView _downloadView;
     private readonly DownloadsView _downloadsView;
     private readonly ManageView _manageView;
+    private readonly VaultView _vaultView;
 
+    /// <summary><paramref name="vaultView"/> is optional so isolated hub tests need no vault; the app always passes one.</summary>
     public GamesHubView(
         GamesHubViewModel viewModel,
         DownloadView downloadView,
         DownloadsView downloadsView,
-        ManageView manageView)
+        ManageView manageView,
+        VaultView? vaultView = null)
     {
         InitializeComponent();
         DataContext = _viewModel = viewModel;
@@ -27,6 +30,8 @@ public partial class GamesHubView : UserControl, ISearchFocusable, IRefreshableV
         AddHost.Child = downloadView;
         DownloadsHost.Child = downloadsView;
         ManageHost.Child = manageView;
+        _vaultView = vaultView ?? new VaultView(new VaultBrowserViewModel());
+        VaultHost.Child = _vaultView;
         Loaded += OnLoaded;
         // Hub and view model are both singletons, so this subscription lives as long as the app.
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
@@ -45,6 +50,9 @@ public partial class GamesHubView : UserControl, ISearchFocusable, IRefreshableV
             case GamesTab.Manage:
                 await _manageView.ShowAsTabAsync();
                 break;
+            case GamesTab.Vault:
+                await _vaultView.ShowAsTabAsync();
+                break;
         }
     }
 
@@ -53,6 +61,12 @@ public partial class GamesHubView : UserControl, ISearchFocusable, IRefreshableV
         if (_viewModel.IsManageTab)
         {
             _manageView.FocusSearch();
+            return;
+        }
+
+        if (_viewModel.IsVaultTab)
+        {
+            _vaultView.FocusSearch();
             return;
         }
 
@@ -66,6 +80,7 @@ public partial class GamesHubView : UserControl, ISearchFocusable, IRefreshableV
     {
         GamesTab.Downloads => _downloadsView.TryRefresh(),
         GamesTab.Manage => _manageView.TryRefresh(),
+        GamesTab.Vault => _vaultView.TryRefresh(),
         _ => false,
     };
 
@@ -79,6 +94,8 @@ public partial class GamesHubView : UserControl, ISearchFocusable, IRefreshableV
             _downloadView.TryHandleKey(e);
         else if (_viewModel.IsManageTab && !_manageView.IsKeyboardFocusWithin)
             _manageView.TryHandleEscape(e);
+        else if (_viewModel.IsVaultTab && !_vaultView.IsKeyboardFocusWithin)
+            _vaultView.TryHandleEscape(e);
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e) =>

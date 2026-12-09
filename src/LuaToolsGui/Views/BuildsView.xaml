@@ -482,5 +482,11 @@
         <views:BuildsDetailPane
             x:Name="DetailPane"
             Visibility="{Binding IsShowingDetail, Converter={StaticResource BoolToVis}}" />
+
+        <!-- 1.11.0: active lua vs preset / vault copy (Esc closes it before the detail). -->
+        <views:BuildsCompareOverlay
+            x:Name="CompareOverlay"
+            DataContext="{Binding Comparison}"
+            Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}" />
     </Grid>
 </UserControl>

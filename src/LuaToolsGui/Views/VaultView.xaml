@@ -1,0 +1,229 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.VaultView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:VaultBrowserViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- 1.11.0: the offline manifest vault, browsable. Read from index.json (metadata only), every package listed,
+         archived games (no longer in stplug-in) included; each row reinstalls through the verified restore gate. -->
+    <Grid x:Name="Root" Margin="{DynamicResource SpaceAll16}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0">
+            <ui:Button
+                x:Name="RefreshButton"
+                Margin="{DynamicResource SpaceLeft8}"
+                AutomationProperties.Name="{x:Static res:Strings.Vault_Refresh}"
+                Command="{Binding LoadCommand}"
+                DockPanel.Dock="Right"
+                Icon="{ui:SymbolIcon ArrowClockwise24}"
+                Style="{StaticResource IconButtonStyle}"
+                ToolTip="{x:Static res:Strings.Vault_Refresh}" />
+            <ui:TextBox
+                x:Name="SearchBox"
+                AutomationProperties.Name="{x:Static res:Strings.Vault_SearchPlaceholder}"
+                ClearButtonEnabled="False"
+                Icon="{ui:SymbolIcon Search24}"
+                PlaceholderText="{x:Static res:Strings.Vault_SearchPlaceholder}"
+                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+        </DockPanel>
+
+        <Border
+            x:Name="FilterBar"
+            Grid.Row="1"
+            Margin="{DynamicResource SpaceTop12}"
+            Style="{StaticResource TabBarContainerStyle}">
+            <WrapPanel>
+                <RadioButton
+                    x:Name="FilterAll"
+                    Content="{x:Static res:Strings.Vault_Filter_All}"
+                    GroupName="VaultFilters"
+                    IsChecked="{Binding IsAllFilter, Mode=TwoWay}"
+                    Style="{StaticResource TabBarItemStyle}" />
+                <RadioButton
+                    x:Name="FilterArchived"
+                    Content="{x:Static res:Strings.Vault_Filter_Archived}"
+                    GroupName="VaultFilters"
+                    IsChecked="{Binding IsArchivedFilter, Mode=TwoWay}"
+                    Style="{StaticResource TabBarItemStyle}" />
+                <RadioButton
+                    x:Name="FilterComplete"
+                    Content="{x:Static res:Strings.Vault_Filter_Complete}"
+                    GroupName="VaultFilters"
+                    IsChecked="{Binding IsCompleteFilter, Mode=TwoWay}"
+                    Style="{StaticResource TabBarItemStyle}" />
+                <RadioButton
+                    x:Name="FilterLuaOnly"
+                    Content="{x:Static res:Strings.Vault_Filter_LuaOnly}"
+                    GroupName="VaultFilters"
+                    IsChecked="{Binding IsLuaOnlyFilter, Mode=TwoWay}"
+                    Style="{StaticResource TabBarItemStyle}" />
+            </WrapPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Margin="{DynamicResource SpaceTop8}">
+            <TextBlock
+                x:Name="SummaryLine"
+                Foreground="{StaticResource TextSecondaryBrush}"
+                Style="{StaticResource TextCaption}"
+                Text="{Binding SummaryText}"
+                TextWrapping="Wrap"
+                Visibility="{Binding IsConfigured, Converter={StaticResource BoolToVis}}" />
+            <TextBlock
+                x:Name="StatusLine"
+                Margin="{DynamicResource SpaceTop4}"
+                AutomationProperties.LiveSetting="Polite"
+                Text="{Binding Status}"
+                TextWrapping="Wrap"
+                Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}">
+                <TextBlock.Style>
+                    <Style BasedOn="{StaticResource TextCaption}" TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusFailed}" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+
+        <HeaderedContentControl
+            x:Name="NotConfiguredState"
+            Grid.Row="3"
+            Header="{x:Static res:Strings.Vault_NotConfigured}"
+            Style="{StaticResource EmptyStateStyle}"
+            Visibility="{Binding ShowNotConfigured, Converter={StaticResource BoolToVis}}" />
+        <HeaderedContentControl
+            x:Name="EmptyState"
+            Grid.Row="3"
+            Header="{x:Static res:Strings.Vault_Empty}"
+            Style="{StaticResource EmptyStateStyle}"
+            Visibility="{Binding ShowEmpty, Converter={StaticResource BoolToVis}}" />
+        <HeaderedContentControl
+            x:Name="NoMatchesState"
+            Grid.Row="3"
+            Header="{x:Static res:Strings.Vault_NoMatches}"
+            Style="{StaticResource EmptyStateStyle}"
+            Visibility="{Binding ShowNoMatches, Converter={StaticResource BoolToVis}}" />
+
+        <ItemsControl
+            x:Name="VaultList"
+            Grid.Row="3"
+            Margin="{DynamicResource SpaceTop8}"
+            AutomationProperties.Name="{x:Static res:Strings.Nav_Vault}"
+            ItemsSource="{Binding Rows}"
+            ScrollViewer.CanContentScroll="True"
+            VirtualizingPanel.IsVirtualizing="True"
+            VirtualizingPanel.ScrollUnit="Pixel"
+            VirtualizingPanel.VirtualizationMode="Recycling"
+            Visibility="{Binding ShowList, Converter={StaticResource BoolToVis}}">
+            <ItemsControl.Template>
+                <ControlTemplate TargetType="ItemsControl">
+                    <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto">
+                        <ItemsPresenter Margin="{DynamicResource SpaceRight12}" />
+                    </ScrollViewer>
+                </ControlTemplate>
+            </ItemsControl.Template>
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:VaultRowViewModel}">
+                    <Border
+                        x:Name="VaultRow"
+                        Margin="{DynamicResource SpaceBottom8}"
+                        Padding="{DynamicResource SpaceAll12}"
+                        Background="{StaticResource SurfaceGhostBrush}"
+                        BorderBrush="{StaticResource BorderSubtleBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource RadiusMedium}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock
+                                    Style="{StaticResource TextBodyStrong}"
+                                    Text="{Binding Name}"
+                                    TextTrimming="CharacterEllipsis"
+                                    ToolTip="{Binding Name}" />
+                                <WrapPanel Margin="{DynamicResource SpaceTop4}">
+                                    <Border Margin="{DynamicResource SpaceRight4}" Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Text="{Binding AppIdText}" />
+                                    </Border>
+                                    <Border Margin="{DynamicResource SpaceRight4}">
+                                        <Border.Style>
+                                            <Style BasedOn="{StaticResource BadgePillStyle}" TargetType="Border">
+                                                <Setter Property="Background" Value="{StaticResource SurfaceTintBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+                                                <Setter Property="TextElement.Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsArchived}" Value="True">
+                                                        <Setter Property="Background" Value="{StaticResource WarningTintBrush}" />
+                                                        <Setter Property="BorderBrush" Value="{StaticResource WarningOutlineBrush}" />
+                                                        <Setter Property="TextElement.Foreground" Value="{StaticResource WarningSoftBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding StateLabel}" />
+                                    </Border>
+                                    <Border Margin="{DynamicResource SpaceRight4}">
+                                        <Border.Style>
+                                            <Style BasedOn="{StaticResource BadgePillStyle}" TargetType="Border">
+                                                <Setter Property="Background" Value="{StaticResource SurfaceTintBrush}" />
+                                                <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+                                                <Setter Property="TextElement.Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                                                        <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
+                                                        <Setter Property="BorderBrush" Value="{StaticResource SuccessTintStrongBrush}" />
+                                                        <Setter Property="TextElement.Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding KindLabel}" />
+                                    </Border>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextMutedBrush}"
+                                        Style="{StaticResource TextCaption}"
+                                        Text="{Binding UpdatedLabel}" />
+                                </WrapPanel>
+                            </StackPanel>
+                            <ui:Button
+                                x:Name="ReinstallButton"
+                                Grid.Column="1"
+                                Margin="{DynamicResource SpaceLeft12}"
+                                VerticalAlignment="Center"
+                                AutomationProperties.HelpText="{Binding Name}"
+                                AutomationProperties.Name="{x:Static res:Strings.Vault_Reinstall}"
+                                Appearance="Primary"
+                                Command="{Binding ReinstallCommand}"
+                                Content="{x:Static res:Strings.Vault_Reinstall}"
+                                Icon="{ui:SymbolIcon ArrowDownload24}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>

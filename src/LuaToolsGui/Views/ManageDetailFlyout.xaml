@@ -342,6 +342,16 @@
                                 Content="{x:Static res:Strings.Manage_Action_LaunchOptions}"
                                 Icon="{ui:SymbolIcon Play24}" />
 
+                            <!-- 1.11.0: when this game's saves were last backed up (discreet, always visible). -->
+                            <TextBlock
+                                x:Name="LastSaveBackupLine"
+                                Margin="{DynamicResource SpaceTop12}"
+                                Foreground="{StaticResource TextSecondaryBrush}"
+                                Style="{StaticResource TextCaption}"
+                                Text="{Binding DataContext.LastSaveBackupText, ElementName=Root}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding DataContext.LastSaveBackupText, ElementName=Root, Converter={StaticResource NullToCollapsed}}" />
+
                             <!-- 4. Collapsed-by-default Expander: Saves, backup & tools -->
                             <Expander
                                 x:Name="ToolsExpander"

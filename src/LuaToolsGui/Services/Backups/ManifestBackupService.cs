@@ -142,6 +142,11 @@ public sealed class ManifestBackupService : IDisposable
         return _gate.WaitAsync(ct);
     }
 
+    /// <summary>The lua inside the game's vault backup, read through the full restore gate; null when the vault is
+    /// off, there is no backup or it does not verify. Read-only (Depots comparator).</summary>
+    public string? ReadBackupLua(long appId) =>
+        ActiveFolder is { } dest ? ManifestBackupStore.ReadVerifiedLua(appId, dest)?.Lua : null;
+
     /// <summary>The destination when the feature is on AND the folder passes the policy; otherwise null.</summary>
     public string? ActiveFolder =>
         _settings.ManifestBackupMode == ManifestBackupMode.LocalFolder &&

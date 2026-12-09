@@ -1109,4 +1109,94 @@ Hiermee worden alleen de actieve .lua-bestanden uit Steam\config\stplug-in verwi
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool-payload is aanwezig, maar onderhoudstools in tools/ ontbreken: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Games</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Zoek en voeg games toe, volg actieve downloads en beheer je geïnstalleerde bibliotheek.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Kluis</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Zoek in de kluis op naam of AppID</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Kluis opnieuw laden</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Gearchiveerd</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Volledig</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Alleen .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>volledig ({0} manifests)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>gearchiveerd</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>geïnstalleerd</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>opgeslagen {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>{0} van {1} pakketten getoond, {2} gearchiveerd</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>De offline kluis staat uit. Zet de manifest-back-up aan bij Instellingen, Back-ups en onderhoud, om hem te vullen.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>De kluis is leeg. Zolang de manifest-back-up aan staat, wordt elke geïnstalleerde game hier opgeslagen.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Geen pakket komt overeen met deze zoekopdracht en dit filter.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Opnieuw installeren</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Geïnstalleerde lua vervangen?</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} is geïnstalleerd. Opnieuw installeren vervangt de huidige lua en manifests door de gecontroleerde kopie uit de kluis.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Saves van alle games back-uppen</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Pakt de saves van elke geïnstalleerde game in je map voor save-back-ups. Games met een savebestand dat in gebruik is, worden overgeslagen en in het resultaat vermeld.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Alle saves back-uppen</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Batch-back-up annuleren</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} van {1} games</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Saves geback-upt: {0} games opgeslagen, {1} zonder saves, {2} overgeslagen (bestand in gebruik), {3} mislukt.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Batch-back-up geannuleerd: {0} games opgeslagen, {1} zonder saves, {2} overgeslagen (bestand in gebruik), {3} mislukt. Voltooide back-ups zijn bewaard.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Laatste save-back-up: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Nog geen save-back-up</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Snapshot vóór wijzigingen</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Voordat een Fix wordt toegepast of een Depots-preset wordt gewisseld, worden de saves van de game geback-upt en blijft een kopie van de huidige lua in Depots bewaard.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Snapshot {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>De snapshot vóór deze wijziging kon niet worden voltooid. De wijziging is doorgevoerd; zie het logboek voor details.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>SAVES EN ACTIVITEIT</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Activiteitencentrum</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Recente back-ups, installaties, verwijderingen, gezondheidsscans en bronfouten, met een opgeschoonde diagnose-export.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Activiteitencentrum openen</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Alles</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Back-ups</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Installaties</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Verwijderingen</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Gezondheid</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Fouten</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>Geen recente activiteit van dit type in het logboek.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} gebeurtenissen</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Tijdlijn opnieuw laden</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Activiteitencentrum sluiten</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Diagnose exporteren</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Slaat een lokale .txt op met het recente logboek. Profielpaden, tokens, sleutels en cookies worden verwijderd. Er wordt niets verzonden.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Diagnose opgeslagen in {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Kon de diagnose niet opslaan: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Vergelijken</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>Geselecteerde preset vergelijken met de actieve lua</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Vergelijken met kluiskopie</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Actieve lua vergelijken met de gecontroleerde kopie in de manifest-kluis</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Actieve lua vs {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>kluiskopie</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Geen verschillen: dezelfde depots, DLC's en vastgezette manifests.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>{0} toegevoegd, {1} verwijderd, {2} vastgezette manifests gewijzigd</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Toegevoegd: alleen in de vergeleken kopie. Verwijderd: alleen in de actieve lua.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Vastgezet manifest</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Toegevoegd</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Verwijderd</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Gewijzigd</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Vergelijking sluiten</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Geen gecontroleerde kluiskopie voor deze game.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Logniveau van de engine</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Schrijft alleen [log] level in amethysttool.toml. debug en trace maken grotere logs. Start Steam opnieuw om het toe te passen.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Logniveau ingesteld op {0}. Start Steam opnieuw om het toe te passen.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Kon het logniveau niet instellen: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Installeer eerst AmethystTool: er is geen amethysttool.toml om te bewerken.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Sandbox-compatibiliteit controleren (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Leest elke geïnstalleerde .lua offline met de sandboxregels van de engine. Er wordt niets gewijzigd.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Controleren</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>{0} OK, {1} gemarkeerd</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Geen geïnstalleerde .lua gevonden.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>kon niet worden gelezen</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Opdrachtenpalet</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Typ een pagina, een actie of een game</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Pijltjes om te bewegen, Enter om uit te voeren, Esc om te sluiten</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Niets gevonden.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Pagina</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Actie</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>Openen in Games &gt; Beheren</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>Openen in Depots</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Manifests back-uppen</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Kluisintegriteit controleren</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Gezondheidsscan uitvoeren</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>Koptekst van Games verbergen of tonen</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Opdrachtenpalet openen</value></data>
 </root>

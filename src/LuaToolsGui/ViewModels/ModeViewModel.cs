@@ -170,6 +170,9 @@ public partial class ModeViewModel : ObservableObject
     /// </summary>
     public AmethystToolViewModel Amethyst { get; }
 
+    /// <summary>1.11.0 engine diagnostics (log level, sandbox check). Set by the app; null hides the section.</summary>
+    public EngineToolsViewModel? EngineTools { get; set; }
+
     /// <summary>
     /// Whether AmethystTool's Uninstall button is live. Page-level, like
     /// <see cref="CanUninstallMode"/>: it takes the page's busy flag into account, so a Mode install in

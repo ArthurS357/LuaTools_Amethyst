@@ -64,6 +64,12 @@ public partial class MainViewModel : ObservableObject
     /// <summary>Local AmethystTool × Steam health scanner state and completion pop-up VM.</summary>
     public HealthScanViewModel HealthScan { get; }
 
+    /// <summary>Activity Center overlay (title bar button, Settings, Ctrl+P): log timeline and diagnostic export.</summary>
+    public ActivityCenterViewModel Activity { get; }
+
+    /// <summary>Ctrl+P command palette (pages, quick actions, installed games). Entries are supplied by the app.</summary>
+    public CommandPaletteViewModel Palette { get; } = new();
+
     /// <summary>
     /// A newer build of THIS app is downloaded and waiting (About dot). Set by
     /// <see cref="UpdateService.UpdateReady"/>, so it only ever shows what an existing check found: the
@@ -81,7 +87,7 @@ public partial class MainViewModel : ObservableObject
 
     public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding,
         SettingsService? settings = null, ExtensionsViewModel? extensions = null, UpdateService? updates = null,
-        HealthScanViewModel? healthScan = null, GamesHubViewModel? games = null)
+        HealthScanViewModel? healthScan = null, GamesHubViewModel? games = null, ActivityCenterViewModel? activity = null)
     {
         _auth = auth;
         _steam = steam;
@@ -90,6 +96,7 @@ public partial class MainViewModel : ObservableObject
         Onboarding = onboarding;
         HealthScan = healthScan ?? new HealthScanViewModel();
         Games = games ?? new GamesHubViewModel();
+        Activity = activity ?? new ActivityCenterViewModel();
         _auth.AuthStateChanged += () => IsGuest = _auth.IsGuest;
 
         Extensions = extensions ?? new ExtensionsViewModel();

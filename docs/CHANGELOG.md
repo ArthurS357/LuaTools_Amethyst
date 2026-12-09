@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.11.0 · 2026-12-09 (build interna, sem tag nem release)
+
+Build interna sobre a `1.10.8` (a `v1.10.5` publica segue como `Latest`). Cinco recursos locais e offline: navegador do cofre, backup de saves em lote com snapshot opcional, Central de Atividades, comparador de Depots com ferramentas do motor e paleta de comandos `Ctrl+P`. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 90 chaves novas de idioma (30 `.resx` x 1.122 chaves, `PENDING_TRANSLATION = 0`).
+
+### Cofre (Jogos)
+
+- **Quarta caixinha `Cofre` em `GamesHubView` (`VaultView` / `VaultBrowserViewModel`):** lista os pacotes do cofre de manifests (`ManifestBackupStore`) com busca por nome ou AppID, filtros *Todos*, *Arquivados*, *Completos* e *So .lua*, estado instalado/arquivado e data do ultimo salvamento. Cofre desligado ou vazio mostra o motivo.
+- **Reinstalar em 1 clique:** usa a copia verificada do cofre e passa pelo mesmo gate de sobrescrita do Adicionar quando o `.lua` ja esta instalado.
+
+### Saves e snapshot
+
+- **Backup em lote (`SaveBackupService.BackupManyAsync`, `BackupToolsViewModel`):** em Gerenciar e em Configuracoes (`SettingsSafetySection`), com progresso, cancelamento e resumo (salvos, sem saves, ignorados por arquivo em uso, falhas). Backups concluidos ficam mesmo apos cancelar.
+- **Ultimo backup de saves** no detalhe de Gerenciar (`Manage_LastSaveBackup`).
+- **`SettingsService.SnapshotBeforeChanges` (padrao `false`):** antes de aplicar uma Correcao (`FixesViewModel`) ou trocar um preset em Depots (`BuildsViewModel`), faz backup dos saves e guarda uma copia do `.lua` atual em Depots (`ChangeSnapshot`). Falha no snapshot avisa e nao bloqueia a mudanca.
+
+### Central de Atividades
+
+- **Botao na barra de titulo e em Configuracoes (`ActivityCenterOverlay` / `ActivityCenterViewModel`):** linha do tempo lida do log local (`ActivityLog`, inclui o `.1` rotacionado) com filtro por categoria (*Backups*, *Instalacoes*, *Remocoes*, *Saude*, *Erros*). Instalacoes e remocoes passam a ser registradas no log (`LuaInstaller`).
+- **Exportar diagnostico (`DiagnosticReport`):** `.txt` local em `diagnostics\` com as ultimas 2.000 linhas, caminhos do perfil, token da API local, chaves, bearer e cookies removidos (`LogSanitizer` ganhou a regra de cookie). Nada e enviado.
+- **Teclado:** bloqueia os atalhos do shell enquanto aberto, `Esc` fecha e devolve o foco.
+
+### Depots e motor
+
+- **Comparador (`LuaCompare`, `BuildsCompareOverlay`):** compara o `.lua` ativo com o preset selecionado ou com a copia verificada do cofre (`ManifestBackupService.ReadBackupLua`) e lista depots, DLCs e manifests travados adicionados, removidos ou alterados. `Esc` fecha o comparador antes de sair do detalhe.
+- **Nivel de log do motor (`ModeEngineToolsSection` / `EngineToolsViewModel`):** `info`, `debug` ou `trace`, gravado so em `[log] level` do `amethysttool.toml` (`AmethystToolConfig.SetLogLevel`, sob `ConfigWriteLock`, preservando bytes, BOM e CRLF). `SetBool` segue restrito a `compatibility`/`shadow`.
+- **Checagem offline de compatibilidade sandbox (`SandboxCompatScan`):** passa cada `.lua` instalado pelo `LuaManifestValidator` (regras da `v1.8.3`) e lista os sinalizados, sem alterar nada.
+
+### Paleta de comandos
+
+- **`Ctrl+P` (`CommandPaletteOverlay` / `CommandPaletteViewModel`):** paginas, acoes rapidas (backup de manifests, verificar cofre, backup de saves em lote, scan de saude, Central de Atividades, reiniciar a Steam, ocultar cabecalho de Jogos) e jogos instalados (abrir em Gerenciar ou Depots), com busca sem acento, setas, `Enter` e `Esc`. Listada no `KeyboardShortcutsOverlay`.
+
+### Testes
+
+- 4.189 testes verdes (eram 4.101 na `1.10.8`): `VaultBrowserTests`, `SaveBatchAndSnapshotTests`, `ActivityCenterTests`, `EngineAndCompareTests`, `CommandPaletteTests`, `NewViews111Tests` (`CompiledBaml` em 760x560, WCAG AA nas 4 paletas), casos novos em `GamesHubPanelUiTests`, `GameCleanupAndDepotsUiTests`, `ShellShortcutsAndUpdateBadgesTests` e `ChangelogTests`, mais endurecimento pos-auditoria (prioridade de modais e `F1`/`Ctrl+P`, fechamento e guarda de corrida do comparador, `ModalFocus` no comparador, ciclo de Tab e guarda de clique na paleta, sanitizacao e versao de carga na Central de Atividades, guarda de restauracao no Cofre, reversao de falha no nivel de log e cancelamento seguro do lote de saves). `DesignFoundationTests` segue em `0 / 39 / 0`.
+
 ## 1.10.8 · 2026-12-09 (build interna, sem tag nem release)
 
 Build interna sobre a `v1.10.5` publica (que segue como `Latest`; `1.10.6` e `1.10.7` tambem sao internas). Consolida as abas **Adicionar** (`DownloadView`), **Gerenciar** (`ManageView`) e **Downloads** (`DownloadsView`) na secao unificada **Jogos** (`GamesHubView` / `GamesHubViewModel`), no mesmo padrao visual de **Extensoes** (`ExtensionsView`), e da aos dois hubs um cabecalho que pode ser ocultado. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 4 chaves novas de idioma (`Nav_Games`, `Games_Subtitle`, `Hub_Header_Hide` e `Hub_Header_Show`, 30 `.resx` x 1.032 chaves, mais `Shortcuts_Desc_NavTabs` atualizado de 8 para 6).

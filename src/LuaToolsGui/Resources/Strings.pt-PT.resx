@@ -1109,4 +1109,94 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>O payload do AmethystTool está presente, mas faltam CLIs de manutenção em tools/: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Jogos</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Pesquise e adicione jogos, acompanhe transferências ativas e gira a sua biblioteca instalada.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Cofre</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Pesquisar no cofre por nome ou AppID</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Recarregar o cofre</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Todos</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Arquivados</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Completos</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Só .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>completo ({0} manifests)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>arquivado</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>instalado</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>guardado {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>{0} de {1} pacotes mostrados, {2} arquivados</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>O cofre offline está desligado. Ative a cópia de segurança de manifests em Definições, Cópias de segurança e Manutenção, para o preencher.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>O cofre está vazio. Com a cópia de segurança de manifests ligada, cada jogo instalado é guardado aqui.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Nenhum pacote corresponde a esta pesquisa e filtro.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Reinstalar</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Substituir o lua instalado?</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} está instalado. Reinstalar substitui o lua e os manifests atuais pela cópia verificada guardada no cofre.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Cópia de segurança dos saves de todos os jogos</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Comprime os saves de cada jogo instalado na sua pasta de cópias de saves. Jogos com um ficheiro de save em uso são ignorados e listados no resultado.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Copiar todos os saves</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Cancelar a cópia em lote</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} de {1} jogos</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Saves copiados: {0} jogos guardados, {1} sem saves, {2} ignorados (ficheiro em uso), {3} falharam.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Cópia em lote cancelada: {0} jogos guardados, {1} sem saves, {2} ignorados (ficheiro em uso), {3} falharam. As cópias concluídas foram mantidas.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Última cópia de saves: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Ainda sem cópia de saves</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Snapshot antes de alterações</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Antes de aplicar uma Correção ou trocar um preset em Depots, copia os saves do jogo e guarda uma cópia do lua atual em Depots.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Snapshot {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>Não foi possível concluir o snapshot antes desta alteração. A alteração foi feita; consulte o registo para detalhes.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>SAVES E ATIVIDADE</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Centro de Atividade</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Cópias de segurança, instalações, remoções, análises de saúde e erros de fonte recentes, com exportação de diagnóstico limpa.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Abrir o Centro de Atividade</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Todos</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Cópias</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Instalações</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Remoções</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Saúde</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Erros</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>Nenhuma atividade recente deste tipo no registo.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} eventos</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Recarregar a cronologia</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Fechar o Centro de Atividade</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Exportar diagnóstico</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Guarda um .txt local com o registo recente. Caminhos do perfil, tokens, chaves e cookies são removidos. Nada é enviado.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Diagnóstico guardado em {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Não foi possível guardar o diagnóstico: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Comparar</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>Comparar o preset selecionado com o lua ativo</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Comparar com a cópia do cofre</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Comparar o lua ativo com a cópia verificada no cofre de manifests</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Lua ativo vs {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>cópia do cofre</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Sem diferenças: os mesmos depots, DLCs e manifests fixados.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>{0} adicionados, {1} removidos, {2} manifests fixados alterados</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Adicionado: só na cópia comparada. Removido: só no lua ativo.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Manifest fixado</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Adicionado</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Removido</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Alterado</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Fechar a comparação</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Não existe cópia verificada no cofre para este jogo.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Nível de registo do motor</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Escreve só [log] level no amethysttool.toml. debug e trace criam registos maiores. Reinicie o Steam para aplicar.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Nível de registo definido como {0}. Reinicie o Steam para aplicar.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Não foi possível definir o nível de registo: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Instale primeiro o AmethystTool: não existe amethysttool.toml para editar.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Verificar compatibilidade com o sandbox (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Lê offline cada .lua instalado com as regras do sandbox do motor. Nada é alterado.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Verificar</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>{0} OK, {1} assinalados</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Nenhum .lua instalado encontrado.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>não foi possível ler</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Paleta de comandos</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Escreva uma página, uma ação ou um jogo</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Setas para mover, Enter para executar, Esc para fechar</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Nada corresponde.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Página</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Ação</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>Abrir em Jogos &gt; Gerir</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>Abrir em Depots</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Copiar manifests</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Verificar a integridade do cofre</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Executar análise de saúde</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>Ocultar ou mostrar o cabeçalho de Jogos</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Abrir a paleta de comandos</value></data>
 </root>

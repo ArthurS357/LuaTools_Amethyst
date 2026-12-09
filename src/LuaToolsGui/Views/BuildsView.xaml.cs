@@ -61,6 +61,14 @@ public partial class BuildsView : UserControl, ISearchFocusable, IRefreshableVie
         if (e.Key != Key.Escape)
             return;
 
+        // The comparator sits over the detail: Esc closes it first, never the page behind it.
+        if (_viewModel.Comparison.IsOpen)
+        {
+            e.Handled = true;
+            _viewModel.Comparison.CloseCommand.Execute(null);
+            return;
+        }
+
         if (_viewModel.IsShowingDetail)
         {
             if (_viewModel.IsRemoving)

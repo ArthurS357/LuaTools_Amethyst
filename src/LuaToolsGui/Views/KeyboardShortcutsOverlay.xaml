@@ -167,6 +167,24 @@
                                     </Border>
                                 </Grid>
 
+                                <Grid x:Name="PaletteShortcutRow" Margin="{DynamicResource SpaceTop8}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{StaticResource TextSecondaryBrush}"
+                                        Style="{StaticResource TextBody}"
+                                        Text="{x:Static res:Strings.Shortcuts_Palette}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="{DynamicResource SpaceLeft12}"
+                                        Style="{StaticResource ShortcutHintStyle}">
+                                        <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl+P" />
+                                    </Border>
+                                </Grid>
+
                                 <Grid Margin="{DynamicResource SpaceTop8}">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />

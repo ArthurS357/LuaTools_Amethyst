@@ -25,6 +25,12 @@ public sealed record SaveBackupResult(SaveBackupOutcome Outcome, string? Path = 
 /// <summary>One backup zip on disk.</summary>
 public sealed record SaveBackupEntry(string Name, string FullPath, DateTime CreatedUtc, long SizeBytes);
 
+/// <summary>What a batch save backup did, game by game counted into four buckets.</summary>
+public sealed record SaveBatchSummary(int Saved, int NoSaves, int InUse, int Failed, bool Cancelled)
+{
+    public int Total => Saved + NoSaves + InUse + Failed;
+}
+
 /// <summary>
 /// Zips and restores <c>&lt;Steam&gt;\userdata\&lt;account&gt;\&lt;appid&gt;\</c> — the per-game folder Steam keeps
 /// (Cloud cache in <c>remote\</c>, local config). Games that write their saves under Documents or AppData
@@ -333,6 +339,63 @@ public sealed partial class SaveBackupService
                 return new SaveBackupResult(SaveBackupOutcome.Failed);
             }
         }, ct);
+
+    /// <summary>
+    /// Back up the saves of every game in <paramref name="games"/>, one after the other. A game with a save file
+    /// another process holds open (the game is running, Steam Cloud is syncing) is skipped and counted as in use
+    /// rather than zipped half-written. A cancel stops between files (the zip being written is discarded by
+    /// <see cref="AtomicFile"/>) and keeps every backup already finished.
+    /// </summary>
+    public async Task<SaveBatchSummary> BackupManyAsync(IReadOnlyList<(long AppId, string Name)> games,
+        IProgress<(int Done, int Total)>? progress, CancellationToken ct)
+    {
+        int saved = 0, none = 0, inUse = 0, failed = 0, done = 0;
+        bool cancelled = false;
+        foreach (var (appId, name) in games)
+        {
+            try
+            {
+                if (await Task.Run(() => AnySaveHeldOpen(appId, name), ct))
+                {
+                    inUse++;
+                    AppLog.Log($"save backup: batch skipped {appId}: a save file is in use");
+                }
+                else
+                {
+                    switch ((await BackupSavesAsync(appId, name, ct)).Outcome)
+                    {
+                        case SaveBackupOutcome.Ok: saved++; break;
+                        case SaveBackupOutcome.NoSaves or SaveBackupOutcome.SteamNotFound: none++; break;
+                        default: failed++; break;
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                cancelled = true;
+                break;
+            }
+            progress?.Report((++done, games.Count));
+        }
+
+        var summary = new SaveBatchSummary(saved, none, inUse, failed, cancelled);
+        AppLog.Log($"save backup: batch of {games.Count}: {saved} saved, {none} without saves, {inUse} in use, " +
+                   $"{failed} failed{(cancelled ? ", cancelled" : "")}");
+        return summary;
+    }
+
+    /// <summary>Preflight of <see cref="BackupManyAsync"/>: any detected save file another process holds open.</summary>
+    internal bool AnySaveHeldOpen(long appId, string gameName) =>
+        Detect(gameName, appId, _steamRoot(), measure: false)
+            .SelectMany(static l => EnumerateFiles(l.Path))
+            .Any(static f => IsHeldOpen(f.FullName));
+
+    /// <summary>When the newest backup of <paramref name="appId"/> was taken, or null when there is none.</summary>
+    public DateTime? LastBackupUtc(long appId)
+    {
+        var all = ListBackups(appId);
+        return all.Count == 0 ? null : all.Max(static b => b.CreatedUtc);
+    }
 
     /// <summary>
     /// Every backup zip of <paramref name="appId"/>: those inside the per-game folders (<c>&lt;backups&gt;\&lt;game&gt;\</c>)

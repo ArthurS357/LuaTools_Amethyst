@@ -68,6 +68,8 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
         public DownloadView DownloadView { get; }
         public DownloadsView DownloadsView { get; }
         public ManageView ManageView { get; }
+        public VaultBrowserViewModel VaultVm { get; }
+        public VaultView VaultView { get; }
         public GamesHubView GamesView { get; }
         public MainViewModel MainVm { get; }
         public OnboardingViewModel Onboarding { get; }
@@ -126,7 +128,9 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
             DownloadView = new DownloadView(DownloadVm);
             DownloadsView = new DownloadsView(DownloadsVm);
             ManageView = new ManageView(ManageVm);
-            GamesView = new GamesHubView(GamesVm, DownloadView, DownloadsView, ManageView);
+            VaultVm = new VaultBrowserViewModel(Backups, installer, appList);
+            VaultView = new VaultView(VaultVm);
+            GamesView = new GamesHubView(GamesVm, DownloadView, DownloadsView, ManageView, VaultView);
 
             Onboarding = new OnboardingViewModel(Auth, Cache, Settings, null!, Steam, null!, Toast);
             MainVm = new MainViewModel(Auth, Steam, Onboarding, Settings, games: GamesVm);
@@ -197,7 +201,7 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
                 window.Show();
                 Pump(window);
 
-                RadioButton[] tabs = [h.GamesView.TabAdd, h.GamesView.TabManage, h.GamesView.TabDownloads];
+                RadioButton[] tabs = [h.GamesView.TabAdd, h.GamesView.TabManage, h.GamesView.TabDownloads, h.GamesView.TabVault];
 
                 foreach (var palette in AccentPalette.All)
                 {
@@ -240,9 +244,9 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
     }
 
     [Fact]
-    public async Task GamesHub_tabs_read_Add_Manage_Downloads_in_enum_visual_and_keyboard_order()
+    public async Task GamesHub_tabs_read_Add_Manage_Downloads_Vault_in_enum_visual_and_keyboard_order()
     {
-        Enum.GetValues<GamesTab>().Should().Equal(GamesTab.Add, GamesTab.Manage, GamesTab.Downloads);
+        Enum.GetValues<GamesTab>().Should().Equal(GamesTab.Add, GamesTab.Manage, GamesTab.Downloads, GamesTab.Vault);
 
         Directory.CreateDirectory(_root);
         Window? window = null;
@@ -260,10 +264,11 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
 
                 var bar = (Panel)h.GamesView.TabAdd.Parent;
                 bar.Children.Cast<RadioButton>().Select(t => t.Name)
-                    .Should().Equal("TabAdd", "TabManage", "TabDownloads");
+                    .Should().Equal("TabAdd", "TabManage", "TabDownloads", "TabVault");
                 double X(UIElement e) => e.TranslatePoint(new Point(0, 0), bar).X;
                 X(h.GamesView.TabAdd).Should().BeLessThan(X(h.GamesView.TabManage));
                 X(h.GamesView.TabManage).Should().BeLessThan(X(h.GamesView.TabDownloads));
+                X(h.GamesView.TabDownloads).Should().BeLessThan(X(h.GamesView.TabVault));
                 // Tab follows the tree order: no TabIndex may reorder it.
                 bar.Children.Cast<RadioButton>().Should().OnlyContain(t => KeyboardNavigation.GetTabIndex(t) == int.MaxValue);
                 h.GamesView.DownloadsCountBadge.IsDescendantOf(h.GamesView.TabDownloads).Should().BeTrue(
@@ -271,7 +276,7 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
 
                 var hosts = (Panel)h.GamesView.AddHost.Parent;
                 hosts.Children.Cast<FrameworkElement>().Select(b => b.Name)
-                    .Should().Equal("AddHost", "ManageHost", "DownloadsHost");
+                    .Should().Equal("AddHost", "ManageHost", "DownloadsHost", "VaultHost");
             });
         }
         finally

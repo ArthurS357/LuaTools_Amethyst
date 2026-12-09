@@ -95,6 +95,9 @@ public class AppSettings
     public bool? GamesHeaderCollapsed { get; set; }
     public bool? ExtensionsHeaderCollapsed { get; set; }
 
+    // 1.11.0: snapshot the game's saves and live lua before a Fix is applied or a Depots preset is switched.
+    public bool? SnapshotBeforeChanges { get; set; }
+
     // The user's own Hubcap (hubcapmanifest.com) API key. Null = not configured; key-gated sources stay
     // locked until set. NOTE: this is the ON-DISK form — a DPAPI-protected blob prefixed "dpapi:", not the
     // raw "smm_…" key. Always go through SettingsService.HubcapApiKey, which handles protect/unprotect and
@@ -560,6 +563,14 @@ public sealed class SettingsService
         set { _settings.ExtensionsHeaderCollapsed = value ? true : null; Save(); }
     }
 
+    /// <summary>When true, applying a Fix or switching a Depots preset first snapshots the game's saves and its live
+    /// lua (default OFF, so nothing changes for anyone who has not asked for it).</summary>
+    public bool SnapshotBeforeChanges
+    {
+        get => _settings.SnapshotBeforeChanges ?? false;
+        set { _settings.SnapshotBeforeChanges = value ? true : null; Save(); }
+    }
+
     /// <summary>When true, the app is registered to launch on Windows sign-in (default OFF).</summary>
     public bool StartWithWindows
     {
@@ -768,6 +779,7 @@ public sealed class SettingsService
             && _settings.SidebarCollapsed is null
             && _settings.GamesHeaderCollapsed is null
             && _settings.ExtensionsHeaderCollapsed is null
+            && _settings.SnapshotBeforeChanges is null
             && _settings.HubcapApiKey is null
             && _settings.StartWithWindows is null
             && _settings.MinimizeToTray is null

@@ -375,6 +375,12 @@
                     </Border>
                 </ContentControl>
 
+                <!-- 1.11.0: engine log level + sandbox compatibility check (read-only). -->
+                <views:ModeEngineToolsSection
+                    x:Name="EngineToolsSection"
+                    DataContext="{Binding EngineTools}"
+                    Visibility="{Binding DataContext.EngineTools, ElementName=Root, Converter={StaticResource NullToCollapsed}}" />
+
                 <!-- Mode cards -->
                 <ItemsControl ItemsSource="{Binding Cards}">
                     <ItemsControl.ItemTemplate>

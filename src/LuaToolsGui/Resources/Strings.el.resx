@@ -1109,4 +1109,94 @@ SHA-256 {3}
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Τα βασικά αρχεία του AmethystTool υπάρχουν, αλλά λείπουν εργαλεία συντήρησης από το tools/: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Παιχνίδια</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Αναζητήστε και προσθέστε παιχνίδια, παρακολουθήστε τις ενεργές λήψεις και διαχειριστείτε την εγκατεστημένη βιβλιοθήκη σας.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Θησαυροφυλάκιο</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Αναζήτηση στο θησαυροφυλάκιο με όνομα ή AppID</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Επαναφόρτωση θησαυροφυλακίου</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Όλα</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Αρχειοθετημένα</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Πλήρη</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Μόνο .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>πλήρες ({0} manifest)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>αρχειοθετημένο</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>εγκατεστημένο</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>αποθηκεύτηκε {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>Εμφανίζονται {0} από {1} πακέτα, {2} αρχειοθετημένα</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>Το θησαυροφυλάκιο εκτός σύνδεσης είναι απενεργοποιημένο. Ενεργοποιήστε το αντίγραφο ασφαλείας manifest στις Ρυθμίσεις, Αντίγραφα ασφαλείας και συντήρηση, για να γεμίσει.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>Το θησαυροφυλάκιο είναι άδειο. Όσο είναι ενεργό το αντίγραφο ασφαλείας manifest, κάθε παιχνίδι που εγκαθιστάτε αποθηκεύεται εδώ.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Κανένα πακέτο δεν ταιριάζει σε αυτήν την αναζήτηση και το φίλτρο.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Επανεγκατάσταση</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Αντικατάσταση του εγκατεστημένου lua;</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>Το {0} είναι εγκατεστημένο. Η επανεγκατάσταση αντικαθιστά το τρέχον lua και τα manifest με το επαληθευμένο αντίγραφο του θησαυροφυλακίου.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Αντίγραφο ασφαλείας αποθηκεύσεων όλων των παιχνιδιών</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Συμπιέζει τις αποθηκεύσεις κάθε εγκατεστημένου παιχνιδιού στον φάκελο αντιγράφων αποθηκεύσεων. Παιχνίδια με αρχείο αποθήκευσης σε χρήση παραλείπονται και αναφέρονται στο αποτέλεσμα.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Αντίγραφο όλων των αποθηκεύσεων</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Ακύρωση μαζικού αντιγράφου</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} από {1} παιχνίδια</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Οι αποθηκεύσεις αντιγράφηκαν: {0} παιχνίδια αποθηκεύτηκαν, {1} χωρίς αποθηκεύσεις, {2} παραλείφθηκαν (αρχείο σε χρήση), {3} απέτυχαν.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Το μαζικό αντίγραφο ακυρώθηκε: {0} παιχνίδια αποθηκεύτηκαν, {1} χωρίς αποθηκεύσεις, {2} παραλείφθηκαν (αρχείο σε χρήση), {3} απέτυχαν. Τα ολοκληρωμένα αντίγραφα διατηρήθηκαν.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Τελευταίο αντίγραφο αποθηκεύσεων: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Δεν υπάρχει ακόμη αντίγραφο αποθηκεύσεων</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Στιγμιότυπο πριν από αλλαγές</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Πριν εφαρμοστεί μια διόρθωση ή αλλάξει μια προεπιλογή στα Depots, δημιουργεί αντίγραφο των αποθηκεύσεων του παιχνιδιού και κρατά αντίγραφο του τρέχοντος lua στα Depots.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Στιγμιότυπο {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>Το στιγμιότυπο πριν από αυτήν την αλλαγή δεν ολοκληρώθηκε. Η αλλαγή έγινε· δείτε το αρχείο καταγραφής για λεπτομέρειες.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>ΑΠΟΘΗΚΕΥΣΕΙΣ ΚΑΙ ΔΡΑΣΤΗΡΙΟΤΗΤΑ</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Κέντρο δραστηριότητας</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Πρόσφατα αντίγραφα ασφαλείας, εγκαταστάσεις, αφαιρέσεις, έλεγχοι υγείας και σφάλματα πηγών, με καθαρισμένη εξαγωγή διαγνωστικών.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Άνοιγμα Κέντρου δραστηριότητας</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Όλα</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Αντίγραφα</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Εγκαταστάσεις</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Αφαιρέσεις</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Υγεία</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Σφάλματα</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>Καμία πρόσφατη δραστηριότητα αυτού του είδους στο αρχείο καταγραφής.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} συμβάντα</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Επαναφόρτωση χρονολογίου</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Κλείσιμο Κέντρου δραστηριότητας</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Εξαγωγή διαγνωστικών</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Αποθηκεύει τοπικό .txt με το πρόσφατο αρχείο καταγραφής. Διαδρομές προφίλ, tokens, κλειδιά και cookies αφαιρούνται. Δεν αποστέλλεται τίποτα.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Τα διαγνωστικά αποθηκεύτηκαν στο {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση των διαγνωστικών: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Σύγκριση</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>Σύγκριση της επιλεγμένης προεπιλογής με το ενεργό lua</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Σύγκριση με το αντίγραφο του θησαυροφυλακίου</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Σύγκριση του ενεργού lua με το επαληθευμένο αντίγραφο στο θησαυροφυλάκιο manifest</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Ενεργό lua έναντι {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>αντίγραφο θησαυροφυλακίου</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Καμία διαφορά: ίδια depots, DLC και κλειδωμένα manifest.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>{0} προστέθηκαν, {1} αφαιρέθηκαν, {2} κλειδωμένα manifest άλλαξαν</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Προστέθηκε: μόνο στο συγκρινόμενο αντίγραφο. Αφαιρέθηκε: μόνο στο ενεργό lua.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Κλειδωμένο manifest</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Προστέθηκε</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Αφαιρέθηκε</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Άλλαξε</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Κλείσιμο σύγκρισης</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Δεν υπάρχει επαληθευμένο αντίγραφο στο θησαυροφυλάκιο για αυτό το παιχνίδι.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Επίπεδο καταγραφής μηχανής</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Γράφει μόνο το [log] level στο amethysttool.toml. Τα debug και trace δημιουργούν μεγαλύτερα αρχεία. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Το επίπεδο καταγραφής ορίστηκε σε {0}. Επανεκκινήστε το Steam για εφαρμογή.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Δεν ήταν δυνατός ο ορισμός του επιπέδου καταγραφής: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Εγκαταστήστε πρώτα το AmethystTool: δεν υπάρχει amethysttool.toml για επεξεργασία.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Έλεγχος συμβατότητας sandbox (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Διαβάζει εκτός σύνδεσης κάθε εγκατεστημένο .lua με τους κανόνες sandbox της μηχανής. Δεν αλλάζει τίποτα.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Έλεγχος</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>{0} εντάξει, {1} επισημασμένα</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Δεν βρέθηκε εγκατεστημένο .lua.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>δεν ήταν δυνατή η ανάγνωση</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Παλέτα εντολών</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Πληκτρολογήστε σελίδα, ενέργεια ή παιχνίδι</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Βέλη για μετακίνηση, Enter για εκτέλεση, Esc για κλείσιμο</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Δεν βρέθηκε τίποτα.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Σελίδα</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Ενέργεια</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>Άνοιγμα σε Παιχνίδια &gt; Διαχείριση</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>Άνοιγμα σε Depots</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Αντίγραφο manifest</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Έλεγχος ακεραιότητας θησαυροφυλακίου</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Εκτέλεση ελέγχου υγείας</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>Απόκρυψη ή εμφάνιση της κεφαλίδας Παιχνιδιών</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Άνοιγμα παλέτας εντολών</value></data>
 </root>

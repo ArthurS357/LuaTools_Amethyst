@@ -12,13 +12,17 @@ public partial class SettingsView : UserControl
     private readonly SettingsViewModel _vm;
     private readonly BackupCleanupViewModel _backups;
 
+    /// <summary><paramref name="backupTools"/> is optional so isolated settings tests need not build it; without
+    /// one the saves and activity card is hidden.</summary>
     public SettingsView(SettingsViewModel viewModel, BackupCleanupViewModel backups, ManifestBackupViewModel manifestBackup,
-        HealthScanViewModel healthScan)
+        HealthScanViewModel healthScan, BackupToolsViewModel? backupTools = null)
     {
         InitializeComponent();
         DataContext = viewModel;
         HealthScanSection.DataContext = healthScan;
         BackupsSection.DataContext = backups;
+        SafetySection.DataContext = backupTools;
+        if (backupTools is null) SafetySection.Visibility = Visibility.Collapsed;
         ManifestBackupSection.DataContext = manifestBackup;
         _vm = viewModel;
         _backups = backups;

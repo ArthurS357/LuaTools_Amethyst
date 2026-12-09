@@ -105,6 +105,37 @@
                     Margin="{DynamicResource SpaceWrapGap8}"
                     Command="{Binding ShowLaunchOverridesCommand}"
                     Content="{x:Static res:Strings.Launch_Overrides_Title}" />
+                <!-- 1.11.0: batch save backup of every installed game (shared with Settings, Maintenance). -->
+                <StackPanel
+                    x:Name="BatchSavesHost"
+                    Margin="{DynamicResource SpaceWrapGap8}"
+                    DataContext="{Binding BackupTools}"
+                    Orientation="Horizontal"
+                    Visibility="{Binding Converter={StaticResource NullToCollapsed}}">
+                    <ui:Button
+                        x:Name="BackupAllSavesButton"
+                        AutomationProperties.Name="{x:Static res:Strings.SaveBatch_Action}"
+                        Command="{Binding BackupAllSavesCommand}"
+                        Content="{x:Static res:Strings.SaveBatch_Action}"
+                        Icon="{ui:SymbolIcon FolderZip24}"
+                        ToolTip="{x:Static res:Strings.SaveBatch_Hint}" />
+                    <ProgressBar
+                        Width="96"
+                        Margin="{DynamicResource SpaceLeft8}"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="{Binding ProgressText}"
+                        Maximum="100"
+                        Value="{Binding Progress}"
+                        Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
+                    <ui:Button
+                        Margin="{DynamicResource SpaceLeft4}"
+                        AutomationProperties.Name="{x:Static res:Strings.SaveBatch_Cancel}"
+                        Command="{Binding CancelBatchCommand}"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTip="{x:Static res:Strings.SaveBatch_Cancel}"
+                        Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
                 <ui:Button
                     x:Name="RefreshButton"
                     Margin="{DynamicResource SpaceWrapGap8}"

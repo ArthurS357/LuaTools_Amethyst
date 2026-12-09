@@ -1109,4 +1109,94 @@ SHA-256 {3}
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>พบไฟล์หลักของ AmethystTool แต่ขาดเครื่องมือบำรุงรักษาใน tools/: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>เกม</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>ค้นหาและเพิ่มเกม ติดตามการดาวน์โหลดที่กำลังทำงาน และจัดการคลังเกมที่ติดตั้งไว้</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>ห้องนิรภัย</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>ค้นหาในห้องนิรภัยตามชื่อหรือ AppID</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>โหลดห้องนิรภัยใหม่</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>ทั้งหมด</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>เก็บถาวรแล้ว</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>ครบถ้วน</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>เฉพาะ .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>ครบถ้วน ({0} manifest)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>เก็บถาวรแล้ว</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>ติดตั้งแล้ว</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>บันทึกเมื่อ {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>แสดง {0} จาก {1} แพ็กเกจ เก็บถาวร {2}</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>ห้องนิรภัยออฟไลน์ปิดอยู่ เปิดการสำรอง manifest ใน การตั้งค่า, การสำรองข้อมูลและการบำรุงรักษา เพื่อเติมข้อมูล</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>ห้องนิรภัยว่างเปล่า ขณะเปิดการสำรอง manifest ทุกเกมที่คุณติดตั้งจะถูกบันทึกไว้ที่นี่</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>ไม่มีแพ็กเกจที่ตรงกับการค้นหาและตัวกรองนี้</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>ติดตั้งใหม่</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>แทนที่ lua ที่ติดตั้งอยู่หรือไม่</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} ติดตั้งอยู่แล้ว การติดตั้งใหม่จะแทนที่ lua และ manifest ปัจจุบันด้วยสำเนาที่ตรวจสอบแล้วในห้องนิรภัย</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>สำรองเซฟของทุกเกม</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>บีบอัดเซฟของแต่ละเกมที่ติดตั้งไว้ลงในโฟลเดอร์สำรองเซฟ เกมที่มีไฟล์เซฟกำลังใช้งานจะถูกข้ามและแสดงในผลลัพธ์</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>สำรองเซฟทั้งหมด</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>ยกเลิกการสำรองแบบกลุ่ม</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} จาก {1} เกม</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>สำรองเซฟแล้ว: บันทึก {0} เกม, ไม่มีเซฟ {1}, ข้าม (ไฟล์กำลังใช้งาน) {2}, ล้มเหลว {3}</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>ยกเลิกการสำรองแบบกลุ่มแล้ว: บันทึก {0} เกม, ไม่มีเซฟ {1}, ข้าม (ไฟล์กำลังใช้งาน) {2}, ล้มเหลว {3} ข้อมูลสำรองที่เสร็จแล้วยังเก็บไว้</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>สำรองเซฟล่าสุด: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>ยังไม่มีการสำรองเซฟ</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>สแนปช็อตก่อนเปลี่ยนแปลง</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>ก่อนใช้การแก้ไขหรือสลับพรีเซ็ตในดีโป จะสำรองเซฟของเกมและเก็บสำเนา lua ปัจจุบันไว้ในดีโป</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>สแนปช็อต {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>ไม่สามารถทำสแนปช็อตก่อนการเปลี่ยนแปลงนี้ให้เสร็จได้ การเปลี่ยนแปลงดำเนินการแล้ว ดูรายละเอียดในบันทึก</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>เซฟและกิจกรรม</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>ศูนย์กิจกรรม</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>การสำรอง การติดตั้ง การลบ การสแกนสุขภาพ และข้อผิดพลาดของแหล่งข้อมูลล่าสุด พร้อมส่งออกข้อมูลวินิจฉัยที่ล้างข้อมูลแล้ว</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>เปิดศูนย์กิจกรรม</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>ทั้งหมด</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>การสำรอง</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>การติดตั้ง</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>การลบ</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>สุขภาพ</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>ข้อผิดพลาด</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>ไม่มีกิจกรรมล่าสุดประเภทนี้ในบันทึก</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} เหตุการณ์</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>โหลดไทม์ไลน์ใหม่</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>ปิดศูนย์กิจกรรม</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>ส่งออกข้อมูลวินิจฉัย</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>บันทึก .txt ในเครื่องพร้อมบันทึกล่าสุด เส้นทางโปรไฟล์ โทเค็น คีย์ และคุกกี้จะถูกลบ ไม่มีการส่งข้อมูลใด</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>บันทึกข้อมูลวินิจฉัยไว้ที่ {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>ไม่สามารถบันทึกข้อมูลวินิจฉัย: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>เปรียบเทียบ</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>เปรียบเทียบพรีเซ็ตที่เลือกกับ lua ที่ใช้งานอยู่</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>เปรียบเทียบกับสำเนาในห้องนิรภัย</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>เปรียบเทียบ lua ที่ใช้งานอยู่กับสำเนาที่ตรวจสอบแล้วในห้องนิรภัย manifest</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>lua ที่ใช้งานอยู่ เทียบกับ {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>สำเนาในห้องนิรภัย</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>ไม่มีความแตกต่าง: ดีโป DLC และ manifest ที่ล็อกไว้เหมือนกัน</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>เพิ่ม {0}, ลบ {1}, manifest ที่ล็อกไว้เปลี่ยน {2}</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>เพิ่ม: มีเฉพาะในสำเนาที่เปรียบเทียบ ลบ: มีเฉพาะใน lua ที่ใช้งานอยู่</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>ดีโป</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>manifest ที่ล็อกไว้</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>เพิ่ม</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>ลบ</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>เปลี่ยน</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>ปิดการเปรียบเทียบ</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>ไม่มีสำเนาที่ตรวจสอบแล้วในห้องนิรภัยสำหรับเกมนี้</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>ระดับบันทึกของเอนจิน</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>เขียนเฉพาะ [log] level ใน amethysttool.toml โหมด debug และ trace สร้างบันทึกที่ใหญ่ขึ้น รีสตาร์ต Steam เพื่อใช้งาน</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>ตั้งระดับบันทึกเป็น {0} แล้ว รีสตาร์ต Steam เพื่อใช้งาน</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>ไม่สามารถตั้งระดับบันทึก: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>ติดตั้ง AmethystTool ก่อน: ไม่มี amethysttool.toml ให้แก้ไข</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>ตรวจสอบความเข้ากันได้กับแซนด์บ็อกซ์ (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>อ่าน .lua ที่ติดตั้งแต่ละไฟล์แบบออฟไลน์ด้วยกฎแซนด์บ็อกซ์ของเอนจิน ไม่มีการเปลี่ยนแปลงใด</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>ตรวจสอบ</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>ปกติ {0}, ถูกทำเครื่องหมาย {1}</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>ไม่พบ .lua ที่ติดตั้งไว้</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>อ่านไม่ได้</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>จานคำสั่ง</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>พิมพ์หน้า การกระทำ หรือเกม</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>ลูกศรเพื่อเลื่อน Enter เพื่อเรียกใช้ Esc เพื่อปิด</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>ไม่พบรายการที่ตรงกัน</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>หน้า</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>การกระทำ</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>เปิดใน เกม &gt; จัดการ</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>เปิดในดีโป</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>สำรอง manifest</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>ตรวจสอบความสมบูรณ์ของห้องนิรภัย</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>เรียกใช้การสแกนสุขภาพ</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>ซ่อนหรือแสดงส่วนหัวของเกม</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>เปิดจานคำสั่ง</value></data>
 </root>

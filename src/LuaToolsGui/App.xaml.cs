@@ -176,6 +176,7 @@ public partial class App : Application
                 services.AddTransient<LaunchOptionsViewModel>(); // one per dialog
                 services.AddTransient<LaunchOverridesViewModel>(); // one per dialog
                 services.AddSingleton<Services.Backups.SaveBackupService>();
+                services.AddSingleton<Services.Backups.ChangeSnapshot>();
                 services.AddTransient<SaveBackupViewModel>(); // one per dialog
                 services.AddSingleton<HomeViewModel>();
                 // Registered before ModeViewModel, which now hosts the AmethystTool card.
@@ -184,16 +185,21 @@ public partial class App : Application
                 services.AddSingleton<FixesViewModel>();
                 services.AddSingleton<PluginViewModel>();
                 services.AddSingleton<GamesHubViewModel>();
+                services.AddSingleton<VaultBrowserViewModel>();
+                services.AddSingleton<BackupToolsViewModel>();
                 services.AddSingleton<ExtensionsViewModel>();
                 services.AddSingleton<AboutViewModel>();
                 services.AddSingleton<OnboardingViewModel>();
                 services.AddSingleton<HealthScanViewModel>();
+                services.AddSingleton<ActivityCenterViewModel>();
+                services.AddSingleton<EngineToolsViewModel>();
                 services.AddSingleton<MainViewModel>();
                 // Pages resolved by NavigationView via the DI service provider.
                 services.AddSingleton<HomeView>();
                 services.AddSingleton<DownloadView>();
                 services.AddSingleton<DownloadsView>();
                 services.AddSingleton<ManageView>();
+                services.AddSingleton<VaultView>();
                 services.AddSingleton<GamesHubView>();
                 services.AddSingleton<BuildsView>();
                 services.AddSingleton<ModeView>();
@@ -1003,6 +1009,53 @@ public partial class App : Application
 
     /// <summary>The real startup sequence, split out of the <c>async void</c>
     /// <see cref="OnStartup"/> override so that its failures are actually catchable.</summary>
+    private void WireCommandPalette(MainViewModel main, MainWindow window, SettingsViewModel settingsVm,
+        ManageViewModel manage, BuildsViewModel builds, Action<long> openInManage)
+    {
+        var palette = main.Palette;
+        var manifestBackups = _host!.Services.GetRequiredService<ManifestBackupViewModel>();
+        var installer = _host.Services.GetRequiredService<LuaInstaller>();
+        var appList = _host.Services.GetRequiredService<SteamAppListCache>();
+        string page = LuaToolsGui.Resources.Strings.Palette_Kind_Page, action = LuaToolsGui.Resources.Strings.Palette_Kind_Action;
+
+        void InBackups(Action run)
+        {
+            settingsVm.SelectedCategory = SettingsCategory.BackupMaintenance;
+            window.NavigateToSettings();
+            run();
+        }
+
+        palette.Commands = () =>
+        [
+            new(LuaToolsGui.Resources.Strings.Nav_Home, page, () => window.RootNavigation.Navigate(typeof(HomeView))),
+            new(LuaToolsGui.Resources.Strings.Nav_Add, page, window.NavigateToAdd),
+            new(LuaToolsGui.Resources.Strings.Nav_Manage, page, window.NavigateToManage),
+            new(LuaToolsGui.Resources.Strings.Nav_Downloads, page, window.NavigateToDownloads),
+            new(LuaToolsGui.Resources.Strings.Nav_Vault, page, window.NavigateToVault),
+            new(LuaToolsGui.Resources.Strings.Nav_Builds, page, window.NavigateToBuilds),
+            new(LuaToolsGui.Resources.Strings.Nav_Fixes, page, window.NavigateToFixes),
+            new(LuaToolsGui.Resources.Strings.Nav_Extensions, page, window.NavigateToExtensions),
+            new(LuaToolsGui.Resources.Strings.Nav_Settings, page, window.NavigateToSettings),
+            new(LuaToolsGui.Resources.Strings.About_Nav, page, window.NavigateToAbout),
+            new(LuaToolsGui.Resources.Strings.Palette_Action_ManifestBackup, action, () => InBackups(() => manifestBackups.BackupAllCommand.Execute(null))),
+            new(LuaToolsGui.Resources.Strings.Palette_Action_VerifyVault, action, () => InBackups(() => manifestBackups.VerifyCommand.Execute(null))),
+            new(LuaToolsGui.Resources.Strings.SaveBatch_Action, action, () => InBackups(() => manage.BackupTools?.BackupAllSavesCommand.Execute(null))),
+            new(LuaToolsGui.Resources.Strings.Palette_Action_HealthScan, action, () => main.HealthScan.RunManualScanCommand.Execute(null)),
+            new(LuaToolsGui.Resources.Strings.Activity_Open, action, () => main.Activity.OpenCommand.Execute(null)),
+            new(LuaToolsGui.Resources.Strings.Nav_RestartSteam, action, () => main.RestartSteamCommand.Execute(null)),
+            new(LuaToolsGui.Resources.Strings.Palette_Action_ToggleHeader, action, () =>
+            {
+                main.Games.ToggleHeaderCommand.Execute(null);
+                window.NavigateToGames(main.Games.SelectedTab);
+            }),
+        ];
+        palette.Games = () => [.. installer.InstalledAppIds()
+            .Select(id => (id, appList.GetName(id) ?? id.ToString(System.Globalization.CultureInfo.InvariantCulture)))
+            .OrderBy(g => g.Item2, StringComparer.CurrentCultureIgnoreCase)];
+        palette.OpenInManage = openInManage;
+        palette.OpenInDepots = appId => { window.NavigateToBuilds(); _ = builds.SelectAppAsync(appId); };
+    }
+
     private async Task StartupAsync()
     {
         // Applied with the default ramp first, so a failure before the host is up still renders in-brand.
@@ -1254,6 +1307,7 @@ public partial class App : Application
         _host.Services.GetRequiredService<HomeViewModel>().Confirm = confirm;
         _host.Services.GetRequiredService<PluginViewModel>().Confirm = confirm;
         _host.Services.GetRequiredService<BackupCleanupViewModel>().Confirm = confirm;
+        _host.Services.GetRequiredService<VaultBrowserViewModel>().Confirm = confirm;
         builds.OpenCleanupDialog = (appId, name) => Dispatcher.Invoke(() =>
         {
             var dialog = new GameCleanupDialog(
@@ -1280,6 +1334,18 @@ public partial class App : Application
         // Manage "Save backup…" → list/create/restore/delete the game's userdata zips.
         var saveBackups = _host.Services.GetRequiredService<Services.Backups.SaveBackupService>();
         manage.DetectSaveNames = saveBackups.DetectNames;
+        manage.LastSaveBackup = saveBackups.LastBackupUtc;
+        manage.BackupTools = _host.Services.GetRequiredService<BackupToolsViewModel>();
+        var activity = _host.Services.GetRequiredService<ActivityCenterViewModel>();
+        activity.RevealExport = path => { try { SteamService.RevealInExplorer(path); } catch (Exception ex) { AppLog.Log($"diagnostics: could not reveal the file: {ex.GetType().Name}"); } };
+        manage.BackupTools.OpenActivityCenter = () => activity.OpenCommand.Execute(null);
+
+        // 1.11.0: optional snapshot (saves + live lua) before a Fix installs or a Depots preset is applied.
+        var snapshot = _host.Services.GetRequiredService<Services.Backups.ChangeSnapshot>();
+        builds.TakeSnapshot = snapshot.TakeAsync;
+        _host.Services.GetRequiredService<ModeViewModel>().EngineTools = _host.Services.GetRequiredService<EngineToolsViewModel>();
+        builds.ReadVaultLua = _host.Services.GetRequiredService<Services.Backups.ManifestBackupService>().ReadBackupLua;
+        _host.Services.GetRequiredService<FixesViewModel>().TakeSnapshot = snapshot.TakeAsync;
         manage.OpenSaveBackup = (appId, name) => Dispatcher.Invoke(() =>
         {
             var dialog = new SaveBackupDialog(
@@ -1287,6 +1353,8 @@ public partial class App : Application
             { Owner = window };
             dialog.ShowDialog();
             _ = manage.RefreshSaveLocationsAsync(); // a folder may have been added in there
+            if (manage.SelectedTile?.AppId == appId)
+                manage.LastSaveBackupText = ManageViewModel.DescribeLastSaveBackup(saveBackups.LastBackupUtc(appId));
         });
         // Manage "Import save (.zip)…" → no dialog: pick a file, confirm, restore, toast.
         manage.OpenSaveImport = (appId, name) => Dispatcher.Invoke(() =>
@@ -1309,6 +1377,9 @@ public partial class App : Application
         home.NavigateToGame = openInManage;
         download.NavigateToGame = openInManage;
         builds.NavigateToManage = openInManage; // Builds "Manage" button — the reverse of "Manage Build"
+
+        // 1.11.0 Ctrl+P palette: pages, quick actions and installed games (local data only).
+        WireCommandPalette(main, window, settingsVm, manage, builds, openInManage);
 
         cleanup.GameCleaned += (_, result) => Dispatcher.InvokeAsync(async () =>
         {

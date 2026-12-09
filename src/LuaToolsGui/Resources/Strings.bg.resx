@@ -1109,4 +1109,94 @@ SHA-256 {3}
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Основните файлове на AmethystTool са налични, но липсват инструменти за поддръжка в tools/: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Игри</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Търсете и добавяйте игри, следете активните изтегляния и управлявайте инсталираната си библиотека.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Трезор</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Търсене в трезора по име или AppID</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Презареди трезора</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Всички</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Архивирани</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Пълни</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Само .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>пълен (манифести: {0})</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>архивиран</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>инсталиран</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>запазено {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>Показани пакети: {0} от {1}, архивирани: {2}</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>Офлайн трезорът е изключен. Включете резервното копие на манифести в Настройки, Резервни копия и поддръжка, за да го попълните.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>Трезорът е празен. Докато резервното копие на манифести е включено, всяка инсталирана игра се запазва тук.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Няма пакет, който да отговаря на това търсене и филтър.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Преинсталирай</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Да се замени ли инсталираният lua?</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} е инсталирана. Преинсталирането заменя текущия lua и манифестите с проверено копие от трезора.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Резервно копие на записите на всички игри</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Архивира записите на всяка инсталирана игра в папката за резервни копия на записи. Игрите с файл за запис в употреба се пропускат и се изброяват в резултата.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Копирай всички записи</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Отказ от груповото копиране</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} от {1} игри</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Записите са копирани: запазени игри {0}, без записи {1}, пропуснати (файл в употреба) {2}, неуспешни {3}.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Груповото копиране е отказано: запазени игри {0}, без записи {1}, пропуснати (файл в употреба) {2}, неуспешни {3}. Завършените копия са запазени.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Последно копие на записи: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Все още няма копие на записи</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Моментна снимка преди промени</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Преди прилагане на корекция или смяна на предварителна настройка в Депота прави копие на записите на играта и пази копие на текущия lua в Депота.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Снимка {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>Моментната снимка преди тази промяна не можа да завърши. Промяната е направена; подробности има в журнала.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>ЗАПИСИ И АКТИВНОСТ</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Център за активност</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Последни резервни копия, инсталации, премахвания, проверки на състоянието и грешки от източници, с изчистен експорт на диагностика.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Отвори Центъра за активност</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Всички</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Копия</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Инсталации</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Премахвания</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Състояние</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Грешки</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>В журнала няма скорошна активност от този тип.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>Събития: {0}</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Презареди хронологията</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Затвори Центъра за активност</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Експорт на диагностика</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Запазва локален .txt с последния журнал. Пътищата на профила, токените, ключовете и бисквитките се премахват. Нищо не се изпраща.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Диагностиката е запазена в {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Диагностиката не можа да бъде запазена: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Сравни</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>Сравни избраната предварителна настройка с активния lua</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Сравни с копието от трезора</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Сравни активния lua с провереното копие в трезора за манифести</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Активен lua и {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>копие от трезора</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Няма разлики: същите депа, DLC и заключени манифести.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>Добавени: {0}, премахнати: {1}, променени заключени манифести: {2}</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Добавено: само в сравняваното копие. Премахнато: само в активния lua.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Депо</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Заключен манифест</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Добавено</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Премахнато</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Променено</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Затвори сравнението</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Няма проверено копие в трезора за тази игра.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Ниво на журнала на двигателя</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Записва само [log] level в amethysttool.toml. debug и trace създават по-големи журнали. Рестартирайте Steam, за да се приложи.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Нивото на журнала е {0}. Рестартирайте Steam, за да се приложи.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Нивото на журнала не можа да бъде зададено: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Първо инсталирайте AmethystTool: няма amethysttool.toml за редактиране.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Провери съвместимостта с пясъчника (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Чете офлайн всеки инсталиран .lua по правилата на пясъчника на двигателя. Нищо не се променя.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Провери</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>Наред: {0}, маркирани: {1}</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Не е намерен инсталиран .lua.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>не може да бъде прочетен</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Палитра с команди</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Въведете страница, действие или игра</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Стрелки за движение, Enter за изпълнение, Esc за затваряне</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Няма съвпадения.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Страница</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Действие</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>Отвори в Игри &gt; Управление</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>Отвори в Депота</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Копирай манифестите</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Провери целостта на трезора</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Стартирай проверка на състоянието</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>Скрий или покажи заглавието на Игри</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Отвори палитрата с команди</value></data>
 </root>

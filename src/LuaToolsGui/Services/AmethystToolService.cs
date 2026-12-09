@@ -325,8 +325,40 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
         }
     }
 
-    private static async Task<(bool ok, string? error)> SetBoolCoreAsync(
-        string configPath, string section, string key, bool enabled, CancellationToken ct)
+    private static Task<(bool ok, string? error)> SetBoolCoreAsync(
+        string configPath, string section, string key, bool enabled, CancellationToken ct) =>
+        EditConfigCoreAsync(configPath, section, key, enabled ? "true" : "false",
+            text => AmethystToolConfig.SetBool(text, section, key, enabled), ct);
+
+    // ── [log] level (1.11.0) ──
+
+    /// <summary><c>[log] level</c> as the config has it; null when there is no config or no such key.</summary>
+    public virtual string? ReadLogLevel() =>
+        ConfigPath is { } path && ReadConfigText(path) is { } text ? AmethystToolConfig.ReadLogLevel(text) : null;
+
+    /// <summary>Set <c>[log] level</c> to info, debug or trace. Same guarantees as the switches: one line changes,
+    /// BOM / line endings / every other section stay, and a missing config is refused, never created.</summary>
+    public virtual Task<(bool ok, string? error)> SetLogLevelAsync(string level, CancellationToken ct = default) =>
+        ConfigPath is { } path
+            ? SetLogLevelAsync(path, level, ct)
+            : Task.FromResult<(bool, string?)>((false, Resources.Strings.Plugin_Err_SteamNotFound));
+
+    internal static async Task<(bool ok, string? error)> SetLogLevelAsync(string configPath, string level, CancellationToken ct)
+    {
+        await ConfigWriteLock.WaitAsync(ct);
+        try
+        {
+            return await EditConfigCoreAsync(configPath, AmethystToolConfig.LogSection, AmethystToolConfig.LogLevelKey,
+                $"\"{level}\"", text => AmethystToolConfig.SetLogLevel(text, level), ct);
+        }
+        finally
+        {
+            ConfigWriteLock.Release();
+        }
+    }
+
+    private static async Task<(bool ok, string? error)> EditConfigCoreAsync(
+        string configPath, string section, string key, string shown, Func<string, string> edit, CancellationToken ct)
     {
         try
         {
@@ -334,7 +366,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
                 return (false, string.Format(Resources.Strings.Amethyst_Denuvo_NoConfig, AmethystToolConfig.FileName));
 
             var (text, bom) = Decode(await File.ReadAllBytesAsync(configPath, ct), strict: true);
-            string updated = AmethystToolConfig.SetBool(text, section, key, enabled);
+            string updated = edit(text);
             if (updated == text) return (true, null); // already in that state: no write, no mtime bump
 
             byte[] bytes = [.. (bom ? Utf8Bom : []), .. new System.Text.UTF8Encoding(false).GetBytes(updated)];
@@ -342,7 +374,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             // Temp file + one rename: a crash mid-write must never leave AmethystTool a half-written config,
             // which it would refuse to load — taking the unlocker down with it.
             AtomicFile.WriteAllBytes(configPath, bytes);
-            AppLog.Log($"amethysttool: [{section}] {key} = {(enabled ? "true" : "false")}");
+            AppLog.Log($"amethysttool: [{section}] {key} = {shown}");
             return (true, null);
         }
         catch (OperationCanceledException) { throw; }
@@ -353,7 +385,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             AppLog.Log($"amethysttool: could not set [{section}] {key}: {message}");
             return (false, message);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or ArgumentOutOfRangeException)
         {
             AppLog.Log($"amethysttool: could not set [{section}] {key}: {ex.Message}");
             return (false, ex.Message);

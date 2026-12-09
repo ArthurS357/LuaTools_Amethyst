@@ -18,6 +18,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
     private readonly IServiceProvider _services;
     private IInputElement? _shortcutsReturnFocus;
     private IInputElement? _healthReturnFocus;
+    private IInputElement? _activityReturnFocus;
+    private IInputElement? _paletteReturnFocus;
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings,
         SteamService steam)
@@ -60,8 +62,11 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         _services = services;
         RootNavigation.Navigated += (_, e) => CurrentPage = e.Page as DependencyObject;
         viewModel.CanOpenKeyboardShortcuts = () => !HasBlockingModalOtherThanShortcuts(viewModel);
+        viewModel.Activity.CanOpen = () => !ShortcutsBlocked(viewModel);
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
         viewModel.HealthScan.PropertyChanged += OnHealthScanPropertyChanged;
+        viewModel.Activity.PropertyChanged += OnActivityPropertyChanged;
+        viewModel.Palette.PropertyChanged += OnPalettePropertyChanged;
         viewModel.HealthScan.ScanStarting += OnHealthScanStarting;
         // A static event: without the removal in Closed it would keep this window alive for the process.
         System.ComponentModel.PropertyChangedEventHandler onSystemParameters = (_, e) =>
@@ -74,6 +79,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
             SystemParameters.StaticPropertyChanged -= onSystemParameters;
             viewModel.PropertyChanged -= OnViewModelPropertyChanged;
             viewModel.HealthScan.PropertyChanged -= OnHealthScanPropertyChanged;
+            viewModel.Activity.PropertyChanged -= OnActivityPropertyChanged;
+            viewModel.Palette.PropertyChanged -= OnPalettePropertyChanged;
             viewModel.HealthScan.ScanStarting -= OnHealthScanStarting;
         };
         PreviewKeyDown += (_, e) =>
@@ -190,6 +197,47 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
             RootNavigation.Focus();
     }
 
+    private void OnActivityPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(ActivityCenterViewModel.IsOpen) || DataContext is not MainViewModel vm)
+            return;
+
+        if (vm.Activity.IsOpen)
+        {
+            _activityReturnFocus ??= Keyboard.FocusedElement ?? ActivityCenterButton;
+            Motion.AnimateEntrance(ActivityOverlay.Dialog, fromY: 12, duration: Motion.ViewTransitionDuration);
+            Dispatcher.BeginInvoke(() => ActivityOverlay.CloseActivityButton.Focus(), DispatcherPriority.Input);
+            return;
+        }
+
+        IInputElement? returnTarget = _activityReturnFocus;
+        _activityReturnFocus = null;
+        if (returnTarget is UIElement { IsVisible: true, Focusable: true, IsEnabled: true } target)
+            target.Focus();
+        else if (ActivityCenterButton.IsVisible)
+            ActivityCenterButton.Focus();
+    }
+
+    private void OnPalettePropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(CommandPaletteViewModel.IsOpen) || DataContext is not MainViewModel vm)
+            return;
+
+        if (vm.Palette.IsOpen)
+        {
+            _paletteReturnFocus ??= Keyboard.FocusedElement;
+            Motion.AnimateEntrance(PaletteOverlay.Dialog, fromY: -8, duration: Motion.ViewTransitionDuration);
+            Dispatcher.BeginInvoke(() => PaletteOverlay.PaletteSearchBox.Focus(), DispatcherPriority.Input);
+            return;
+        }
+
+        // A row may have navigated or opened another modal: only restore focus to something still on screen.
+        IInputElement? returnTarget = _paletteReturnFocus;
+        _paletteReturnFocus = null;
+        if (returnTarget is UIElement { IsVisible: true, Focusable: true, IsEnabled: true } target)
+            target.Focus();
+    }
+
     // ── Keyboard shortcuts ──────────────────────────────────────────
 
     // A held key repeats: one action per press, not a flicker that rewrites settings.json or bounces tabs.
@@ -212,6 +260,15 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 
         if (modifiers == ModifierKeys.None)
         {
+            // The palette is the top shell modal (only onboarding and dialog windows sit above it).
+            if (key == Key.Escape && vm.Palette.IsOpen)
+            {
+                if (System.Windows.Interop.ComponentDispatcher.IsThreadModal || vm.Onboarding is { IsOpen: true })
+                    return false;
+                vm.Palette.CloseCommand.Execute(null);
+                return true;
+            }
+
             // HealthOverlay sits above ShortcutsOverlay in Z-order; a dialog window or onboarding above it keeps the key.
             if (key == Key.Escape && vm.HealthScan.IsOverlayOpen)
             {
@@ -221,12 +278,23 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
                 return true;
             }
 
+            // The Activity Center sits between HealthOverlay and the shortcuts guide in Z-order.
+            if (key == Key.Escape && vm.Activity.IsOpen)
+            {
+                if (System.Windows.Interop.ComponentDispatcher.IsThreadModal || vm.Onboarding is { IsOpen: true })
+                    return false;
+                vm.Activity.CloseCommand.Execute(null);
+                return true;
+            }
+
             // Esc / F1 close the shortcuts guide next (never behind HealthOverlay); modal/onboarding above it keeps the key.
             if ((key is Key.Escape or Key.F1) && vm.IsKeyboardShortcutsOpen)
             {
                 if (System.Windows.Interop.ComponentDispatcher.IsThreadModal
                     || vm.Onboarding is { IsOpen: true }
-                    || vm.HealthScan.IsOverlayOpen)
+                    || vm.HealthScan.IsOverlayOpen
+                    || vm.Activity.IsOpen
+                    || vm.Palette.IsOpen)
                     return false;
                 vm.CloseKeyboardShortcutsCommand.Execute(null);
                 return true;
@@ -245,6 +313,20 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         if (modifiers != ModifierKeys.Control) return false;
 
         if (key == Key.R) return TryRefreshCurrentPage(vm);
+
+        if (key == Key.P)
+        {
+            if (vm.Palette.IsOpen)
+            {
+                if (System.Windows.Interop.ComponentDispatcher.IsThreadModal || vm.Onboarding is { IsOpen: true })
+                    return false;
+                vm.Palette.CloseCommand.Execute(null);
+                return true;
+            }
+            if (ShortcutsBlocked(vm)) return false;
+            _ = vm.Palette.OpenAsync();
+            return true;
+        }
 
         Type? navTarget = PageForNavigationShortcut(key);
         if (key is not (Key.B or Key.K) && navTarget is null) return false;
@@ -296,6 +378,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
         System.Windows.Interop.ComponentDispatcher.IsThreadModal
         || vm.Onboarding is { IsOpen: true }
         || vm.HealthScan.IsOverlayOpen
+        || vm.Activity.IsOpen
+        || vm.Palette.IsOpen
         || HasAnyOpenInPageOverlay();
 
     private bool ShortcutsBlocked(MainViewModel vm) =>
@@ -390,6 +474,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 
     /// <summary>Switch to Downloads inside Games (used by the Depots page's "sent to Downloads" notice).</summary>
     public void NavigateToDownloads() => NavigateToGames(GamesTab.Downloads);
+
+    /// <summary>Switch to the offline vault inside Games (command palette).</summary>
+    public void NavigateToVault() => NavigateToGames(GamesTab.Vault);
 
     /// <summary>Switch to Builds (used by the Manage flyout's "Manage Build"). Caller selects the game.</summary>
     public void NavigateToBuilds() => RootNavigation.Navigate(typeof(BuildsView));

@@ -451,6 +451,20 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
     /// Null when this game has no details cached (the section collapses).</summary>
     [ObservableProperty] private AppOverview? _overview;
 
+    /// <summary>Set by App (1.11.0): when the newest save backup of a game was taken (null = none).</summary>
+    public Func<long, DateTime?>? LastSaveBackup { get; set; }
+
+    /// <summary>Set by App (1.11.0): the shared batch save backup shown in the page toolbar.</summary>
+    public BackupToolsViewModel? BackupTools { get; set; }
+
+    /// <summary>The open game's last save backup ("Last save backup: ..." / "No save backup yet"); null hides it.</summary>
+    [ObservableProperty] private string? _lastSaveBackupText;
+
+    internal static string DescribeLastSaveBackup(DateTime? utc) => utc is { } at
+        ? string.Format(CultureInfo.CurrentCulture, Resources.Strings.Manage_LastSaveBackup,
+            at.ToLocalTime().ToString("g", CultureInfo.CurrentCulture))
+        : Resources.Strings.Manage_LastSaveBackup_None;
+
     /// <summary>Open the detail flyout for a tile (cover, title, game info, actions). Concurrent: the
     /// body re-checks SelectedTile after every await, so opening another game while the previous one's
     /// details are still loading must switch immediately instead of being silently ignored.</summary>
@@ -462,11 +476,19 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         QuickActionFeedback = null;
         QuickActionFailed = false;
         SelectedGameInstallDir = null;
+        LastSaveBackupText = null;
 
         var installTask = Task.Run(() => _library.GetInstallDir(tile.AppId));
+        var lastSaveTask = LastSaveBackup is { } lastSave ? Task.Run(() => lastSave(tile.AppId)) : null;
         var overview = await _appInfo.GetOverviewAsync(tile.AppId);
         if (SelectedTile != tile) return; // superseded: don't spend a rate-limited fetch on a game left behind
         Overview = overview;
+        if (lastSaveTask is not null)
+        {
+            var when = await lastSaveTask;
+            if (SelectedTile != tile) return;
+            LastSaveBackupText = DescribeLastSaveBackup(when);
+        }
 
         string? installDir = await installTask;
         if (SelectedTile != tile) return;

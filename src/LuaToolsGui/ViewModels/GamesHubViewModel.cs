@@ -14,10 +14,11 @@ public enum GamesTab
     Add,
     Manage,
     Downloads,
+    Vault,
 }
 
-/// <summary>Coordinates active tab state, the hideable header and the live queue badge between the Add, Manage
-/// and Downloads subviews.</summary>
+/// <summary>Coordinates active tab state, the hideable header and the live queue badge between the Add, Manage,
+/// Downloads and Vault subviews.</summary>
 public sealed partial class GamesHubViewModel : ObservableObject, IDisposable
 {
     private readonly DownloadQueue? _queue;
@@ -46,6 +47,7 @@ public sealed partial class GamesHubViewModel : ObservableObject, IDisposable
     [NotifyPropertyChangedFor(nameof(IsAddTab))]
     [NotifyPropertyChangedFor(nameof(IsManageTab))]
     [NotifyPropertyChangedFor(nameof(IsDownloadsTab))]
+    [NotifyPropertyChangedFor(nameof(IsVaultTab))]
     [NotifyPropertyChangedFor(nameof(CompactHeaderText))]
     private GamesTab _selectedTab = GamesTab.Add;
 
@@ -71,6 +73,7 @@ public sealed partial class GamesHubViewModel : ObservableObject, IDisposable
     {
         GamesTab.Downloads => $"{Resources.Strings.Nav_Games} · {DownloadsTabLabel}",
         GamesTab.Manage => WithDownloads($"{Resources.Strings.Nav_Games} · {ManageTabLabel}"),
+        GamesTab.Vault => WithDownloads($"{Resources.Strings.Nav_Games} · {VaultTabLabel}"),
         _ => WithDownloads($"{Resources.Strings.Nav_Games} · {AddTabLabel}"),
     };
 
@@ -94,6 +97,12 @@ public sealed partial class GamesHubViewModel : ObservableObject, IDisposable
         set { if (value) SelectedTab = GamesTab.Downloads; }
     }
 
+    public bool IsVaultTab
+    {
+        get => SelectedTab == GamesTab.Vault;
+        set { if (value) SelectedTab = GamesTab.Vault; }
+    }
+
     /// <summary>Number of queued, active, paused, or confirmation-waiting downloads.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasActiveDownloads))]
@@ -115,6 +124,8 @@ public sealed partial class GamesHubViewModel : ObservableObject, IDisposable
         HasActiveDownloads ? $"{Resources.Strings.Nav_Downloads} · {ActiveDownloadsCount}" : Resources.Strings.Nav_Downloads;
 
     public string ManageTabLabel => Resources.Strings.Nav_Manage;
+
+    public string VaultTabLabel => Resources.Strings.Nav_Vault;
 
     /// <summary>Accessible name / tooltip of the Games sidebar item.</summary>
     public string GamesNavLabel =>

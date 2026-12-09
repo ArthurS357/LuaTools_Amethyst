@@ -1109,4 +1109,94 @@ Ez csak az aktív .lua fájlokat törli a Steam\config\stplug-in mappából. Eze
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Az AmethystTool fájljai megvannak, de hiányoznak a tools/ karbantartó eszközei: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Játékok</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Keressen és adjon hozzá játékokat, kövesse az aktív letöltéseket, és kezelje a telepített könyvtárát.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Széf</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Keresés a széfben név vagy AppID alapján</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Széf újratöltése</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Mind</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Archivált</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Teljes</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Csak .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>teljes ({0} manifest)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>archivált</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>telepítve</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>mentve {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>{1} csomagból {0} látható, {2} archivált</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>Az offline széf ki van kapcsolva. A feltöltéséhez kapcsold be a manifestek biztonsági mentését itt: Beállítások, Biztonsági mentések és karbantartás.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>A széf üres. Amíg a manifestek biztonsági mentése be van kapcsolva, minden telepített játék ide kerül.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Egyetlen csomag sem felel meg ennek a keresésnek és szűrőnek.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Újratelepítés</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Lecseréled a telepített lua-t?</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>A(z) {0} telepítve van. Az újratelepítés a jelenlegi lua-t és manifesteket a széfben tárolt ellenőrzött másolatra cseréli.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Minden játék mentéseinek biztonsági mentése</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Minden telepített játék mentéseit tömöríti a mentések biztonsági mappájába. A használatban lévő mentésfájllal rendelkező játékokat kihagyja, és felsorolja az eredményben.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Minden mentés biztonsági mentése</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Csoportos mentés megszakítása</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{1} játékból {0}</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Mentések elmentve: {0} játék mentve, {1} mentés nélkül, {2} kihagyva (fájl használatban), {3} sikertelen.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Csoportos mentés megszakítva: {0} játék mentve, {1} mentés nélkül, {2} kihagyva (fájl használatban), {3} sikertelen. A befejezett mentések megmaradtak.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Utolsó mentésbiztonsági mentés: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Még nincs mentésbiztonsági mentés</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Pillanatkép a módosítások előtt</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Javítás alkalmazása vagy Tárolók-előbeállítás váltása előtt biztonsági mentést készít a játék mentéseiről, és megőrzi a jelenlegi lua másolatát a Tárolókban.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Pillanatkép {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>A módosítás előtti pillanatképet nem sikerült befejezni. A módosítás megtörtént; a részleteket lásd a naplóban.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>MENTÉSEK ÉS TEVÉKENYSÉG</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Tevékenységközpont</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Legutóbbi biztonsági mentések, telepítések, eltávolítások, állapotellenőrzések és forráshibák, megtisztított diagnosztikai exporttal.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Tevékenységközpont megnyitása</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Mind</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Mentések</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Telepítések</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Eltávolítások</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Állapot</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Hibák</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>Nincs ilyen típusú friss tevékenység a naplóban.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} esemény</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Idővonal újratöltése</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Tevékenységközpont bezárása</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Diagnosztika exportálása</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Helyi .txt fájlba menti a legutóbbi naplót. A profilútvonalak, tokenek, kulcsok és sütik eltávolításra kerülnek. Semmi sem lesz elküldve.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Diagnosztika mentve ide: {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Nem sikerült menteni a diagnosztikát: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Összehasonlítás</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>A kiválasztott előbeállítás összehasonlítása az aktív lua-val</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Összehasonlítás a széf másolatával</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Az aktív lua összehasonlítása a manifestszéf ellenőrzött másolatával</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Aktív lua és {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>széf másolata</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Nincs eltérés: ugyanazok a tárolók, DLC-k és rögzített manifestek.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>{0} hozzáadva, {1} eltávolítva, {2} rögzített manifest módosult</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Hozzáadva: csak az összehasonlított másolatban. Eltávolítva: csak az aktív lua-ban.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Tároló</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Rögzített manifest</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Hozzáadva</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Eltávolítva</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Módosult</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Összehasonlítás bezárása</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Ehhez a játékhoz nincs ellenőrzött másolat a széfben.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>A motor naplózási szintje</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Csak a [log] level értéket írja az amethysttool.toml fájlba. A debug és a trace nagyobb naplókat készít. Az alkalmazáshoz indítsd újra a Steamet.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Naplózási szint beállítva: {0}. Az alkalmazáshoz indítsd újra a Steamet.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Nem sikerült beállítani a naplózási szintet: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Előbb telepítsd az AmethystToolt: nincs szerkeszthető amethysttool.toml.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Homokozó-kompatibilitás ellenőrzése (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Offline beolvas minden telepített .lua fájlt a motor homokozószabályaival. Semmi sem változik.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Ellenőrzés</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>{0} rendben, {1} megjelölve</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Nem található telepített .lua.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>nem olvasható</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Parancspaletta</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Írj be egy oldalt, műveletet vagy játékot</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Nyilak a mozgáshoz, Enter a futtatáshoz, Esc a bezáráshoz</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Nincs találat.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Oldal</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Művelet</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>Megnyitás itt: Játékok &gt; Kezelés</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>Megnyitás a Tárolókban</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Manifestek biztonsági mentése</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Széf integritásának ellenőrzése</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Állapotellenőrzés futtatása</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>A Játékok fejléc elrejtése vagy megjelenítése</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Parancspaletta megnyitása</value></data>
 </root>

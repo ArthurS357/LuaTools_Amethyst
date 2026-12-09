@@ -338,6 +338,10 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     /// <summary>Test seam so end-to-end manifest install tests do not kill a running Steam client on the host.</summary>
     internal Func<bool>? RestartSteamOverride { get; set; }
 
+    /// <summary>Set by App (1.11.0): the optional snapshot of saves + live lua taken before a fix slot installs
+    /// (<see cref="Services.Backups.ChangeSnapshot.TakeAsync"/>). False = the snapshot failed; the install still runs.</summary>
+    public Func<long, string, string, CancellationToken, Task<bool>>? TakeSnapshot { get; set; }
+
     // The master list; the displayed page slice lives in the base's Items collection.
     private List<FixGameCardVm> _allGames = [];
     private int _myGamesWithFixesCount;
@@ -951,6 +955,10 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         {
             await _installGate.WaitAsync(ct);
             acquired = true;
+
+            if (appId > 0 && TakeSnapshot is { } snapshot
+                && !await snapshot(appId, gameName, isManifest ? "fix manifest" : "fix", ct))
+                toast.Show(gameName, Resources.Strings.Snapshot_Failed, error: true);
 
             FixInstallOutcome outcome;
             if (isManifest)

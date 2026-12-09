@@ -46,6 +46,7 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
 
     internal void NotifyRemoved(long appId)
     {
+        AppLog.Log($"remove: {appId}.lua removed");
         try { Removed?.Invoke(appId); }
         catch (Exception ex) { AppLog.Log($"remove: a Removed subscriber threw: {ex.GetType().Name}: {ex.Message}"); /* the file is already gone */ }
     }
@@ -126,6 +127,7 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     /// Home/Manage library views refresh (this is the single chokepoint every lua install passes through).</summary>
     private void RecordLoaded(long appId)
     {
+        AppLog.Log($"install: {appId}.lua installed");
         try { cache.SaveLoadedAppIds(cache.GetLoadedAppIds().Append(appId)); }
         catch (Exception ex) { AppLog.Log($"install: could not record the loaded app id: {ex.GetType().Name}: {ex.Message}"); /* the notification is cosmetic */ }
         try { Installed?.Invoke(appId); }

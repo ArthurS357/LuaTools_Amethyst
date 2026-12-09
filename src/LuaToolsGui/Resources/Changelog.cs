@@ -29,6 +29,17 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.11.0", "2026-12-09",
+            "Internal build: an offline vault browser, batch save backups, an Activity Center, a Depots comparator, engine tools and a Ctrl+P command palette.",
+            [
+                "Vault: a fourth Games tab lists every package in your offline manifest vault, with search, filters (archived, complete, lua only) and one-click reinstall that asks before replacing a lua that is already installed.",
+                "Saves: back up the saves of every installed game at once from Manage or Settings, see when a game's saves were last backed up, and turn on Snapshot before changes to back up saves and keep the current lua before a Fix or a Depots preset switch.",
+                "Activity Center: a title bar button opens a timeline of recent backups, installs, removals, health scans and errors with a category filter, and exports a sanitized diagnostic .txt that stays on your computer.",
+                "Depots: Compare shows what a preset or your vault copy adds, removes or changes against the active lua, and Esc closes it before leaving the game.",
+                "Mode: choose the engine log level (info, debug or trace), written only to [log] level in amethysttool.toml, and check every installed lua against the v1.8.3 sandbox offline.",
+                "Ctrl+P opens a command palette for pages, quick actions and installed games (Manage or Depots), driven by the arrows, Enter and Esc.",
+                "No new network request.",
+            ]),
         new("1.10.8", "2026-12-09",
             "Internal build: unifies Add, Manage and Downloads into one Games hub with segmented tabs.",
             [

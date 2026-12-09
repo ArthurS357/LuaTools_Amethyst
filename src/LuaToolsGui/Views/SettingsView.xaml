@@ -239,6 +239,7 @@
             <StackPanel x:Name="BackupMaintenancePanel" Visibility="{Binding IsBackupMaintenanceCategory, Converter={StaticResource BoolToVis}}">
                 <local:SettingsHealthScanSection x:Name="HealthScanSection" Margin="{DynamicResource SpaceTop8}" />
                 <local:SettingsManifestBackupSection x:Name="ManifestBackupSection" Margin="{DynamicResource SpaceTop24}" />
+                <local:SettingsSafetySection x:Name="SafetySection" />
                 <local:SettingsBackupsSection x:Name="BackupsSection" />
             </StackPanel>
 

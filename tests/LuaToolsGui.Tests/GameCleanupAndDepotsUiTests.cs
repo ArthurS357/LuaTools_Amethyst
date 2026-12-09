@@ -503,6 +503,131 @@ public sealed class GameCleanupAndDepotsUiTests(ThemeHost host) : IDisposable
     // ── 1.8.9: dark confirm hooks (Depots + Manage) and the download-queue busy probe ──
 
     [Fact]
+    public async Task Depots_apply_takes_the_snapshot_first_and_still_switches_when_it_fails()
+    {
+        var env = new Env(_root, host);
+        env.WriteLua(400, "addappid(400)");
+        var preset = env.Vault.SaveText(400, "addappid(400)\n-- older preset", "Older")!;
+        await env.BuildsVm.LoadAsync();
+        await env.BuildsVm.SelectAppAsync(400);
+        env.BuildsVm.SelectedVariant = env.BuildsVm.Variants.Single(v => v.Hash == preset.Hash);
+        string live = Path.Combine(env.PlugDir, "400.lua");
+        var calls = new List<(long AppId, string Reason, string LiveAtSnapshot)>();
+        env.BuildsVm.TakeSnapshot = (appId, _, reason, _) =>
+        {
+            calls.Add((appId, reason, File.ReadAllText(live)));
+            return Task.FromResult(false);
+        };
+
+        await env.BuildsVm.ApplyCommand.ExecuteAsync(null);
+
+        calls.Should().ContainSingle();
+        calls[0].AppId.Should().Be(400);
+        calls[0].LiveAtSnapshot.Should().NotContain("older preset", "the snapshot sees the lua before the switch");
+        File.ReadAllText(live).Should().Contain("older preset", "a failed snapshot never blocks the switch");
+        env.Toast.Shown.Should().Contain(t => t.Error && t.Message == Resources.Strings.Snapshot_Failed);
+    }
+
+    [Fact]
+    public async Task Depots_compare_shows_preset_and_vault_differences_and_Esc_closes_it_before_the_detail()
+    {
+        var env = new Env(_root, host);
+        env.WriteLua(400, "addappid(400)\naddappid(401)");
+        var preset = env.Vault.SaveText(400, "addappid(400)\naddappid(402)", "Older")!;
+        await env.BuildsVm.LoadAsync();
+        await env.BuildsVm.SelectAppAsync(400);
+        env.BuildsVm.CanCompare.Should().BeFalse("nothing staged yet");
+        env.BuildsVm.HasVaultCompare.Should().BeFalse("no manifest vault wired");
+        env.BuildsVm.SelectedVariant = env.BuildsVm.Variants.Single(v => v.Hash == preset.Hash);
+        env.BuildsVm.CanCompare.Should().BeTrue();
+
+        env.BuildsVm.CompareSelectedCommand.Execute(null);
+        var cmp = env.BuildsVm.Comparison;
+        cmp.IsOpen.Should().BeTrue();
+        cmp.Rows.Select(r => (r.Row.Id, r.Row.Change)).Should().BeEquivalentTo(new[]
+        {
+            (402L, LuaCompareChange.Added),
+            (401L, LuaCompareChange.Removed),
+        });
+        cmp.CloseCommand.Execute(null);
+
+        env.BuildsVm.ReadVaultLua = _ => null;
+        await env.BuildsVm.CompareVaultCommand.ExecuteAsync(null);
+        cmp.IsOpen.Should().BeFalse();
+        env.Toast.Shown.Should().Contain(t => t.Error && t.Message == Resources.Strings.Compare_NoVaultCopy);
+
+        env.BuildsVm.ReadVaultLua = _ => "addappid(400)\naddappid(401)";
+        await env.BuildsVm.CompareVaultCommand.ExecuteAsync(null);
+        cmp.IsOpen.Should().BeTrue();
+        cmp.IsIdentical.Should().BeTrue();
+        File.ReadAllText(Path.Combine(env.PlugDir, "400.lua")).Should().Be("addappid(400)\naddappid(401)", "comparing never writes");
+
+        Window? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var view = new Views.BuildsView(env.BuildsVm);
+                window = Ui111.Offscreen(view, 760, 560);
+                window.Show();
+                Ui111.Pump(window);
+                view.CompareOverlay.Visibility.Should().Be(Visibility.Visible);
+
+                PressEscape(view);
+                cmp.IsOpen.Should().BeFalse("Esc closes the comparator first");
+                env.BuildsVm.IsShowingDetail.Should().BeTrue("and leaves the detail open");
+                PressEscape(view);
+                env.BuildsVm.IsShowingDetail.Should().BeFalse("the next Esc leaves the detail");
+            });
+        }
+        finally
+        {
+            host.On(_ => window?.Close());
+        }
+
+        static void PressEscape(UIElement source) =>
+            source.RaiseEvent(new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,
+                PresentationSource.FromVisual(source), 0, System.Windows.Input.Key.Escape)
+            {
+                RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent,
+            });
+    }
+
+    [Fact]
+    public async Task Depots_compare_closes_on_BackToGrid_and_ignores_stale_vault_read()
+    {
+        var env = new Env(_root, host);
+        env.WriteLua(400, "addappid(400)");
+        var preset = env.Vault.SaveText(400, "addappid(400)\n-- other", "Older")!;
+        await env.BuildsVm.LoadAsync();
+        await env.BuildsVm.SelectAppAsync(400);
+        env.BuildsVm.SelectedVariant = env.BuildsVm.Variants.Single(v => v.Hash == preset.Hash);
+
+        env.BuildsVm.CompareSelectedCommand.Execute(null);
+        env.BuildsVm.Comparison.IsOpen.Should().BeTrue();
+        env.BuildsVm.BackToGridCommand.Execute(null);
+        env.BuildsVm.Comparison.IsOpen.Should().BeFalse("leaving the game closes an open comparator");
+
+        await env.BuildsVm.SelectAppAsync(400);
+        using var started = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        env.BuildsVm.ReadVaultLua = _ =>
+        {
+            started.Set();
+            release.Wait(TimeSpan.FromSeconds(5));
+            return "addappid(400)";
+        };
+
+        var compareTask = env.BuildsVm.CompareVaultCommand.ExecuteAsync(null);
+        started.Wait(TimeSpan.FromSeconds(5)).Should().BeTrue();
+        env.BuildsVm.BackToGridCommand.Execute(null);
+        release.Set();
+        await compareTask;
+
+        env.BuildsVm.Comparison.IsOpen.Should().BeFalse("a slow vault read must not reopen the comparator after leaving the game");
+    }
+
+    [Fact]
     public async Task Depots_delete_preset_asks_the_dark_confirm_and_fails_closed_without_it()
     {
         var env = new Env(_root, host);

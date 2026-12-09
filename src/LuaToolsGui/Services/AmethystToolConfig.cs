@@ -57,7 +57,40 @@ internal static partial class AmethystToolConfig
     /// <paramref name="defaultValue"/> when the key or section is absent or the value is neither
     /// <c>true</c> nor <c>false</c> — the engine's own default is what it falls back to as well.
     /// </summary>
-    internal static bool ReadBool(string toml, string section, string key, bool defaultValue)
+    internal static bool ReadBool(string toml, string section, string key, bool defaultValue) =>
+        ReadValue(toml, section, key) switch
+        {
+            "true" => true,
+            "false" => false,
+            _ => defaultValue,
+        };
+
+    // ── [log] level (1.11.0): the only non-boolean key the app writes ──
+
+    public const string LogSection = "log";
+    public const string LogLevelKey = "level";
+
+    /// <summary>The levels the app offers. The engine also accepts warn/error; the selector stays on the
+    /// diagnostic side and never quiets the engine below its default.</summary>
+    public static readonly IReadOnlyList<string> LogLevels = ["info", "debug", "trace"];
+
+    /// <summary><c>[log] level</c> without quotes, or null when absent.</summary>
+    public static string? ReadLogLevel(string toml) =>
+        ReadValue(toml, LogSection, LogLevelKey)?.Trim('"', '\'');
+
+    /// <summary><paramref name="toml"/> with <c>[log] level</c> set to <paramref name="level"/>; every other line
+    /// unchanged (same rules as <see cref="SetBool"/>).</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="level"/> is not one of <see cref="LogLevels"/>.</exception>
+    /// <exception cref="FormatException">The table is defined inline or by root-level dotted keys.</exception>
+    internal static string SetLogLevel(string toml, string level)
+    {
+        if (!LogLevels.Contains(level))
+            throw new ArgumentOutOfRangeException(nameof(level), level, $"{FileName}: [log] level must be info, debug or trace.");
+        return SetValue(toml, LogSection, LogLevelKey, $"\"{level}\"");
+    }
+
+    /// <summary>The raw value of <c>[section] key</c> (or root <c>section.key</c>), trimmed; null when absent.</summary>
+    internal static string? ReadValue(string toml, string section, string key)
     {
         ArgumentNullException.ThrowIfNull(toml);
 
@@ -82,14 +115,9 @@ internal static partial class AmethystToolConfig
                 : atRoot ? dotted.Match(line.Text)
                 : Match.Empty;
             if (m.Success)
-                return m.Groups["value"].Value.Trim() switch
-                {
-                    "true" => true,
-                    "false" => false,
-                    _ => defaultValue,
-                };
+                return m.Groups["value"].Value.Trim();
         }
-        return defaultValue;
+        return null;
     }
 
     /// <summary>
@@ -118,7 +146,14 @@ internal static partial class AmethystToolConfig
         ArgumentNullException.ThrowIfNull(toml);
         if (section is not (Section or ShadowSection))
             throw new ArgumentOutOfRangeException(nameof(section), section, $"{FileName}: the app edits only [{Section}] and [{ShadowSection}].");
+        return SetValue(toml, section, key, enabled ? "true" : "false");
+    }
 
+    /// <summary>The line-preserving writer behind <see cref="SetBool"/> and <see cref="SetLogLevel"/>. Private: every
+    /// caller checks which section and value it may write first.</summary>
+    private static string SetValue(string toml, string section, string key, string value)
+    {
+        ArgumentNullException.ThrowIfNull(toml);
         string s = Regex.Escape(section), k = Regex.Escape(key);
         // [section] — a plain table header, NOT [[section]] (array of tables). Trailing comment allowed.
         var sectionHeader = new Regex($@"^\s*\[\s*{s}\s*\]\s*(#.*)?$");
@@ -130,7 +165,6 @@ internal static partial class AmethystToolConfig
         // and adding a [section] header next to it would make the file invalid TOML.
         var rootDefinition = new Regex($@"^\s*{s}\s*[.=]");
 
-        string value = enabled ? "true" : "false";
         string newline = toml.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
         List<string> lines = SplitLines(toml);
         var scanned = ScanLines(lines).ToList();

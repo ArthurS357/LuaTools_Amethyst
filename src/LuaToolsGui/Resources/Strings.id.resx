@@ -1109,4 +1109,94 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>Payload AmethystTool ada, tetapi alat pemeliharaan di tools/ tidak ditemukan: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Game</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Cari dan tambahkan game, pantau unduhan aktif, dan kelola pustaka yang terpasang.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Brankas</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Cari di brankas berdasarkan nama atau AppID</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Muat ulang brankas</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Semua</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Diarsipkan</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Lengkap</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Hanya .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>lengkap ({0} manifest)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>diarsipkan</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>terpasang</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>disimpan {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>{0} dari {1} paket ditampilkan, {2} diarsipkan</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>Brankas offline nonaktif. Aktifkan cadangan manifest di Pengaturan, Cadangan &amp; Pemeliharaan, untuk mengisinya.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>Brankas kosong. Selama cadangan manifest aktif, setiap game yang Anda pasang disimpan di sini.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Tidak ada paket yang cocok dengan pencarian dan filter ini.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Pasang ulang</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Ganti lua yang terpasang?</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} sudah terpasang. Memasang ulang akan mengganti lua dan manifest saat ini dengan salinan terverifikasi dari brankas.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Cadangkan save semua game</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Mengemas save setiap game terpasang ke folder cadangan save Anda. Game dengan file save yang sedang dipakai dilewati dan dicantumkan di hasil.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Cadangkan semua save</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Batalkan pencadangan massal</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} dari {1} game</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Save dicadangkan: {0} game disimpan, {1} tanpa save, {2} dilewati (file dipakai), {3} gagal.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Pencadangan massal dibatalkan: {0} game disimpan, {1} tanpa save, {2} dilewati (file dipakai), {3} gagal. Cadangan yang selesai tetap disimpan.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Cadangan save terakhir: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Belum ada cadangan save</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Snapshot sebelum perubahan</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Sebelum Perbaikan diterapkan atau preset Depot diganti, mencadangkan save game dan menyimpan salinan lua saat ini di Depot.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Snapshot {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>Snapshot sebelum perubahan ini tidak dapat diselesaikan. Perubahan tetap dilakukan; lihat log untuk detail.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>SAVE DAN AKTIVITAS</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Pusat Aktivitas</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Cadangan, pemasangan, penghapusan, pemindaian kesehatan, dan galat sumber terbaru, dengan ekspor diagnostik yang dibersihkan.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Buka Pusat Aktivitas</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Semua</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Cadangan</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Pemasangan</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Penghapusan</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Kesehatan</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Galat</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>Tidak ada aktivitas terbaru jenis ini di log.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} peristiwa</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Muat ulang linimasa</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Tutup Pusat Aktivitas</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Ekspor diagnostik</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Menyimpan .txt lokal berisi log terbaru. Jalur profil, token, kunci, dan cookie dihapus. Tidak ada yang dikirim.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Diagnostik disimpan di {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Tidak dapat menyimpan diagnostik: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Bandingkan</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>Bandingkan preset terpilih dengan lua aktif</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Bandingkan dengan salinan brankas</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Bandingkan lua aktif dengan salinan terverifikasi di brankas manifest</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Lua aktif vs {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>salinan brankas</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Tidak ada perbedaan: depot, DLC, dan manifest terkunci sama.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>{0} ditambahkan, {1} dihapus, {2} manifest terkunci berubah</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Ditambahkan: hanya di salinan pembanding. Dihapus: hanya di lua aktif.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Manifest terkunci</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Ditambahkan</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Dihapus</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Berubah</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Tutup perbandingan</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Tidak ada salinan brankas terverifikasi untuk game ini.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Level log mesin</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Hanya menulis [log] level di amethysttool.toml. debug dan trace menghasilkan log lebih besar. Mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Level log diatur ke {0}. Mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Tidak dapat mengatur level log: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Pasang AmethystTool terlebih dahulu: tidak ada amethysttool.toml untuk diedit.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Periksa kompatibilitas sandbox (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Membaca setiap .lua terpasang secara offline dengan aturan sandbox mesin. Tidak ada yang diubah.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Periksa</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>{0} OK, {1} ditandai</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Tidak ditemukan .lua terpasang.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>tidak dapat dibaca</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Palet perintah</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Ketik halaman, tindakan, atau game</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Panah untuk berpindah, Enter untuk menjalankan, Esc untuk menutup</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Tidak ada yang cocok.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Halaman</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Tindakan</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>Buka di Game &gt; Kelola</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>Buka di Depot</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Cadangkan manifest</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Verifikasi integritas brankas</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Jalankan pemindaian kesehatan</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>Sembunyikan atau tampilkan header Game</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Buka palet perintah</value></data>
 </root>

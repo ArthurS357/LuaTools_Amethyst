@@ -63,6 +63,11 @@ internal static partial class LogSanitizer
     [GeneratedRegex(@"\bBearer\s+[^\s""',;}]+", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex BearerRegex();
 
+    /// <summary>A <c>Cookie:</c> / <c>Set-Cookie:</c> header or <c>cookie=</c> field: the whole rest of the line
+    /// goes, because a cookie string is a list of <c>name=value;</c> pairs any of which can be a session.</summary>
+    [GeneratedRegex(@"\b(?<field>(?:set-)?cookies?""?\s*[:=]\s*)[^\r\n]+", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
+    private static partial Regex CookieRegex();
+
     /// <summary>Redact anything that looks like a credential. Never throws — a sanitizer that can fail is
     /// worse than useless, because it fails exactly when something is already going wrong.</summary>
     public static string Sanitize(string? text)
@@ -76,6 +81,7 @@ internal static partial class LogSanitizer
             result = HubcapKeyRegex().Replace(result, Redacted);
             result = BearerRegex().Replace(result, "Bearer " + Redacted);
             result = SecretFieldRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
+            result = CookieRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
             return result;
         }
         catch (RegexMatchTimeoutException)

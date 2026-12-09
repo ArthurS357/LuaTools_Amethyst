@@ -424,6 +424,30 @@
                 </Grid>
 
                 <UniformGrid
+                    x:Name="CompareActions"
+                    Margin="{DynamicResource SpaceTop8}"
+                    Columns="2"
+                    Visibility="{Binding IsRenaming, Converter={StaticResource InverseBoolToVis}}">
+                    <ui:Button
+                        x:Name="ComparePresetButton"
+                        Margin="{DynamicResource SpaceAll4}"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding CompareSelectedCommand}"
+                        Content="{x:Static res:Strings.Compare_Action}"
+                        Icon="{ui:SymbolIcon BranchCompare24}"
+                        IsEnabled="{Binding CanCompare}"
+                        ToolTip="{x:Static res:Strings.Compare_Action_Hint}" />
+                    <ui:Button
+                        x:Name="CompareVaultButton"
+                        Margin="{DynamicResource SpaceAll4}"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding CompareVaultCommand}"
+                        Content="{x:Static res:Strings.Compare_Vault}"
+                        Icon="{ui:SymbolIcon Archive24}"
+                        ToolTip="{x:Static res:Strings.Compare_Vault_Hint}"
+                        Visibility="{Binding HasVaultCompare, Converter={StaticResource BoolToVis}}" />
+                </UniformGrid>
+                <UniformGrid
                     Margin="{DynamicResource SpaceTop8}"
                     Columns="4"
                     Visibility="{Binding IsRenaming, Converter={StaticResource InverseBoolToVis}}">

@@ -1,0 +1,228 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.ActivityCenterOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:ActivityCenterViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- Scrim + centered modal: recent activity read from the app log, category filter, sanitized export. -->
+    <Grid x:Name="Root" Background="{StaticResource ScrimBrush}">
+        <Border Background="Transparent" MouseLeftButtonUp="Scrim_Click" />
+        <Border
+            x:Name="DialogCard"
+            MaxWidth="720"
+            MaxHeight="640"
+            Margin="{DynamicResource SpaceAll24}"
+            Padding="{DynamicResource SpaceAll24}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
+            AutomationProperties.Name="{x:Static res:Strings.Activity_Title}"
+            Background="{StaticResource SurfaceOverlayBrush}"
+            BorderBrush="{StaticResource BorderDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource RadiusLarge}"
+            KeyboardNavigation.ControlTabNavigation="Cycle"
+            KeyboardNavigation.DirectionalNavigation="Cycle"
+            KeyboardNavigation.TabNavigation="Cycle">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0">
+                    <ui:Button
+                        x:Name="CloseActivityButton"
+                        AutomationProperties.Name="{x:Static res:Strings.Activity_Close}"
+                        Command="{Binding CloseCommand}"
+                        DockPanel.Dock="Right"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTip="{x:Static res:Strings.Activity_Close}" />
+                    <ui:Button
+                        x:Name="RefreshActivityButton"
+                        Margin="{DynamicResource SpaceRight4}"
+                        AutomationProperties.Name="{x:Static res:Strings.Activity_Refresh}"
+                        Command="{Binding LoadCommand}"
+                        DockPanel.Dock="Right"
+                        Icon="{ui:SymbolIcon ArrowClockwise24}"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTip="{x:Static res:Strings.Activity_Refresh}" />
+                    <StackPanel>
+                        <TextBlock
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            Style="{StaticResource TextSubtitle}"
+                            Text="{x:Static res:Strings.Activity_Title}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Activity_Subtitle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Border
+                    x:Name="ActivityFilterBar"
+                    Grid.Row="1"
+                    Margin="{DynamicResource SpaceTop12}"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource TabBarContainerStyle}">
+                    <WrapPanel>
+                        <RadioButton
+                            x:Name="ActivityFilterAll"
+                            Content="{x:Static res:Strings.Activity_Filter_All}"
+                            GroupName="ActivityFilters"
+                            IsChecked="{Binding IsAllFilter, Mode=TwoWay}"
+                            Style="{StaticResource TabBarItemStyle}" />
+                        <RadioButton
+                            x:Name="ActivityFilterBackups"
+                            Content="{x:Static res:Strings.Activity_Filter_Backups}"
+                            GroupName="ActivityFilters"
+                            IsChecked="{Binding IsBackupsFilter, Mode=TwoWay}"
+                            Style="{StaticResource TabBarItemStyle}" />
+                        <RadioButton
+                            x:Name="ActivityFilterInstalls"
+                            Content="{x:Static res:Strings.Activity_Filter_Installs}"
+                            GroupName="ActivityFilters"
+                            IsChecked="{Binding IsInstallsFilter, Mode=TwoWay}"
+                            Style="{StaticResource TabBarItemStyle}" />
+                        <RadioButton
+                            x:Name="ActivityFilterRemovals"
+                            Content="{x:Static res:Strings.Activity_Filter_Removals}"
+                            GroupName="ActivityFilters"
+                            IsChecked="{Binding IsRemovalsFilter, Mode=TwoWay}"
+                            Style="{StaticResource TabBarItemStyle}" />
+                        <RadioButton
+                            x:Name="ActivityFilterHealth"
+                            Content="{x:Static res:Strings.Activity_Filter_Health}"
+                            GroupName="ActivityFilters"
+                            IsChecked="{Binding IsHealthFilter, Mode=TwoWay}"
+                            Style="{StaticResource TabBarItemStyle}" />
+                        <RadioButton
+                            x:Name="ActivityFilterErrors"
+                            Content="{x:Static res:Strings.Activity_Filter_Errors}"
+                            GroupName="ActivityFilters"
+                            IsChecked="{Binding IsErrorsFilter, Mode=TwoWay}"
+                            Style="{StaticResource TabBarItemStyle}" />
+                    </WrapPanel>
+                </Border>
+
+                <Grid Grid.Row="2" Margin="{DynamicResource SpaceTop12}">
+                    <TextBlock
+                        x:Name="ActivityEmpty"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{x:Static res:Strings.Activity_Empty}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl
+                        x:Name="ActivityList"
+                        AutomationProperties.Name="{x:Static res:Strings.Activity_Title}"
+                        ItemsSource="{Binding Rows}"
+                        ScrollViewer.CanContentScroll="True"
+                        VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.VirtualizationMode="Recycling">
+                        <ItemsControl.Template>
+                            <ControlTemplate TargetType="ItemsControl">
+                                <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+                                    <ItemsPresenter />
+                                </ScrollViewer>
+                            </ControlTemplate>
+                        </ItemsControl.Template>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <VirtualizingStackPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ActivityRowViewModel}">
+                                <Border
+                                    Margin="{DynamicResource SpaceBottom8}"
+                                    Padding="{DynamicResource SpaceAll8}"
+                                    Background="{StaticResource SurfaceGhostBrush}"
+                                    CornerRadius="{DynamicResource RadiusMedium}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel MinWidth="120" Margin="{DynamicResource SpaceRight12}">
+                                            <TextBlock
+                                                Foreground="{StaticResource TextSecondaryBrush}"
+                                                Style="{StaticResource TextCaption}"
+                                                Text="{Binding WhenText}" />
+                                            <TextBlock Text="{Binding CategoryLabel}">
+                                                <TextBlock.Style>
+                                                    <Style BasedOn="{StaticResource TextCaption}" TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsError}" Value="True">
+                                                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding Message}"
+                                            TextWrapping="Wrap" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+
+                <DockPanel Grid.Row="3" Margin="{DynamicResource SpaceTop12}">
+                    <ui:Button
+                        x:Name="ExportDiagnosticsButton"
+                        AutomationProperties.HelpText="{x:Static res:Strings.Activity_Export_Hint}"
+                        Command="{Binding ExportCommand}"
+                        Content="{x:Static res:Strings.Activity_Export}"
+                        DockPanel.Dock="Right"
+                        Icon="{ui:SymbolIcon DocumentArrowDown24}"
+                        ToolTip="{x:Static res:Strings.Activity_Export_Hint}" />
+                    <StackPanel Margin="{DynamicResource SpaceRight12}" VerticalAlignment="Center">
+                        <TextBlock
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding CountText}" />
+                        <TextBlock
+                            x:Name="ActivityStatus"
+                            AutomationProperties.LiveSetting="Polite"
+                            Text="{Binding Status}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}">
+                            <TextBlock.Style>
+                                <Style BasedOn="{StaticResource TextCaption}" TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource SuccessTextBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding StatusFailed}" Value="True">
+                                            <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

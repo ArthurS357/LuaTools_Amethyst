@@ -1135,4 +1135,94 @@ SHA-256 {3}
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>ملفات AmethystTool الأساسية موجودة، لكن أدوات الصيانة في tools/ مفقودة: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>الألعاب</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>ابحث عن الألعاب وأضفها، وتابع التنزيلات النشطة، وأدر مكتبتك المثبتة.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>الخزنة</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>ابحث في الخزنة بالاسم أو AppID</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>إعادة تحميل الخزنة</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>المؤرشفة</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>الكاملة</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>.lua فقط</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>كامل ({0} ملفات manifest)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>مؤرشف</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>مثبت</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>حُفظ {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>عرض {0} من {1} حزمة، {2} مؤرشفة</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>الخزنة دون اتصال متوقفة. فعّل النسخ الاحتياطي لملفات manifest من الإعدادات، النسخ الاحتياطي والصيانة، لملئها.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>الخزنة فارغة. ما دام النسخ الاحتياطي لملفات manifest مفعّلًا، تُحفظ هنا كل لعبة تثبتها.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>لا توجد حزمة تطابق هذا البحث والمرشح.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>إعادة التثبيت</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>استبدال ملف lua المثبت؟</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} مثبتة. إعادة التثبيت تستبدل ملف lua وملفات manifest الحالية بالنسخة الموثقة المحفوظة في الخزنة.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>نسخ احتياطي لحفظ جميع الألعاب</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>يضغط ملفات الحفظ لكل لعبة مثبتة في مجلد النسخ الاحتياطي للحفظ. تُتخطى الألعاب التي يكون ملف حفظها قيد الاستخدام وتُذكر في النتيجة.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>نسخ احتياطي لكل ملفات الحفظ</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>إلغاء النسخ الاحتياطي الجماعي</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} من {1} ألعاب</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>اكتمل نسخ ملفات الحفظ: حُفظت {0} ألعاب، {1} بلا ملفات حفظ، تُخطيت {2} (ملف قيد الاستخدام)، فشلت {3}.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>أُلغي النسخ الاحتياطي الجماعي: حُفظت {0} ألعاب، {1} بلا ملفات حفظ، تُخطيت {2} (ملف قيد الاستخدام)، فشلت {3}. احتُفظ بالنسخ المكتملة.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>آخر نسخة احتياطية للحفظ: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>لا توجد نسخة احتياطية للحفظ بعد</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>لقطة قبل التغييرات</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>قبل تطبيق إصلاح أو تبديل إعداد مسبق في المستودعات، ينسخ ملفات حفظ اللعبة ويحتفظ بنسخة من ملف lua الحالي في المستودعات.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>لقطة {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>تعذر إكمال اللقطة السابقة لهذا التغيير. تم تنفيذ التغيير؛ راجع السجل للتفاصيل.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>ملفات الحفظ والنشاط</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>مركز النشاط</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>أحدث النسخ الاحتياطية وعمليات التثبيت والإزالة وفحوص السلامة وأخطاء المصادر، مع تصدير تشخيص منقّح.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>فتح مركز النشاط</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>النسخ الاحتياطية</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>التثبيت</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>الإزالة</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>السلامة</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>الأخطاء</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>لا يوجد نشاط حديث من هذا النوع في السجل.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} أحداث</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>إعادة تحميل الخط الزمني</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>إغلاق مركز النشاط</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>تصدير التشخيص</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>يحفظ ملف .txt محليًا بالسجل الحديث. تُزال مسارات الملف الشخصي والرموز والمفاتيح وملفات تعريف الارتباط. لا يُرسل أي شيء.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>حُفظ التشخيص في {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>تعذر حفظ التشخيص: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>مقارنة</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>مقارنة الإعداد المسبق المحدد مع ملف lua النشط</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>مقارنة مع نسخة الخزنة</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>مقارنة ملف lua النشط مع النسخة الموثقة في خزنة ملفات manifest</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>ملف lua النشط مقابل {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>نسخة الخزنة</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>لا اختلافات: المستودعات وDLC وملفات manifest المثبتة متطابقة.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>أُضيف {0}، أُزيل {1}، تغيّر {2} من ملفات manifest المثبتة</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>مضاف: في النسخة المقارنة فقط. مُزال: في ملف lua النشط فقط.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>مستودع</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>manifest مثبت</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>مضاف</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>مُزال</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>متغير</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>إغلاق المقارنة</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>لا توجد نسخة موثقة في الخزنة لهذه اللعبة.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>مستوى سجل المحرك</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>يكتب [log] level فقط في amethysttool.toml. ينتج debug وtrace سجلات أكبر. أعد تشغيل Steam للتطبيق.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>ضُبط مستوى السجل على {0}. أعد تشغيل Steam للتطبيق.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>تعذر ضبط مستوى السجل: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>ثبّت AmethystTool أولًا: لا يوجد amethysttool.toml لتحريره.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>فحص التوافق مع بيئة العزل (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>يقرأ كل ملف .lua مثبت دون اتصال وفق قواعد بيئة العزل في المحرك. لا يُغيَّر أي شيء.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>فحص</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>سليم {0}، معلَّم {1}</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>لم يُعثر على أي ملف .lua مثبت.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>تعذرت القراءة</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>لوحة الأوامر</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>اكتب صفحة أو إجراء أو لعبة</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>الأسهم للتنقل، Enter للتنفيذ، Esc للإغلاق</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>لا توجد نتائج.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>صفحة</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>إجراء</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>فتح في الألعاب &gt; إدارة</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>فتح في المستودعات</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>نسخ احتياطي لملفات manifest</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>التحقق من سلامة الخزنة</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>تشغيل فحص السلامة</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>إخفاء ترويسة الألعاب أو إظهارها</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>فتح لوحة الأوامر</value></data>
 </root>

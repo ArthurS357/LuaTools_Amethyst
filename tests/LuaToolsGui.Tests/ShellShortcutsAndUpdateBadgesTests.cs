@@ -1282,6 +1282,195 @@ public sealed class ShellShortcutsAndUpdateBadgesTests(ThemeHost host) : IDispos
         }
     }
 
+    /// <summary>1.11.0: the Activity Center is a shell modal. While it is open the navigation shortcuts are
+    /// blocked, Esc closes it (before the shortcuts guide) and the title bar carries its button.</summary>
+    [Fact]
+    public void ActivityCenter_blocks_shortcuts_while_open_and_Esc_closes_it()
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var s = Build(new ReleaseHandler());
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, new ToastService());
+                var mainVm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                window = new MainWindow(mainVm, new Pages(), s.Settings, s.Steam)
+                {
+                    Width = 760,
+                    Height = 560,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                window.ActivityCenterButton.Command.Should().BeSameAs(mainVm.Activity.OpenCommand);
+                window.ActivityOverlay.Visibility.Should().Be(Visibility.Collapsed);
+
+                mainVm.Activity.IsOpen = true;
+                Pump(window);
+                window.ActivityOverlay.Visibility.Should().Be(Visibility.Visible);
+                window.HandleShellShortcut(Key.D3, ModifierKeys.Control).Should().BeFalse("a modal is up");
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeFalse("the guide never opens over it");
+
+                window.HandleShellShortcut(Key.Escape, ModifierKeys.None).Should().BeTrue();
+                mainVm.Activity.IsOpen.Should().BeFalse();
+                Pump(window);
+                window.ActivityOverlay.Visibility.Should().Be(Visibility.Collapsed);
+                window.HandleShellShortcut(Key.Escape, ModifierKeys.None).Should().BeFalse("nothing left to close");
+            });
+        }
+        finally
+        {
+            host.On(_ => CloseForReal(window));
+        }
+    }
+
+    /// <summary>1.11.0: Ctrl+P opens the palette (focus in its search box), blocks the other shortcuts, toggles
+    /// with Ctrl+P, closes on Esc, never opens over another modal, and the arrows/Enter drive the list.</summary>
+    [Fact]
+    public void CtrlP_palette_opens_focuses_search_runs_with_Enter_and_closes_on_Esc()
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var s = Build(new ReleaseHandler());
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, new ToastService());
+                var mainVm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                var ran = new List<string>();
+                mainVm.Palette.Commands = () =>
+                [
+                    new PaletteEntry("Alpha", "Page", () => ran.Add("alpha")),
+                    new PaletteEntry("Beta", "Page", () => ran.Add("beta")),
+                ];
+                window = new MainWindow(mainVm, new Pages(), s.Settings, s.Steam)
+                {
+                    Width = 760,
+                    Height = 560,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                window.HandleShellShortcut(Key.P, ModifierKeys.Control).Should().BeTrue();
+                Pump(window);
+                mainVm.Palette.IsOpen.Should().BeTrue();
+                window.PaletteOverlay.Visibility.Should().Be(Visibility.Visible);
+                window.PaletteOverlay.PaletteSearchBox.IsKeyboardFocusWithin.Should().BeTrue("typing goes straight to the search");
+                window.HandleShellShortcut(Key.D3, ModifierKeys.Control).Should().BeFalse("a modal is up");
+
+                PressKey(window.PaletteOverlay.PaletteSearchBox, Key.Down);
+                mainVm.Palette.Selected!.Title.Should().Be("Beta");
+                PressKey(window.PaletteOverlay.PaletteSearchBox, Key.Enter);
+                ran.Should().Equal("beta");
+                mainVm.Palette.IsOpen.Should().BeFalse();
+
+                window.HandleShellShortcut(Key.P, ModifierKeys.Control).Should().BeTrue();
+                window.HandleShellShortcut(Key.P, ModifierKeys.Control).Should().BeTrue("Ctrl+P again closes it");
+                mainVm.Palette.IsOpen.Should().BeFalse();
+
+                window.HandleShellShortcut(Key.P, ModifierKeys.Control).Should().BeTrue();
+                window.HandleShellShortcut(Key.Escape, ModifierKeys.None).Should().BeTrue();
+                mainVm.Palette.IsOpen.Should().BeFalse();
+
+                mainVm.Activity.IsOpen = true;
+                window.HandleShellShortcut(Key.P, ModifierKeys.Control).Should().BeFalse("never over another modal");
+                mainVm.Palette.IsOpen.Should().BeFalse();
+                mainVm.Activity.IsOpen = false;
+            });
+        }
+        finally
+        {
+            host.On(_ => CloseForReal(window));
+        }
+
+        static void PressKey(UIElement source, Key key) =>
+            source.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(source), 0, key)
+            {
+                RoutedEvent = Keyboard.PreviewKeyDownEvent,
+            });
+    }
+
+    /// <summary>1.11.0 H2: modal priority prevents stacking Activity over Shortcuts and closing Shortcuts behind Activity/Palette.</summary>
+    [Fact]
+    public void Shell_modal_priority_blocks_activity_over_shortcuts_and_F1_behind_top_modals()
+    {
+        Directory.CreateDirectory(_root);
+        MainWindow? window = null;
+        try
+        {
+            host.On(_ =>
+            {
+                var s = Build(new ReleaseHandler());
+                var onboarding = new OnboardingViewModel(s.Auth, s.Cache, s.Settings, null!, s.Steam, null!, new ToastService());
+                var mainVm = new MainViewModel(s.Auth, s.Steam, onboarding, s.Settings);
+                window = new MainWindow(mainVm, new Pages(), s.Settings, s.Steam)
+                {
+                    Width = 760,
+                    Height = 560,
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -20000,
+                    Top = -20000,
+                    ShowActivated = false,
+                    ShowInTaskbar = false,
+                };
+                window.Show();
+                Pump(window);
+
+                mainVm.OpenKeyboardShortcutsCommand.Execute(null);
+                mainVm.IsKeyboardShortcutsOpen.Should().BeTrue();
+
+                mainVm.Activity.OpenCommand.Execute(null);
+                mainVm.Activity.IsOpen.Should().BeFalse("Activity Center must not stack over the open F1 shortcuts guide");
+
+                mainVm.Activity.IsOpen = true;
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeFalse("F1 must not close shortcuts behind Activity Center");
+                mainVm.IsKeyboardShortcutsOpen.Should().BeTrue();
+                mainVm.Activity.IsOpen = false;
+
+                mainVm.Palette.IsOpen = true;
+                window.HandleShellShortcut(Key.F1, ModifierKeys.None).Should().BeFalse("F1 must not close shortcuts behind Palette");
+                mainVm.IsKeyboardShortcutsOpen.Should().BeTrue();
+
+                mainVm.Onboarding.IsOpen = true;
+                window.HandleShellShortcut(Key.P, ModifierKeys.Control).Should().BeFalse("Ctrl+P must not close Palette while Onboarding is above it");
+                mainVm.Palette.IsOpen.Should().BeTrue();
+                mainVm.Onboarding.IsOpen = false;
+                mainVm.Palette.IsOpen = false;
+                mainVm.CloseKeyboardShortcutsCommand.Execute(null);
+            });
+        }
+        finally
+        {
+            host.On(_ => CloseForReal(window));
+        }
+    }
+
+    /// <summary>1.11.0: the F1 guide lists Ctrl+P, localized, in the compiled BAML.</summary>
+    [Fact]
+    public void KeyboardShortcutsOverlay_lists_the_CtrlP_palette()
+    {
+        string xaml = File.ReadAllText(Path.Combine(Ui111.RepoRoot(), "src", "LuaToolsGui", "Views", "KeyboardShortcutsOverlay.xaml"));
+        xaml.Should().Contain("Text=\"Ctrl+P\"").And.Contain("Strings.Shortcuts_Palette");
+        host.On(_ =>
+        {
+            var overlay = CompiledBaml.LoadView("Views/KeyboardShortcutsOverlay.xaml");
+            overlay.FindName("PaletteShortcutRow").Should().NotBeNull();
+        });
+    }
+
     /// <summary>1.10.0: the F1 guide lists Ctrl+V (paste files on Add), localized, in the compiled BAML.</summary>
     [Theory]
     [InlineData("en")]

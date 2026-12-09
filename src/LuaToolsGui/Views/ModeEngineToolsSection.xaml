@@ -1,0 +1,150 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.ModeEngineToolsSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:EngineToolsViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- 1.11.0: Extensions > Mode, under the AmethystTool card. Log level ([log] level only) and the offline,
+         read-only sandbox compatibility check of every installed lua. -->
+    <Border
+        x:Name="Root"
+        Margin="{DynamicResource SpaceTop12}"
+        Padding="{DynamicResource SpaceNone}"
+        Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <Grid x:Name="LogLevelRow" Margin="{DynamicResource SpaceAll16}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border VerticalAlignment="Top" Style="{StaticResource RowIconTileStyle}">
+                    <ui:SymbolIcon
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="{StaticResource AccentBrush}"
+                        Symbol="DocumentText24" />
+                </Border>
+                <StackPanel
+                    Grid.Column="1"
+                    Margin="{DynamicResource SpaceLeft12}"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        Style="{StaticResource TextBodyStrong}"
+                        Text="{x:Static res:Strings.Engine_LogLevel_Label}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Margin="{DynamicResource SpaceTop4}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{x:Static res:Strings.Engine_LogLevel_Hint}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="LogLevelStatusLine"
+                        Margin="{DynamicResource SpaceTop8}"
+                        AutomationProperties.LiveSetting="Polite"
+                        Text="{Binding LogLevelStatus}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding LogLevelStatus, Converter={StaticResource NullToCollapsed}}">
+                        <TextBlock.Style>
+                            <Style BasedOn="{StaticResource TextCaption}" TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding LogLevelFailed}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+                <ComboBox
+                    x:Name="LogLevelBox"
+                    Grid.Column="2"
+                    MinWidth="120"
+                    Margin="{DynamicResource SpaceLeft12}"
+                    VerticalAlignment="Center"
+                    AutomationProperties.HelpText="{x:Static res:Strings.Engine_LogLevel_Hint}"
+                    AutomationProperties.Name="{x:Static res:Strings.Engine_LogLevel_Label}"
+                    IsEnabled="{Binding CanEditLogLevel}"
+                    ItemsSource="{Binding LogLevels}"
+                    SelectedItem="{Binding SelectedLogLevel, Mode=TwoWay}" />
+            </Grid>
+
+            <Separator />
+
+            <Grid x:Name="SandboxRow" Margin="{DynamicResource SpaceAll16}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border VerticalAlignment="Top" Style="{StaticResource RowIconTileStyle}">
+                    <ui:SymbolIcon
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="{StaticResource AccentBrush}"
+                        Symbol="ShieldCheckmark24" />
+                </Border>
+                <StackPanel
+                    Grid.Column="1"
+                    Margin="{DynamicResource SpaceLeft12}"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        Style="{StaticResource TextBodyStrong}"
+                        Text="{x:Static res:Strings.Engine_Scan_Label}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Margin="{DynamicResource SpaceTop4}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{x:Static res:Strings.Engine_Scan_Hint}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="ScanSummaryLine"
+                        Margin="{DynamicResource SpaceTop8}"
+                        AutomationProperties.LiveSetting="Polite"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        Style="{StaticResource TextCaption}"
+                        Text="{Binding ScanSummary}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding ScanSummary, Converter={StaticResource NullToCollapsed}}" />
+                    <ItemsControl x:Name="FlaggedList" ItemsSource="{Binding Flagged}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:SandboxScanItem}">
+                                <Border
+                                    Margin="{DynamicResource SpaceTop4}"
+                                    Padding="{DynamicResource SpaceAll8}"
+                                    Background="{StaticResource WarningTintBrush}"
+                                    CornerRadius="{DynamicResource RadiusMedium}">
+                                    <StackPanel>
+                                        <TextBlock Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding AppIdText}" />
+                                        <TextBlock
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding Reason}"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <ui:Button
+                    x:Name="SandboxScanButton"
+                    Grid.Column="2"
+                    Margin="{DynamicResource SpaceLeft12}"
+                    VerticalAlignment="Top"
+                    AutomationProperties.HelpText="{x:Static res:Strings.Engine_Scan_Hint}"
+                    Command="{Binding ScanCommand}"
+                    Content="{x:Static res:Strings.Engine_Scan_Action}"
+                    Icon="{ui:SymbolIcon ShieldCheckmark24}" />
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

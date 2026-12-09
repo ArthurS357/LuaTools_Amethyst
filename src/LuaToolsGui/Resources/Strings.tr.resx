@@ -1109,4 +1109,94 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool dosyaları mevcut ancak tools/ içindeki bakım araçları eksik: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Oyunlar</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Oyun arayın ve ekleyin, etkin indirmeleri takip edin ve yüklü kütüphanenizi yönetin.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Kasa</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Kasada ad veya AppID ile ara</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Kasayı yeniden yükle</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Arşivlenen</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Eksiksiz</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Yalnızca .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>eksiksiz ({0} manifest)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>arşivlendi</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>yüklü</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>kaydedildi {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>{1} paketten {0} gösteriliyor, {2} arşivlendi</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>Çevrimdışı kasa kapalı. Doldurmak için Ayarlar, Yedekleme ve Bakım altında manifest yedeklemesini açın.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>Kasa boş. Manifest yedeklemesi açıkken yüklediğiniz her oyun buraya kaydedilir.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Bu arama ve filtreyle eşleşen paket yok.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Yeniden yükle</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Yüklü lua değiştirilsin mi?</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} yüklü. Yeniden yükleme, mevcut lua ve manifestleri kasada saklanan doğrulanmış kopyayla değiştirir.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Tüm oyunların kayıtlarını yedekle</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Yüklü her oyunun kayıtlarını kayıt yedekleme klasörünüze sıkıştırır. Kayıt dosyası kullanımda olan oyunlar atlanır ve sonuçta listelenir.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Tüm kayıtları yedekle</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Toplu yedeklemeyi iptal et</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} / {1} oyun</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Kayıtlar yedeklendi: {0} oyun kaydedildi, {1} kayıtsız, {2} atlandı (dosya kullanımda), {3} başarısız.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Toplu yedekleme iptal edildi: {0} oyun kaydedildi, {1} kayıtsız, {2} atlandı (dosya kullanımda), {3} başarısız. Tamamlanan yedekler korundu.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Son kayıt yedeği: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Henüz kayıt yedeği yok</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Değişikliklerden önce anlık görüntü</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Bir düzeltme uygulanmadan veya Depolar ön ayarı değiştirilmeden önce oyunun kayıtlarını yedekler ve mevcut lua'nın bir kopyasını Depolar'da tutar.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Anlık görüntü {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>Bu değişiklikten önceki anlık görüntü tamamlanamadı. Değişiklik yapıldı; ayrıntılar için günlüğe bakın.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>KAYITLAR VE ETKİNLİK</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Etkinlik Merkezi</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Son yedeklemeler, yüklemeler, kaldırmalar, sağlık taramaları ve kaynak hataları, temizlenmiş tanılama dışa aktarımıyla.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Etkinlik Merkezini aç</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Yedekler</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Yüklemeler</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Kaldırmalar</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Sağlık</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Hatalar</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>Günlükte bu türde yakın tarihli etkinlik yok.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} olay</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Zaman çizelgesini yeniden yükle</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Etkinlik Merkezini kapat</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Tanılamayı dışa aktar</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Son günlükle yerel bir .txt kaydeder. Profil yolları, belirteçler, anahtarlar ve çerezler kaldırılır. Hiçbir şey gönderilmez.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Tanılama şuraya kaydedildi: {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Tanılama kaydedilemedi: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Karşılaştır</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>Seçili ön ayarı etkin lua ile karşılaştır</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Kasa kopyasıyla karşılaştır</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Etkin lua'yı manifest kasasındaki doğrulanmış kopyayla karşılaştır</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Etkin lua ile {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>kasa kopyası</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Fark yok: aynı depolar, DLC'ler ve kilitli manifestler.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>{0} eklendi, {1} kaldırıldı, {2} kilitli manifest değişti</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Eklendi: yalnızca karşılaştırılan kopyada. Kaldırıldı: yalnızca etkin lua'da.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Depo</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Kilitli manifest</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Eklendi</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Kaldırıldı</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Değişti</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Karşılaştırmayı kapat</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Bu oyun için doğrulanmış kasa kopyası yok.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Motor günlük düzeyi</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>amethysttool.toml içine yalnızca [log] level yazar. debug ve trace daha büyük günlükler oluşturur. Uygulamak için Steam'i yeniden başlatın.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Günlük düzeyi {0} olarak ayarlandı. Uygulamak için Steam'i yeniden başlatın.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Günlük düzeyi ayarlanamadı: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Önce AmethystTool'u yükleyin: düzenlenecek amethysttool.toml yok.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Sandbox uyumluluğunu denetle (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Yüklü her .lua'yı motorun sandbox kurallarıyla çevrimdışı okur. Hiçbir şey değiştirilmez.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Denetle</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>{0} sorunsuz, {1} işaretli</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Yüklü .lua bulunamadı.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>okunamadı</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Komut paleti</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Bir sayfa, eylem veya oyun yazın</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Hareket için oklar, çalıştırmak için Enter, kapatmak için Esc</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Eşleşme yok.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Sayfa</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Eylem</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>Oyunlar &gt; Yönet içinde aç</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>Depolar içinde aç</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Manifestleri yedekle</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Kasa bütünlüğünü doğrula</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Sağlık taraması çalıştır</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>Oyunlar başlığını gizle veya göster</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Komut paletini aç</value></data>
 </root>

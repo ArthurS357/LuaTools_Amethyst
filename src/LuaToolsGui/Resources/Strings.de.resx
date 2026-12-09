@@ -1109,4 +1109,94 @@ Es werden nur die aktiven .lua-Dateien aus Steam\config\stplug-in gelöscht. {1}
   <data name="Health_Check_Engine_ToolsMissingWarning" xml:space="preserve"><value>AmethystTool-Nutzdaten sind vorhanden, aber Wartungstools in tools/ fehlen: {0}</value></data>
   <data name="Nav_Games" xml:space="preserve"><value>Spiele</value></data>
   <data name="Games_Subtitle" xml:space="preserve"><value>Spiele suchen und hinzufügen, aktive Downloads verfolgen und die installierte Bibliothek verwalten.</value></data>
+  <data name="Nav_Vault" xml:space="preserve"><value>Tresor</value></data>
+  <data name="Vault_SearchPlaceholder" xml:space="preserve"><value>Tresor nach Name oder AppID durchsuchen</value></data>
+  <data name="Vault_Refresh" xml:space="preserve"><value>Tresor neu laden</value></data>
+  <data name="Vault_Filter_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Vault_Filter_Archived" xml:space="preserve"><value>Archiviert</value></data>
+  <data name="Vault_Filter_Complete" xml:space="preserve"><value>Vollständig</value></data>
+  <data name="Vault_Filter_LuaOnly" xml:space="preserve"><value>Nur .lua</value></data>
+  <data name="Vault_Kind_Complete" xml:space="preserve"><value>vollständig ({0} Manifeste)</value></data>
+  <data name="Vault_State_Archived" xml:space="preserve"><value>archiviert</value></data>
+  <data name="Vault_State_Installed" xml:space="preserve"><value>installiert</value></data>
+  <data name="Vault_Updated" xml:space="preserve"><value>gespeichert {0}</value></data>
+  <data name="Vault_Summary" xml:space="preserve"><value>{0} von {1} Paketen angezeigt, {2} archiviert</value></data>
+  <data name="Vault_NotConfigured" xml:space="preserve"><value>Der Offline-Tresor ist aus. Aktiviere die Manifest-Sicherung unter Einstellungen, Backups &amp; Wartung, um ihn zu füllen.</value></data>
+  <data name="Vault_Empty" xml:space="preserve"><value>Der Tresor ist leer. Solange die Manifest-Sicherung aktiv ist, wird jedes installierte Spiel hier gespeichert.</value></data>
+  <data name="Vault_NoMatches" xml:space="preserve"><value>Kein Paket passt zu dieser Suche und diesem Filter.</value></data>
+  <data name="Vault_Reinstall" xml:space="preserve"><value>Neu installieren</value></data>
+  <data name="Vault_Overwrite_Title" xml:space="preserve"><value>Installiertes lua ersetzen?</value></data>
+  <data name="Vault_Overwrite_Body" xml:space="preserve"><value>{0} ist installiert. Eine Neuinstallation ersetzt das aktuelle lua und die Manifeste durch die geprüfte Kopie aus dem Tresor.</value></data>
+  <data name="SaveBatch_Title" xml:space="preserve"><value>Spielstände aller Spiele sichern</value></data>
+  <data name="SaveBatch_Hint" xml:space="preserve"><value>Packt die Spielstände jedes installierten Spiels in deinen Spielstand-Sicherungsordner. Spiele mit einer gerade benutzten Spielstanddatei werden übersprungen und im Ergebnis aufgeführt.</value></data>
+  <data name="SaveBatch_Action" xml:space="preserve"><value>Alle Spielstände sichern</value></data>
+  <data name="SaveBatch_Cancel" xml:space="preserve"><value>Sammelsicherung abbrechen</value></data>
+  <data name="SaveBatch_Progress" xml:space="preserve"><value>{0} von {1} Spielen</value></data>
+  <data name="SaveBatch_Done" xml:space="preserve"><value>Spielstände gesichert: {0} Spiele gesichert, {1} ohne Spielstände, {2} übersprungen (Datei in Benutzung), {3} fehlgeschlagen.</value></data>
+  <data name="SaveBatch_Cancelled" xml:space="preserve"><value>Sammelsicherung abgebrochen: {0} Spiele gesichert, {1} ohne Spielstände, {2} übersprungen (Datei in Benutzung), {3} fehlgeschlagen. Fertige Sicherungen wurden behalten.</value></data>
+  <data name="Manage_LastSaveBackup" xml:space="preserve"><value>Letzte Spielstand-Sicherung: {0}</value></data>
+  <data name="Manage_LastSaveBackup_None" xml:space="preserve"><value>Noch keine Spielstand-Sicherung</value></data>
+  <data name="Snapshot_Setting" xml:space="preserve"><value>Snapshot vor Änderungen</value></data>
+  <data name="Snapshot_Setting_Hint" xml:space="preserve"><value>Bevor ein Fix angewendet oder ein Depots-Preset gewechselt wird, werden die Spielstände gesichert und eine Kopie des aktuellen lua in Depots behalten.</value></data>
+  <data name="Snapshot_Label" xml:space="preserve"><value>Snapshot {0}</value></data>
+  <data name="Snapshot_Failed" xml:space="preserve"><value>Der Snapshot vor dieser Änderung konnte nicht abgeschlossen werden. Die Änderung wurde ausgeführt; Details stehen im Log.</value></data>
+  <data name="Safety_Title" xml:space="preserve"><value>SPIELSTÄNDE UND AKTIVITÄT</value></data>
+  <data name="Activity_Title" xml:space="preserve"><value>Aktivitätszentrale</value></data>
+  <data name="Activity_Subtitle" xml:space="preserve"><value>Letzte Sicherungen, Installationen, Entfernungen, Integritätsprüfungen und Quellfehler, mit bereinigtem Diagnose-Export.</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Aktivitätszentrale öffnen</value></data>
+  <data name="Activity_Filter_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Activity_Filter_Backups" xml:space="preserve"><value>Sicherungen</value></data>
+  <data name="Activity_Filter_Installs" xml:space="preserve"><value>Installationen</value></data>
+  <data name="Activity_Filter_Removals" xml:space="preserve"><value>Entfernungen</value></data>
+  <data name="Activity_Filter_Health" xml:space="preserve"><value>Integrität</value></data>
+  <data name="Activity_Filter_Errors" xml:space="preserve"><value>Fehler</value></data>
+  <data name="Activity_Empty" xml:space="preserve"><value>Keine aktuelle Aktivität dieser Art im Log.</value></data>
+  <data name="Activity_Count" xml:space="preserve"><value>{0} Ereignisse</value></data>
+  <data name="Activity_Refresh" xml:space="preserve"><value>Zeitleiste neu laden</value></data>
+  <data name="Activity_Close" xml:space="preserve"><value>Aktivitätszentrale schließen</value></data>
+  <data name="Activity_Export" xml:space="preserve"><value>Diagnose exportieren</value></data>
+  <data name="Activity_Export_Hint" xml:space="preserve"><value>Speichert eine lokale .txt mit dem aktuellen Log. Profilpfade, Tokens, Schlüssel und Cookies werden entfernt. Nichts wird gesendet.</value></data>
+  <data name="Activity_Exported" xml:space="preserve"><value>Diagnose gespeichert unter {0}</value></data>
+  <data name="Activity_ExportFailed" xml:space="preserve"><value>Diagnose konnte nicht gespeichert werden: {0}</value></data>
+  <data name="Compare_Action" xml:space="preserve"><value>Vergleichen</value></data>
+  <data name="Compare_Action_Hint" xml:space="preserve"><value>Gewähltes Preset mit dem aktiven lua vergleichen</value></data>
+  <data name="Compare_Vault" xml:space="preserve"><value>Mit Tresor-Kopie vergleichen</value></data>
+  <data name="Compare_Vault_Hint" xml:space="preserve"><value>Aktives lua mit der geprüften Kopie im Manifest-Tresor vergleichen</value></data>
+  <data name="Compare_Header" xml:space="preserve"><value>Aktives lua vs. {0}</value></data>
+  <data name="Compare_VaultLabel" xml:space="preserve"><value>Tresor-Kopie</value></data>
+  <data name="Compare_Identical" xml:space="preserve"><value>Keine Unterschiede: gleiche Depots, DLCs und fixierte Manifeste.</value></data>
+  <data name="Compare_Summary" xml:space="preserve"><value>{0} hinzugefügt, {1} entfernt, {2} fixierte Manifeste geändert</value></data>
+  <data name="Compare_Legend" xml:space="preserve"><value>Hinzugefügt: nur in der verglichenen Kopie. Entfernt: nur im aktiven lua.</value></data>
+  <data name="Compare_Kind_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Compare_Kind_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Compare_Kind_Pin" xml:space="preserve"><value>Fixiertes Manifest</value></data>
+  <data name="Compare_Added" xml:space="preserve"><value>Hinzugefügt</value></data>
+  <data name="Compare_Removed" xml:space="preserve"><value>Entfernt</value></data>
+  <data name="Compare_Changed" xml:space="preserve"><value>Geändert</value></data>
+  <data name="Compare_Close" xml:space="preserve"><value>Vergleich schließen</value></data>
+  <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Keine geprüfte Tresor-Kopie für dieses Spiel.</value></data>
+  <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Log-Stufe der Engine</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Schreibt nur [log] level in amethysttool.toml. debug und trace erzeugen größere Logs. Steam neu starten, um es anzuwenden.</value></data>
+  <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Log-Stufe auf {0} gesetzt. Steam neu starten, um es anzuwenden.</value></data>
+  <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Log-Stufe konnte nicht gesetzt werden: {0}</value></data>
+  <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Installiere zuerst AmethystTool: Es gibt keine amethysttool.toml zum Bearbeiten.</value></data>
+  <data name="Engine_Scan_Label" xml:space="preserve"><value>Sandbox-Kompatibilität prüfen (v1.8.3)</value></data>
+  <data name="Engine_Scan_Hint" xml:space="preserve"><value>Liest jedes installierte .lua offline mit den Sandbox-Regeln der Engine. Nichts wird geändert.</value></data>
+  <data name="Engine_Scan_Action" xml:space="preserve"><value>Prüfen</value></data>
+  <data name="Engine_Scan_Summary" xml:space="preserve"><value>{0} OK, {1} markiert</value></data>
+  <data name="Engine_Scan_None" xml:space="preserve"><value>Kein installiertes .lua gefunden.</value></data>
+  <data name="Engine_Scan_Unreadable" xml:space="preserve"><value>nicht lesbar</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Befehlspalette</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Seite, Aktion oder Spiel eingeben</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Pfeiltasten zum Bewegen, Enter zum Ausführen, Esc zum Schließen</value></data>
+  <data name="Palette_Empty" xml:space="preserve"><value>Keine Treffer.</value></data>
+  <data name="Palette_Kind_Page" xml:space="preserve"><value>Seite</value></data>
+  <data name="Palette_Kind_Action" xml:space="preserve"><value>Aktion</value></data>
+  <data name="Palette_Game_Manage" xml:space="preserve"><value>In Spiele &gt; Verwalten öffnen</value></data>
+  <data name="Palette_Game_Depots" xml:space="preserve"><value>In Depots öffnen</value></data>
+  <data name="Palette_Action_ManifestBackup" xml:space="preserve"><value>Manifeste sichern</value></data>
+  <data name="Palette_Action_VerifyVault" xml:space="preserve"><value>Tresor-Integrität prüfen</value></data>
+  <data name="Palette_Action_HealthScan" xml:space="preserve"><value>Integritätsprüfung starten</value></data>
+  <data name="Palette_Action_ToggleHeader" xml:space="preserve"><value>Kopfbereich von Spiele aus- oder einblenden</value></data>
+  <data name="Shortcuts_Palette" xml:space="preserve"><value>Befehlspalette öffnen</value></data>
 </root>

@@ -1,0 +1,147 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.BuildsCompareOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:views="clr-namespace:LuaToolsGui.Views"
+    xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:LuaCompareViewModel}"
+    TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <!-- Scrim + centered modal over the Depots detail: active lua vs a preset or the vault copy. Read-only. -->
+    <Grid x:Name="Root" Background="{StaticResource ScrimBrush}">
+        <Border Background="Transparent" MouseLeftButtonUp="Scrim_Click" />
+        <Border
+            x:Name="DialogCard"
+            MaxWidth="680"
+            MaxHeight="600"
+            Margin="{DynamicResource SpaceAll24}"
+            Padding="{DynamicResource SpaceAll24}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
+            AutomationProperties.Name="{Binding Header}"
+            Background="{StaticResource SurfaceOverlayBrush}"
+            BorderBrush="{StaticResource BorderDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="{DynamicResource RadiusLarge}"
+            views:ModalFocus.IsModal="True">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0">
+                    <ui:Button
+                        x:Name="CloseCompareButton"
+                        AutomationProperties.Name="{x:Static res:Strings.Compare_Close}"
+                        Command="{Binding CloseCommand}"
+                        DockPanel.Dock="Right"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        Style="{StaticResource IconButtonStyle}"
+                        ToolTip="{x:Static res:Strings.Compare_Close}" />
+                    <StackPanel>
+                        <TextBlock
+                            x:Name="CompareHeader"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            Style="{StaticResource TextSubtitle}"
+                            Text="{Binding Header}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            x:Name="CompareSummary"
+                            Margin="{DynamicResource SpaceTop4}"
+                            AutomationProperties.LiveSetting="Polite"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{Binding Summary}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Margin="{DynamicResource SpaceTop4}"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Style="{StaticResource TextCaption}"
+                            Text="{x:Static res:Strings.Compare_Legend}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding IsIdentical, Converter={StaticResource InverseBoolToVis}}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <ItemsControl
+                    x:Name="CompareList"
+                    Grid.Row="1"
+                    Margin="{DynamicResource SpaceTop12}"
+                    AutomationProperties.Name="{Binding Header}"
+                    ItemsSource="{Binding Rows}"
+                    ScrollViewer.CanContentScroll="True"
+                    VirtualizingPanel.IsVirtualizing="True"
+                    VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ItemsControl.Template>
+                        <ControlTemplate TargetType="ItemsControl">
+                            <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto">
+                                <ItemsPresenter />
+                            </ScrollViewer>
+                        </ControlTemplate>
+                    </ItemsControl.Template>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:LuaCompareRowViewModel}">
+                            <Border Margin="{DynamicResource SpaceBottom8}" Padding="{DynamicResource SpaceAll8}" CornerRadius="{DynamicResource RadiusMedium}">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="{StaticResource WarningTintBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsAdded}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource SuccessTintBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsRemoved}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource AlertTintBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel MinWidth="130" Margin="{DynamicResource SpaceRight12}">
+                                        <TextBlock
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding ChangeLabel}" />
+                                        <TextBlock
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding KindLabel}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding IdText}" />
+                                        <TextBlock
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding Name}"
+                                            TextWrapping="Wrap"
+                                            Visibility="{Binding Name, Converter={StaticResource NullToCollapsed}}" />
+                                        <TextBlock
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Style="{StaticResource TextCaption}"
+                                            Text="{Binding Detail}"
+                                            TextWrapping="Wrap"
+                                            Visibility="{Binding Detail, Converter={StaticResource NullToCollapsed}}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

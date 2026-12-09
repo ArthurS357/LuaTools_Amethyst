@@ -113,6 +113,18 @@
                                 </Border>
                             </StackPanel>
                         </RadioButton>
+                        <RadioButton
+                            x:Name="TabVault"
+                            AutomationProperties.Name="{Binding VaultTabLabel}"
+                            GroupName="GamesHubTabs"
+                            IsChecked="{Binding IsVaultTab, Mode=TwoWay}"
+                            Style="{StaticResource TabBarItemStyle}"
+                            ToolTip="{Binding VaultTabLabel}">
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon FontSize="{DynamicResource FontSizeBody}" Symbol="Archive24" />
+                                <TextBlock Margin="{DynamicResource SpaceLeft8}" Text="{x:Static res:Strings.Nav_Vault}" />
+                            </StackPanel>
+                        </RadioButton>
                     </WrapPanel>
                 </Border>
             </StackPanel>
@@ -122,6 +134,7 @@
             <Border x:Name="AddHost" Visibility="{Binding IsAddTab, Converter={StaticResource BoolToVis}}" />
             <Border x:Name="ManageHost" Visibility="{Binding IsManageTab, Converter={StaticResource BoolToVis}}" />
             <Border x:Name="DownloadsHost" Visibility="{Binding IsDownloadsTab, Converter={StaticResource BoolToVis}}" />
+            <Border x:Name="VaultHost" Visibility="{Binding IsVaultTab, Converter={StaticResource BoolToVis}}" />
         </Grid>
     </Grid>
 </UserControl>

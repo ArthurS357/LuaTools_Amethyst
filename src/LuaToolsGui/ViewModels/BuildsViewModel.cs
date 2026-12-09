@@ -351,8 +351,10 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         ActiveGame = value;
     }
 
-    partial void OnActiveGameChanged(LuaTileViewModel? value)
+    partial void OnActiveGameChanged(LuaTileViewModel? oldValue, LuaTileViewModel? newValue)
     {
+        if (oldValue?.AppId != newValue?.AppId)
+            Comparison.Close();
         CancelEdit();
         IsRenaming = false;
         IsDepotPickerOpen = false;
@@ -366,7 +368,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         DepotSearchText = "";
         RefreshVariants();
         _ = LoadDepotsAsync();
-        _ = ResolveActiveGameInstallDirAsync(value);
+        _ = ResolveActiveGameInstallDirAsync(newValue);
     }
 
     private async Task ResolveActiveGameInstallDirAsync(LuaTileViewModel? game)
@@ -402,6 +404,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     private void BackToGrid()
     {
         if (IsRemoving) return;
+        Comparison.Close();
         IsDepotPickerOpen = false;
         DepotDownloadError = null;
         DepotDownloadDone = null;
@@ -897,6 +900,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     [NotifyPropertyChangedFor(nameof(CanApply))]
     [NotifyPropertyChangedFor(nameof(CanDelete))]
     [NotifyPropertyChangedFor(nameof(CanRename))]
+    [NotifyPropertyChangedFor(nameof(CanCompare))]
     private VariantRowViewModel? _selectedVariant;
 
     /// <summary>Set while a depot switch rebuilds the variant list, so the reselection it causes doesn't
@@ -928,6 +932,36 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     public bool CanApply => SelectedVariant is { IsActive: false };
     public bool CanDelete => SelectedVariant is { IsActive: false };
     public bool CanRename => SelectedVariant is not null;
+    public bool CanCompare => SelectedVariant is { IsActive: false };
+
+    /// <summary>1.11.0 comparator overlay (active lua vs a preset or the vault copy).</summary>
+    public LuaCompareViewModel Comparison { get; } = new();
+
+    /// <summary>The verified vault copy of a game's lua, or null. Set by the app when the manifest vault exists;
+    /// <see cref="HasVaultCompare"/> hides the vault button otherwise.</summary>
+    public Func<long, string?>? ReadVaultLua { get; set; }
+    public bool HasVaultCompare => ReadVaultLua is not null;
+
+    [RelayCommand]
+    private void CompareSelected()
+    {
+        if (ActiveGame is not { } game || SelectedVariant is not { IsActive: false } variant) return;
+        Comparison.Open(variant.Label, _vault.ReadLiveText(game.AppId), _vault.ReadText(game.AppId, variant.Hash), game.AppId);
+    }
+
+    [RelayCommand]
+    private async Task CompareVaultAsync()
+    {
+        if (ActiveGame is not { } game || ReadVaultLua is not { } read) return;
+        string? copy = await Task.Run(() => read(game.AppId));
+        if (ActiveGame?.AppId != game.AppId) return;
+        if (copy is null)
+        {
+            _toast.Show(game.Name, Resources.Strings.Compare_NoVaultCopy, error: true);
+            return;
+        }
+        Comparison.Open(Resources.Strings.Compare_VaultLabel, _vault.ReadLiveText(game.AppId), copy, game.AppId);
+    }
 
     [ObservableProperty] private string? _latestBuildLabel;
 
@@ -1032,12 +1066,19 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         return editBase is not null && stored.Any(v => v.Hash == editBase) ? editBase : liveHash;
     }
 
+    /// <summary>Set by App (1.11.0): the optional snapshot of saves + live lua taken before a preset is applied
+    /// (<see cref="Services.Backups.ChangeSnapshot.TakeAsync"/>). False = the snapshot failed; the switch still runs.</summary>
+    public Func<long, string, string, CancellationToken, Task<bool>>? TakeSnapshot { get; set; }
+
     /// <summary>Copy the selected variant over stplug-in\&lt;appid&gt;.lua, then offer a Steam restart.</summary>
     [RelayCommand]
-    private void Apply()
+    private async Task ApplyAsync()
     {
         if (ActiveGame is not { } game || SelectedVariant?.Variant is not { } variant) return;
 
+        if (TakeSnapshot is { } snapshot && !await snapshot(game.AppId, game.Name, "depots preset switch", CancellationToken.None))
+            _toast.Show(game.Name, Resources.Strings.Snapshot_Failed, error: true);
+        // The snapshot awaited: the selection may have moved meanwhile, and the switch is for what was clicked.
         if (!_vault.Apply(game.AppId, variant))
         {
             _toast.Show(Resources.Strings.Builds_Title, Resources.Strings.Builds_Apply_Failed, error: true);
