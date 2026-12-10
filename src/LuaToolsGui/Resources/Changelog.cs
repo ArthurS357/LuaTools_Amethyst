@@ -30,14 +30,16 @@ public static class Changelog
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
         new("1.11.0", "2026-12-09",
-            "Internal build: an offline vault browser, batch save backups, an Activity Center, a Depots comparator, engine tools and a Ctrl+P command palette.",
+            "Public release: everything since 1.10.5 (the 1.10.6 to 1.10.8 internal builds): the AmethystTool v1.8.3 engine, one Games hub, an offline vault browser, batch save backups, an Activity Center, a Depots comparator, engine tools and a Ctrl+P command palette.",
             [
+                "Last big feature release: from here on LuaTools Amethyst is in maintenance and gets only bug, security and Steam compatibility fixes.",
                 "Vault: a fourth Games tab lists every package in your offline manifest vault, with search, filters (archived, complete, lua only) and one-click reinstall that asks before replacing a lua that is already installed.",
                 "Saves: back up the saves of every installed game at once from Manage or Settings, see when a game's saves were last backed up, and turn on Snapshot before changes to back up saves and keep the current lua before a Fix or a Depots preset switch.",
                 "Activity Center: a title bar button opens a timeline of recent backups, installs, removals, health scans and errors with a category filter, and exports a sanitized diagnostic .txt that stays on your computer.",
                 "Depots: Compare shows what a preset or your vault copy adds, removes or changes against the active lua, and Esc closes it before leaving the game.",
                 "Mode: choose the engine log level (info, debug or trace), written only to [log] level in amethysttool.toml, and check every installed lua against the v1.8.3 sandbox offline.",
                 "Ctrl+P opens a command palette for pages, quick actions and installed games (Manage or Depots), driven by the arrows, Enter and Esc.",
+                "Final checks: a game whose saves fail no longer stops the batch, the Activity Center files per-game failures under Errors, the Vault tab reads the vault when Ctrl+P opens it, and an engine log level the selector does not offer is shown as the file has it.",
                 "No new network request.",
             ]),
         new("1.10.8", "2026-12-09",

@@ -19,8 +19,9 @@ public static partial class ActivityLog
     [GeneratedRegex(@"^\[(?<when>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})\] (?<msg>.+)$")]
     private static partial Regex LineRegex();
 
-    /// <summary>"failed", "refused" or "threw" as an outcome, not as a counter ("0 failed, 6 without ...").</summary>
-    [GeneratedRegex(@"^WARN\b|(?<!\d )\b(?:failed|refused|REFUSED|threw)\b|\bcould not\b", RegexOptions.IgnoreCase)]
+    /// <summary>"failed", "refused" or "threw" as an outcome, not as an empty counter ("0 failed, 6 without ...").
+    /// Only a lone 0 is excluded: "12345 failed" (an appid) and "2 failed" (a batch with failures) are errors.</summary>
+    [GeneratedRegex(@"^WARN\b|(?<!\b0 )\b(?:failed|refused|REFUSED|threw)\b|\bcould not\b", RegexOptions.IgnoreCase)]
     private static partial Regex ErrorRegex();
 
     private static readonly (string Prefix, ActivityCategory Category)[] Prefixes =
@@ -31,6 +32,7 @@ public static partial class ActivityLog
         ("backup cleanup", ActivityCategory.Backups),
         ("install:", ActivityCategory.Installs),
         ("manifest-install", ActivityCategory.Installs),
+        ("vault browser", ActivityCategory.Installs),
         ("fix apply", ActivityCategory.Installs),
         ("lua screen", ActivityCategory.Installs),
         ("remove:", ActivityCategory.Removals),

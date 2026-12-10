@@ -270,8 +270,12 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     /// </summary>
     public static IEnumerable<(long AppId, string Path)> EnumerateInstalled(string stPlugInDir)
     {
-        if (!Directory.Exists(stPlugInDir)) yield break;
-        foreach (string path in Directory.EnumerateFiles(stPlugInDir, "*.lua"))
+        // A folder that vanishes between Exists and the listing (Steam moved or reinstalled, a test tearing down)
+        // is the same as an empty one. It used to throw out of the async void page loads and end the process.
+        string[] files;
+        try { files = Directory.Exists(stPlugInDir) ? Directory.GetFiles(stPlugInDir, "*.lua") : []; }
+        catch (DirectoryNotFoundException) { files = []; }
+        foreach (string path in files)
             if (long.TryParse(Path.GetFileNameWithoutExtension(path), out long appId))
                 yield return (appId, path);
     }

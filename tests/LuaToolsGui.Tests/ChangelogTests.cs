@@ -56,12 +56,18 @@ public class ChangelogTests
     }
 
     [Fact]
-    public void The_1_11_0_entry_names_the_new_offline_tools_and_stays_an_internal_build()
+    public void The_1_11_0_entry_is_the_public_release_that_names_the_offline_tools_and_maintenance()
     {
         var entry = Changelog.Entries.Single(e => e.Version == "1.11.0");
         entry.Released.Should().Be("2026-12-09");
-        entry.Summary.Should().ContainEquivalentOf("Internal build");
+        entry.Summary.Should().ContainEquivalentOf("Public release");
+        entry.Summary.Should().ContainEquivalentOf("1.10.6 to 1.10.8");
+        entry.Summary.Should().ContainEquivalentOf("AmethystTool v1.8.3");
         string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("Last big feature release");
+        text.Should().ContainEquivalentOf("maintenance");
+        text.Should().ContainEquivalentOf("no longer stops the batch");
 
         text.Should().ContainEquivalentOf("Vault");
         text.Should().ContainEquivalentOf("Snapshot before changes");

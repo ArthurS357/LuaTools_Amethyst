@@ -109,6 +109,40 @@ public sealed partial class AmethystEngine180SandboxTests
         }
     }
 
+    [Fact]
+    public void EnumerateInstalled_reads_a_folder_that_exists_but_cannot_be_listed_as_empty()
+    {
+        // Final audit 1.11.0: stplug-in vanishing between Exists and the listing threw DirectoryNotFoundException
+        // out of BuildsView.OnLoaded (async void) and ended the process. A broken junction is that window, held open:
+        // Exists sees the link, the listing finds no target.
+        string root = Path.Combine(Path.GetTempPath(), "luatools-enum-" + Guid.NewGuid().ToString("N"));
+        string target = Path.Combine(root, "target");
+        string link = Path.Combine(root, "stplug-in");
+        Directory.CreateDirectory(target);
+        try
+        {
+            var start = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"")
+            {
+                CreateNoWindow = true,
+                UseShellExecute = false,
+            };
+            using (var mklink = System.Diagnostics.Process.Start(start)!)
+            {
+                mklink.WaitForExit(10_000).Should().BeTrue();
+                mklink.ExitCode.Should().Be(0, "a junction needs no elevation");
+            }
+            Directory.Delete(target);
+            Directory.Exists(link).Should().BeTrue("the precondition: Exists passes on the broken junction");
+
+            LuaInstaller.EnumerateInstalled(link).Should().BeEmpty();
+        }
+        finally
+        {
+            if (Directory.Exists(link)) Directory.Delete(link);
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

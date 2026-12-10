@@ -61,6 +61,23 @@ public sealed class SaveBatchAndSnapshotTests : IDisposable
     }
 
     [Fact]
+    public async Task Batch_counts_an_io_failure_on_one_game_and_keeps_going()
+    {
+        // Final audit 1.11.0: an IOException from one game used to abort the whole batch with no summary.
+        Save(905, "remote/save.dat", "a");
+        Save(906, "remote/save.dat", "b");
+        int calls = 0;
+        var svc = new SaveBackupService(
+            () => Interlocked.Increment(ref calls) == 1 ? throw new IOException("save folder vanished") : _steam, _backups);
+
+        var summary = await svc.BackupManyAsync([(905, "Alpha"), (906, "Beta")], null, CancellationToken.None);
+
+        summary.Should().Be(new SaveBatchSummary(Saved: 1, NoSaves: 0, InUse: 0, Failed: 1, Cancelled: false));
+        svc.ListBackups(905).Should().BeEmpty();
+        svc.ListBackups(906).Should().ContainSingle();
+    }
+
+    [Fact]
     public async Task Batch_cancelled_before_start_backs_up_nothing_and_says_so()
     {
         Save(904, "remote/save.dat", "a");

@@ -464,6 +464,45 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
     }
 
     [Fact]
+    public async Task Vault_selected_before_the_hub_loads_reads_the_vault_on_first_show()
+    {
+        // Final audit 1.11.0: Ctrl+P > Vault sets the tab before the hub is in the tree, so the tab-switch
+        // refresh skips; without VaultView's own Loaded the tab claimed the vault was not configured.
+        Directory.CreateDirectory(_root);
+        Window? window = null;
+        Harness? h = null;
+        var originalMotion = Motion.AnimationsEnabledProvider;
+        try
+        {
+            host.On(_ =>
+            {
+                Motion.AnimationsEnabledProvider = static () => false;
+                h = new Harness(_root);
+                string backupDir = Path.Combine(_root, "vault-backup");
+                Directory.CreateDirectory(backupDir);
+                h.Settings.ManifestBackupFolder = backupDir;
+                h.Settings.ManifestBackupMode = ManifestBackupMode.LocalFolder;
+                h.GamesVm.SelectedTab = GamesTab.Vault;
+                window = Offscreen(h.GamesView, 960, 720);
+                window.Show();
+                Pump(window);
+            });
+            await WaitUntilAsync(() => host.On(_ => !h!.VaultVm.IsLoading && h.VaultVm.IsConfigured));
+            host.On(_ => h!.VaultVm.ShowNotConfigured.Should().BeFalse());
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                window?.Close();
+                h?.Dispose();
+                Motion.AnimationsEnabledProvider = originalMotion;
+            });
+            if (h is not null) await h.Queue.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
     public async Task GamesHub_switching_tabs_preserves_in_memory_state_across_all_three_sub_panels()
     {
         Directory.CreateDirectory(_root);

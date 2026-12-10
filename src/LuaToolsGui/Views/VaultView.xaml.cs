@@ -13,6 +13,9 @@ public partial class VaultView : UserControl, ISearchFocusable, IRefreshableView
         InitializeComponent();
         DataContext = _viewModel = viewModel;
         PreviewKeyDown += (_, e) => TryHandleEscape(e);
+        // First show (Ctrl+P or a deep link selects Vault before the hub is loaded) and every return to Games:
+        // the hub's tab-switch refresh skips while it is not loaded. Same pattern as ManageView.OnLoaded.
+        Loaded += async (_, _) => { if (IsVisible) await _viewModel.LoadAsync(); };
     }
 
     public void FocusSearch() => ISearchFocusable.Focus(SearchBox);

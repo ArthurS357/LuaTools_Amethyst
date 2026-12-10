@@ -1,8 +1,21 @@
 # Changelog
 
-## 1.11.0 · 2026-12-09 (build interna, sem tag nem release)
+## 1.11.0 · 2026-12-09 (release publica, `Latest`)
 
-Build interna sobre a `1.10.8` (a `v1.10.5` publica segue como `Latest`). Cinco recursos locais e offline: navegador do cofre, backup de saves em lote com snapshot opcional, Central de Atividades, comparador de Depots com ferramentas do motor e paleta de comandos `Ctrl+P`. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 90 chaves novas de idioma (30 `.resx` x 1.122 chaves, `PENDING_TRANSLATION = 0`).
+Release publica que sucede a `v1.10.5`: consolida as builds internas `1.10.6`, `1.10.7` e `1.10.8` (detalhadas abaixo), o motor `AmethystTool v1.8.3` e cinco recursos locais e offline: navegador do cofre, backup de saves em lote com snapshot opcional, Central de Atividades, comparador de Depots com ferramentas do motor e paleta de comandos `Ctrl+P`. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 90 chaves novas de idioma (30 `.resx` x 1.122 chaves, `PENDING_TRANSLATION = 0`).
+
+### Modo de manutencao
+
+A `v1.11.0` e a ultima atualizacao grande de recursos. Daqui em diante o projeto fica em manutencao e estabilizacao: so entram correcoes de bug, de seguranca ou de compatibilidade com a Steam. Ideias novas ficam num backlog congelado e so andam se houver necessidade real.
+
+### Auditoria final (`/csharp-review`, 0 CRITICAL, 0 HIGH)
+
+- **Lote de saves (`SaveBackupService.BackupManyAsync`):** uma `IOException`/`UnauthorizedAccessException` de um jogo (pasta de save sumindo no meio do lote) conta como falha daquele jogo e o lote segue. Antes, abortava o lote inteiro sem linha de resumo.
+- **Central de Atividades (`ActivityLog`):** uma falha depois de um AppID (`save backup: 12345 failed`) e um lote com falhas (`2 failed`) caem em *Erros*; so o contador `0 failed` fica fora. O prefixo `vault browser` entra em *Instalacoes*, e a recusa de reinstalar pelo cofre deixa de sumir da linha do tempo.
+- **Cofre (`VaultView`):** carrega no proprio `Loaded` quando visivel, como o Gerenciar. Antes, abrir o Cofre pela paleta com o hub ainda fora da tela mostrava "nao configurado" com o cofre ligado.
+- **Nivel de log do motor (`EngineToolsViewModel`):** um nivel que o motor aceita e o seletor nao oferece (`warn`, `error`) aparece como esta no arquivo, sem nada selecionado, em vez de mostrar `info`.
+- **`LuaInstaller.EnumerateInstalled` (pre-existente desde o fork):** uma `stplug-in` que some entre o `Directory.Exists` e a listagem conta como vazia. Antes, a `DirectoryNotFoundException` saia do `BuildsView.OnLoaded` (`async void`) e encerrava o processo; era o abort intermitente da suite de testes. Vale para Gerenciar, Depots, Correcoes, Cofre, limpeza e checagem sandbox.
+- **Aberto (BAIXO):** um modal de pagina que abre por baixo da Paleta ou da Central (gate de sobrescrita do Adicionar) pode tomar o foco do teclado; o pior caso recusa a sobrescrita.
 
 ### Cofre (Jogos)
 
@@ -33,7 +46,7 @@ Build interna sobre a `1.10.8` (a `v1.10.5` publica segue como `Latest`). Cinco 
 
 ### Testes
 
-- 4.189 testes verdes (eram 4.101 na `1.10.8`): `VaultBrowserTests`, `SaveBatchAndSnapshotTests`, `ActivityCenterTests`, `EngineAndCompareTests`, `CommandPaletteTests`, `NewViews111Tests` (`CompiledBaml` em 760x560, WCAG AA nas 4 paletas), casos novos em `GamesHubPanelUiTests`, `GameCleanupAndDepotsUiTests`, `ShellShortcutsAndUpdateBadgesTests` e `ChangelogTests`, mais endurecimento pos-auditoria (prioridade de modais e `F1`/`Ctrl+P`, fechamento e guarda de corrida do comparador, `ModalFocus` no comparador, ciclo de Tab e guarda de clique na paleta, sanitizacao e versao de carga na Central de Atividades, guarda de restauracao no Cofre, reversao de falha no nivel de log e cancelamento seguro do lote de saves). `DesignFoundationTests` segue em `0 / 39 / 0`.
+- 4.198 testes verdes (eram 4.101 na `1.10.8` e 4.189 antes da auditoria final, que somou 9 casos de regressao em `ActivityCenterTests`, `GamesHubPanelUiTests`, `SaveBatchAndSnapshotTests`, `EngineAndCompareTests` e `AmethystEngine180SandboxTests`): `VaultBrowserTests`, `SaveBatchAndSnapshotTests`, `ActivityCenterTests`, `EngineAndCompareTests`, `CommandPaletteTests`, `NewViews111Tests` (`CompiledBaml` em 760x560, WCAG AA nas 4 paletas), casos novos em `GamesHubPanelUiTests`, `GameCleanupAndDepotsUiTests`, `ShellShortcutsAndUpdateBadgesTests` e `ChangelogTests`, mais endurecimento pos-auditoria (prioridade de modais e `F1`/`Ctrl+P`, fechamento e guarda de corrida do comparador, `ModalFocus` no comparador, ciclo de Tab e guarda de clique na paleta, sanitizacao e versao de carga na Central de Atividades, guarda de restauracao no Cofre, reversao de falha no nivel de log e cancelamento seguro do lote de saves). `DesignFoundationTests` segue em `0 / 39 / 0`.
 
 ## 1.10.8 · 2026-12-09 (build interna, sem tag nem release)
 
@@ -106,7 +119,7 @@ Build interna sobre a `v1.10.5` publica (que segue como `Latest`). Corrige a fal
 - O backup geral agora espera uma instalacao em andamento terminar antes de ler a `stplug-in`.
 - **Falso positivo na verificacao do cofre:** o `228980` (*Steamworks Common Redistributables*) nao conta mais como jogo instalado sem backup nem entra no *gerar faltantes*. Quando ha jogos de fato sem backup, os AppIDs vao para o log.
 
-## 1.10.5 · 2026-12-07 (release publica, `Latest`)
+## 1.10.5 · 2026-12-07 (release publica)
 
 Release publica que sucede a `v1.10.0`: consolida as builds internas `1.10.1`, `1.10.2` e `1.10.3` (detalhadas abaixo). Nao existe `1.10.4`. Nenhuma request de rede nova, nenhum pacote NuGet novo; a unica URL de download que muda e a do pacote oficial do `AmethystTool v1.8.1`.
 

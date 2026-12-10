@@ -66,9 +66,14 @@ public sealed partial class EngineToolsViewModel(AmethystToolService? engine = n
             bool hasConfig = engine?.ReadShadowSettings() is not null;
             CanEditLogLevel = hasConfig;
             string? level = hasConfig ? engine!.ReadLogLevel() : null;
-            SelectedLogLevel = level is not null && LogLevels.Contains(level) ? level : hasConfig ? "info" : null;
+            // A level the engine accepts but the selector does not offer (warn, error) is shown as the file has
+            // it, with nothing selected: claiming "info" would misstate the file until the user picks a level.
+            bool offered = level is null || LogLevels.Contains(level);
+            SelectedLogLevel = level is not null && offered ? level : hasConfig && offered ? "info" : null;
             _appliedLogLevel = SelectedLogLevel;
-            LogLevelStatus = hasConfig ? null : Strings.Engine_LogLevel_NoConfig;
+            LogLevelStatus = !hasConfig ? Strings.Engine_LogLevel_NoConfig
+                : offered ? null
+                : $"[log] level = \"{level}\"";
             LogLevelFailed = false;
         }
         finally { _loading = false; }

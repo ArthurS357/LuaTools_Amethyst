@@ -38,6 +38,12 @@ public sealed class ActivityCenterTests : IDisposable
     [InlineData("manifest-install appid=10: source 'x' failed (HttpRequestException); trying the next", ActivityCategory.Errors)]
     [InlineData("health-scan: manual scan failed: IOException: denied", ActivityCategory.Errors)]
     [InlineData("Signed download refused: bad signature", ActivityCategory.Errors)]
+    // Final audit 1.11.0: a failure after an appid is an outcome, not a counter.
+    [InlineData("save backup: 12345 failed: IOException: denied", ActivityCategory.Errors)]
+    [InlineData("save backup: 12340 refused: needs 1 MB, 0 B free", ActivityCategory.Errors)]
+    [InlineData("save backup: batch of 3: 1 saved, 0 without saves, 0 in use, 2 failed", ActivityCategory.Errors)]
+    [InlineData("vault browser: reinstall of 10 refused: lua differs", ActivityCategory.Errors)]
+    [InlineData("vault browser: reinstalled 10 from the vault", ActivityCategory.Installs)]
     public void Classify_sorts_real_log_lines_into_categories(string message, ActivityCategory expected) =>
         ActivityLog.Classify(T + message)!.Category.Should().Be(expected);
 

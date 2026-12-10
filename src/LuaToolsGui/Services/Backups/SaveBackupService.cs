@@ -375,6 +375,12 @@ public sealed partial class SaveBackupService
                 cancelled = true;
                 break;
             }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // One game's save folder vanishing or locking (Steam Cloud sync, uninstall) fails that game only.
+                failed++;
+                AppLog.Log($"save backup: batch: {appId} failed: {LogSanitizer.SanitizePath(LogSanitizer.Sanitize(ex))}");
+            }
             progress?.Report((++done, games.Count));
         }
 

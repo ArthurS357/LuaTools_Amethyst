@@ -134,6 +134,29 @@ public sealed class EngineAndCompareTests : IDisposable
     }
 
     [Fact]
+    public async Task Engine_tools_shows_a_level_it_does_not_offer_as_the_file_has_it()
+    {
+        // Final audit 1.11.0: the engine also accepts warn/error; the selector used to claim "info".
+        var fake = new FakeEngine { Level = "warn" };
+        var vm = new EngineToolsViewModel(fake);
+        vm.Load();
+
+        vm.SelectedLogLevel.Should().BeNull("warn is not one of the offered levels");
+        vm.LogLevelStatus.Should().Be("[log] level = \"warn\"");
+        vm.CanEditLogLevel.Should().BeTrue();
+        fake.Writes.Should().BeEmpty("loading never writes");
+
+        vm.SelectedLogLevel = "debug";
+        await Task.Yield();
+        fake.Writes.Should().Equal("debug");
+
+        var noKey = new EngineToolsViewModel(new FakeEngine { Level = null });
+        noKey.Load();
+        noKey.SelectedLogLevel.Should().Be("info", "no key means the engine default");
+        noKey.LogLevelStatus.Should().BeNull();
+    }
+
+    [Fact]
     public async Task Engine_tools_reverts_selection_when_log_level_write_fails()
     {
         string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
