@@ -1,6 +1,20 @@
 # Changelog
 
-## 1.11.0 · 2026-12-09 (release publica, `Latest`)
+## 1.11.1 · 2026-12-17 (hotfix, release publica, `Latest`)
+
+Hotfix de compatibilidade com a Steam `11.34.72.15`: so muda o pin do motor, de `AmethystTool v1.8.3` para `v1.8.4`. Nenhum recurso novo, nenhuma requisicao de rede nova, `settings.json` inalterado.
+
+### Motor
+
+- **Pin `AmethystTool v1.8.4`** (`AmethystTool-v1.8.4.zip`, SHA-256 `DBE24BE7122C85181076359E8D5C2C1B95B6BA13C23C8B4E8124E6BFAF4A3204`; `AmethystTool.dll` `CD41039FA929367EDFAE17D2FEBC0DB3BD681C712CDC01D79CFAADE78A2FAB5D`). So existe em `AppConfig.cs` (`AmethystToolPinnedTag`, `AmethystToolPinnedAssetName`, `AmethystToolPinnedSha256`); o digest do GitHub confere com o pin.
+- **Causa do erro `Failed to load steamui.dll`:** o proxy `dwmapi.dll` da `v1.8.3` encaminhava os 103 exports para `DWMAPI.<nome>`, nome simples. `dwmapi` nao e KnownDLL, entao o Windows resolvia o nome para o proprio proxy na raiz da Steam e nenhum export resolvia (erro 193). A Steam `11.34.72.15` passou a importar `DwmSetWindowAttribute` no `steamui.dll`, e o carregamento falhava antes de qualquer `DllMain`. O motor `v1.8.4` encaminha para `C:\Windows\System32\dwmapi.<nome>`, com nomes e ordinais iguais. O codigo da `AmethystTool.dll` e o mesmo da `v1.8.3`.
+- **Atualizar o motor** na pagina Extensoes: atualizar o app nao troca o `AmethystTool` ja instalado.
+
+### Versao
+
+- `<Version>` `1.11.0` para `1.11.1`; entrada `1.11.1` em `Changelog.cs` e `ChangelogTests`; `Latest` do `README.md` na `v1.11.1`.
+
+## 1.11.0 · 2026-12-09 (release publica)
 
 Release publica que sucede a `v1.10.5`: consolida as builds internas `1.10.6`, `1.10.7` e `1.10.8` (detalhadas abaixo), o motor `AmethystTool v1.8.3` e cinco recursos locais e offline: navegador do cofre, backup de saves em lote com snapshot opcional, Central de Atividades, comparador de Depots com ferramentas do motor e paleta de comandos `Ctrl+P`. Nenhuma request de rede nova, nenhuma URL nova, nenhum pacote NuGet novo, 90 chaves novas de idioma (30 `.resx` x 1.122 chaves, `PENDING_TRANSLATION = 0`).
 

@@ -13,9 +13,9 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.11.0](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.0)** (2026-12-09), the last big feature release · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.11.1](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.1)** (2026-12-17), a hotfix that pins the AmethystTool v1.8.4 engine (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
-**Maintenance mode.** After 1.11.0 the project is in maintenance and stabilization: new versions bring only bug,
+**Maintenance mode.** Since 1.11.0 the project is in maintenance and stabilization: new versions bring only bug,
 security and Steam compatibility fixes.
 
 ### Checking which build you are running
@@ -659,6 +659,12 @@ Public in 1.10.5 (built in the 1.10.1 to 1.10.3 internal builds):
   for screen readers.
 - **Cards and headers.** Manage and Depots grid cards have one uniform width, matching Fixes, and the game header on a
   Depots page wraps flush with the title.
+
+Public in 1.11.1, a hotfix:
+
+- **AmethystTool v1.8.4.** The engine pin moves to `v1.8.4` (SHA-256 `DBE24BE7...AF4A3204`). Its `dwmapi.dll` proxy
+  no longer forwards to itself, which stopped Steam 11.34.72.15 with "Failed to load steamui.dll". Update the engine
+  on the Extensions page; updating the app does not replace an installed AmethystTool.
 
 Public in 1.11.0 (with the 1.10.6 to 1.10.8 internal builds below), the last big feature release:
 

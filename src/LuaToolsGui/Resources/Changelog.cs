@@ -29,6 +29,13 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.11.1", "2026-12-17",
+            "Hotfix: pins the AmethystTool v1.8.4 engine, which fixes Steam stopping at startup with \"Failed to load steamui.dll\" on Steam 11.34.72.15.",
+            [
+                "Engine: AmethystTool v1.8.4 is now the pinned engine (SHA-256 DBE24BE7...AF4A3204). Its dwmapi.dll proxy forwarded every export to itself, so the new steamui.dll of Steam 11.34.72.15 could not load; it now forwards to the system library.",
+                "Update the engine on the Extensions page: updating the app does not replace an installed AmethystTool.",
+                "Nothing else changes: no new feature, no new network request, settings.json untouched.",
+            ]),
         new("1.11.0", "2026-12-09",
             "Public release: everything since 1.10.5 (the 1.10.6 to 1.10.8 internal builds): the AmethystTool v1.8.3 engine, one Games hub, an offline vault browser, batch save backups, an Activity Center, a Depots comparator, engine tools and a Ctrl+P command palette.",
             [

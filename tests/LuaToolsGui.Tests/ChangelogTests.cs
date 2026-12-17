@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.11.0");
+        AppVersion.Current.Should().Be("1.11.1");
     }
 
     [Fact]
@@ -53,6 +53,24 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_11_1_entry_is_the_hotfix_that_pins_engine_1_8_4_for_the_dwmapi_fix()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.11.1");
+        entry.Released.Should().Be("2026-12-17");
+        entry.Summary.Should().ContainEquivalentOf("Hotfix");
+        entry.Summary.Should().ContainEquivalentOf("AmethystTool v1.8.4");
+        entry.Summary.Should().ContainEquivalentOf("steamui.dll");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("dwmapi.dll");
+        text.Should().ContainEquivalentOf("11.34.72.15");
+        text.Should().ContainEquivalentOf("DBE24BE7...AF4A3204");
+        text.Should().ContainEquivalentOf("Extensions page");
+        text.Should().ContainEquivalentOf("no new network request");
+        (entry.Summary + text).Should().NotContain("\u2014", "the interface text drops long dashes");
     }
 
     [Fact]
