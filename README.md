@@ -328,9 +328,9 @@ Three things about it are worth knowing before you press it:
   `AmethystTool-backup-<timestamp>\` inside your Steam folder *before* the replacement is written. The
   Mode page tells you which folder. That includes `amethysttool.toml`: reinstalling replaces the config,
   and your previous one is in that folder.
-- **An unverifiable release is refused, not installed.** The pinned `v1.8.3` archive
-  (`AmethystTool-v1.8.3.zip`) must match the SHA-256 compiled into the app
-  (`9d50836a2b9b05d9ed3a5eb423c978b8ee697c9966339c3a9b4ffc6b368bb467`), whatever the release metadata says;
+- **An unverifiable release is refused, not installed.** The pinned `v1.8.4` archive
+  (`AmethystTool-v1.8.4.zip`) must match the SHA-256 compiled into the app
+  (`dbe24be7122c85181076359e8d5c2c1b95b6ba13c23c8b4e8124e6bfaf4a3204`), whatever the release metadata says;
   any other release needs the SHA-256 GitHub itself publishes for the asset (a digest served by a mirror is
   refused). If it is missing or does not match, the install stops. There is no setting to turn the check off.
 - **The engine's Lua sandbox (v1.8.3, Lua 5.5.0).** AmethystTool v1.8.3 loads only `base`, `coroutine`, `table`,
