@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using LuaToolsGui.Services;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 using static LuaToolsGui.Views.VisualTreeHelpers;
@@ -32,7 +33,10 @@ public partial class BuildsView : UserControl, ISearchFocusable, IRefreshableVie
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
-        await _viewModel.LoadAsync();
+        // async void: an exception that escapes here goes to the Dispatcher and ends the process. A failed
+        // scan leaves the page empty and logged; the next visit scans again.
+        try { await _viewModel.LoadAsync(); }
+        catch (Exception ex) { AppLog.Log($"Depots: loading the page failed: {ex.GetType().Name}: {ex.Message}"); }
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e) =>

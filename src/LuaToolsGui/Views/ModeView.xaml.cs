@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using LuaToolsGui.Services;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 
@@ -26,14 +27,20 @@ public partial class ModeView : UserControl
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         if (!IsVisible) return;
         Motion.AnimateEntrance(ContentHost, fromY: 8, duration: Motion.ViewTransitionDuration);
-        await _viewModel.LoadPageAsync();
+        // async void: an exception that escapes here goes to the Dispatcher and ends the process. A failed
+        // load leaves the page as it was and logged; the next visit loads again.
+        try { await _viewModel.LoadPageAsync(); }
+        catch (Exception ex) { AppLog.Log($"Mode: loading the page failed: {ex.GetType().Name}: {ex.Message}"); }
     }
 
     private async void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         if (!IsLoaded || e.NewValue is not true) return;
         Motion.AnimateEntrance(ContentHost, fromY: 6, duration: Motion.ModeSwitchDuration);
-        await _viewModel.LoadPageAsync();
+        // async void: an exception that escapes here goes to the Dispatcher and ends the process. A failed
+        // load leaves the page as it was and logged; the next visit loads again.
+        try { await _viewModel.LoadPageAsync(); }
+        catch (Exception ex) { AppLog.Log($"Mode: loading the page failed: {ex.GetType().Name}: {ex.Message}"); }
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e) =>

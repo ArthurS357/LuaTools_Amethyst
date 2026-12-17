@@ -65,7 +65,7 @@ public sealed class LibraryViewModeAndPerformanceTests(ThemeHost host) : IDispos
         public ManageViewModel ManageVm { get; }
         public BuildsViewModel BuildsVm { get; }
 
-        public Env(string root, ThemeHost host)
+        public Env(string root, ThemeHost host, Func<string?>? vaultPlugDir = null)
         {
             Root = root;
             SteamRoot = Path.Combine(root, "Steam");
@@ -83,7 +83,7 @@ public sealed class LibraryViewModeAndPerformanceTests(ThemeHost host) : IDispos
             Cache = new CacheService(Path.Combine(root, "cache"));
             Steam = new SteamService(Settings);
             Library = new SteamLibraryService(Steam);
-            Vault = new LuaVault(() => Steam.StPlugInDir, Path.Combine(root, "vault"));
+            Vault = new LuaVault(vaultPlugDir ?? (() => Steam.StPlugInDir), Path.Combine(root, "vault"));
             var toast = new ToastService();
 
             var cleanup = new GameCleanupService(
@@ -621,6 +621,48 @@ public sealed class LibraryViewModeAndPerformanceTests(ThemeHost host) : IDispos
         finally
         {
             host.On(_ => window?.Close());
+        }
+    }
+
+    [Fact]
+    public async Task BuildsView_OnLoaded_swallowsAFailedScan_insteadOfRaisingItOnTheDispatcher()
+    {
+        // The CI abort: BuildsView.OnLoaded is async void, so anything LoadAsync throws lands on the Dispatcher and
+        // ends the process. Here the vault cannot list stplug-in at all (an IOException out of the folder lookup).
+        var env = new Env(_root, host, vaultPlugDir: () => throw new IOException("stplug-in is not readable"));
+        var unhandled = new List<Exception>();
+        void OnUnhandled(object? s, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
+        {
+            unhandled.Add(e.Exception);
+            e.Handled = true; // record it; do not let the test host die
+        }
+
+        Window? window = null;
+        host.On(_ => System.Windows.Threading.Dispatcher.CurrentDispatcher.UnhandledException += OnUnhandled);
+        try
+        {
+            host.On(_ =>
+            {
+                var view = new BuildsView(env.BuildsVm);
+                window = MakeOffscreenWindow(view);
+                window.Show();
+                window.UpdateLayout();
+                Flush();
+            });
+            await WaitUntilNotLoadingAsync(env.BuildsVm);
+            await Task.Delay(300); // the faulted await resumes on the Dispatcher after IsLoading flips
+            host.On(_ => Flush());
+
+            unhandled.Should().BeEmpty("a failed scan leaves the page empty; it must not reach the Dispatcher");
+            env.BuildsVm.Items.Should().BeEmpty();
+        }
+        finally
+        {
+            host.On(_ =>
+            {
+                System.Windows.Threading.Dispatcher.CurrentDispatcher.UnhandledException -= OnUnhandled;
+                window?.Close();
+            });
         }
     }
 

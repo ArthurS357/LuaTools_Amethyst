@@ -31,7 +31,10 @@ public partial class FixesView : UserControl, ISearchFocusable, IRefreshableView
     {
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
-        await _viewModel.LoadAsync();
+        // async void: an exception that escapes here goes to the Dispatcher and ends the process. A failed
+        // load leaves the page as it was and logged; the next visit loads again.
+        try { await _viewModel.LoadAsync(); }
+        catch (Exception ex) { AppLog.Log($"Fixes: loading the page failed: {ex.GetType().Name}: {ex.Message}"); }
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)

@@ -178,9 +178,17 @@ public class LuaVault
     public IEnumerable<(long AppId, string BuildId, string Path)> EnumerateLooseBuildLuas()
     {
         string? dir = _stPlugInDir();
-        if (dir is null || !Directory.Exists(dir)) yield break;
+        if (dir is null) yield break;
 
-        foreach (string path in Directory.EnumerateFiles(dir, "*_*.lua"))
+        // Same rule as LuaInstaller.EnumerateInstalled: a folder that vanishes between Exists and the listing
+        // (Steam moved or reinstalled, a test tearing down) is an empty one. A lazy EnumerateFiles threw it from
+        // MoveNext, out of BuildsView.OnLoaded (async void), and ended the process. C# does not allow a yield
+        // inside a try with a catch, so the listing is taken whole first.
+        string[] files;
+        try { files = Directory.Exists(dir) ? Directory.GetFiles(dir, "*_*.lua") : []; }
+        catch (DirectoryNotFoundException) { files = []; }
+
+        foreach (string path in files)
         {
             long? appId = LuaInstaller.AppIdFromFileName(path);
             string? buildId = LuaInstaller.BuildIdFromFileName(path);

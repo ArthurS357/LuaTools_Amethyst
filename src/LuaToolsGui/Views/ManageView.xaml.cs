@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using LuaToolsGui.Services;
 using LuaToolsGui.Themes;
 using LuaToolsGui.ViewModels;
 using static LuaToolsGui.Views.VisualTreeHelpers;
@@ -49,7 +50,10 @@ public partial class ManageView : UserControl, ISearchFocusable, IRefreshableVie
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
         if (!IsVisible) return;
-        await ShowAsTabAsync();
+        // async void: an exception that escapes here goes to the Dispatcher and ends the process. A failed
+        // load leaves the page as it was and logged; the next visit loads again.
+        try { await ShowAsTabAsync(); }
+        catch (Exception ex) { AppLog.Log($"Manage: loading the page failed: {ex.GetType().Name}: {ex.Message}"); }
     }
 
     /// <summary>The Games hub switched to this tab (or loaded on it). Not tied to IsVisibleChanged: a window
