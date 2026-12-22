@@ -29,6 +29,19 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.11.2", "2026-12-22",
+            "Maintenance release: re-applying a Denuvo fix no longer loses the originals, files in use are left intact instead of half written, and screen readers now hear the name of each list row.",
+            [
+                "Denuvo fixes: applying a fix again keeps the record and backups of the earlier apply, so Revert still restores the original game files. If you re-applied a fix on 1.11.1 or earlier, run Verify integrity of game files in Steam.",
+                "Files in use: Denuvo fixes, the live lua, opensteamtool.toml and the Millennium plugin config are written through a temporary file with no in-place fallback. A file held by another program is left as it was and logged.",
+                "Steamless swaps the unpacked exe in with a single rename, so a held file no longer leaves a game without its exe, and every failed exe is logged.",
+                "Screen readers: rows in Manage, Depots, Fixes, Downloads, save backups, launch options, launch overrides and DLC depots are announced by their own text instead of an internal type name.",
+                "Steam store bridge: one 10 second limit covers connecting, sending and receiving, and accented text in a long reply is no longer garbled.",
+                "Stability: a page that fails to load logs the error instead of closing the app, also when the stplug-in folder disappears while it is being read.",
+                "Logs keep depot manifest file names readable; keys and tokens stay masked.",
+                "Installer: the app icon and the name \"LuaTools Amethyst\" are back on Setup and Update, which 1.11.1 shipped without.",
+                "No new network request, settings.json untouched.",
+            ]),
         new("1.11.1", "2026-12-17",
             "Hotfix: pins the AmethystTool v1.8.4 engine, which fixes Steam stopping at startup with \"Failed to load steamui.dll\" on Steam 11.34.72.15.",
             [

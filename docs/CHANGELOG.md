@@ -1,6 +1,36 @@
 # Changelog
 
-## 1.11.1 · 2026-12-17 (hotfix, release publica, `Latest`)
+## 1.11.2 · 2026-12-22 (manutencao, release publica, `Latest`)
+
+Release de manutencao com tudo o que entrou depois da `v1.11.1`: integridade de arquivos, log, ponte com a loja, estabilidade e acessibilidade. Nenhum recurso novo, nenhuma requisicao de rede nova, nenhum pacote NuGet novo, `settings.json` inalterado.
+
+### Integridade de arquivos
+
+- **Reaplicar uma correcao Denuvo (`DenuvoFixService`):** a reaplicacao herda o registro anterior. Antes, uma entrada que falhava ou deixava de vir no pacote saia do registro, e o *Reverter* dizia ter concluido apagando a unica copia do original. O defeito existe desde pelo menos a `1.10.0`: quem reaplicou uma correcao deve usar *Verificar integridade dos arquivos do jogo* na Steam.
+- **Sem escrita por cima (`inPlaceFallback: false`), mudanca de comportamento:** arquivos do jogo, registro e reversao em `DenuvoFixService`, lua ativo em `LuaVault`, `opensteamtool.toml` em `UnlockerService` e `config.json` do Millennium em `PluginInstallerService` passam por arquivo temporario. Um arquivo aberto por outro programa faz a operacao falhar com o arquivo intacto e uma linha no log.
+- **`SteamlessService`:** o exe desempacotado entra com uma unica renomeacao, entao um arquivo preso nao deixa mais o jogo sem o exe; todo exe que falha vai para o log.
+- **`opensteamtool.toml` com `paths` sem fechamento:** fica como esta, em vez de ter o array de outra chave editado.
+
+### Log, ponte e estabilidade
+
+- **Log (`LogSanitizer`):** nomes de manifest de depot (`<depot>_<gid>.manifest`) deixam de virar `[REDACTED]`. So esse nome de arquivo e excecao.
+- **Ponte com a loja (`CefInjectorService`):** um prazo unico de 10 s para conectar, enviar e receber; respostas longas sao decodificadas por inteiro, sem corromper acentos.
+- **Estabilidade:** `LuaVault.EnumerateLooseBuildLuas` trata a pasta `stplug-in` que some no meio da listagem como vazia, e as paginas que carregam em `async void` (Gerenciar, Depots, Correcoes, Modo, Plugin) registram a falha em vez de encerrar o app.
+
+### Acessibilidade
+
+- **Leitor de tela:** as linhas de Gerenciar, Depots, Correcoes, Downloads (fila e historico), backup de saves, opcoes de inicializacao, todas as opcoes alteradas e depots de DLC anunciam o proprio texto, nao o nome da classe.
+
+### CI e empacotamento
+
+- O workflow confere formatacao (`dotnet format --verify-no-changes`) e pacotes vulneraveis.
+- `vpk pack` volta a receber `--packTitle "LuaTools Amethyst"`, `--packAuthors` e `--icon`: a `1.11.1` saiu sem o icone no `Setup.exe` e no `Update.exe` e com o titulo `LuaToolsAmethyst`.
+
+### Versao
+
+- `<Version>` `1.11.1` para `1.11.2`; entrada `1.11.2` em `Changelog.cs` e `ChangelogTests`; `Latest` do `README.md` na `v1.11.2`.
+
+## 1.11.1 · 2026-12-17 (hotfix, release publica)
 
 Hotfix de compatibilidade com a Steam `11.34.72.15`: so muda o pin do motor, de `AmethystTool v1.8.3` para `v1.8.4`. Nenhum recurso novo, nenhuma requisicao de rede nova, `settings.json` inalterado.
 

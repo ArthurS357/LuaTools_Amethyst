@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.11.1](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.1)** (2026-12-17), a hotfix that pins the AmethystTool v1.8.4 engine (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.11.2](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.2)** (2026-12-22), a maintenance release with file safety and accessibility fixes (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 **Maintenance mode.** Since 1.11.0 the project is in maintenance and stabilization: new versions bring only bug,
 security and Steam compatibility fixes.
@@ -659,6 +659,15 @@ Public in 1.10.5 (built in the 1.10.1 to 1.10.3 internal builds):
   for screen readers.
 - **Cards and headers.** Manage and Depots grid cards have one uniform width, matching Fixes, and the game header on a
   Depots page wraps flush with the title.
+
+Public in 1.11.2, a maintenance release:
+
+- **Safer writes.** Re-applying a Denuvo fix keeps the originals, and a file held by another program is left intact
+  and logged instead of half written (Denuvo fixes, the live lua, `opensteamtool.toml`, the Millennium plugin config,
+  Steamless). If you re-applied a fix on 1.11.1 or earlier, run *Verify integrity of game files* in Steam.
+- **Screen readers.** List rows are announced by their own text.
+- **Store bridge, stability and logs.** One time limit covers each call to the store page, a page that fails to load
+  no longer closes the app, and depot manifest names stay readable in the log.
 
 Public in 1.11.1, a hotfix:
 
