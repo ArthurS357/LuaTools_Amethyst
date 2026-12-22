@@ -131,6 +131,14 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
         if (exes.Count == 0)
             return new SteamlessResult(0, 0, 0, "no-exe");
 
+        return await PatchExesAsync(exes, (exe, token) => RunCliAsync(cli, exe, token), ct);
+    }
+
+    /// <summary>Run <paramref name="runCli"/> on each exe and swap its output in. The runner is a parameter so
+    /// the swap can be tested without the real Steamless.</summary>
+    internal static async Task<SteamlessResult> PatchExesAsync(
+        IReadOnlyList<string> exes, Func<string, CancellationToken, Task> runCli, CancellationToken ct)
+    {
         int patched = 0, unchanged = 0;
         foreach (string exe in exes)
         {
@@ -140,15 +148,15 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
             {
                 // A leftover from a killed run must not pass for this run's output below.
                 File.Delete(unpacked);
-                await RunCliAsync(cli, exe, ct);
+                await runCli(exe, ct);
 
                 if (File.Exists(unpacked))
                 {
                     // Back the original up (only once — never clobber a known-good .bak), then swap in.
                     string bak = exe + ".bak";
                     if (!File.Exists(bak)) File.Copy(exe, bak);
-                    File.Delete(exe);
-                    File.Move(unpacked, exe);
+                    // One rename: a delete first left the game without an exe when the new one was held.
+                    File.Move(unpacked, exe, overwrite: true);
                     patched++;
                 }
                 else
@@ -163,8 +171,7 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
             }
             catch (Exception ex)
             {
-                if (ex is TimeoutException)
-                    AppLog.Log($"Steamless: {ex.Message} ({LogSanitizer.SanitizePath(exe)}); left unchanged.");
+                AppLog.Log($"Steamless: {ex.GetType().Name}: {LogSanitizer.SanitizePath(ex.Message)} ({LogSanitizer.SanitizePath(exe)}); left unchanged.");
                 unchanged++;
                 try { File.Delete(unpacked); } catch { /* stray partial */ }
             }

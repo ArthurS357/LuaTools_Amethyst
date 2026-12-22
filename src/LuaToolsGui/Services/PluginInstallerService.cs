@@ -1043,7 +1043,7 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
                     }
                 }
 
-                if (changed) File.WriteAllText(path, root.ToJsonString(ConfigWriteOpts));
+                if (changed) AtomicFile.WriteAllText(path, root.ToJsonString(ConfigWriteOpts), inPlaceFallback: false);
             }
             catch (Exception ex) { AppLog.Log($"PluginInstaller: patching a plugin config failed: {ex.GetType().Name}: {ex.Message}"); /* best effort per file — a locked/invalid config must not fail install/uninstall */ }
         }

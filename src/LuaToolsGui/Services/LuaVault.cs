@@ -503,13 +503,13 @@ public class LuaVault
             SyncDefaultFromLiveCore(appId);
 
             Directory.CreateDirectory(Path.GetDirectoryName(live)!);
-            File.Copy(source, live, overwrite: true);
+            AtomicFile.Write(live, tmp => File.Copy(source, tmp), inPlaceFallback: false);
             StampNow(live);
             SetEditBase(appId, null); // live matches a stored variant again — no pending edit
             VaultChanged?.Invoke(appId);
             return true;
         }
-        catch { return false; }
+        catch (Exception ex) { return LiveWriteFailed(appId, ex); }
     }
 
     /// <summary>Write text to Steam's live lua (the editor's Save). Does not touch the vault.</summary>
@@ -520,12 +520,18 @@ public class LuaVault
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(live)!);
-            File.WriteAllText(live, text);
+            AtomicFile.WriteAllText(live, text, inPlaceFallback: false);
             StampNow(live);
             VaultChanged?.Invoke(appId);
             return true;
         }
-        catch { return false; }
+        catch (Exception ex) { return LiveWriteFailed(appId, ex); }
+    }
+
+    private static bool LiveWriteFailed(long appId, Exception ex)
+    {
+        AppLog.Log($"LuaVault: could not write the live lua for {appId}: {ex.GetType().Name}: {LogSanitizer.SanitizePath(ex.Message)}");
+        return false;
     }
 
     /// <summary>

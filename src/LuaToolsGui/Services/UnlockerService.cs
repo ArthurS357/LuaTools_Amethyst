@@ -687,14 +687,14 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
     /// are loaded. Creates the file/section/array if missing; appends without removing existing paths.
     /// Targeted text edit (preserves comments and other sections). Commented-out lines are ignored.
     /// </summary>
-    private static void EnsureOpenSteamToolLuaPath(string steamRoot)
+    internal static void EnsureOpenSteamToolLuaPath(string steamRoot)
     {
         string tomlPath = Path.Combine(steamRoot, "opensteamtool.toml");
 
         // No file → create a minimal one.
         if (!File.Exists(tomlPath))
         {
-            File.WriteAllText(tomlPath, $"[lua]\npaths = [\"{OstLuaPath}\"]\n");
+            AtomicFile.WriteAllText(tomlPath, $"[lua]\npaths = [\"{OstLuaPath}\"]\n", inPlaceFallback: false);
             return;
         }
 
@@ -708,7 +708,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
             if (lines.Count > 0 && lines[^1].Trim().Length > 0) lines.Add("");
             lines.Add("[lua]");
             lines.Add($"paths = [\"{OstLuaPath}\"]");
-            File.WriteAllLines(tomlPath, lines);
+            WriteToml(tomlPath, lines);
             return;
         }
 
@@ -729,14 +729,21 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         {
             // [lua] exists but no active paths key → insert one right under the header.
             lines.Insert(luaHeader + 1, $"paths = [\"{OstLuaPath}\"]");
-            File.WriteAllLines(tomlPath, lines);
+            WriteToml(tomlPath, lines);
             return;
         }
 
         // Find where the array closes (']'), scanning from pathsStart (handles multi-line arrays).
         int pathsEnd = pathsStart;
         while (pathsEnd < sectionEnd && !lines[pathsEnd].Contains(']')) pathsEnd++;
-        if (pathsEnd >= sectionEnd) pathsEnd = sectionEnd - 1; // malformed/unclosed — best effort
+
+        // Unclosed, or the ']' found belongs to a later key: leave the user's file exactly as it is.
+        if (pathsEnd >= sectionEnd
+            || lines.Skip(pathsStart + 1).Take(pathsEnd - pathsStart).Any(l => Regex.IsMatch(l, @"^\s*[\w-]+\s*=")))
+        {
+            AppLog.Log("Unlocker: opensteamtool.toml has an unclosed [lua] paths array; left unchanged.");
+            return;
+        }
 
         string block = string.Join("\n", lines.GetRange(pathsStart, pathsEnd - pathsStart + 1));
 
@@ -759,8 +766,12 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
             : before + $", \"{OstLuaPath}\"";
         lines[closeLine] = newBefore + line[bracket..];
 
-        File.WriteAllLines(tomlPath, lines);
+        WriteToml(tomlPath, lines);
     }
+
+    /// <summary>Temp file then rename: a write cut short must not leave the user's config truncated.</summary>
+    private static void WriteToml(string tomlPath, List<string> lines) =>
+        AtomicFile.Write(tomlPath, tmp => File.WriteAllLines(tmp, lines), inPlaceFallback: false);
 
     /// <summary>True if the line is an active (uncommented) [name] table header.</summary>
     private static bool IsActiveTableHeader(string line, string name)
