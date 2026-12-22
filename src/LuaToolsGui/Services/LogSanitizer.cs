@@ -55,8 +55,14 @@ internal static partial class LogSanitizer
     /// download-integrity diagnostics for no gain. The cost runs the other way: an unrelated
     /// <c>prefix_hex</c> token in a log gets redacted too. That is the correct direction to be wrong in.
     /// </para>
+    ///
+    /// <para>
+    /// The one exemption is a depot manifest's file name (<c>731_7617088375292372759.manifest</c>), which has
+    /// the same shape and is what a failed backup or install needs to say: digits on both sides, no longer than
+    /// a depot id and a manifest gid, with the extension right there.
+    /// </para>
     /// </summary>
-    [GeneratedRegex(@"\b[a-z0-9]{2,16}_[0-9a-fA-F]{16,}\b", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
+    [GeneratedRegex(@"\b(?![0-9]{1,10}_[0-9]{1,20}\.manifest\b)[a-z0-9]{2,16}_[0-9a-fA-F]{16,}\b", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex HubcapKeyRegex();
 
     /// <summary>An <c>Authorization: Bearer …</c> header value.</summary>

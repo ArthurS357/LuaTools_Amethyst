@@ -111,6 +111,35 @@ public class LogSanitizerTests
         LogSanitizer.Sanitize(outer).Should().NotContain(Jwt);
     }
 
+    // ── Depot manifest names have the shape of a key ──────────────────────────
+
+    [Theory]
+    [InlineData("731_7617088375292372759.manifest")]
+    [InlineData(@"Could not back up C:\Steam\depotcache\731_7617088375292372759.manifest: in use")]
+    [InlineData("depot file /depotcache/4294967295_18446744073709551615.MANIFEST, 404")]
+    public void Leaves_a_depot_manifest_name_readable(string message) =>
+        LogSanitizer.Sanitize(message).Should().Be(message);
+
+    [Theory]
+    [InlineData("smm_0123456789abcdef0123456789abcdef.manifest")] // a real key wearing the extension
+    [InlineData("smm_01234567890123456789012345678901.manifest")] // letter prefix, all-digit body
+    [InlineData("731_0123456789abcdef0123456789abcdef.manifest")] // numeric prefix, hex body
+    [InlineData("731_7617088375292372759")]                       // no extension
+    [InlineData("731_7617088375292372759.manifest_key")]          // a longer word, not the extension
+    [InlineData("731_761708837529237275912345.manifest")]         // longer than any manifest gid
+    [InlineData("12345678901_7617088375292372759.manifest")]      // longer than any depot id
+    public void Still_redacts_what_only_resembles_a_manifest_name(string token)
+    {
+        string clean = LogSanitizer.Sanitize($"key {token} rejected");
+
+        clean.Should().Contain(LogSanitizer.Redacted).And.NotContain(token.Split('.')[0]);
+    }
+
+    [Fact]
+    public void A_key_next_to_a_manifest_name_is_still_redacted() =>
+        LogSanitizer.Sanitize("smm_0123456789abcdef0123456789abcdef refused 731_7617088375292372759.manifest")
+            .Should().Be($"{LogSanitizer.Redacted} refused 731_7617088375292372759.manifest");
+
     // ── Must not destroy ordinary diagnostics ─────────────────────────────────
 
     [Theory]
