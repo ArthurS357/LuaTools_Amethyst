@@ -17,7 +17,6 @@
             x:Name="GameList"
             Background="Transparent"
             BorderThickness="0"
-            ItemContainerStyle="{StaticResource ListItemStyle}"
             ItemsSource="{Binding ListItems}"
             PreviewKeyDown="List_PreviewKeyDown"
             ScrollViewer.CanContentScroll="True"
@@ -29,6 +28,11 @@
             VirtualizingPanel.IsVirtualizing="True"
             VirtualizingPanel.ScrollUnit="Pixel"
             VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemContainerStyle>
+                <Style BasedOn="{StaticResource ListItemStyle}" TargetType="ListBoxItem">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                </Style>
+            </ListBox.ItemContainerStyle>
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid

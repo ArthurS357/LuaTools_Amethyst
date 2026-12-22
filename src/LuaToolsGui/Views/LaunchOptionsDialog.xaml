@@ -92,10 +92,20 @@
                         <ListBox
                             Background="Transparent"
                             BorderThickness="0"
-                            ItemContainerStyle="{StaticResource ListItemStyle}"
                             ItemsSource="{Binding Entries}"
                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                             SelectedItem="{Binding Selected}">
+                            <ListBox.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource ListItemStyle}" TargetType="ListBoxItem">
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                                    <Style.Triggers>
+                                        <!-- A just-added entry has no title yet: announce the line its row does show. -->
+                                        <DataTrigger Binding="{Binding Title}" Value="">
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding Subtitle}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel>

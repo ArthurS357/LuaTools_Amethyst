@@ -127,6 +127,7 @@
                     <!-- Rows are not selectable or tab stops here: the buttons inside them are. -->
                     <Style BasedOn="{StaticResource ListItemStyle}" TargetType="ListBoxItem">
                         <Setter Property="Focusable" Value="False" />
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
                     </Style>
                 </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate>

@@ -525,7 +525,6 @@
                     x:Name="QueueList"
                     Background="Transparent"
                     BorderThickness="0"
-                    ItemContainerStyle="{StaticResource ListItemStyle}"
                     ItemTemplate="{StaticResource QueueItemTemplate}"
                     ItemsSource="{Binding Queue.Items}"
                     PreviewKeyDown="QueueList_PreviewKeyDown"
@@ -537,7 +536,13 @@
                     VirtualizingPanel.CacheLengthUnit="Page"
                     VirtualizingPanel.IsVirtualizing="True"
                     VirtualizingPanel.ScrollUnit="Pixel"
-                    VirtualizingPanel.VirtualizationMode="Recycling" />
+                    VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListBox.ItemContainerStyle>
+                        <Style BasedOn="{StaticResource ListItemStyle}" TargetType="ListBoxItem">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
             </Border>
 
             <!-- History header + Clear action -->
@@ -575,7 +580,6 @@
                     x:Name="HistoryList"
                     Background="Transparent"
                     BorderThickness="0"
-                    ItemContainerStyle="{StaticResource ListItemStyle}"
                     ItemTemplate="{StaticResource HistoryItemTemplate}"
                     ItemsSource="{Binding Queue.History}"
                     PreviewKeyDown="HistoryList_PreviewKeyDown"
@@ -587,7 +591,13 @@
                     VirtualizingPanel.CacheLengthUnit="Page"
                     VirtualizingPanel.IsVirtualizing="True"
                     VirtualizingPanel.ScrollUnit="Pixel"
-                    VirtualizingPanel.VirtualizationMode="Recycling" />
+                    VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListBox.ItemContainerStyle>
+                        <Style BasedOn="{StaticResource ListItemStyle}" TargetType="ListBoxItem">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
             </Border>
         </Grid>
     </Grid>
