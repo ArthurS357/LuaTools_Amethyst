@@ -38,7 +38,7 @@ public class CefInjectorService : IHostedService
     // loop doesn't pay a connect handshake every tick. Opened lazily, evicted (and reopened next call)
     // on any socket error. Touched only from the single InjectionLoop task (+ StopAsync on shutdown),
     // so no locking is needed. _cdpId hands out unique CDP command ids for response correlation.
-    private readonly Dictionary<string, ClientWebSocket> _sockets = new();
+    private readonly Dictionary<string, WebSocket> _sockets = new();
     private int _cdpId;
     // Receive buffer for every CDP read. Same single-task rule as _sockets: evaluates never overlap (see
     // DrainPendingAsync), so one buffer serves them all instead of a fresh 64 KB array per call, several per tick.
@@ -62,6 +62,19 @@ public class CefInjectorService : IHostedService
     internal string BaseUrl { get; init; } = "http://127.0.0.1:6767";
 
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
+
+    /// <summary>One budget for a whole CDP call: connect, send and the replies. Settable only so the suite need
+    /// not wait it out.</summary>
+    internal TimeSpan CdpTimeout { get; init; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>Opens a tab's CDP socket. Settable only so the suite can stand in for it: the URL is pinned to
+    /// port 8080, which a test cannot take from Steam.</summary>
+    internal Func<Uri, CancellationToken, Task<WebSocket>> OpenSocket { get; init; } = async (uri, ct) =>
+    {
+        var ws = new ClientWebSocket();
+        await ws.ConnectAsync(uri, ct);
+        return ws;
+    };
 
     public CefInjectorService(SteamService steam, ILogger<CefInjectorService> logger)
     {
@@ -415,7 +428,7 @@ public class CefInjectorService : IHostedService
 
     /// <summary>Return the reused (or freshly opened) CDP socket for a tab. Throws if the connect fails —
     /// the caller evicts on any exception.</summary>
-    private async Task<ClientWebSocket> GetSocketAsync(string tabId, string wsUrl, CancellationToken ct)
+    private async Task<WebSocket> GetSocketAsync(string tabId, string wsUrl, CancellationToken ct)
     {
         if (_sockets.TryGetValue(tabId, out var existing))
         {
@@ -427,8 +440,7 @@ public class CefInjectorService : IHostedService
         if (!IsLoopbackCdpWebSocketUrl(wsUrl))
             throw new InvalidOperationException("CDP socket URL is not Steam's loopback endpoint.");
 
-        var ws = new ClientWebSocket();
-        await ws.ConnectAsync(new Uri(wsUrl), ct);
+        var ws = await OpenSocket(new Uri(wsUrl), ct);
         _sockets[tabId] = ws;
         return ws;
     }
@@ -444,35 +456,37 @@ public class CefInjectorService : IHostedService
     /// frames until that id comes back, skipping any interleaved event frames. On any socket error the
     /// connection is evicted so the next call transparently reopens a fresh one (same net behavior as the
     /// old open-per-call code, minus the handshake cost on the happy path).</summary>
-    private async Task<string> EvaluateReturnAsync(string tabId, string wsUrl, string expression, CancellationToken ct)
+    internal async Task<string> EvaluateReturnAsync(string tabId, string wsUrl, string expression, CancellationToken ct)
     {
         try
         {
-            var ws = await GetSocketAsync(tabId, wsUrl, ct);
+            // One deadline for connect, send and receive: a hang in any of them stops the injection loop.
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            deadline.CancelAfter(CdpTimeout);
+            var ws = await GetSocketAsync(tabId, wsUrl, deadline.Token);
             int id = ++_cdpId;
             var cmd = new { id, method = "Runtime.evaluate", @params = new { expression, returnByValue = true } };
             var json = JsonSerializer.Serialize(cmd);
-            await ws.SendAsync(new ArraySegment<byte>(Encoding.UTF8.GetBytes(json)), WebSocketMessageType.Text, true, ct);
+            await ws.SendAsync(new ArraySegment<byte>(Encoding.UTF8.GetBytes(json)), WebSocketMessageType.Text, true, deadline.Token);
 
             var buffer = _receiveBuffer;
-            using var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, timeoutCts.Token);
 
             // Each CDP message is one WS message (possibly multi-frame). Read whole messages until we get
             // the one carrying our id. We never enable any CDP domain, so in practice the only traffic is
             // our own responses — the id check is just defensive against any stray event frames.
-            while (!linked.Token.IsCancellationRequested)
+            while (!deadline.Token.IsCancellationRequested)
             {
-                var sb = new StringBuilder();
+                using var message = new MemoryStream();
                 WebSocketReceiveResult result;
                 do
                 {
-                    result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), linked.Token);
+                    result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), deadline.Token);
                     if (result.MessageType == WebSocketMessageType.Close) { EvictSocket(tabId); return ""; }
-                    sb.Append(Encoding.UTF8.GetString(buffer, 0, result.Count));
+                    message.Write(buffer, 0, result.Count);
                 } while (!result.EndOfMessage);
 
-                var responseText = sb.ToString();
+                // Decoded once, whole: a frame can end in the middle of a multi-byte character.
+                var responseText = Encoding.UTF8.GetString(message.GetBuffer(), 0, (int)message.Length);
                 JsonElement root;
                 try { using var doc = JsonDocument.Parse(responseText); root = doc.RootElement.Clone(); }
                 catch { continue; } // unparseable frame — keep reading
