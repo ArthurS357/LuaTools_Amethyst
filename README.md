@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.11.2](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.2)** (2026-12-22), a maintenance release with file safety and accessibility fixes (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.11.3](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.3)** (2026-12-22), a maintenance release with engine config and log fixes (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 **Maintenance mode.** Since 1.11.0 the project is in maintenance and stabilization: new versions bring only bug,
 security and Steam compatibility fixes.
@@ -327,7 +327,9 @@ Three things about it are worth knowing before you press it:
   (because another tool owns it, or because you are reinstalling) the existing file is moved into
   `AmethystTool-backup-<timestamp>\` inside your Steam folder *before* the replacement is written. The
   Mode page tells you which folder. That includes `amethysttool.toml`: reinstalling replaces the config,
-  and your previous one is in that folder.
+  and your previous one is in that folder. The settings you changed in `[compatibility]`, `[shadow]`, `[log]`,
+  `[manifest]` (`url`, `failover`, `url_template`), `[remote] url_template` and `[lua] paths` are copied into
+  the new file.
 - **An unverifiable release is refused, not installed.** The pinned `v1.8.4` archive
   (`AmethystTool-v1.8.4.zip`) must match the SHA-256 compiled into the app
   (`dbe24be7122c85181076359e8d5c2c1b95b6ba13c23c8b4e8124e6bfaf4a3204`), whatever the release metadata says;
@@ -659,6 +661,13 @@ Public in 1.10.5 (built in the 1.10.1 to 1.10.3 internal builds):
   for screen readers.
 - **Cards and headers.** Manage and Depots grid cards have one uniform width, matching Fixes, and the game header on a
   Depots page wraps flush with the title.
+
+Public in 1.11.3, a maintenance release:
+
+- **Engine update keeps your config.** The `amethysttool.toml` keys listed under [AmethystTool](#amethysttool) survive an update. A
+  `url = "opensteamtool"` left from before engine `v1.3.0` is kept too: change it to `wudrm` or `steamrun` by hand.
+- **Held lua and logs.** A live lua held open is retried for up to 370 ms, and the log masks more of what the engine
+  writes (hex dumps, tokens, CD keys, engine links).
 
 Public in 1.11.2, a maintenance release:
 

@@ -1,6 +1,25 @@
 # Changelog
 
-## 1.11.2 · 2026-12-22 (manutencao, release publica, `Latest`)
+## 1.11.3 · 2026-12-22 (manutencao, release publica, `Latest`)
+
+Release de manutencao com o que entrou depois da `v1.11.2`: o update do motor preserva a configuracao do usuario, o lua ativo preso e tentado de novo, e o log mascara mais do que o motor escreve. Nenhum recurso novo, nenhuma requisicao de rede nova, nenhum pacote NuGet novo, `settings.json` inalterado. O motor segue o `AmethystTool v1.8.4`.
+
+### Config do motor (`amethysttool.toml`)
+
+- **Chaves preservadas no update (`AmethystToolConfig.CarriedKeys`):** `[compatibility] denuvo_aliases`, `[shadow] record` e `auto_migrate`, `[log] level`, `[manifest] url`, `failover` e `url_template`, `[remote] url_template` e `[lua] paths`. So atravessa o valor fora do padrao e de tipo valido, e o valor nao vai para o log. Antes so `denuvo_aliases`, `record` e `auto_migrate` atravessavam. `[donate]`, `[stats]`, `timeouts`, `[cache]` e `[http]` seguem vindo do pacote novo.
+- **`url = "opensteamtool"` (anterior a `v1.3.0` do motor):** passa a ser mantido. O template do motor avisa que esse servidor deixou de entregar manifestos de jogos que a conta nao possui; troque a mao para `wudrm` ou `steamrun`.
+- **Sem tabela duplicada:** nomes entre aspas (`["secao"]`, `'chave'`) sao reconhecidos, um valor em varias linhas e trocado inteiro e `[[secao]]` e recusado. O `toml++` do motor rejeita o arquivo com tabela ou chave repetida.
+
+### Lua ativo e log
+
+- **`LuaVault.Apply` e `WriteLive`:** com o arquivo preso (`ERROR_ACCESS_DENIED` 5, sharing ou lock), tentam de novo apos 20, 50, 100 e 200 ms (ate 370 ms), sempre com `inPlaceFallback: false`. Se continuar preso, o arquivo antigo fica intacto e o erro vai para o log. O `LuaInstaller` continua com o fallback in-place.
+- **`LogSanitizer`:** mascara dump hex do `spdlog` (com offset), token decimal, sequencias `\xAA`, CD keys (`4x4` e `5x5x5`), a chave da linha `LegacyKey` e URIs `amethysttool://` e `opensteamtool://`. Seguem legiveis nomes de manifest, SHA-256, GUID, AppID/DepotId, timestamps, contagens, URLs sem query sensivel e bytes sem offset (assinaturas do `PatternLoader`).
+
+### Versao
+
+- `<Version>` `1.11.2` para `1.11.3`; entrada `1.11.3` em `Changelog.cs` e `ChangelogTests`; `Latest` do `README.md` na `v1.11.3`.
+
+## 1.11.2 · 2026-12-22 (manutencao, release publica)
 
 Release de manutencao com tudo o que entrou depois da `v1.11.1`: integridade de arquivos, log, ponte com a loja, estabilidade e acessibilidade. Nenhum recurso novo, nenhuma requisicao de rede nova, nenhum pacote NuGet novo, `settings.json` inalterado.
 

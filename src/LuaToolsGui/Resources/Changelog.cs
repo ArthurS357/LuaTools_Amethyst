@@ -29,6 +29,16 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.11.3", "2026-12-22",
+            "Maintenance release: updating the engine keeps the amethysttool.toml settings you changed, a live lua held open is retried, and the log masks more of what the engine writes.",
+            [
+                "Engine update: [compatibility] denuvo_aliases, [shadow] record and auto_migrate, [log] level, [manifest] url, failover and url_template, [remote] url_template and [lua] paths are kept when you changed them. [donate], [stats], timeouts, [cache] and [http] still come from the new release.",
+                "If your amethysttool.toml still has url = \"opensteamtool\" (from before engine v1.3.0), it is now kept too. That server stopped serving manifests for games the account does not own: change it to \"wudrm\" or \"steamrun\" by hand.",
+                "amethysttool.toml editing: quoted table and key names are recognised, a value spread over several lines is replaced whole and [[section]] is refused, so the app does not write a repeated table that the engine rejects.",
+                "Live lua held open: switching a build or saving in the editor retries for up to 370 ms. If it is still held, the old file stays whole and the error is logged.",
+                "Logs also mask spdlog hex dumps (with offset), decimal tokens, \\xAA byte runs, CD keys, the LegacyKey line and amethysttool:// URIs; manifest file names, SHA-256, GUIDs and IDs stay readable.",
+                "No new network request, settings.json untouched.",
+            ]),
         new("1.11.2", "2026-12-22",
             "Maintenance release: re-applying a Denuvo fix no longer loses the originals, files in use are left intact instead of half written, and screen readers now hear the name of each list row.",
             [
