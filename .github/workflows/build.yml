@@ -39,8 +39,20 @@ jobs:
       - name: Restore
         run: dotnet restore LuaToolsGui.sln
 
+      # `dotnet list package --vulnerable` exits 0 even when it lists an advisory, so the report itself fails
+      # the step. No "projects" means it is not a report at all; "problems" means the audit did not run.
+      - name: Check for vulnerable packages
+        shell: pwsh
+        run: |
+          $report = (dotnet list LuaToolsGui.sln package --vulnerable --include-transitive --format json) -join "`n"
+          $report
+          if ($LASTEXITCODE -ne 0 -or $report -notmatch '"projects"' -or $report -match '"vulnerabilities"|"problems"') { exit 1 }
+
       - name: Build
         run: dotnet build LuaToolsGui.sln --configuration Release --no-restore
+
+      - name: Check formatting
+        run: dotnet format LuaToolsGui.sln --verify-no-changes --no-restore
 
       - name: Test
         run: dotnet test LuaToolsGui.sln --configuration Release --no-build --verbosity normal
