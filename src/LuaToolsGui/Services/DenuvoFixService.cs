@@ -104,7 +104,7 @@ public class DenuvoFixService
     /// Revert button keys off that file existing:
     ///
     /// <list type="number">
-    /// <item><b>Plan</b> — decide modified-vs-added from <c>File.Exists</c> alone. Nothing is written.</item>
+    /// <item><b>Plan</b> — decide modified-vs-added from the earlier record, if any, and the disk. Nothing is written.</item>
     /// <item><b>Commit</b> — write a provisional record listing every planned entry. If this fails the
     /// apply stops here, with the game untouched. Writing the record LAST (and swallowing its failure)
     /// would let an unwritable path silently "succeed", leaving .bak files with nothing indexing them and
@@ -159,8 +159,14 @@ public class DenuvoFixService
 
             string appliedAt = DateTimeOffset.UtcNow.ToString("o");
 
-            // ── Phase 1: plan. File.Exists only; nothing on disk changes yet. ──────────────────────
+            // ── Phase 1: plan. Reads only; nothing on disk changes yet. ──────────────────────
             using var archive = ZipFile.OpenRead(zipPath);
+
+            // A re-apply inherits the earlier record. Without it, an entry that fails or is no longer shipped
+            // drops out, and the revert reports Done while deleting the only copy of its original.
+            var prior = new Dictionary<string, DenuvoFixRecordEntry>(StringComparer.OrdinalIgnoreCase);
+            foreach (var known in ReadFixRecord(recordPath)?.Files ?? []) prior[known.RelativePath] = known;
+
             var plan = new List<(string RelPath, string Dest, string? BakRel, ZipArchiveEntry Entry)>();
             int failed = 0;
 
@@ -183,29 +189,44 @@ public class DenuvoFixService
                 // routinely ship the same name in several folders (steam_api64.dll, config.ini), and
                 // keying by name alone collapses them onto one .bak. A revert would then restore one file
                 // with the other's contents, or silently restore nothing once the .bak was consumed.
-                plan.Add((relPath, dest, File.Exists(dest) ? $"{fixKey}/{relPath}.bak" : null, entry));
+                //
+                // On a re-apply, what is on disk may be this fix's own work: an earlier .bak stays the original
+                // even if the file has since vanished, and a file the fix added stays "added" (backing it up
+                // would make the revert put the fix back). Someone else's file in that place gets backed up.
+                var known = prior.GetValueOrDefault(relPath);
+                string? bakRel = known?.BackupPath
+                    ?? (File.Exists(dest) && !(known is not null && FileHash.Matches(dest, known.HashAfter))
+                        ? $"{fixKey}/{relPath}.bak"
+                        : null);
+
+                plan.Add((relPath, dest, bakRel, entry));
             }
 
             ct.ThrowIfCancellationRequested();
 
             // ── Phase 2: commit. Nothing has been touched yet, so failing here costs nothing. ──────
+            // No hashes for what is about to be overwritten: a crash here must not read as a conflict.
+            var promised = new Dictionary<string, DenuvoFixRecordEntry>(prior, StringComparer.OrdinalIgnoreCase);
+            foreach (var p in plan)
+                promised[p.RelPath] = new DenuvoFixRecordEntry
+                {
+                    RelativePath = p.RelPath,
+                    Action = p.BakRel is null ? "added" : "modified",
+                    BackupPath = p.BakRel,
+                };
+
             var provisional = new DenuvoFixRecord
             {
                 AppId = appId,
                 FixId = fixId,
                 AppliedAt = appliedAt,
-                Files = [.. plan.Select(p => new DenuvoFixRecordEntry
-                {
-                    RelativePath = p.RelPath,
-                    Action = p.BakRel is null ? "added" : "modified",
-                    BackupPath = p.BakRel,
-                })],
+                Files = [.. promised.Values],
             };
 
             try
             {
                 Directory.CreateDirectory(fixDir);
-                File.WriteAllText(recordPath, JsonSerializer.Serialize(provisional, WriteOpts));
+                AtomicFile.WriteAllText(recordPath, JsonSerializer.Serialize(provisional, WriteOpts), inPlaceFallback: false);
             }
             catch (Exception ex)
             {
@@ -214,7 +235,8 @@ public class DenuvoFixService
             }
 
             // ── Phase 3: apply, recording what really happened rather than what was planned. ───────
-            var applied = new List<DenuvoFixRecordEntry>(plan.Count);
+            // Starts from the earlier record; only an entry that lands replaces its own.
+            var applied = new Dictionary<string, DenuvoFixRecordEntry>(prior, StringComparer.OrdinalIgnoreCase);
 
             foreach (var (relPath, dest, bakRel, entry) in plan)
             {
@@ -234,27 +256,29 @@ public class DenuvoFixService
                             File.Copy(dest, bakAbs, overwrite: false);
                         }
 
-                        // Hash the ORIGINAL before it is overwritten; there is no second chance.
-                        hashBefore = FileHash.Sha256(dest);
+                        // Hash the ORIGINAL, which is the .bak: on a re-apply dest already holds the fix.
+                        hashBefore = FileHash.Sha256(bakAbs);
                     }
 
                     Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-                    entry.ExtractToFile(dest, overwrite: true);
+                    // Never straight onto the game file: a failed entry is left out of the record, so a revert
+                    // would report Done and delete the .bak of a file this had truncated.
+                    AtomicFile.Write(dest, tmp => entry.ExtractToFile(tmp, overwrite: true), inPlaceFallback: false);
 
                     // Built once, here, because this is the first moment both hashes exist: HashBefore had
                     // to be taken before the overwrite, and HashAfter is unknowable until the file lands.
                     // HashAfter is what a later revert checks the file against to prove nothing has
                     // replaced it since — another fix layered on top, a game update, a hand-edit.
-                    applied.Add(new DenuvoFixRecordEntry
+                    applied[relPath] = new DenuvoFixRecordEntry
                     {
                         RelativePath = relPath,
                         Action = bakRel is null ? "added" : "modified",
                         BackupPath = bakRel,
                         HashBefore = hashBefore,
                         HashAfter = FileHash.Sha256(dest),
-                    });
+                    };
                 }
-                catch (Exception ex) { AppLog.Log($"DenuvoFix: applying one entry failed: {ex.GetType().Name}: {ex.Message}"); failed++; } // entry stays OUT of `applied`, so the settled record won't claim it
+                catch (Exception ex) { AppLog.Log($"DenuvoFix: applying one entry failed: {ex.GetType().Name}: {ex.Message}"); failed++; } // entry stays OUT of `applied`, so the settled record keeps only what an earlier apply said
             }
 
             // ── Phase 4: settle. Replace the promise with the facts. ───────────────────────────────
@@ -263,9 +287,9 @@ public class DenuvoFixService
                 AppId = appId,
                 FixId = fixId,
                 AppliedAt = appliedAt,
-                Files = applied,
+                Files = [.. applied.Values],
             };
-            try { File.WriteAllText(recordPath, JsonSerializer.Serialize(settled, WriteOpts)); }
+            try { AtomicFile.WriteAllText(recordPath, JsonSerializer.Serialize(settled, WriteOpts), inPlaceFallback: false); }
             catch { /* the provisional record from phase 2 stands: over-broad, but still revertable */ }
 
             return failed > 0
@@ -370,7 +394,9 @@ public class DenuvoFixService
                         // a partial failure impossible to tell apart from a lost backup: every
                         // already-restored entry would come back as a missing .bak and fail forever.
                         // Leaving them means a retry just re-copies, which is idempotent.
-                        File.Copy(bakAbs, dest, overwrite: true);
+                        // In place, a failed copy deletes the game file, and one cut short by a crash matches
+                        // neither hash above, so every retry would be a Conflict.
+                        AtomicFile.Write(dest, tmp => File.Copy(bakAbs, tmp, overwrite: true), inPlaceFallback: false);
                         restored++;
                     }
                     else if (entry.Action == "added")
