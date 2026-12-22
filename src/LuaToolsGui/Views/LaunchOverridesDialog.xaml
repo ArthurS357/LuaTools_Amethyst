@@ -44,10 +44,14 @@
             <ListBox
                 Background="Transparent"
                 BorderThickness="0"
-                ItemContainerStyle="{StaticResource ListItemStyle}"
                 ItemsSource="{Binding Rows}"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                 Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}">
+                <ListBox.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource ListItemStyle}" TargetType="ListBoxItem">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="{x:Type vm:LaunchOverrideRow}">
                         <Grid Tag="{Binding DataContext, ElementName=Root}">

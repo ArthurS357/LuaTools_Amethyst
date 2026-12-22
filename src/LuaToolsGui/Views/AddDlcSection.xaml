@@ -127,7 +127,6 @@
                 AutomationProperties.Name="{x:Static res:Strings.Add_Depots}"
                 Background="Transparent"
                 BorderThickness="0"
-                ItemContainerStyle="{StaticResource ListItemStyle}"
                 ItemsSource="{Binding DlcDepots}"
                 ScrollViewer.CanContentScroll="True"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -138,6 +137,11 @@
                 VirtualizingPanel.IsVirtualizing="True"
                 VirtualizingPanel.ScrollUnit="Pixel"
                 VirtualizingPanel.VirtualizationMode="Recycling">
+                <ListBox.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource ListItemStyle}" TargetType="ListBoxItem">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding DepotId}" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid

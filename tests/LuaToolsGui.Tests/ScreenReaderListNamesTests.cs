@@ -30,6 +30,8 @@ public class ScreenReaderListNamesTests(ThemeHost host)
         "LaunchOptionsDialog" => new LaunchEntryViewModel(new LaunchOption { Description = name }),
         "QueueList" => new DownloadItem(new DownloadJob(default, "k", 730, name, "", null, null!, null!)),
         "HistoryList" => new DownloadHistoryEntry(new DownloadHistoryRecord("1", "manifest", 730, name, "", 0, "Completed", null, 0)),
+        "LaunchOverridesDialog" => new LaunchOverrideRow(730, name, "game.exe -novid"),
+        "AddDlcSection" => new DlcDepot { DepotId = name }, // a depot row has no name: its id is what it shows
         _ => throw new ArgumentOutOfRangeException(nameof(list), list, null),
     };
 
@@ -59,6 +61,8 @@ public class ScreenReaderListNamesTests(ThemeHost host)
     [InlineData("LaunchOptionsDialog")]
     [InlineData("QueueList")]
     [InlineData("HistoryList")]
+    [InlineData("LaunchOverridesDialog")]
+    [InlineData("AddDlcSection")]
     public void Each_row_is_announced_by_its_game_name_and_keeps_the_shared_row_style(string list)
     {
         host.On(app =>
@@ -83,6 +87,8 @@ public class ScreenReaderListNamesTests(ThemeHost host)
     [InlineData("LaunchOptionsDialog")]
     [InlineData("QueueList")]
     [InlineData("HistoryList")]
+    [InlineData("LaunchOverridesDialog")]
+    [InlineData("AddDlcSection")]
     public void An_empty_name_does_not_break_the_row(string list) =>
         host.On(_ => Announce(list, Row(list, "")).Names.Should().HaveCount(1));
 
