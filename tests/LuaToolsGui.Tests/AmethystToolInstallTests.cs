@@ -186,6 +186,51 @@ public class AmethystToolInstallTests : IDisposable
         File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(payload);
     }
 
+    // The shape of the v1.8.4 payload: url_template and paths ship commented out.
+    private const string PayloadV184 =
+        "[log]\nlevel = \"debug\"\n\n" +
+        "[manifest]\nurl = \"wudrm\"\n# url_template = \"https://your-host/manifest/{gid}\"\nfailover = true\n\n" +
+        "[lua]\n# paths = []\n\n" +
+        "[remote]\n# url_template = [\n#   \"https://example.invalid/{sha256}.toml\",\n# ]\n\n" +
+        "[shadow]\nrecord = false\nauto_migrate = true\n";
+
+    [Fact]
+    public async Task An_update_keeps_the_log_level_provider_failover_mirrors_and_lua_paths()
+    {
+        // [cache] url is not carried: the same key name under another table stays as the payload has it.
+        File.WriteAllText(SteamFile("amethysttool.toml"),
+            "[log]\nlevel = \"info\"\n" +
+            "[manifest]\nurl = 'steamrun'\nfailover = false\nurl_template = \"https://example.invalid/m/{gid}#a\"\n" +
+            "[cache]\nurl = \"https://example.invalid/cache\"\n[donate]\nenabled = true\n" +
+            "[remote]\nurl_template = [\n  \"https://example.invalid/{channel}/{component}/{sha256}.toml\",\n]\n" +
+            "[lua]\npaths = [\"D:/luas\"] # mine\n");
+        StageArchiveContents();
+        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), PayloadV184);
+
+        await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
+
+        File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(
+            "[log]\nlevel = \"info\"\n\n" +
+            "[manifest]\nurl = 'steamrun'\n# url_template = \"https://your-host/manifest/{gid}\"\nfailover = false\n" +
+            "url_template = \"https://example.invalid/m/{gid}#a\"\n\n" +
+            "[lua]\n# paths = []\npaths = [\"D:/luas\"]\n\n" +
+            "[remote]\n# url_template = [\n#   \"https://example.invalid/{sha256}.toml\",\n# ]\n" +
+            "url_template = [\n  \"https://example.invalid/{channel}/{component}/{sha256}.toml\",\n]\n\n" +
+            "[shadow]\nrecord = false\nauto_migrate = true\n");
+    }
+
+    [Fact]
+    public async Task An_update_with_the_carried_keys_at_their_defaults_takes_the_payload_config_as_is()
+    {
+        File.WriteAllText(SteamFile("amethysttool.toml"), "[log]\nlevel = 'debug'\n[manifest]\nurl = 'wudrm'\nfailover = true\n");
+        StageArchiveContents();
+        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), PayloadV184);
+
+        await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
+
+        File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(PayloadV184);
+    }
+
     [Fact]
     public void Files_that_were_not_there_leave_no_backup_entry()
     {

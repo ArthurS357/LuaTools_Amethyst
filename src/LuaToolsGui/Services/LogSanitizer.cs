@@ -74,6 +74,34 @@ internal static partial class LogSanitizer
     [GeneratedRegex(@"\b(?<field>(?:set-)?cookies?""?\s*[:=]\s*)[^\r\n]+", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex CookieRegex();
 
+    // ── Shapes the engine's own logs use (Debug builds, and v1.8.x INFO lines) ──
+
+    /// <summary>A raw <c>amethysttool://</c> / <c>opensteamtool://</c> URI: it carries a redeemable code.</summary>
+    [GeneratedRegex(@"\b(?<field>(?:amethysttool|opensteamtool)://)[^\s'""]+", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
+    private static partial Regex EngineUriRegex();
+
+    /// <summary>A hex dump line (<c>0000: 9a 3f …</c>, spdlog's <c>to_hex</c>): how a depot key reaches a log.</summary>
+    [GeneratedRegex(@"(?<field>\b[0-9a-fA-F]{4,8}:[ \t]+)(?:[0-9a-fA-F]{2}\b[ \t]*){4,}", RegexOptions.None, matchTimeoutMilliseconds: 250)]
+    private static partial Regex HexDumpRegex();
+
+    /// <summary>Escaped bytes, <c>\xAA\xBB…</c> (or JSON-escaped <c>\\xAA</c>).</summary>
+    [GeneratedRegex(@"(?:\\{1,2}x[0-9a-fA-F]{2}){4,}", RegexOptions.None, matchTimeoutMilliseconds: 250)]
+    private static partial Regex EscapedBytesRegex();
+
+    /// <summary>A decimal access token next to the word that names it, or as <c>addtoken</c>'s second argument.</summary>
+    [GeneratedRegex(
+        """(?<field>\baddtoken\s*\(\s*[0-9]+\s*,\s*["']?|\b\w*token\b["']?\s*[:=]?\s*["']?)[0-9]{6,20}\b""",
+        RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
+    private static partial Regex DecimalTokenRegex();
+
+    /// <summary>A CD key: groups of five (<c>AAAAA-BBBBB-CCCCC</c>), or the engine's synthesised four by four.</summary>
+    [GeneratedRegex(@"\b(?:[A-Z0-9]{5}(?:-[A-Z0-9]{5}){2,4}|[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3})\b", RegexOptions.None, matchTimeoutMilliseconds: 250)]
+    private static partial Regex CdKeyRegex();
+
+    /// <summary>The engine's <c>LegacyKey: … key '…'</c> line: a key the user set can have any shape.</summary>
+    [GeneratedRegex(@"(?<field>\bLegacyKey:[^\r\n]*\bkey ')[^'\r\n]+", RegexOptions.None, matchTimeoutMilliseconds: 250)]
+    private static partial Regex LegacyKeyRegex();
+
     /// <summary>Redact anything that looks like a credential. Never throws — a sanitizer that can fail is
     /// worse than useless, because it fails exactly when something is already going wrong.</summary>
     public static string Sanitize(string? text)
@@ -88,6 +116,12 @@ internal static partial class LogSanitizer
             result = BearerRegex().Replace(result, "Bearer " + Redacted);
             result = SecretFieldRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
             result = CookieRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
+            result = EngineUriRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
+            result = HexDumpRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
+            result = EscapedBytesRegex().Replace(result, Redacted);
+            result = DecimalTokenRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
+            result = LegacyKeyRegex().Replace(result, m => m.Groups["field"].Value + Redacted);
+            result = CdKeyRegex().Replace(result, Redacted);
             return result;
         }
         catch (RegexMatchTimeoutException)

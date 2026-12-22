@@ -269,6 +269,20 @@ public sealed class AmethystHealthScanTests(ThemeHost host) : IDisposable
         report.OverallStatus.Should().Be(HealthOverallStatus.Healthy);
     }
 
+    [Fact]
+    public async Task A_log_the_engine_is_still_writing_is_read_and_can_be_rotated()
+    {
+        var h = CreateHealthyHarness();
+        string logPath = Path.Combine(h.SteamDir, "amethysttool", "main.log");
+
+        // spdlog keeps the file open for writing and shares only reading with everyone else.
+        using var writer = new FileStream(logPath, FileMode.Create, FileAccess.Write, FileShare.Read | FileShare.Delete);
+        writer.Write("[2026-12-06 18:05:00.100] [error] [tid=42] [PatternLoader.cpp:712] PatternLoader: failed to resolve signature GetAppByID\n"u8);
+        writer.Flush();
+
+        (await h.Scanner.ScanAsync()).LogsCheck.State.Should().Be(HealthCheckState.Critical);
+    }
+
     // ── 4. Pop-up policy, ViewModel & real WPF UI ───────────────────────────
 
     [Theory]

@@ -503,7 +503,7 @@ public class LuaVault
             SyncDefaultFromLiveCore(appId);
 
             Directory.CreateDirectory(Path.GetDirectoryName(live)!);
-            AtomicFile.Write(live, tmp => File.Copy(source, tmp), inPlaceFallback: false);
+            RetryWhileHeld(() => AtomicFile.Write(live, tmp => File.Copy(source, tmp), inPlaceFallback: false));
             StampNow(live);
             SetEditBase(appId, null); // live matches a stored variant again — no pending edit
             VaultChanged?.Invoke(appId);
@@ -520,12 +520,40 @@ public class LuaVault
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(live)!);
-            AtomicFile.WriteAllText(live, text, inPlaceFallback: false);
+            RetryWhileHeld(() => AtomicFile.WriteAllText(live, text, inPlaceFallback: false));
             StampNow(live);
             VaultChanged?.Invoke(appId);
             return true;
         }
         catch (Exception ex) { return LiveWriteFailed(appId, ex); }
+    }
+
+    private static readonly int[] HeldRetryDelaysMs = [20, 50, 100, 200];
+
+    /// <summary>
+    /// The engine can hold the live lua open for a moment (up to v1.8.4, without <c>FILE_SHARE_DELETE</c> while
+    /// the script runs). Retries briefly, then lets the error out: the old file stays whole.
+    /// </summary>
+    /// <remarks>Replacing a held file reports <c>ERROR_ACCESS_DENIED</c>, not a sharing violation, so that code
+    /// is retried too; a real permission problem only fails a few hundred milliseconds later.</remarks>
+    // ponytail: blocks the calling thread (370 ms worst case); make Apply/WriteLive async if that ever shows.
+    private static void RetryWhileHeld(Action write)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            try
+            {
+                write();
+                return;
+            }
+            catch (Exception ex) when (attempt < HeldRetryDelaysMs.Length
+                                       && ex is IOException or UnauthorizedAccessException
+                                       // ACCESS_DENIED, SHARING_VIOLATION, LOCK_VIOLATION
+                                       && (uint)ex.HResult is 0x80070005 or 0x80070020 or 0x80070021)
+            {
+                Thread.Sleep(HeldRetryDelaysMs[attempt]);
+            }
+        }
     }
 
     private static bool LiveWriteFailed(long appId, Exception ex)

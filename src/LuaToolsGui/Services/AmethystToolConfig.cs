@@ -89,19 +89,31 @@ internal static partial class AmethystToolConfig
         return SetValue(toml, LogSection, LogLevelKey, $"\"{level}\"");
     }
 
-    /// <summary>The raw value of <c>[section] key</c> (or root <c>section.key</c>), trimmed; null when absent.</summary>
+    /// <summary>TOML accepts a table or key name bare or quoted, and both spellings are the same name.</summary>
+    private static string Name(string name)
+    {
+        string n = Regex.Escape(name);
+        return $"""(?:{n}|"{n}"|'{n}')""";
+    }
+
+    private static Regex Header(string section) => new($@"^\s*\[\s*{Name(section)}\s*\]\s*(#.*)?$");
+
+    /// <summary>The raw value of <c>[section] key</c> (or root <c>section.key</c>), trimmed; an array or
+    /// multi-line string comes whole, joined with <c>\n</c>. Null when absent or never closed.</summary>
     internal static string? ReadValue(string toml, string section, string key)
     {
         ArgumentNullException.ThrowIfNull(toml);
 
-        string s = Regex.Escape(section), k = Regex.Escape(key);
-        var header = new Regex($@"^\s*\[\s*{s}\s*\]\s*(#.*)?$");
-        var keyLine = new Regex($@"^\s*{k}\s*=\s*(?<value>[^#]*?)\s*(#.*)?$");
-        var dotted = new Regex($@"^\s*{s}\s*\.\s*{k}\s*=\s*(?<value>[^#]*?)\s*(#.*)?$");
+        var header = Header(section);
+        var keyLine = new Regex($@"^\s*{Name(key)}\s*=\s*");
+        var dotted = new Regex($@"^\s*{Name(section)}\s*\.\s*{Name(key)}\s*=\s*");
 
+        List<string> lines = SplitLines(toml);
+        var scanned = ScanLines(lines).ToList();
         bool inSection = false, atRoot = true;
-        foreach (var line in ScanLines(SplitLines(toml)))
+        for (int i = 0; i < scanned.Count; i++)
         {
+            var line = scanned[i];
             if (line.InString) continue;
 
             if (AnyHeader().IsMatch(line.Text))
@@ -114,10 +126,103 @@ internal static partial class AmethystToolConfig
             Match m = inSection ? keyLine.Match(line.Text)
                 : atRoot ? dotted.Match(line.Text)
                 : Match.Empty;
-            if (m.Success)
-                return m.Groups["value"].Value.Trim();
+            if (!m.Success) continue;
+            if (ValueEnd(lines, i, m.Length) is not { } end) return null;
+
+            return end.Line == i
+                ? line.Text[m.Length..end.Column]
+                : string.Join('\n', [line.Text[m.Length..], .. lines[(i + 1)..end.Line], lines[end.Line][..end.Column]]);
         }
         return null;
+    }
+
+    /// <summary>
+    /// Where the value starting at <paramref name="column"/> of <paramref name="line"/> ends (exclusive column of
+    /// its last character), following strings and brackets across lines; a <c>#</c> inside a string is text.
+    /// Null when a string or an array never closes.
+    /// </summary>
+    private static (int Line, int Column)? ValueEnd(List<string> lines, int line, int column)
+    {
+        int depth = 0;
+        string? quote = null; // the delimiter of the string we are inside, if any
+        for (int l = line; l < lines.Count; l++, column = 0)
+        {
+            string text = lines[l];
+            int end = column;
+            for (int i = column; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (quote is not null)
+                {
+                    if (quote[0] == '"' && c == '\\') i++;
+                    else if (string.CompareOrdinal(text, i, quote, 0, quote.Length) == 0)
+                    {
+                        i += quote.Length - 1;
+                        quote = null;
+                    }
+                    end = Math.Min(i + 1, text.Length);
+                    continue;
+                }
+
+                if (c == '#') break;
+                if (c is '"' or '\'')
+                {
+                    quote = new string(c, text.AsSpan(i).StartsWith([c, c, c]) ? 3 : 1);
+                    i += quote.Length - 1;
+                }
+                else if (c is '[' or '{') depth++;
+                else if (c is ']' or '}') depth--;
+                if (!char.IsWhiteSpace(c)) end = i + 1;
+            }
+
+            if (quote is null && depth <= 0) return (l, end);
+            if (quote is { Length: 1 }) return null; // a single-line string cannot continue
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// The keys, besides the app's own switches, that an engine update must not reset: the user sets them by
+    /// hand or from the log-level selector. <c>Default</c> is the engine's, null when the key is unset by default.
+    /// </summary>
+    internal static readonly (string Section, string Key, string? Default)[] CarriedKeys =
+    [
+        (Section, Key, "false"),
+        (ShadowSection, ShadowRecordKey, "false"),
+        (ShadowSection, ShadowAutoMigrateKey, "true"),
+        (LogSection, LogLevelKey, "debug"),
+        ("manifest", "url", "wudrm"),
+        ("manifest", "failover", "true"),
+        ("manifest", "url_template", null),
+        ("remote", "url_template", null),
+        ("lua", "paths", null),
+    ];
+
+    /// <summary>
+    /// The value of a carried key when <paramref name="toml"/> moved it off the default, verbatim; otherwise
+    /// null. A value of the wrong kind (a bare word, say) is not carried: it would break the new file.
+    /// </summary>
+    internal static string? ReadCarried(string toml, string section, string key, string? defaultValue)
+    {
+        if (ReadValue(toml, section, key) is not { Length: > 0 } raw) return null;
+        bool valid = defaultValue switch
+        {
+            null => raw[0] is '"' or '\'' or '[',
+            "true" or "false" => raw is "true" or "false",
+            _ when key == LogLevelKey => raw.Trim('"', '\'') is "trace" or "debug" or "info" or "warn" or "error",
+            _ => raw[0] is '"' or '\'',
+        };
+        return valid && raw.Trim('"', '\'') != defaultValue ? raw : null;
+    }
+
+    /// <summary>Put a value read by <see cref="ReadCarried"/> into the new <paramref name="toml"/>.</summary>
+    /// <exception cref="FormatException">The table is defined inline or by root-level dotted keys.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The key is not one of <see cref="CarriedKeys"/>.</exception>
+    internal static string SetCarried(string toml, string section, string key, string rawValue)
+    {
+        if (!CarriedKeys.Any(c => c.Section == section && c.Key == key))
+            throw new ArgumentOutOfRangeException(nameof(key), key, $"{FileName}: [{section}] {key} is not carried.");
+        return SetValue(toml, section, key, rawValue);
     }
 
     /// <summary>
@@ -154,23 +259,24 @@ internal static partial class AmethystToolConfig
     private static string SetValue(string toml, string section, string key, string value)
     {
         ArgumentNullException.ThrowIfNull(toml);
-        string s = Regex.Escape(section), k = Regex.Escape(key);
         // [section] — a plain table header, NOT [[section]] (array of tables). Trailing comment allowed.
-        var sectionHeader = new Regex($@"^\s*\[\s*{s}\s*\]\s*(#.*)?$");
-        // key = <value>  [# comment] — the value group stops before a comment.
-        var keyLineRx = new Regex($@"^(?<lead>\s*{k}\s*=\s*)(?<value>[^#]*?)(?<tail>\s*(#.*)?)$");
-        // section.key = ... written as a dotted key at the root, before any header.
-        var dottedKeyLine = new Regex($@"^(?<lead>\s*{s}\s*\.\s*{k}\s*=\s*)(?<value>[^#]*?)(?<tail>\s*(#.*)?)$");
+        var sectionHeader = Header(section);
+        var arrayHeader = new Regex($@"^\s*\[\[\s*{Name(section)}\s*\]\]");
+        // key = , and section.key = written as a dotted key at the root, before any header.
+        var keyLineRx = new Regex($@"^\s*{Name(key)}\s*=\s*");
+        var dottedKeyLine = new Regex($@"^\s*{Name(section)}\s*\.\s*{Name(key)}\s*=\s*");
         // section = { ... } or any other root-level section.* key: the table is defined inline or implicitly,
         // and adding a [section] header next to it would make the file invalid TOML.
-        var rootDefinition = new Regex($@"^\s*{s}\s*[.=]");
+        var rootDefinition = new Regex($@"^\s*{Name(section)}\s*[.=]");
 
         string newline = toml.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
+        value = value.Replace("\n", newline, StringComparison.Ordinal);
         List<string> lines = SplitLines(toml);
         var scanned = ScanLines(lines).ToList();
 
         int header = -1, sectionEnd = lines.Count;
-        bool atRoot = true, edited = false, rootDefinesTable = false;
+        bool atRoot = true, rootDefinesTable = false;
+        var found = new List<(int Line, int Column)>();
 
         for (int i = 0; i < scanned.Count; i++)
         {
@@ -182,33 +288,35 @@ internal static partial class AmethystToolConfig
                 atRoot = false;
                 if (header >= 0 && sectionEnd == lines.Count) sectionEnd = i;
                 if (header < 0 && sectionHeader.IsMatch(line.Text)) header = i;
+                if (arrayHeader.IsMatch(line.Text)) rootDefinesTable = true;
                 continue;
             }
 
             if (atRoot)
             {
                 if (dottedKeyLine.Match(line.Text) is { Success: true } dotted)
-                {
-                    lines[i] = Replace(dotted, value);
-                    edited = true;
-                }
+                    found.Add((i, dotted.Length));
                 else if (rootDefinition.IsMatch(line.Text))
-                {
                     rootDefinesTable = true;
-                }
                 continue;
             }
 
             // Inside [section] only. Every matching line is set, so a file that (invalidly) repeats the
             // key cannot end up saying both things.
             if (header >= 0 && sectionEnd == lines.Count && keyLineRx.Match(line.Text) is { Success: true } m)
-            {
-                lines[i] = Replace(m, value);
-                edited = true;
-            }
+                found.Add((i, m.Length));
         }
 
-        if (edited) return Join(lines, newline);
+        // Bottom up, so removing the rest of a multi-line value does not shift the lines still to edit.
+        for (int n = found.Count - 1; n >= 0; n--)
+        {
+            var (i, column) = found[n];
+            var end = ValueEnd(lines, i, column)
+                ?? throw new FormatException($"{FileName}: the value of [{section}] {key} is not closed.");
+            lines[i] = lines[i][..column] + value + lines[end.Line][end.Column..];
+            lines.RemoveRange(i + 1, end.Line - i);
+        }
+        if (found.Count > 0) return Join(lines, newline);
 
         if (rootDefinesTable)
             throw new FormatException(
@@ -234,9 +342,6 @@ internal static partial class AmethystToolConfig
         lines.Add(""); // trailing newline
         return Join(lines, newline);
     }
-
-    private static string Replace(Match m, string value) =>
-        m.Groups["lead"].Value + value + m.Groups["tail"].Value;
 
     /// <summary>Lines without their terminators; <see cref="Join"/> puts back the file's own style.</summary>
     private static List<string> SplitLines(string text) =>

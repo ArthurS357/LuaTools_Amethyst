@@ -649,40 +649,32 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     }
 
     /// <summary>
-    /// The switches carried across an update, each with the engine's default. The payload's amethysttool.toml
-    /// replaces the one on disk, so without the carry every update would silently put them back:
-    /// Denuvo Mode off, and — engine v1.6.0+ / v1.7.0 — <c>[shadow] record</c> off (whose toggle must survive
-    /// engine updates) and <c>[shadow] auto_migrate</c> on (with no fingerprints when <c>record</c> is off).
-    /// </summary>
-    private static readonly (string Section, string Key, bool Default)[] CarriedSettings =
-    [
-        (AmethystToolConfig.Section, AmethystToolConfig.Key, false),
-        (AmethystToolConfig.ShadowSection, AmethystToolConfig.ShadowRecordKey, false),
-        (AmethystToolConfig.ShadowSection, AmethystToolConfig.ShadowAutoMigrateKey, true),
-    ];
-
-    /// <summary>
-    /// <see cref="ApplyPlan"/>, carrying across every <see cref="CarriedSettings"/> entry the user had moved
-    /// off its default. A setting left at its default takes the payload's value, so a new release can still
-    /// change it. Best effort: a failure leaves the payload's value and the card re-reads the file afterwards.
+    /// <see cref="ApplyPlan"/>, carrying across every <see cref="AmethystToolConfig.CarriedKeys"/> entry the
+    /// user had moved off its default: the payload's amethysttool.toml replaces the one on disk, so without
+    /// the carry every update would silently put them back. A setting left at its default takes the payload's
+    /// value, so a new release can still change it. Best effort: a failure leaves the payload's value (the
+    /// previous file is in the backup folder) and the card re-reads the file afterwards.
     /// </summary>
     internal static async Task ApplyPlanKeepingUserSettingsAsync(AmethystInstallPlan plan, string configPath)
     {
         // Held across read → replace → carry, so a switch write cannot land between them and be lost.
-        // SetBoolCoreAsync, not SetBoolAsync, inside: SemaphoreSlim is not reentrant.
+        // EditConfigCoreAsync, not SetBoolAsync, inside: SemaphoreSlim is not reentrant.
         await ConfigWriteLock.WaitAsync(CancellationToken.None);
         try
         {
             string before = ReadConfigText(configPath) ?? "";
-            var carried = CarriedSettings
-                .Where(s => AmethystToolConfig.ReadBool(before, s.Section, s.Key, s.Default) != s.Default)
+            var carried = AmethystToolConfig.CarriedKeys
+                .Select(c => (c.Section, c.Key, Value: AmethystToolConfig.ReadCarried(before, c.Section, c.Key, c.Default)))
+                .Where(c => c.Value is not null)
                 .ToList();
 
             ApplyPlan(plan);
 
-            foreach (var (section, key, defaultValue) in carried)
+            foreach (var (section, key, value) in carried)
                 // Not cancellable: the files are already placed, and a cancel here would skip the Steam restart.
-                await SetBoolCoreAsync(configPath, section, key, !defaultValue, CancellationToken.None);
+                // "(kept)", not the value: a url_template can carry a credential and this line is logged.
+                await EditConfigCoreAsync(configPath, section, key, "(kept)",
+                    text => AmethystToolConfig.SetCarried(text, section, key, value!), CancellationToken.None);
         }
         finally
         {
