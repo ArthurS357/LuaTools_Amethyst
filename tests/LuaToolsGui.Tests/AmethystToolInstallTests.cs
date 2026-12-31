@@ -186,8 +186,8 @@ public class AmethystToolInstallTests : IDisposable
         File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(payload);
     }
 
-    // The shape of the v1.8.4 payload: url_template and paths ship commented out.
-    private const string PayloadV184 =
+    // The shape of the v1.8.6 payload: url_template and paths ship commented out.
+    private const string PayloadV186 =
         "[log]\nlevel = \"debug\"\n\n" +
         "[manifest]\nurl = \"wudrm\"\n# url_template = \"https://your-host/manifest/{gid}\"\nfailover = true\n\n" +
         "[lua]\n# paths = []\n\n" +
@@ -205,7 +205,7 @@ public class AmethystToolInstallTests : IDisposable
             "[remote]\nurl_template = [\n  \"https://example.invalid/{channel}/{component}/{sha256}.toml\",\n]\n" +
             "[lua]\npaths = [\"D:/luas\"] # mine\n");
         StageArchiveContents();
-        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), PayloadV184);
+        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), PayloadV186);
 
         await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
 
@@ -224,11 +224,11 @@ public class AmethystToolInstallTests : IDisposable
     {
         File.WriteAllText(SteamFile("amethysttool.toml"), "[log]\nlevel = 'debug'\n[manifest]\nurl = 'wudrm'\nfailover = true\n");
         StageArchiveContents();
-        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), PayloadV184);
+        File.WriteAllText(Path.Combine(_staged, "amethysttool.toml"), PayloadV186);
 
         await AmethystToolService.ApplyPlanKeepingUserSettingsAsync(BuildPlan(), SteamFile("amethysttool.toml"));
 
-        File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(PayloadV184);
+        File.ReadAllText(SteamFile("amethysttool.toml")).Should().Be(PayloadV186);
     }
 
     [Fact]
