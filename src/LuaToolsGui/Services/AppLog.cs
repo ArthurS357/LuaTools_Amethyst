@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 
 namespace LuaToolsGui.Services;
@@ -43,9 +44,11 @@ public static class AppLog
                 RollIfTooLarge();
                 // Sanitized: this sink also receives request bodies from the store-page bridge, which are
                 // not guaranteed to be free of credentials.
+                // Invariant: the UI language sets CurrentCulture, and ActivityLog reads this stamp back.
+                string stamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture);
                 File.AppendAllText(
                     FilePath,
-                    $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] {LogSanitizer.SanitizePath(msg)}{Environment.NewLine}");
+                    $"[{stamp}] {LogSanitizer.SanitizePath(msg)}{Environment.NewLine}");
             }
         }
         catch { /* logging must never throw */ }

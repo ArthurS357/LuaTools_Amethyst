@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.IO;
 using AwesomeAssertions;
+using LuaToolsGui.Services;
 using LuaToolsGui.Services.Backups;
 using Xunit;
 
@@ -43,6 +45,43 @@ public class BackupInventoryTests
         BackupInventory.TryParse("Removal-backup-20261020-141123", out _, out var createdUtc).Should().BeTrue();
 
         createdUtc.Should().Be(new DateTime(2026, 10, 20, 14, 11, 23, DateTimeKind.Local).ToUniversalTime());
+    }
+
+    [Fact]
+    public void The_written_folder_stamps_are_gregorian_under_a_ui_language_with_another_calendar()
+    {
+        var now = new DateTime(2026, 10, 20, 14, 11, 23, DateTimeKind.Local);
+        string?[] written;
+
+        var culture = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new CultureInfo("th-TH"); // Buddhist calendar: 2569
+        try
+        {
+            var files = new HashSet<string>(AmethystToolPlan.PayloadFiles, StringComparer.OrdinalIgnoreCase);
+            written =
+            [
+                AmethystToolPlan.Create(Root, @"D:\staged", files, files, now).BackupDirectory,
+                // A removal backup is <root>\<stamped folder>\<plugin id>.
+                Path.GetDirectoryName(
+                    PluginRemoval.Create(Root, "amethysttool", ["dwmapi.dll"], files, new HashSet<string>(), now)
+                        .BackupDirectory),
+            ];
+        }
+        finally { CultureInfo.CurrentCulture = culture; }
+
+        written.Select(Path.GetFileName).Should().Equal(
+            "AmethystTool-backup-20261020-141123", "Removal-backup-20261020-141123");
+    }
+
+    /// <summary>Folders written before the fix under the Thai UI keep their year 2569 on disk.</summary>
+    [Fact]
+    public void A_folder_already_stamped_with_a_Buddhist_year_is_listed_but_never_counts_as_old()
+    {
+        BackupInventory.TryParse("Removal-backup-25691020-141123", out var kind, out var createdUtc).Should().BeTrue();
+        var entry = new BackupEntry("x", @"D:\Steam\x", createdUtc, 0, 0, kind);
+
+        BackupInventory.OlderThan([entry], new DateTime(2036, 1, 1, 0, 0, 0, DateTimeKind.Utc), 30)
+            .Should().BeEmpty();
     }
 
     // ── Containment ──────────────────────────────────────────────────

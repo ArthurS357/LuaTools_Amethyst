@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 
 namespace LuaToolsGui.Services;
@@ -229,7 +230,7 @@ public static class AmethystToolPlan
         var conflicting = ConflictingFiles.Where(existingSteamRootFiles.Contains).ToList();
 
         string? backupDir = anyBackup || conflicting.Count > 0
-            ? Path.Combine(steamRoot, BackupDirectoryPrefix + now.ToString("yyyyMMdd-HHmmss"))
+            ? Path.Combine(steamRoot, BackupDirectoryPrefix + now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture))
             : null;
 
         foreach (string name in PayloadFiles)

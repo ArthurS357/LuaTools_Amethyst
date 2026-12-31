@@ -55,6 +55,25 @@ public sealed class ActivityCenterTests : IDisposable
     public void Classify_skips_noise_and_continuation_lines(string line) =>
         ActivityLog.Classify(line).Should().BeNull();
 
+    /// <summary>The dotted time is read only as a whole: no mixed separators, and the date keeps its dashes.</summary>
+    [Theory]
+    [InlineData("[2026-12-30 22:05.07.000] install: 10.lua installed")]
+    [InlineData("[2026-12-30 22.05:07.000] install: 10.lua installed")]
+    [InlineData("[2026.12.30 22.05.07.000] install: 10.lua installed")]
+    public void Classify_refuses_a_stamp_with_other_separators(string line) =>
+        ActivityLog.Classify(line).Should().BeNull();
+
+    [Fact]
+    public void Read_takes_dotted_and_colon_stamps_from_the_same_file()
+    {
+        File.WriteAllText(_log,
+            "[2026-12-30 22.05.07.000] install: 1.lua installed\r\n" +
+            "[2026-12-30 22:06:08.000] remove: 1.lua removed\r\n");
+
+        ActivityLog.Read(_log).Select(e => e.When).Should().Equal(
+            new DateTime(2026, 12, 30, 22, 6, 8), new DateTime(2026, 12, 30, 22, 5, 7));
+    }
+
     [Fact]
     public void Read_merges_the_rotated_file_newest_first_and_caps_the_count()
     {
@@ -119,6 +138,18 @@ public sealed class ActivityCenterTests : IDisposable
         foreach (string secret in secrets)
             report.Should().NotContainEquivalentOf(secret);
         report.Should().NotContain("\u2014");
+    }
+
+    [Fact]
+    public void The_diagnostic_file_name_is_gregorian_under_a_ui_language_with_another_calendar()
+    {
+        var culture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = new("th-TH"); // Buddhist calendar: 2569
+        string path;
+        try { path = DiagnosticReport.Write(_dir, _log, "1.11.0", new DateTime(2026, 12, 9, 12, 0, 0)); }
+        finally { System.Globalization.CultureInfo.CurrentCulture = culture; }
+
+        Path.GetFileName(path).Should().Be("luatools-diagnostic-20261209-120000.txt");
     }
 
     [Fact]

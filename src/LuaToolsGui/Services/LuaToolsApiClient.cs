@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -164,6 +165,10 @@ public class LuaToolsApiClient(
         return statuses;
     }
 
+    /// <summary>The "since" instant of the daily count: midnight UTC of <paramref name="utcNow"/>, ISO 8601.</summary>
+    internal static string DailyUsageSince(DateTime utcNow) =>
+        utcNow.Date.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
+
     /// <summary>
     /// The standard lua.tools daily download usage (25/day), counted live from the user_downloads
     /// table via Supabase REST — the same source the website reads. RLS scopes it to the signed-in
@@ -174,7 +179,7 @@ public class LuaToolsApiClient(
         try
         {
             // Count today's rows without fetching them: HEAD + Prefer: count=exact → Content-Range header.
-            var todayUtc = DateTime.UtcNow.Date.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
+            var todayUtc = DailyUsageSince(DateTime.UtcNow);
             string url = $"{AppConfig.SupabaseUrl}/rest/v1/user_downloads" +
                          $"?select=appid&downloaded_at=gte.{Uri.EscapeDataString(todayUtc)}";
 

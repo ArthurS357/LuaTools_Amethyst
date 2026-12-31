@@ -39,6 +39,12 @@ public sealed record BackupEntry(
 /// The prefixes are read from those plans, so a rename there cannot leave this screen matching a stale name.
 /// A folder whose suffix is not that exact timestamp is not ours, and is never offered.
 /// </para>
+///
+/// <para>
+/// The stamp is written with the invariant (Gregorian) calendar. Folders written before that under the Thai UI
+/// carry a Buddhist year (2569). They are deliberately left alone, neither renamed nor reinterpreted: read as a
+/// future year, they never count as old, and only the user's own selection deletes them.
+/// </para>
 /// </summary>
 public static class BackupInventory
 {

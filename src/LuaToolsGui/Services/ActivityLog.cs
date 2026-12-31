@@ -16,8 +16,11 @@ public sealed record ActivityEntry(DateTime When, ActivityCategory Category, str
 /// </summary>
 public static partial class ActivityLog
 {
-    [GeneratedRegex(@"^\[(?<when>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})\] (?<msg>.+)$")]
+    [GeneratedRegex(@"^\[(?<when>\d{4}-\d{2}-\d{2} \d{2}[:.]\d{2}[:.]\d{2}\.\d{3})\] (?<msg>.+)$")]
     private static partial Regex LineRegex();
+
+    /// <summary>The dotted form is what earlier builds wrote under "da", "fi" and "id"; it stays on disk as is.</summary>
+    private static readonly string[] StampFormats = ["yyyy-MM-dd HH:mm:ss.fff", "yyyy-MM-dd HH.mm.ss.fff"];
 
     /// <summary>"failed", "refused" or "threw" as an outcome, not as an empty counter ("0 failed, 6 without ...").
     /// Only a lone 0 is excluded: "12345 failed" (an appid) and "2 failed" (a batch with failures) are errors.</summary>
@@ -59,7 +62,7 @@ public static partial class ActivityLog
     {
         var m = LineRegex().Match(line);
         if (!m.Success
-            || !DateTime.TryParseExact(m.Groups["when"].Value, "yyyy-MM-dd HH:mm:ss.fff",
+            || !DateTime.TryParseExact(m.Groups["when"].Value, StampFormats,
                 CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out var when))
             return null;
 
@@ -102,7 +105,7 @@ public static class DiagnosticReport
         var sb = new StringBuilder();
         sb.AppendLine("LuaTools Amethyst diagnostic report");
         sb.AppendLine($"Version: {version}");
-        sb.AppendLine($"Generated: {now:yyyy-MM-dd HH:mm:ss}");
+        sb.AppendLine(string.Create(CultureInfo.InvariantCulture, $"Generated: {now:yyyy-MM-dd HH:mm:ss}"));
         sb.AppendLine($"OS: {Environment.OSVersion.VersionString} ({(Environment.Is64BitOperatingSystem ? "x64" : "x86")})");
         sb.AppendLine($"Runtime: .NET {Environment.Version}");
         sb.AppendLine();
@@ -123,7 +126,8 @@ public static class DiagnosticReport
     {
         Directory.CreateDirectory(folder);
         var lines = ActivityLog.ReadLines(logPath + ".1").Concat(ActivityLog.ReadLines(logPath));
-        string path = Path.Combine(folder, $"luatools-diagnostic-{now:yyyyMMdd-HHmmss}.txt");
+        string stamp = now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+        string path = Path.Combine(folder, $"luatools-diagnostic-{stamp}.txt");
         AtomicFile.WriteAllText(path, Build(version, lines, now));
         return path;
     }

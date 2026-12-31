@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 
 namespace LuaToolsGui.Services;
@@ -137,7 +138,7 @@ public static class PluginRemoval
         }
 
         string? backupDir = removable.Count > 0
-            ? Path.Combine(steamRoot, BackupDirectoryPrefix + now.ToString("yyyyMMdd-HHmmss"), pluginId)
+            ? Path.Combine(steamRoot, BackupDirectoryPrefix + now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture), pluginId)
             : null;
 
         foreach (string name in removable)
