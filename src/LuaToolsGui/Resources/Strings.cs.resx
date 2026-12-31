@@ -444,6 +444,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Launch_Title" xml:space="preserve"><value>Možnosti spuštění</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Načítání mezipaměti aplikací Steamu…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam zatím nemá o této hře uložené informace. Spusťte jednou Steam a zkuste to znovu.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Tato verze Steamu ukládá mezipaměť informací o aplikacích v novém formátu, který LuaTools neumí číst ani upravovat. Nic se nezměnilo.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Mezipaměť aplikací Steamu je ve formátu, kterému tato verze nerozumí ({0}). Aktualizujte LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Nepodařilo se načíst mezipaměť aplikací Steamu. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Každá možnost spuštění potřebuje spustitelný soubor.</value></data>
@@ -852,11 +853,11 @@ Zapnout?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Další stránka</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Předchozí stránka</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Vymazat mezipaměť obsahu (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam bude ukončen, soubor appinfo.vdf se přesune do záložní složky vedle něj a Steam se znovu spustí, aby jej obnovil. První spuštění trvá déle. Možnosti spuštění upravené v LuaTools budou nabídnuty k opětovnému použití při příštím spuštění LuaTools. Pokračovat?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam bude ukončen, soubor AppInfo se přesune do záložní složky vedle něj a Steam se znovu spustí, aby jej obnovil. První spuštění trvá déle. Možnosti spuštění upravené v LuaTools budou nabídnuty k opětovnému použití při příštím spuštění LuaTools (pouze u starších verzí Steamu). Pokračovat?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Vymazat mezipaměť</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Mezipaměť obsahu byla vymazána. Steam ji obnoví při příštím spuštění.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam nemá žádnou mezipaměť obsahu (appinfo.vdf) k vymazání.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Použijte, pokud nainstalovaná hra hlásí chybu „Neplatná konfigurace obsahu“. Slouží také jako spolehlivé záložní řešení, pokud aktualizace Steamu změní signaturu, kterou zachytává engine AmethystTool (v1.5.1+). Ukončí Steam, přesune appcache\appinfo.vdf do záložní složky vedle něj a znovu spustí Steam, který soubor obnoví.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam nemá žádnou mezipaměť obsahu (AppInfo) k vymazání.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Použijte, pokud nainstalovaná hra hlásí chybu „Neplatná konfigurace obsahu“. Slouží také jako spolehlivé záložní řešení, pokud aktualizace Steamu změní signaturu, kterou zachytává engine AmethystTool (v1.5.1+). Ukončí Steam, přesune appcache\appinfo do záložní složky vedle něj a znovu spustí Steam, který soubor obnoví.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>Záložní DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Vždy - použít Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automaticky (výchozí) - záloha jen při selhání systémového DNS</value></data>

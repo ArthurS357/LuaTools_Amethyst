@@ -464,6 +464,7 @@
   <data name="Launch_Title" xml:space="preserve"><value>启动选项</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>正在读取 Steam 的应用缓存…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam 还没有这款游戏的缓存信息。请先启动一次 Steam，然后重试。</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>此版本的 Steam 使用新格式保存应用信息缓存，LuaTools 无法读取或编辑。未做任何更改。</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steam 的应用缓存格式当前版本无法识别（{0}）。请更新 LuaTools。</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>无法读取 Steam 的应用缓存。{0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>每个启动选项都必须填写可执行文件。</value></data>
@@ -872,11 +873,11 @@ SHA-256 {3}
   <data name="Pager_Next" xml:space="preserve"><value>下一页</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>上一页</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>清除内容缓存 (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>将关闭 Steam，把 appinfo.vdf 移至旁边的备份文件夹，然后重启 Steam 以重新生成。首次启动会耗时更长。使用 LuaTools 修改过的启动选项将在下次打开 LuaTools 时提示重新应用。是否继续？</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>将关闭 Steam，把 AppInfo 移至旁边的备份文件夹，然后重启 Steam 以重新生成。首次启动会耗时更长。使用 LuaTools 修改过的启动选项将在下次打开 LuaTools 时提示重新应用（仅限旧版 Steam）。是否继续？</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>清除缓存</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>内容缓存已清除。Steam 将在下次启动时重新生成。</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam 没有可清除的内容缓存 (appinfo.vdf)。</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>如果已安装的游戏提示“无效的内容配置”错误，请使用此项。若 Steam 更新更改了 AmethystTool 引擎 (v1.5.1+) 挂钩的签名，这也是可靠的后备方案。将关闭 Steam，把 appcache\appinfo.vdf 移至旁边的备份文件夹，并重启 Steam 以重建文件。</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam 没有可清除的内容缓存 (AppInfo)。</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>如果已安装的游戏提示“无效的内容配置”错误，请使用此项。若 Steam 更新更改了 AmethystTool 引擎 (v1.5.1+) 挂钩的签名，这也是可靠的后备方案。将关闭 Steam，把 appcache\appinfo 移至旁边的备份文件夹，并重启 Steam 以重建文件。</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS 回退 (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>始终 - 使用 Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>自动（默认）- 仅在系统 DNS 失败时回退</value></data>

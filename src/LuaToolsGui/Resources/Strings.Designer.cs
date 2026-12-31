@@ -634,6 +634,7 @@ public static class Strings
     public static string Launch_Title => Get(nameof(Launch_Title));
     public static string Launch_Loading => Get(nameof(Launch_Loading));
     public static string Launch_NotFound => Get(nameof(Launch_NotFound));
+    public static string Launch_UnsupportedLayout => Get(nameof(Launch_UnsupportedLayout));
     public static string Launch_UnsupportedFormat => Get(nameof(Launch_UnsupportedFormat));
     public static string Launch_ReadFailed => Get(nameof(Launch_ReadFailed));
     public static string Launch_ExecutableRequired => Get(nameof(Launch_ExecutableRequired));

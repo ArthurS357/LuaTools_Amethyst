@@ -470,6 +470,7 @@
   <data name="Launch_Title" xml:space="preserve"><value>خيارات التشغيل</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>جارٍ قراءة ذاكرة تطبيقات Steam المؤقتة…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>لا توجد لدى Steam معلومات مخزَّنة عن هذه اللعبة بعد. شغّل Steam مرة واحدة ثم أعد المحاولة.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>يخزّن هذا الإصدار من Steam ذاكرة معلومات التطبيقات بتنسيق جديد لا يستطيع LuaTools قراءته أو تعديله. لم يتغير شيء.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>ذاكرة تطبيقات Steam المؤقتة بتنسيق لا تفهمه هذه النسخة ({0}). حدّث LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>تعذّرت قراءة ذاكرة تطبيقات Steam المؤقتة. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>كل خيار تشغيل يحتاج إلى ملف تنفيذي.</value></data>
@@ -878,11 +879,11 @@ SHA-256 {3}
   <data name="Pager_Next" xml:space="preserve"><value>الصفحة التالية</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>الصفحة السابقة</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>مسح ذاكرة المحتوى المؤقتة (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>سيتم إغلاق Steam ونقل appinfo.vdf إلى مجلد نسخ احتياطي بجانبه، ثم إعادة تشغيل Steam لإعادة بنائه. يستغرق التشغيل الأول وقتاً أطول. سيُعرض إعادة تطبيق خيارات التشغيل المعدلة عبر LuaTools عند تشغيله في المرة القادمة. هل تريد المتابعة؟</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>سيتم إغلاق Steam ونقل AppInfo إلى مجلد نسخ احتياطي بجانبه، ثم إعادة تشغيل Steam لإعادة بنائه. يستغرق التشغيل الأول وقتاً أطول. سيُعرض إعادة تطبيق خيارات التشغيل المعدلة عبر LuaTools عند تشغيله في المرة القادمة (في إصدارات Steam الأقدم فقط). هل تريد المتابعة؟</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>مسح الذاكرة المؤقتة</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>تم مسح ذاكرة المحتوى المؤقتة. سيعيد Steam بناءها عند التشغيل التالي.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>لا يملك Steam ذاكرة محتوى مؤقتة (appinfo.vdf) لمسحها.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>استخدم هذا إذا أظهرت لعبة مثبتة خطأ «تكوين محتوى غير صالح». وهو أيضاً الحل الاحتياطي النهائي إذا غيّر تحديث Steam التوقيع الذي يعترضه محرك AmethystTool (v1.5.1+). يغلق Steam وينقل appcache\appinfo.vdf إلى مجلد نسخ احتياطي بجانبه ويعيد تشغيل Steam لإعادة بناء الملف.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>لا يملك Steam ذاكرة محتوى مؤقتة (AppInfo) لمسحها.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>استخدم هذا إذا أظهرت لعبة مثبتة خطأ «تكوين محتوى غير صالح». وهو أيضاً الحل الاحتياطي النهائي إذا غيّر تحديث Steam التوقيع الذي يعترضه محرك AmethystTool (v1.5.1+). يغلق Steam وينقل appcache\appinfo إلى مجلد نسخ احتياطي بجانبه ويعيد تشغيل Steam لإعادة بناء الملف.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>بديل DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>دائماً - استخدام Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>تلقائي (افتراضي) - البديل فقط عند فشل DNS النظام</value></data>

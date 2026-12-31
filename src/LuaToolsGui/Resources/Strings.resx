@@ -625,6 +625,7 @@ This deletes its lua file, any build luas beside it, and every stored build. It 
   <data name="Launch_Title" xml:space="preserve"><value>Launch options</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Reading Steam's app cache…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam has no cached info for this game yet. Launch Steam once, then try again.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>This version of Steam stores its app info cache in a new format that LuaTools cannot read or edit. Nothing was changed.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steam's app cache is in a format this version doesn't understand ({0}). Update LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Couldn't read Steam's app cache. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Every launch option needs an executable.</value></data>
@@ -861,11 +862,11 @@ Enable it?</value></data>
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Permanently delete {0} item(s) ({1})? You won't be able to roll back earlier AmethystTool installs or plugin removals.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Clear content cache (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Use this if an installed game gives an “Invalid content configuration” error. It is also the definitive fallback if a Steam update changes the signature the AmethystTool engine (v1.5.1+) hooks. Closes Steam, moves appcache\appinfo.vdf into a backup folder next to it, and restarts Steam, which rebuilds the file.</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam will be closed, appinfo.vdf moved to a backup folder next to it, and Steam restarted to rebuild it. The first start takes longer. Launch options changed with LuaTools are offered for re-apply the next time LuaTools starts. Continue?</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Use this if an installed game gives an “Invalid content configuration” error. It is also the definitive fallback if a Steam update changes the signature the AmethystTool engine (v1.5.1+) hooks. Closes Steam, moves appcache\appinfo into a backup folder next to it, and restarts Steam, which rebuilds the file.</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam will be closed, AppInfo moved to a backup folder next to it, and Steam restarted to rebuild it. The first start takes longer. Launch options changed with LuaTools are offered for re-apply the next time LuaTools starts (older Steam versions only). Continue?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Clear cache</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Content cache cleared. Steam rebuilds it the next time it starts.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam has no content cache (appinfo.vdf) to clear.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam has no content cache (AppInfo) to clear.</value></data>
   <data name="Settings_Section_Network" xml:space="preserve"><value>NETWORK</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS fallback (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Auto (default) - fallback only if system DNS fails</value></data>

@@ -444,6 +444,7 @@ Spowoduje to usunięcie plików .lua z Steam\config\stplug-in. Następnie urucho
   <data name="Launch_Title" xml:space="preserve"><value>Opcje uruchamiania</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Odczytywanie pamięci podręcznej aplikacji Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam nie ma jeszcze zapisanych informacji o tej grze. Uruchom Steam raz i spróbuj ponownie.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Ta wersja Steam zapisuje pamięć podręczną informacji o aplikacjach w nowym formacie, którego LuaTools nie potrafi odczytać ani edytować. Nic nie zostało zmienione.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Pamięć podręczna aplikacji Steam ma format, którego ta wersja nie rozumie ({0}). Zaktualizuj LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Nie udało się odczytać pamięci podręcznej aplikacji Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Każda opcja uruchamiania wymaga pliku wykonywalnego.</value></data>
@@ -852,11 +853,11 @@ Włączyć?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Następna strona</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Poprzednia strona</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Wyczyść pamięć podręczną (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam zostanie zamknięty, plik appinfo.vdf przeniesiony do sąsiedniego folderu kopii zapasowej, a Steam uruchomiony ponownie w celu jego odbudowy. Pierwsze uruchomienie trwa dłużej. Opcje uruchamiania zmienione w LuaTools zostaną zaproponowane do ponownego zastosowania przy następnym uruchomieniu LuaTools. Kontynuować?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam zostanie zamknięty, plik AppInfo przeniesiony do sąsiedniego folderu kopii zapasowej, a Steam uruchomiony ponownie w celu jego odbudowy. Pierwsze uruchomienie trwa dłużej. Opcje uruchamiania zmienione w LuaTools zostaną zaproponowane do ponownego zastosowania przy następnym uruchomieniu LuaTools (tylko w starszych wersjach Steam). Kontynuować?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Wyczyść pamięć</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Pamięć podręczna zawartości wyczyszczona. Steam odbuduje ją przy następnym uruchomieniu.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam nie ma pamięci podręcznej zawartości (appinfo.vdf) do wyczyszczenia.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Użyj tego, jeśli zainstalowana gra zgłasza błąd „Nieprawidłowa konfiguracja zawartości”. To także pewne rozwiązanie awaryjne, jeśli aktualizacja Steam zmieni sygnaturę przechwytywaną przez silnik AmethystTool (v1.5.1+). Zamyka Steam, przenosi appcache\appinfo.vdf do sąsiedniego folderu kopii zapasowej i uruchamia ponownie Steam, który odbudowuje plik.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam nie ma pamięci podręcznej zawartości (AppInfo) do wyczyszczenia.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Użyj tego, jeśli zainstalowana gra zgłasza błąd „Nieprawidłowa konfiguracja zawartości”. To także pewne rozwiązanie awaryjne, jeśli aktualizacja Steam zmieni sygnaturę przechwytywaną przez silnik AmethystTool (v1.5.1+). Zamyka Steam, przenosi appcache\appinfo do sąsiedniego folderu kopii zapasowej i uruchamia ponownie Steam, który odbudowuje plik.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>Zapasowy DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Zawsze - używaj Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Auto (domyślnie) - tylko gdy zawiedzie DNS systemu</value></data>

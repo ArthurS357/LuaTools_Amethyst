@@ -444,6 +444,7 @@ Detta tar bort .lua-filerna från Steam\config\stplug-in. Starta om Steam efter�
   <data name="Launch_Title" xml:space="preserve"><value>Startalternativ</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Läser Steams appcache…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam har ännu ingen cachad information om det här spelet. Starta Steam en gång och försök igen.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Den här versionen av Steam sparar cachen med appinformation i ett nytt format som LuaTools inte kan läsa eller redigera. Inget ändrades.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steams appcache har ett format som den här versionen inte förstår ({0}). Uppdatera LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Kunde inte läsa Steams appcache. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Varje startalternativ behöver en körbar fil.</value></data>
@@ -852,11 +853,11 @@ Aktivera?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Nästa sida</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Föregående sida</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Rensa innehållscache (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam stängs, appinfo.vdf flyttas till en säkerhetskopiemapp bredvid och Steam startas om för att bygga upp den igen. Första starten tar längre tid. Startalternativ som ändrats med LuaTools erbjuds att tillämpas igen nästa gång LuaTools startar. Fortsätt?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam stängs, AppInfo flyttas till en säkerhetskopiemapp bredvid och Steam startas om för att bygga upp den igen. Första starten tar längre tid. Startalternativ som ändrats med LuaTools erbjuds att tillämpas igen nästa gång LuaTools startar (endast i äldre Steam-versioner). Fortsätt?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Rensa cache</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Innehållscachen har rensats. Steam bygger upp den igen vid nästa start.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam har ingen innehållscache (appinfo.vdf) att rensa.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Använd detta om ett installerat spel ger felet ”Ogiltig innehållskonfiguration”. Det är även den säkra reserven om en Steam-uppdatering ändrar signaturen som AmethystTool-motorn (v1.5.1+) hakar på. Stänger Steam, flyttar appcache\appinfo.vdf till en säkerhetskopiemapp bredvid och startar om Steam, som återskapar filen.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam har ingen innehållscache (AppInfo) att rensa.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Använd detta om ett installerat spel ger felet ”Ogiltig innehållskonfiguration”. Det är även den säkra reserven om en Steam-uppdatering ändrar signaturen som AmethystTool-motorn (v1.5.1+) hakar på. Stänger Steam, flyttar appcache\appinfo till en säkerhetskopiemapp bredvid och startar om Steam, som återskapar filen.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS-reserv (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Alltid - använd Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Auto (standard) - reserv bara om system-DNS misslyckas</value></data>

@@ -444,6 +444,7 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Launch_Title" xml:space="preserve"><value>Opciones de inicio</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Leyendo el caché de aplicaciones de Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam todavía no tiene información en caché de este juego. Abre Steam una vez y vuelve a intentarlo.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Esta versión de Steam guarda la caché de información de apps en un formato nuevo que LuaTools no puede leer ni editar. No se cambió nada.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>El caché de aplicaciones de Steam tiene un formato que esta versión no entiende ({0}). Actualiza LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>No se pudo leer el caché de aplicaciones de Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Todas las opciones de inicio necesitan un ejecutable.</value></data>
@@ -852,11 +853,11 @@ Puedes rechazarlo y seguir usando el resto de LuaTools; solo el botón «Add via
   <data name="Pager_Next" xml:space="preserve"><value>Página siguiente</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Página anterior</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Limpiar caché de contenido (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Se cerrará Steam, se moverá appinfo.vdf a una carpeta de respaldo junto a él y se reiniciará Steam para reconstruirlo. El primer inicio demora más. Las opciones de lanzamiento cambiadas con LuaTools se ofrecerán para volver a aplicar la próxima vez que abras LuaTools. ¿Continuar?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Se cerrará Steam, se moverá AppInfo a una carpeta de respaldo junto a él y se reiniciará Steam para reconstruirlo. El primer inicio demora más. Las opciones de lanzamiento cambiadas con LuaTools se ofrecerán para volver a aplicar la próxima vez que abras LuaTools (solo en versiones anteriores de Steam). ¿Continuar?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Limpiar caché</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Caché de contenido limpiada. Steam la reconstruirá la próxima vez que inicie.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam no tiene caché de contenido (appinfo.vdf) para limpiar.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Úsalo si un juego instalado muestra el error “Configuración de contenido no válida”. También es el respaldo definitivo si una actualización de Steam cambia la firma que intercepta el motor AmethystTool (v1.5.1+). Cierra Steam, mueve appcache\appinfo.vdf a una carpeta de respaldo junto a él y reinicia Steam para reconstruir el archivo.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam no tiene caché de contenido (AppInfo) para limpiar.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Úsalo si un juego instalado muestra el error “Configuración de contenido no válida”. También es el respaldo definitivo si una actualización de Steam cambia la firma que intercepta el motor AmethystTool (v1.5.1+). Cierra Steam, mueve appcache\appinfo a una carpeta de respaldo junto a él y reinicia Steam para reconstruir el archivo.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS de respaldo (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Siempre - usar DNS de Cloudflare (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Auto (predeterminado) - respaldo solo si falla el DNS del sistema</value></data>

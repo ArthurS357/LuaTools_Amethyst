@@ -444,6 +444,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Launch_Title" xml:space="preserve"><value>Opsi peluncuran</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Membaca cache aplikasi Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam belum punya informasi cache untuk game ini. Jalankan Steam sekali, lalu coba lagi.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Versi Steam ini menyimpan cache info aplikasi dalam format baru yang tidak bisa dibaca atau diubah LuaTools. Tidak ada yang diubah.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Cache aplikasi Steam dalam format yang tidak dipahami versi ini ({0}). Perbarui LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Tidak bisa membaca cache aplikasi Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Setiap opsi peluncuran membutuhkan berkas yang dapat dieksekusi.</value></data>
@@ -852,11 +853,11 @@ Aktifkan?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Halaman berikutnya</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Halaman sebelumnya</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Bersihkan cache konten (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam akan ditutup, appinfo.vdf dipindahkan ke folder cadangan di sebelahnya, lalu Steam dimulai ulang untuk membangunnya kembali. Peluncuran pertama memakan waktu lebih lama. Opsi peluncuran yang diubah dengan LuaTools akan ditawarkan untuk diterapkan kembali saat LuaTools dibuka berikutnya. Lanjutkan?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam akan ditutup, AppInfo dipindahkan ke folder cadangan di sebelahnya, lalu Steam dimulai ulang untuk membangunnya kembali. Peluncuran pertama memakan waktu lebih lama. Opsi peluncuran yang diubah dengan LuaTools akan ditawarkan untuk diterapkan kembali saat LuaTools dibuka berikutnya (hanya pada versi Steam yang lebih lama). Lanjutkan?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Bersihkan cache</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Cache konten dibersihkan. Steam akan membangunnya kembali saat dijalankan berikutnya.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam tidak memiliki cache konten (appinfo.vdf) untuk dibersihkan.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Gunakan ini jika game terinstal menampilkan galat “Konfigurasi konten tidak valid”. Ini juga menjadi solusi cadangan pasti jika pembaruan Steam mengubah tanda tangan yang dikaitkan mesin AmethystTool (v1.5.1+). Menutup Steam, memindahkan appcache\appinfo.vdf ke folder cadangan di sebelahnya, lalu memulai ulang Steam untuk membangun ulang berkas.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam tidak memiliki cache konten (AppInfo) untuk dibersihkan.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Gunakan ini jika game terinstal menampilkan galat “Konfigurasi konten tidak valid”. Ini juga menjadi solusi cadangan pasti jika pembaruan Steam mengubah tanda tangan yang dikaitkan mesin AmethystTool (v1.5.1+). Menutup Steam, memindahkan appcache\appinfo ke folder cadangan di sebelahnya, lalu memulai ulang Steam untuk membangun ulang berkas.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>Cadangan DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Selalu - gunakan Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Otomatis (bawaan) - cadangan hanya jika DNS sistem gagal</value></data>

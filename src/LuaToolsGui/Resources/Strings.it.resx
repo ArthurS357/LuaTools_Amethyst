@@ -444,6 +444,7 @@ Questo elimina i file .lua da Steam\config\stplug-in. Riavvia Steam in seguito a
   <data name="Launch_Title" xml:space="preserve"><value>Opzioni di avvio</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Lettura della cache delle app di Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam non ha ancora informazioni in cache per questo gioco. Avvia Steam una volta, poi riprova.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Questa versione di Steam salva la cache delle informazioni sulle app in un nuovo formato che LuaTools non può leggere né modificare. Nessuna modifica effettuata.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>La cache delle app di Steam è in un formato che questa versione non riconosce ({0}). Aggiorna LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Impossibile leggere la cache delle app di Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Ogni opzione di avvio richiede un eseguibile.</value></data>
@@ -852,11 +853,11 @@ Attivarlo?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Pagina successiva</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Pagina precedente</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Svuota cache contenuti (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam verrà chiuso, appinfo.vdf spostato in una cartella di backup accanto e Steam riavviato per ricostruirlo. Il primo avvio richiede più tempo. Le opzioni di avvio modificate con LuaTools verranno proposte per la riapplicazione al prossimo avvio di LuaTools. Continuare?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam verrà chiuso, AppInfo spostato in una cartella di backup accanto e Steam riavviato per ricostruirlo. Il primo avvio richiede più tempo. Le opzioni di avvio modificate con LuaTools verranno proposte per la riapplicazione al prossimo avvio di LuaTools (solo con le versioni precedenti di Steam). Continuare?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Svuota cache</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Cache contenuti svuotata. Steam la ricostruirà al prossimo avvio.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam non ha una cache contenuti (appinfo.vdf) da svuotare.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Usa questa opzione se un gioco installato mostra l'errore “Configurazione dei contenuti non valida”. È anche il rimedio definitivo se un aggiornamento di Steam cambia la firma agganciata dal motore AmethystTool (v1.5.1+). Chiude Steam, sposta appcache\appinfo.vdf in una cartella di backup accanto e riavvia Steam, che ricostruisce il file.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam non ha una cache contenuti (AppInfo) da svuotare.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Usa questa opzione se un gioco installato mostra l'errore “Configurazione dei contenuti non valida”. È anche il rimedio definitivo se un aggiornamento di Steam cambia la firma agganciata dal motore AmethystTool (v1.5.1+). Chiude Steam, sposta appcache\appinfo in una cartella di backup accanto e riavvia Steam, che ricostruisce il file.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS di riserva (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Sempre - usa Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Auto (predefinito) - riserva solo se il DNS di sistema fallisce</value></data>

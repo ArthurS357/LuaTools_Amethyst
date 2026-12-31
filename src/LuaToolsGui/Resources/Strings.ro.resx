@@ -444,6 +444,7 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in. Repornește Steam du
   <data name="Launch_Title" xml:space="preserve"><value>Opțiuni de lansare</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Se citește cache-ul de aplicații al Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam nu are încă informații în cache pentru acest joc. Pornește Steam o dată, apoi încearcă din nou.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Această versiune de Steam păstrează cache-ul cu informații despre aplicații într-un format nou pe care LuaTools nu îl poate citi sau edita. Nu s-a modificat nimic.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Cache-ul de aplicații al Steam este într-un format pe care această versiune nu îl înțelege ({0}). Actualizează LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Nu s-a putut citi cache-ul de aplicații al Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Fiecare opțiune de lansare are nevoie de un executabil.</value></data>
@@ -852,11 +853,11 @@ O activezi?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Pagina următoare</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Pagina anterioară</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Golește cache-ul de conținut (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam va fi închis, appinfo.vdf va fi mutat într-un folder de backup alături, iar Steam va fi repornit pentru a-l reconstrui. Prima pornire durează mai mult. Opțiunile de lansare modificate cu LuaTools vor fi oferite pentru reaplicare la următoarea pornire a LuaTools. Continui?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam va fi închis, AppInfo va fi mutat într-un folder de backup alături, iar Steam va fi repornit pentru a-l reconstrui. Prima pornire durează mai mult. Opțiunile de lansare modificate cu LuaTools vor fi oferite pentru reaplicare la următoarea pornire a LuaTools (doar în versiunile mai vechi de Steam). Continui?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Golește cache-ul</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Cache-ul de conținut a fost golit. Steam îl va reconstrui la următoarea pornire.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam nu are niciun cache de conținut (appinfo.vdf) de golit.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Folosește asta dacă un joc instalat afișează eroarea „Configurație de conținut nevalidă”. Este și soluția sigură de rezervă dacă o actualizare Steam schimbă semnătura interceptată de motorul AmethystTool (v1.5.1+). Închide Steam, mută appcache\appinfo.vdf într-un folder de backup alături și repornește Steam, care reconstruiește fișierul.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam nu are niciun cache de conținut (AppInfo) de golit.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Folosește asta dacă un joc instalat afișează eroarea „Configurație de conținut nevalidă”. Este și soluția sigură de rezervă dacă o actualizare Steam schimbă semnătura interceptată de motorul AmethystTool (v1.5.1+). Închide Steam, mută appcache\appinfo într-un folder de backup alături și repornește Steam, care reconstruiește fișierul.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS de rezervă (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Întotdeauna - folosește Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automat (implicit) - rezervă doar dacă DNS-ul sistemului eșuează</value></data>

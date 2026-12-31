@@ -444,6 +444,7 @@ Thao tác này sẽ xóa các tệp .lua khỏi Steam\config\stplug-in. Sau đó
   <data name="Launch_Title" xml:space="preserve"><value>Tùy chọn khởi chạy</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Đang đọc bộ nhớ đệm ứng dụng của Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam chưa có thông tin trong bộ nhớ đệm cho trò chơi này. Hãy mở Steam một lần rồi thử lại.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Phiên bản Steam này lưu bộ nhớ đệm thông tin ứng dụng ở định dạng mới mà LuaTools không đọc hay chỉnh sửa được. Không có gì bị thay đổi.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Bộ nhớ đệm ứng dụng của Steam ở định dạng mà phiên bản này không hiểu ({0}). Hãy cập nhật LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Không thể đọc bộ nhớ đệm ứng dụng của Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Mọi tùy chọn khởi chạy đều cần một tệp thực thi.</value></data>
@@ -852,11 +853,11 @@ Bật nó?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Trang sau</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Trang trước</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Xóa bộ nhớ đệm nội dung (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam sẽ được đóng, tệp appinfo.vdf sẽ được chuyển vào thư mục sao lưu bên cạnh và Steam sẽ khởi động lại để tạo lại tệp. Lần khởi động đầu tiên sẽ lâu hơn. Các tùy chọn khởi chạy đã thay đổi bằng LuaTools sẽ được đề nghị áp dụng lại trong lần mở LuaTools tiếp theo. Tiếp tục?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam sẽ được đóng, tệp AppInfo sẽ được chuyển vào thư mục sao lưu bên cạnh và Steam sẽ khởi động lại để tạo lại tệp. Lần khởi động đầu tiên sẽ lâu hơn. Các tùy chọn khởi chạy đã thay đổi bằng LuaTools sẽ được đề nghị áp dụng lại trong lần mở LuaTools tiếp theo (chỉ với các phiên bản Steam cũ). Tiếp tục?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Xóa bộ nhớ đệm</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Đã xóa bộ nhớ đệm nội dung. Steam sẽ tạo lại vào lần khởi động tiếp theo.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam không có bộ nhớ đệm nội dung (appinfo.vdf) để xóa.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Dùng tùy chọn này nếu trò chơi đã cài gặp lỗi “Cấu hình nội dung không hợp lệ”. Đây cũng là phương án dự phòng chắc chắn nếu bản cập nhật Steam làm thay đổi chữ ký mà nhân AmethystTool (v1.5.1+) móc vào. Đóng Steam, chuyển appcache\appinfo.vdf vào thư mục sao lưu bên cạnh và khởi động lại Steam để tạo lại tệp.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam không có bộ nhớ đệm nội dung (AppInfo) để xóa.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Dùng tùy chọn này nếu trò chơi đã cài gặp lỗi “Cấu hình nội dung không hợp lệ”. Đây cũng là phương án dự phòng chắc chắn nếu bản cập nhật Steam làm thay đổi chữ ký mà nhân AmethystTool (v1.5.1+) móc vào. Đóng Steam, chuyển appcache\appinfo vào thư mục sao lưu bên cạnh và khởi động lại Steam để tạo lại tệp.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS dự phòng (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Luôn luôn - dùng Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Tự động (mặc định) - chỉ dự phòng khi DNS hệ thống lỗi</value></data>

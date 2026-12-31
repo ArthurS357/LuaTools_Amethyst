@@ -444,6 +444,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Launch_Title" xml:space="preserve"><value>Başlatma seçenekleri</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Steam'in uygulama önbelleği okunuyor…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam'de bu oyun için henüz önbelleğe alınmış bilgi yok. Steam'i bir kez açın, sonra tekrar deneyin.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Steam'in bu sürümü uygulama bilgisi önbelleğini LuaTools'un okuyamadığı ve düzenleyemediği yeni bir biçimde saklıyor. Hiçbir şey değiştirilmedi.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steam'in uygulama önbelleği bu sürümün anlamadığı bir biçimde ({0}). LuaTools'u güncelleyin.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Steam'in uygulama önbelleği okunamadı. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Her başlatma seçeneği için bir çalıştırılabilir dosya gerekir.</value></data>
@@ -852,11 +853,11 @@ Etkinleştirilsin mi?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Sonraki sayfa</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Önceki sayfa</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>İçerik önbelleğini temizle (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam kapatılacak, appinfo.vdf yanındaki bir yedek klasörüne taşınacak ve yeniden oluşturması için Steam yeniden başlatılacak. İlk açılış daha uzun sürer. LuaTools ile değiştirilen başlatma seçenekleri, LuaTools bir sonraki açıldığında yeniden uygulanmak üzere sunulur. Devam edilsin mi?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam kapatılacak, AppInfo yanındaki bir yedek klasörüne taşınacak ve yeniden oluşturması için Steam yeniden başlatılacak. İlk açılış daha uzun sürer. LuaTools ile değiştirilen başlatma seçenekleri, LuaTools bir sonraki açıldığında yeniden uygulanmak üzere sunulur (yalnızca eski Steam sürümlerinde). Devam edilsin mi?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Önbelleği temizle</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>İçerik önbelleği temizlendi. Steam bir sonraki açılışta yeniden oluşturacak.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam'de temizlenecek içerik önbelleği (appinfo.vdf) yok.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Yüklü bir oyun “Geçersiz içerik yapılandırması” hatası veriyorsa bunu kullanın. Ayrıca bir Steam güncellemesi AmethystTool motorunun (v1.5.1+) bağlandığı imzayı değiştirirse kesin yedek çözümdür. Steam'i kapatır, appcache\appinfo.vdf dosyasını yanındaki yedek klasörüne taşır ve dosyayı yeniden oluşturması için Steam'i yeniden başlatır.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam'de temizlenecek içerik önbelleği (AppInfo) yok.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Yüklü bir oyun “Geçersiz içerik yapılandırması” hatası veriyorsa bunu kullanın. Ayrıca bir Steam güncellemesi AmethystTool motorunun (v1.5.1+) bağlandığı imzayı değiştirirse kesin yedek çözümdür. Steam'i kapatır, appcache\appinfo dosyasını yanındaki yedek klasörüne taşır ve dosyayı yeniden oluşturması için Steam'i yeniden başlatır.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS yedeği (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Her zaman - Cloudflare DNS (DoH) kullan</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Otomatik (varsayılan) - yalnızca sistem DNS'i başarısız olursa</value></data>

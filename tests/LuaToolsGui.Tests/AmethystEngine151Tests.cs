@@ -1,9 +1,12 @@
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
 using AwesomeAssertions;
+using LuaToolsGui.Resources;
 using LuaToolsGui.Services;
 using LuaToolsGui.Services.AppInfo;
+using LuaToolsGui.ViewModels;
 using Xunit;
 
 namespace LuaToolsGui.Tests;
@@ -230,6 +233,135 @@ public class AmethystEngine151Tests : IDisposable
 
         service.ClearAppInfo().Ok.Should().BeFalse();
         _stops.Should().Be(0);
+    }
+
+    // ── Steam 11.34+: the cache is the appcache\appinfo\ folder of shards ─────
+
+    /// <summary>A <see cref="ClearSetup"/> moved to the new layout: one shard, and the legacy file only on request.</summary>
+    private (LaunchOptionsService Service, string AppInfo, string Shards, string BackupDir) ShardSetup(
+        bool keepLegacyFile = false)
+    {
+        var (service, appInfo, backupDir) = ClearSetup([1, 2, 3]);
+        if (!keepLegacyFile) File.Delete(appInfo);
+        string shards = Path.Combine(_dir, "appcache", "appinfo");
+        Directory.CreateDirectory(shards);
+        File.WriteAllBytes(Path.Combine(shards, "appinfo_00.vdf"), [4, 5, 6]);
+        return (service, appInfo, shards, backupDir);
+    }
+
+    [Fact]
+    public void Clearing_the_shard_folder_moves_it_whole_into_the_backup_folder()
+    {
+        var (service, _, shards, backupDir) = ShardSetup();
+        _running = true;
+
+        var result = service.ClearAppInfo();
+
+        result.Ok.Should().BeTrue(result.Error);
+        Directory.Exists(shards).Should().BeFalse();
+        string backup = Directory.GetDirectories(backupDir, "appinfo-*").Single();
+        File.ReadAllBytes(Path.Combine(backup, "appinfo_00.vdf")).Should().Equal([4, 5, 6]);
+        _stops.Should().Be(1);
+        _starts.Should().Be(1);
+    }
+
+    [Fact]
+    public void Clearing_with_both_layouts_keeps_a_backup_of_each()
+    {
+        var (service, appInfo, shards, backupDir) = ShardSetup(keepLegacyFile: true);
+
+        service.ClearAppInfo().Ok.Should().BeTrue();
+
+        File.Exists(appInfo).Should().BeFalse();
+        Directory.Exists(shards).Should().BeFalse();
+        File.ReadAllBytes(Directory.GetFiles(backupDir, "appinfo-*.vdf").Single()).Should().Equal([1, 2, 3]);
+        Directory.GetDirectories(backupDir, "appinfo-*").Should().ContainSingle();
+    }
+
+    [Fact]
+    public void A_steam_that_will_not_close_leaves_the_shard_folder_untouched()
+    {
+        var (service, _, shards, backupDir) = ShardSetup();
+        _running = true;
+        _stopCloses = false;
+
+        service.ClearAppInfo().Ok.Should().BeFalse();
+
+        File.Exists(Path.Combine(shards, "appinfo_00.vdf")).Should().BeTrue();
+        Directory.Exists(backupDir).Should().BeFalse();
+    }
+
+    [Fact]
+    public void A_locked_shard_is_a_reported_failure_with_the_folder_intact()
+    {
+        var (service, _, shards, _) = ShardSetup();
+        string shard = Path.Combine(shards, "appinfo_00.vdf");
+
+        ApplyResult result;
+        using (File.Open(shard, FileMode.Open, FileAccess.Read, FileShare.None))
+            result = service.ClearAppInfo();
+
+        result.Ok.Should().BeFalse();
+        File.ReadAllBytes(shard).Should().Equal([4, 5, 6]);
+    }
+
+    [Fact]
+    public void Pruning_keeps_the_newest_stamped_folder_and_leaves_unstamped_ones()
+    {
+        var (service, _, _, backupDir) = ShardSetup();
+        string ancient = Directory.CreateDirectory(Path.Combine(backupDir, "appinfo-20200101-000000")).FullName;
+        string stray = Directory.CreateDirectory(Path.Combine(backupDir, "appinfo-old")).FullName;
+        File.WriteAllText(Path.Combine(ancient, "appinfo_00.vdf"), "ancient");
+
+        service.ClearAppInfo().Ok.Should().BeTrue();
+
+        Directory.Exists(ancient).Should().BeFalse();
+        Directory.Exists(stray).Should().BeTrue("a name without a stamp is never pruned");
+        Directory.GetDirectories(backupDir).Should().HaveCount(2);
+    }
+
+    [Fact]
+    public void The_backup_stamp_is_gregorian_under_a_ui_language_with_another_calendar()
+    {
+        var (service, _, _, backupDir) = ShardSetup(keepLegacyFile: true);
+        var culture = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new CultureInfo("th-TH"); // Buddhist calendar: 2569
+        try { service.ClearAppInfo().Ok.Should().BeTrue(); }
+        finally { CultureInfo.CurrentCulture = culture; }
+
+        string year = $"appinfo-{DateTime.UtcNow.ToLocalTime().Year.ToString(CultureInfo.InvariantCulture)}";
+        Directory.GetFileSystemEntries(backupDir).Select(Path.GetFileName)
+            .Should().HaveCount(2).And.OnlyContain(n => n!.StartsWith(year, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void The_editor_calls_the_shard_layout_unsupported_and_writes_nothing()
+    {
+        var (service, _, shards, backupDir) = ShardSetup();
+        service.Stage(10, 1, [], [new LaunchOption { Executable = "game.exe" }]);
+        _running = true;
+
+        var apply = service.Reapply([10]);
+        var restore = service.Restore([10]);
+
+        apply.Error.Should().Be(Strings.Launch_UnsupportedLayout);
+        restore.Error.Should().Be(Strings.Launch_UnsupportedLayout);
+        service.Read(10).Should().BeNull();
+        service.FindDrifted().Should().BeEmpty();
+        _stops.Should().Be(0);
+        Directory.GetFiles(Path.GetDirectoryName(shards)!).Should().BeEmpty();
+        Directory.Exists(backupDir).Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task Opening_launch_options_on_the_shard_layout_says_the_format_is_unsupported()
+    {
+        var (service, _, _, _) = ShardSetup();
+        var vm = new LaunchOptionsViewModel(service, new ToastService());
+
+        await vm.LoadAsync(10, "Game");
+
+        vm.Error.Should().Be(Strings.Launch_UnsupportedLayout);
     }
 
     // ── tools\ CLIs from the release archive ──────────────────────────────────

@@ -444,6 +444,7 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából. Ezután indítsd
   <data name="Launch_Title" xml:space="preserve"><value>Indítási beállítások</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>A Steam alkalmazás-gyorsítótárának olvasása…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>A Steamnek még nincsenek gyorsítótárazott adatai erről a játékról. Indítsd el egyszer a Steamet, majd próbáld újra.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>A Steam ezen verziója új formátumban tárolja az alkalmazásadatok gyorsítótárát, amelyet a LuaTools nem tud olvasni vagy szerkeszteni. Semmi sem változott.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>A Steam alkalmazás-gyorsítótára olyan formátumú, amelyet ez a verzió nem ismer ({0}). Frissítsd a LuaToolsot.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Nem sikerült olvasni a Steam alkalmazás-gyorsítótárát. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Minden indítási beállításhoz kell egy futtatható fájl.</value></data>
@@ -852,11 +853,11 @@ Bekapcsolod?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Következő oldal</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Előző oldal</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Tartalomgyorsítótár törlése (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>A Steam bezárul, az appinfo.vdf egy mellette lévő biztonsági mentési mappába kerül, majd a Steam újraindul, hogy újraépítse. Az első indítás hosszabb ideig tart. A LuaTools segítségével módosított indítási beállítások a LuaTools következő indításakor újra fel lesznek ajánlva alkalmazásra. Folytatod?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>A Steam bezárul, az AppInfo egy mellette lévő biztonsági mentési mappába kerül, majd a Steam újraindul, hogy újraépítse. Az első indítás hosszabb ideig tart. A LuaTools segítségével módosított indítási beállítások a LuaTools következő indításakor újra fel lesznek ajánlva alkalmazásra (csak a Steam régebbi verzióinál). Folytatod?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Gyorsítótár törlése</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>A tartalomgyorsítótár törölve. A Steam a következő indításkor újraépíti.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>A Steamnek nincs törölhető tartalomgyorsítótára (appinfo.vdf).</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Használd ezt, ha egy telepített játék „Érvénytelen tartalomkonfiguráció” hibát ad. Ez a biztos tartalék megoldás akkor is, ha egy Steam-frissítés megváltoztatja az AmethystTool motor (v1.5.1+) által használt aláírást. Bezárja a Steamet, áthelyezi az appcache\appinfo.vdf fájlt egy mellette lévő mentési mappába, majd újraindítja a Steamet a fájl újraépítéséhez.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>A Steamnek nincs törölhető tartalomgyorsítótára (AppInfo).</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Használd ezt, ha egy telepített játék „Érvénytelen tartalomkonfiguráció” hibát ad. Ez a biztos tartalék megoldás akkor is, ha egy Steam-frissítés megváltoztatja az AmethystTool motor (v1.5.1+) által használt aláírást. Bezárja a Steamet, áthelyezi az appcache\appinfo fájlt egy mellette lévő mentési mappába, majd újraindítja a Steamet a fájl újraépítéséhez.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>Tartalék DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Mindig - Cloudflare DNS (DoH) használata</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatikus (alapértelmezett) - csak ha a rendszer DNS-e sikertelen</value></data>

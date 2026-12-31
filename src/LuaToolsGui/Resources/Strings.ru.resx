@@ -444,6 +444,7 @@
   <data name="Launch_Title" xml:space="preserve"><value>Параметры запуска</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Чтение кэша приложений Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>У Steam пока нет данных об этой игре в кэше. Запустите Steam один раз и повторите попытку.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Эта версия Steam хранит кэш сведений о приложениях в новом формате, который LuaTools не может прочитать или изменить. Ничего не изменено.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Кэш приложений Steam в формате, который эта версия не понимает ({0}). Обновите LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Не удалось прочитать кэш приложений Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Каждому параметру запуска нужен исполняемый файл.</value></data>
@@ -852,11 +853,11 @@ SHA-256 {3}
   <data name="Pager_Next" xml:space="preserve"><value>Следующая страница</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Предыдущая страница</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Очистить кэш контента (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam будет закрыт, файл appinfo.vdf перемещён в соседнюю папку резервных копий, а Steam перезапущен для его пересборки. Первый запуск займёт больше времени. Параметры запуска, изменённые в LuaTools, будет предложено применить повторно при следующем запуске LuaTools. Продолжить?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam будет закрыт, файл AppInfo перемещён в соседнюю папку резервных копий, а Steam перезапущен для его пересборки. Первый запуск займёт больше времени. Параметры запуска, изменённые в LuaTools, будет предложено применить повторно при следующем запуске LuaTools (только в старых версиях Steam). Продолжить?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Очистить кэш</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Кэш контента очищен. Steam пересоберёт его при следующем запуске.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>У Steam нет кэша контента (appinfo.vdf) для очистки.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Используйте, если установленная игра выдаёт ошибку «Недопустимая конфигурация контента». Это также надёжный запасной вариант, если обновление Steam изменит сигнатуру, перехватываемую движком AmethystTool (v1.5.1+). Закрывает Steam, перемещает appcache\appinfo.vdf в соседнюю папку резервных копий и перезапускает Steam для пересборки файла.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>У Steam нет кэша контента (AppInfo) для очистки.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Используйте, если установленная игра выдаёт ошибку «Недопустимая конфигурация контента». Это также надёжный запасной вариант, если обновление Steam изменит сигнатуру, перехватываемую движком AmethystTool (v1.5.1+). Закрывает Steam, перемещает appcache\appinfo в соседнюю папку резервных копий и перезапускает Steam для пересборки файла.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>Резервный DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Всегда - использовать Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Авто (по умолчанию) - только при сбое системного DNS</value></data>

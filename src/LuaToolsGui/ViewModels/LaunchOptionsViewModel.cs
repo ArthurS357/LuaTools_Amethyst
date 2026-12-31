@@ -208,7 +208,9 @@ public partial class LaunchOptionsViewModel : ObservableObject
             var state = await Task.Run(() => _launch.Read((int)appId));
             if (state is null)
             {
-                Error = Resources.Strings.Launch_NotFound;
+                Error = _launch.IsUnsupportedLayout
+                    ? Resources.Strings.Launch_UnsupportedLayout
+                    : Resources.Strings.Launch_NotFound;
                 return;
             }
 

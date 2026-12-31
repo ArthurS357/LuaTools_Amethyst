@@ -444,6 +444,7 @@ Tämä poistaa .lua-tiedostot sijainnista Steam\config\stplug-in. Käynnistä St
   <data name="Launch_Title" xml:space="preserve"><value>Käynnistysvalinnat</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Luetaan Steamin sovellusvälimuistia…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steamilla ei ole vielä välimuistissa tietoja tästä pelistä. Käynnistä Steam kerran ja yritä uudelleen.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Tämä Steam-versio tallentaa sovellustietojen välimuistin uudessa muodossa, jota LuaTools ei voi lukea eikä muokata. Mitään ei muutettu.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steamin sovellusvälimuisti on muodossa, jota tämä versio ei ymmärrä ({0}). Päivitä LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Steamin sovellusvälimuistia ei voitu lukea. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Jokainen käynnistysvalinta tarvitsee suoritettavan tiedoston.</value></data>
@@ -852,11 +853,11 @@ Otetaanko käyttöön?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Seuraava sivu</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Edellinen sivu</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Tyhjennä sisältövälimuisti (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam suljetaan, appinfo.vdf siirretään viereiseen varmuuskopiokansioon ja Steam käynnistetään uudelleen tiedoston uudelleenrakentamiseksi. Ensimmäinen käynnistys kestää kauemmin. LuaToolsilla muutetut käynnistysasetukset tarjotaan uudelleen käyttöön seuraavalla LuaToolsin käynnistyksellä. Jatketaanko?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam suljetaan, AppInfo siirretään viereiseen varmuuskopiokansioon ja Steam käynnistetään uudelleen tiedoston uudelleenrakentamiseksi. Ensimmäinen käynnistys kestää kauemmin. LuaToolsilla muutetut käynnistysasetukset tarjotaan uudelleen käyttöön seuraavalla LuaToolsin käynnistyksellä (vain vanhemmissa Steam-versioissa). Jatketaanko?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Tyhjennä välimuisti</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Sisältövälimuisti tyhjennetty. Steam rakentaa sen uudelleen seuraavalla käynnistyksellä.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steamilla ei ole tyhjennettävää sisältövälimuistia (appinfo.vdf).</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Käytä tätä, jos asennettu peli antaa virheen ”Virheellinen sisältömääritys”. Se on myös varma varakeino, jos Steam-päivitys muuttaa allekirjoitusta, johon AmethystTool-moottori (v1.5.1+) kytkeytyy. Sulkee Steamin, siirtää appcache\appinfo.vdf-tiedoston viereiseen varmuuskopiokansioon ja käynnistää Steamin uudelleen, jolloin tiedosto luodaan uudelleen.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steamilla ei ole tyhjennettävää sisältövälimuistia (AppInfo).</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Käytä tätä, jos asennettu peli antaa virheen ”Virheellinen sisältömääritys”. Se on myös varma varakeino, jos Steam-päivitys muuttaa allekirjoitusta, johon AmethystTool-moottori (v1.5.1+) kytkeytyy. Sulkee Steamin, siirtää appcache\appinfo-tiedoston viereiseen varmuuskopiokansioon ja käynnistää Steamin uudelleen, jolloin tiedosto luodaan uudelleen.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>Varalla oleva DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Aina - käytä Cloudflare DNS:ää (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automaattinen (oletus) - vain jos järjestelmän DNS epäonnistuu</value></data>

@@ -95,6 +95,11 @@ public class LaunchOptionsService
 
     public bool IsAvailable => AppInfoPath is { } p && File.Exists(p);
 
+    /// <summary>Only the shard folder is there: a format the codec can't read, so the editor says so and
+    /// writes nothing.</summary>
+    public bool IsUnsupportedLayout =>
+        AppInfoPath is { } p && !File.Exists(p) && Directory.Exists(ShardDir(p));
+
     /// <summary>
     /// Read a game's launch entries. Also re-bases a stored snapshot when Steam has updated the app
     /// (see <see cref="LaunchModStore.Rebase"/>). Null when the app isn't in appinfo at all.
@@ -170,7 +175,9 @@ public class LaunchOptionsService
     private ApplyResult ApplyCore(IReadOnlyDictionary<int, IReadOnlyList<LaunchOption>> edits, bool restartSteam)
     {
         if (AppInfoPath is not { } path || !File.Exists(path))
-            return new ApplyResult(false, "Steam's appinfo cache wasn't found.");
+            return new ApplyResult(false, IsUnsupportedLayout
+                ? Resources.Strings.Launch_UnsupportedLayout
+                : "Steam's appinfo cache wasn't found.");
         if (edits.Count == 0) return new ApplyResult(true);
 
         bool wasRunning = _isSteamRunning();
@@ -253,7 +260,9 @@ public class LaunchOptionsService
         if (mods.Count == 0) return new RestoreResult([], []);
 
         if (AppInfoPath is not { } path || !File.Exists(path))
-            return new RestoreResult([], [], Resources.Strings.Launch_NotFound);
+            return new RestoreResult([], [], IsUnsupportedLayout
+                ? Resources.Strings.Launch_UnsupportedLayout
+                : Resources.Strings.Launch_NotFound);
 
         bool wasRunning = _isSteamRunning();
         string tmp = path + ".luatools.tmp";
@@ -382,7 +391,9 @@ public class LaunchOptionsService
 
     /// <summary>
     /// Settings → Maintenance's last resort for a corrupt content cache ("Invalid content configuration"):
-    /// take appinfo.vdf away so Steam rebuilds it from PICS on its next start.
+    /// take the cache away so Steam rebuilds it from PICS on its next start. The cache is the
+    /// <c>appcache\appinfo\</c> folder of shards since Steam 11.34, and the single appinfo.vdf before that;
+    /// whichever exists is moved, both when both do.
     ///
     /// <para>
     /// MOVED into the backup folder, never deleted: the backup and the removal are one rename on Steam's own
@@ -392,14 +403,14 @@ public class LaunchOptionsService
     /// them: the drift check at the next app start offers to re-apply them.
     /// </para>
     /// </summary>
-    /// <returns><see cref="ApplyResult.Error"/> is the move's failure or a Steam that would not close (file
-    /// untouched), or a Steam that came back up during the move (file moved, but Steam may write its
-    /// in-memory cache back on exit: retry with Steam closed).</returns>
+    /// <returns><see cref="ApplyResult.Error"/> is a Steam that would not close (cache untouched), the failure
+    /// of a move (that item stays where it was), or a Steam that came back up during the move (cache moved,
+    /// but Steam may write its in-memory copy back on exit: retry with Steam closed).</returns>
     public ApplyResult ClearAppInfo(bool restartSteam = true)
     {
         lock (_writeGate)
         {
-            if (AppInfoPath is not { } path || !File.Exists(path))
+            if (AppInfoPath is not { } path || (!File.Exists(path) && !Directory.Exists(ShardDir(path))))
                 return new ApplyResult(false, Resources.Strings.Settings_ClearAppInfo_NoFile);
 
             bool wasRunning = _isSteamRunning();
@@ -411,10 +422,12 @@ public class LaunchOptionsService
 
                 string backupDir = _backupDir ?? DefaultBackupDir(path);
                 Directory.CreateDirectory(backupDir);
-                string dest = Path.Combine(backupDir, $"appinfo-{DateTime.Now:yyyyMMdd-HHmmss}.vdf");
-                File.Move(path, dest, overwrite: true);
+                string name = BackupName();
+                string shards = ShardDir(path);
+                if (Directory.Exists(shards)) Directory.Move(shards, Path.Combine(backupDir, name));
+                if (File.Exists(path)) File.Move(path, Path.Combine(backupDir, name + ".vdf"), overwrite: true);
                 PruneBackups(backupDir); // a ~373 MB file per click otherwise; the one just moved is newest
-                AppLog.Log($"LaunchOptions: appinfo.vdf moved to {dest}; Steam rebuilds it on next start");
+                AppLog.Log($"LaunchOptions: appinfo cache moved to {backupDir} as {name}; Steam rebuilds it on next start");
 
                 // Opened between the check and the move: it may hold the old cache in memory.
                 if (_isSteamRunning())
@@ -423,7 +436,7 @@ public class LaunchOptionsService
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                AppLog.Log($"LaunchOptions: clearing appinfo.vdf failed, nothing changed: {ex.Message}");
+                AppLog.Log($"LaunchOptions: clearing the appinfo cache failed: {ex.Message}");
                 return new ApplyResult(false, ex.Message, wasRunning);
             }
             finally
@@ -439,7 +452,13 @@ public class LaunchOptionsService
     /// </summary>
     public IReadOnlyList<int> FindDrifted()
     {
-        if (_store.IsEmpty || AppInfoPath is not { } path || !File.Exists(path)) return [];
+        if (_store.IsEmpty || AppInfoPath is not { } path) return [];
+        if (!File.Exists(path))
+        {
+            if (IsUnsupportedLayout)
+                AppLog.Log("LaunchOptions: drift check skipped, this Steam's appinfo format is not supported");
+            return [];
+        }
 
         try
         {
@@ -481,7 +500,7 @@ public class LaunchOptionsService
             if (drive.AvailableFreeSpace < size * 2) return false;
 
             Directory.CreateDirectory(backupDir);
-            string dest = Path.Combine(backupDir, $"appinfo-{DateTime.Now:yyyyMMdd-HHmmss}.vdf");
+            string dest = Path.Combine(backupDir, BackupName() + ".vdf");
             File.Copy(path, dest, overwrite: true);
             PruneBackups(backupDir);
             return true;
@@ -502,19 +521,37 @@ public class LaunchOptionsService
     /// </summary>
     private static void PruneBackups(string backupDir)
     {
-        foreach (var old in new DirectoryInfo(backupDir)
-                     .GetFiles("appinfo-*.vdf")
-                     .Select(f => (File: f, Stamp: BackupStamp(f.Name)))
-                     .Where(b => b.Stamp is not null)
-                     .OrderByDescending(b => b.Stamp)
-                     .Skip(MaxBackups))
-            try { old.File.Delete(); } catch { /* best effort */ }
+        // Files and shard folders are counted apart: one click may move both under the same stamp.
+        var dir = new DirectoryInfo(backupDir);
+        foreach (var old in Surplus(dir.GetFiles("appinfo-*.vdf"), f => BackupStamp(f.Name)))
+            try { old.Delete(); } catch { /* best effort */ }
+        foreach (var old in Surplus(dir.GetDirectories("appinfo-*"), d => ParseStamp(d.Name)))
+            try { old.Delete(recursive: true); } catch { /* best effort */ }
     }
 
+    private static IEnumerable<T> Surplus<T>(IEnumerable<T> items, Func<T, DateTime?> stampOf) =>
+        items.Select(i => (Item: i, Stamp: stampOf(i)))
+             .Where(b => b.Stamp is not null)
+             .OrderByDescending(b => b.Stamp)
+             .Skip(MaxBackups)
+             .Select(b => b.Item);
+
+    // Invariant: the UI language sets CurrentCulture, and a Thai year (2569) would outrank every later backup
+    // when pruning.
+    private static string BackupName() =>
+        string.Create(System.Globalization.CultureInfo.InvariantCulture, $"appinfo-{DateTime.Now:yyyyMMdd-HHmmss}");
+
     internal static DateTime? BackupStamp(string fileName) =>
-        fileName.StartsWith("appinfo-", StringComparison.Ordinal) && fileName.EndsWith(".vdf", StringComparison.Ordinal)
-        && DateTime.TryParseExact(fileName["appinfo-".Length..^".vdf".Length], "yyyyMMdd-HHmmss",
+        fileName.EndsWith(".vdf", StringComparison.Ordinal) ? ParseStamp(fileName[..^".vdf".Length]) : null;
+
+    private static DateTime? ParseStamp(string name) =>
+        name.StartsWith("appinfo-", StringComparison.Ordinal)
+        && DateTime.TryParseExact(name["appinfo-".Length..], "yyyyMMdd-HHmmss",
             System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var stamp)
             ? stamp
             : null;
+
+    /// <summary>Steam 11.34+ keeps the cache as this folder of shards, beside where appinfo.vdf used to be.</summary>
+    private static string ShardDir(string appInfoPath) =>
+        Path.Combine(Path.GetDirectoryName(appInfoPath)!, "appinfo");
 }

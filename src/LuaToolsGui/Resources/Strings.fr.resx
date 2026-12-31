@@ -444,6 +444,7 @@ Cela supprime les fichiers .lua de Steam\config\stplug-in. Redémarrez Steam ens
   <data name="Launch_Title" xml:space="preserve"><value>Options de lancement</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Lecture du cache d'applications de Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam n'a pas encore d'informations en cache pour ce jeu. Lancez Steam une fois, puis réessayez.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Cette version de Steam enregistre son cache d'informations sur les applications dans un nouveau format que LuaTools ne peut ni lire ni modifier. Rien n'a été modifié.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Le cache d'applications de Steam est dans un format que cette version ne comprend pas ({0}). Mettez LuaTools à jour.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Impossible de lire le cache d'applications de Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Chaque option de lancement nécessite un exécutable.</value></data>
@@ -852,11 +853,11 @@ L’activer ?</value></data>
   <data name="Pager_Next" xml:space="preserve"><value>Page suivante</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>Page précédente</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Vider le cache de contenu (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam sera fermé, appinfo.vdf déplacé vers un dossier de sauvegarde voisin, puis Steam redémarré pour le reconstruire. Le premier démarrage est plus long. Les options de lancement modifiées avec LuaTools seront proposées à la réapplication au prochain lancement de LuaTools. Continuer ?</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam sera fermé, AppInfo déplacé vers un dossier de sauvegarde voisin, puis Steam redémarré pour le reconstruire. Le premier démarrage est plus long. Les options de lancement modifiées avec LuaTools seront proposées à la réapplication au prochain lancement de LuaTools (uniquement avec les anciennes versions de Steam). Continuer ?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Vider le cache</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Cache de contenu vidé. Steam le reconstruira au prochain démarrage.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam n'a aucun cache de contenu (appinfo.vdf) à vider.</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Utilisez ceci si un jeu installé affiche l'erreur « Configuration de contenu invalide ». C'est aussi la solution de secours définitive si une mise à jour de Steam modifie la signature interceptée par le moteur AmethystTool (v1.5.1+). Ferme Steam, déplace appcache\appinfo.vdf dans un dossier de sauvegarde voisin et redémarre Steam, qui reconstruit le fichier.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam n'a aucun cache de contenu (AppInfo) à vider.</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Utilisez ceci si un jeu installé affiche l'erreur « Configuration de contenu invalide ». C'est aussi la solution de secours définitive si une mise à jour de Steam modifie la signature interceptée par le moteur AmethystTool (v1.5.1+). Ferme Steam, déplace appcache\appinfo dans un dossier de sauvegarde voisin et redémarre Steam, qui reconstruit le fichier.</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS de secours (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Toujours - utiliser Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Auto (par défaut) - secours uniquement si le DNS système échoue</value></data>

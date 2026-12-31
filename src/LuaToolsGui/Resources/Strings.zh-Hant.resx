@@ -444,6 +444,7 @@
   <data name="Launch_Title" xml:space="preserve"><value>啟動選項</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>正在讀取 Steam 的應用程式快取…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>Steam 尚未有這款遊戲的快取資訊。請先啟動一次 Steam，然後再試一次。</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>此版本的 Steam 使用新格式儲存應用程式資訊快取，LuaTools 無法讀取或編輯。未做任何變更。</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steam 的應用程式快取格式目前版本無法識別（{0}）。請更新 LuaTools。</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>無法讀取 Steam 的應用程式快取。{0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>每個啟動選項都必須填寫執行檔。</value></data>
@@ -852,11 +853,11 @@ SHA-256 {3}
   <data name="Pager_Next" xml:space="preserve"><value>下一頁</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>上一頁</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>清除內容快取 (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>將會關閉 Steam，把 appinfo.vdf 移至旁邊的備份資料夾，再重新啟動 Steam 以重建快取。首次啟動時間會較長。透過 LuaTools 修改的啟動選項會在下次開啟 LuaTools 時提示重新套用。要繼續嗎？</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>將會關閉 Steam，把 AppInfo 移至旁邊的備份資料夾，再重新啟動 Steam 以重建快取。首次啟動時間會較長。透過 LuaTools 修改的啟動選項會在下次開啟 LuaTools 時提示重新套用（僅限舊版 Steam）。要繼續嗎？</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>清除快取</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>內容快取已清除。Steam 將在下次啟動時重新建立。</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam 沒有可清除的內容快取 (appinfo.vdf)。</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>若已安裝的遊戲出現「無效的內容設定」錯誤，請使用此項。若 Steam 更新變更了 AmethystTool 引擎 (v1.5.1+) 掛鉤的簽章，這也是可靠的備援方式。會關閉 Steam，將 appcache\appinfo.vdf 移至旁邊的備份資料夾，並重新啟動 Steam 以重建檔案。</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>Steam 沒有可清除的內容快取 (AppInfo)。</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>若已安裝的遊戲出現「無效的內容設定」錯誤，請使用此項。若 Steam 更新變更了 AmethystTool 引擎 (v1.5.1+) 掛鉤的簽章，這也是可靠的備援方式。會關閉 Steam，將 appcache\appinfo 移至旁邊的備份資料夾，並重新啟動 Steam 以重建檔案。</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS 備援 (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>一律 - 使用 Cloudflare DNS (DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>自動（預設）- 僅在系統 DNS 失敗時備援</value></data>

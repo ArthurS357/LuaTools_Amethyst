@@ -444,6 +444,7 @@
   <data name="Launch_Title" xml:space="preserve"><value>起動オプション</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Steam のアプリキャッシュを読み込んでいます…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>このゲームのキャッシュ情報が Steam にまだありません。Steam を一度起動してから、もう一度お試しください。</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>このバージョンの Steam は、アプリ情報キャッシュを LuaTools が読み取りも編集もできない新しい形式で保存しています。何も変更されていません。</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steam のアプリキャッシュがこのバージョンでは認識できない形式です（{0}）。LuaTools を更新してください。</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Steam のアプリキャッシュを読み込めませんでした。{0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>すべての起動オプションに実行ファイルが必要です。</value></data>
@@ -852,11 +853,11 @@ lua ファイル、その横にあるビルドの lua、保存済みのビルド
   <data name="Pager_Next" xml:space="preserve"><value>次のページ</value></data>
   <data name="Pager_Prev" xml:space="preserve"><value>前のページ</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>コンテンツキャッシュを削除 (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam を終了し、appinfo.vdf を隣接するバックアップフォルダに移動してから、再構築のため Steam を再起動します。初回起動は時間がかかります。LuaTools で変更した起動オプションは次回起動時に再適用を提案します。続行しますか？</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>Steam を終了し、AppInfo を隣接するバックアップフォルダに移動してから、再構築のため Steam を再起動します。初回起動は時間がかかります。LuaTools で変更した起動オプションは次回起動時に再適用を提案します（古いバージョンの Steam のみ）。続行しますか？</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>キャッシュを削除</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>コンテンツキャッシュを削除しました。次回起動時に Steam が再構築します。</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>削除する Steam のコンテンツキャッシュ (appinfo.vdf) がありません。</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>インストール済みゲームで「無効なコンテンツ構成」エラーが出る場合に使用します。Steam の更新で AmethystTool エンジン (v1.5.1+) がフックするシグネチャが変わった場合の確実な回避策でもあります。Steam を終了し、appcache\appinfo.vdf を隣接バックアップフォルダへ移動して Steam を再起動し、ファイルを再構築します。</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>削除する Steam のコンテンツキャッシュ (AppInfo) がありません。</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>インストール済みゲームで「無効なコンテンツ構成」エラーが出る場合に使用します。Steam の更新で AmethystTool エンジン (v1.5.1+) がフックするシグネチャが変わった場合の確実な回避策でもあります。Steam を終了し、appcache\appinfo を隣接バックアップフォルダへ移動して Steam を再起動し、ファイルを再構築します。</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS フォールバック (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>常に - Cloudflare DNS (DoH) を使用</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>自動 (既定) - システム DNS 失敗時のみフォールバック</value></data>

@@ -473,6 +473,7 @@ Isso exclui os arquivos .lua de Steam\config\stplug-in. Reinicie o Steam depois 
   <data name="Launch_Title" xml:space="preserve"><value>Opções de inicialização</value></data>
   <data name="Launch_Loading" xml:space="preserve"><value>Lendo o cache de aplicativos do Steam…</value></data>
   <data name="Launch_NotFound" xml:space="preserve"><value>O Steam ainda não tem informações em cache deste jogo. Abra o Steam uma vez e tente de novo.</value></data>
+  <data name="Launch_UnsupportedLayout" xml:space="preserve"><value>Esta versão da Steam guarda o cache de informações dos apps em um formato novo que o LuaTools não consegue ler nem editar. Nada foi alterado.</value></data>
   <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>O cache de aplicativos do Steam está num formato que esta versão não entende ({0}). Atualize o LuaTools.</value></data>
   <data name="Launch_ReadFailed" xml:space="preserve"><value>Não foi possível ler o cache de aplicativos do Steam. {0}</value></data>
   <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Toda opção de inicialização precisa de um executável.</value></data>
@@ -604,11 +605,11 @@ Isso exclui os arquivos .lua de Steam\config\stplug-in. Reinicie o Steam depois 
   <data name="Settings_Backups_Confirm_Body" xml:space="preserve"><value>Apagar {0} item(ns) ({1}) permanentemente? Você não poderá reverter instalações anteriores do AmethystTool ou remoções de plugin.</value></data>
   <data name="Settings_Backups_Confirm_Delete" xml:space="preserve"><value>Apagar</value></data>
   <data name="Settings_Btn_ClearAppInfo" xml:space="preserve"><value>Limpar Cache de Conteúdo (AppInfo)</value></data>
-  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Use isso se um jogo instalado estiver dando erro de “Configuração de Conteúdo Inválida”. É também o fallback definitivo caso uma atualização da Steam mude a assinatura que o motor AmethystTool (v1.5.1+) intercepta. Fecha a Steam, move appcache\appinfo.vdf para uma pasta de backup ao lado e reinicia a Steam, que reconstrói o arquivo.</value></data>
-  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>A Steam será fechada, o appinfo.vdf movido para uma pasta de backup ao lado e a Steam reiniciada para reconstruí-lo. A primeira abertura demora mais. Opções de inicialização alteradas pelo LuaTools serão oferecidas para reaplicar na próxima vez que o LuaTools abrir. Continuar?</value></data>
+  <data name="Settings_ClearAppInfo_Tooltip" xml:space="preserve"><value>Use isso se um jogo instalado estiver dando erro de “Configuração de Conteúdo Inválida”. É também o fallback definitivo caso uma atualização da Steam mude a assinatura que o motor AmethystTool (v1.5.1+) intercepta. Fecha a Steam, move appcache\appinfo para uma pasta de backup ao lado e reinicia a Steam, que reconstrói o arquivo.</value></data>
+  <data name="Settings_ClearAppInfo_Confirm_Body" xml:space="preserve"><value>A Steam será fechada, o AppInfo movido para uma pasta de backup ao lado e a Steam reiniciada para reconstruí-lo. A primeira abertura demora mais. Opções de inicialização alteradas pelo LuaTools serão oferecidas para reaplicar na próxima vez que o LuaTools abrir (somente em versões antigas da Steam). Continuar?</value></data>
   <data name="Settings_ClearAppInfo_Confirm_Go" xml:space="preserve"><value>Limpar cache</value></data>
   <data name="Settings_ClearAppInfo_Done" xml:space="preserve"><value>Cache de conteúdo limpo. A Steam o reconstrói na próxima vez que abrir.</value></data>
-  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>A Steam não tem cache de conteúdo (appinfo.vdf) para limpar.</value></data>
+  <data name="Settings_ClearAppInfo_NoFile" xml:space="preserve"><value>A Steam não tem cache de conteúdo (AppInfo) para limpar.</value></data>
   <data name="Settings_Section_Network" xml:space="preserve"><value>REDE</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>Fallback de DNS (Cloudflare DoH)</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Auto (padrão) - fallback automático apenas se falhar</value></data>
