@@ -1,6 +1,31 @@
 # Changelog
 
-## 1.11.3 · 2026-12-22 (manutencao, release publica, `Latest`)
+## 1.11.4 · 2026-12-30 (manutencao, release publica, `Latest`)
+
+Release de manutencao para a Steam `11.36.18.21`: o motor fixado passa ao `AmethystTool v1.8.6`, a limpeza do cache AppInfo entende o layout novo da Steam e as datas deixam de seguir o idioma da interface. Nenhum recurso novo, nenhuma requisicao de rede nova, nenhum pacote NuGet novo, `settings.json` inalterado.
+
+### Motor (`AmethystTool v1.8.4` para `v1.8.6`)
+
+- **`v1.8.6`, Steam `11.36.18.21`:** assinatura nova de `OnAppInfoUpdated`. A antiga nao casava nessa versao, o indice de posse nao era reconstruido e jogos lua falhavam com "Invalid content configuration". Confirmado ao vivo no Bodycam (`2406770`) com a `AmethystTool.dll` Release copiada a mao (download validado tambem com a DLL Debug).
+- **`v1.8.5`, endurecimento (PR #16):** logs Debug sem chaves de depot, tokens, tickets, CD keys, links de resgate, codigos de request de manifesto, linhas de comando e corpos HTTP; TOML de padroes gravado por temporario; `.lua` fechado antes de o script rodar; watcher de config recupera estouro de buffer; DLL fixada na memoria, sem desmontagem no detach; `amethysttool.toml` que existe e nao carrega no inicio deixa `shadow.auto_migrate`, `manifest.failover` e `remote.revalidate` desligados.
+- **Pin (`AppConfig`):** `AmethystTool-v1.8.6.zip`, SHA-256 `5D53C587...A9B6EA3C` (DLL dentro: `9958C9AB...9A58AFFC`). Atualizar o app nao troca o motor ja instalado: atualize pela pagina Extensoes.
+
+### Cache AppInfo no layout novo (Steam 11.34+)
+
+- **`LaunchOptionsService.ClearAppInfo`:** move a pasta `appcache\appinfo\` inteira (`appinfo_00.vdf` a `appinfo_ff.vdf`, magic `0x0756442A`) para `appcache\luatools-backup\appinfo-<data>\`; o `appinfo.vdf` antigo continua atendido. A poda guarda o mais novo de cada tipo (um `.vdf` e uma pasta) e ignora nomes sem carimbo.
+- **Editor de opcoes de inicializacao:** no formato novo avisa que nao e suportado, em vez de falhar em silencio ou gravar. As opcoes ja editadas seguem listadas e *Restaurar* informa o formato nao suportado.
+
+### Datas e horas invariantes (`CultureInfo.InvariantCulture`)
+
+- Carimbos de backup e diagnostico (`LaunchOptionsService`, `AmethystToolPlan`, `PluginRemovalPlan`, `ActivityLog`), linhas do `AppLog` e o filtro diario de downloads (`LuaToolsApiClient`).
+- Em `da`, `fi` e `id` a hora saia com `.` e a Central de Atividades nao lia a linha. O `ActivityLog` tambem le as linhas antigas com ponto, sem reescrever o log.
+- Em `th` o filtro diario consultava o ano `2569`. Pastas de backup ja gravadas com `2569` ficam intactas: a limpeza de mais de 30 dias nao as remove.
+
+### Versao
+
+- `<Version>` `1.11.3` para `1.11.4`; entrada `1.11.4` em `Changelog.cs` e `ChangelogTests`; `Latest` do `README.md` na `v1.11.4`.
+
+## 1.11.3 · 2026-12-22 (manutencao, release publica)
 
 Release de manutencao com o que entrou depois da `v1.11.2`: o update do motor preserva a configuracao do usuario, o lua ativo preso e tentado de novo, e o log mascara mais do que o motor escreve. Nenhum recurso novo, nenhuma requisicao de rede nova, nenhum pacote NuGet novo, `settings.json` inalterado. O motor segue o `AmethystTool v1.8.4`.
 

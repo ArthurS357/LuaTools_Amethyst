@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.11.3](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.3)** (2026-12-22), a maintenance release with engine config and log fixes (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.11.4](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.4)** (2026-12-30), a maintenance release for Steam 11.36.18.21 (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 **Maintenance mode.** Since 1.11.0 the project is in maintenance and stabilization: new versions bring only bug,
 security and Steam compatibility fixes.
@@ -661,6 +661,15 @@ Public in 1.10.5 (built in the 1.10.1 to 1.10.3 internal builds):
   for screen readers.
 - **Cards and headers.** Manage and Depots grid cards have one uniform width, matching Fixes, and the game header on a
   Depots page wraps flush with the title.
+
+Public in 1.11.4, a maintenance release:
+
+- **AmethystTool v1.8.6.** The engine pin moves to `v1.8.6` (SHA-256 `5D53C587...A9B6EA3C`), which fixes lua games
+  failing with "Invalid content configuration" on Steam 11.36.18.21. Update the engine on the Extensions page;
+  updating the app does not replace an installed AmethystTool.
+- **AppInfo cache.** *Clear content cache (AppInfo)* also moves Steam's new `appcache\appinfo\` folder aside, and the
+  launch options editor says that format is not supported.
+- **Dates.** Backup names, log lines and the daily download count no longer follow the interface language.
 
 Public in 1.11.3, a maintenance release:
 

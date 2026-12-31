@@ -29,6 +29,16 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.11.4", "2026-12-30",
+            "Maintenance release for Steam 11.36.18.21: the engine pin moves to AmethystTool v1.8.6, clearing the AppInfo cache handles Steam's new folder layout, and dates no longer follow the interface language.",
+            [
+                "Engine v1.8.6 (from v1.8.4): lua games no longer fail with \"Invalid content configuration\" on Steam 11.36.18.21. Update it on the Extensions page; updating the app does not replace an installed AmethystTool.",
+                "Also in the engine, from v1.8.5: Debug logs no longer record keys, tokens or tickets, a fetched pattern file is written through a temporary file, and a .lua is closed before its script runs.",
+                "Clear content cache (AppInfo): Steam's new appcache\\appinfo folder is moved to appcache\\luatools-backup, as the older appinfo.vdf still is. The newest backup of each kind is kept.",
+                "Launch options: on the new cache format the editor says it is not supported and writes nothing, instead of failing silently.",
+                "Dates in backup names, log lines and the daily download count no longer follow the interface language (Thai wrote year 2569; Danish, Finnish and Indonesian wrote times with '.', which hid those lines from the Activity Center). Older dotted lines are read again.",
+                "No new network request, settings.json untouched.",
+            ]),
         new("1.11.3", "2026-12-22",
             "Maintenance release: updating the engine keeps the amethysttool.toml settings you changed, a live lua held open is retried, and the log masks more of what the engine writes.",
             [
