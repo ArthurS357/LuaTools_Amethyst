@@ -35,8 +35,9 @@ public static class AppDataMigrator
     /// <summary>Current roaming folder owned by LuaTools Amethyst (<c>%AppData%\LuaToolsAmethyst</c>). The
     /// single source of the app's data path: every state file is placed relative to this. Switches to
     /// <see cref="LegacyDirectory"/> for the session when a migration was needed but did not finish (see
-    /// <see cref="ApplyFallback"/>); only <c>Main</c> does that, before anything reads it.</summary>
-    public static string CurrentDirectory { get; private set; } =
+    /// <see cref="ApplyFallback"/>); only <c>Main</c> does that, before anything reads it. The test suite also
+    /// sets it, from a module initializer, so no test touches the user's folder.</summary>
+    public static string CurrentDirectory { get; internal set; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), CurrentFolderName);
 
     /// <summary>
