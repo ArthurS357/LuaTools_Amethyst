@@ -333,6 +333,14 @@ public partial class ModeViewModel : ObservableObject
     private void Install(ModeCardViewModel card)
     {
         if (IsBusy) return;
+        // A retired mode that is still active keeps its card for Uninstall. Refuse it here and not only in
+        // InstallAsync: RunInstall closes Steam before it ever gets that far.
+        if (UnlockerService.AllModes.Any(d => d.Mode == card.Mode && d.Retired))
+        {
+            _toast.Show(Resources.Strings.Mode_Toast_InstallFailed,
+                string.Format(Resources.Strings.Unlocker_Err_NoLongerAvailable, card.Title), error: true);
+            return;
+        }
         _pending = PendingAction.Install;
         _pendingCard = card;
         ConfirmTitle = card.IsActive

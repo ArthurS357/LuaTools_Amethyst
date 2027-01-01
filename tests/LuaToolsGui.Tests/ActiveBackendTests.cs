@@ -1,6 +1,7 @@
 using AwesomeAssertions;
 using LuaToolsGui.Models;
 using LuaToolsGui.Services;
+using LuaToolsGui.ViewModels;
 using Xunit;
 
 namespace LuaToolsGui.Tests;
@@ -235,11 +236,62 @@ public class ActiveBackendTests
     }
 
     [Fact]
-    public void The_page_offers_only_the_two_BetterSteamTools_builds()
+    public void The_page_offers_only_the_stable_BetterSteamTools_build()
     {
         ModeCatalog.Offered(UnlockerService.AllModes, active: null)
             .Select(d => d.Mode).Should()
-            .Equal(UnlockerMode.OpenSteamTools, UnlockerMode.OpenSteamToolsNightly);
+            .Equal(UnlockerMode.OpenSteamTools);
+    }
+
+    // The Nightly's dwmapi.dll forwards to itself: Steam 11.34.72.15 and later fail with "Failed to load steamui.dll".
+
+    [Fact]
+    public void The_Nightly_is_retired_but_an_active_one_keeps_its_card_and_its_files()
+    {
+        var nightly = UnlockerService.AllModes.Single(d => d.Mode == UnlockerMode.OpenSteamToolsNightly);
+
+        nightly.Retired.Should().BeTrue();
+        ModeCatalog.Offered(UnlockerService.AllModes, active: UnlockerMode.OpenSteamToolsNightly)
+            .Should().Contain(nightly, "that card is the only route to Uninstall");
+        nightly.PlaceFiles.Should().Contain(["dwmapi.dll", "xinput1_4.dll", "OpenSteamTool.dll"]);
+        UnlockerService.AllModes.Single(d => d.Mode == UnlockerMode.OpenSteamTools).Retired.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task Installing_the_Nightly_is_refused_before_anything_is_touched()
+    {
+        // Every dependency is null: reaching Steam, GitHub or the settings would throw.
+        var unlocker = new UnlockerService(null!, null!, null!, null!, null!, null!);
+
+        var result = await unlocker.InstallAsync(UnlockerMode.OpenSteamToolsNightly);
+
+        result.Success.Should().BeFalse();
+        result.Error.Should().Be(string.Format(
+            LuaToolsGui.Resources.Strings.Unlocker_Err_NoLongerAvailable, "BetterSteamTools Nightly"));
+    }
+
+    [Theory]
+    [InlineData(UnlockerMode.OpenSteamToolsNightly, false)]
+    [InlineData(UnlockerMode.OpenSteamTools, true)]
+    public void Only_an_offered_mode_reaches_the_confirmation_that_closes_Steam(UnlockerMode mode, bool confirms)
+    {
+        var toast = new RecordingToast();
+        var page = new ModeViewModel(null!, toast, null!, null!, new AmethystToolViewModel(null!, toast));
+
+        page.InstallCommand.Execute(new ModeCardViewModel(mode, "name", "desc"));
+
+        page.IsConfirming.Should().Be(confirms);
+        toast.Errors.Should().Be(confirms ? 0 : 1);
+    }
+
+    private sealed class RecordingToast : ToastService
+    {
+        public int Errors { get; private set; }
+
+        public override void Show(string title, string message, bool error = false, TimeSpan? duration = null)
+        {
+            if (error) Errors++;
+        }
     }
 
     [Fact]

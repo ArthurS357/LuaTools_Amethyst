@@ -569,7 +569,7 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
             // Deliberately AFTER ApplyPlan rather than in a finally: if a copy threw, the Steam root holds
             // a partial payload, and relaunching Steam onto a proxy DLL whose target is missing is worse
             // than leaving Steam closed with a failure reported. The backup folder still has the originals.
-            if (wasRunning) steam.StartSteam();
+            if (wasRunning) await Task.Run(steam.StartSteam, CancellationToken.None); // off the UI thread: it can wait
 
             InstallTools(staged, EffectiveToolsDir);
 

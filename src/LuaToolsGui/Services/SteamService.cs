@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
 namespace LuaToolsGui.Services;
@@ -102,7 +103,17 @@ public class SteamService(SettingsService settings)
 
     /// <summary>Open a store/steam URL or file path with the shell (browser, Steam client, Explorer).</summary>
     public static void OpenUrl(string url) =>
-        Process.Start(ShellOpenStartInfo(url));
+        OpenUrl(url, CurrentProcessPrefersSystem32, IsSteamRunning, LaunchProcess);
+
+    // A steam:// URL sent while Steam is closed starts steam.exe as our child, mitigation included, so in that
+    // one case the desktop shell opens it (see ShellExecuteFromDesktop). A running Steam keeps what it has.
+    internal static void OpenUrl(string url, Func<bool> prefersSystem32, Func<bool> steamRunning,
+        Func<ProcessStartInfo, bool, Process?> launch)
+    {
+        bool viaShell = url.StartsWith("steam://", StringComparison.OrdinalIgnoreCase)
+            && prefersSystem32() && !steamRunning();
+        launch(viaShell ? new ProcessStartInfo(url) : ShellOpenStartInfo(url), viaShell)?.Dispose();
+    }
 
     // A child started without WorkingDirectory inherits ours, which is the Velopack install folder. A
     // steam:// URL launches steam.exe when Steam is closed, and Steam holds that directory for as long as it
@@ -214,6 +225,12 @@ public class SteamService(SettingsService settings)
     /// down" is not negotiable.</summary>
     public void StopSteam() => StopSteamGraceful(allowKill: true);
 
+    // Test seams for StartSteam, so no test depends on a real Steam or on this process's mitigations.
+    internal Func<bool> PrefersSystem32 { get; init; } = CurrentProcessPrefersSystem32;
+    internal Func<ProcessStartInfo, bool, Process?> Launch { get; init; } = LaunchProcess;
+    internal Func<int[]> SteamPids { get; init; } = RunningSteamPids;
+    internal TimeSpan SteamAppearTimeout { get; init; } = TimeSpan.FromSeconds(10);
+
     /// <summary>Launch Steam from the effective path. Returns false if it can't be located/launched.</summary>
     public bool StartSteam()
     {
@@ -224,19 +241,94 @@ public class SteamService(SettingsService settings)
 
         try
         {
-            bool wasRunning = IsSteamRunning();
-            using var started = Process.Start(SteamStartInfo(exe, path));
+            bool wasRunning = SteamPids().Length > 0;
+            bool viaShell = PrefersSystem32();
+            if (viaShell)
+                AppLog.Log("Starting Steam through the desktop shell: this process has PreferSystem32Images, " +
+                           "which Steam would inherit");
+            using var started = Launch(SteamStartInfo(exe, path), viaShell);
+            if (viaShell) return wasRunning || ClaimSteamStartedByShell();
             // Recorded only AFTER the launch held: a poke at an already-running Steam, or a stub that dies
             // at once, is not a Steam this app owns. The tray "Exit" closes Steam only for one it started.
             if (!wasRunning && started is not null && !started.WaitForExit(500)) LaunchedPid = started.Id;
             return true;
         }
-        catch { return false; }
+        catch (Exception ex)
+        {
+            AppLog.Log($"Steam could not be started: {ex.Message}");
+            return false;
+        }
     }
+
+    /// <summary>The shell hands back no process, so the first steam.exe to appear is the one asked for. It is
+    /// claimed only if it is still there half a second later, as on the direct path.</summary>
+    private bool ClaimSteamStartedByShell()
+    {
+        var clock = Stopwatch.StartNew();
+        int[] pids;
+        while ((pids = SteamPids()).Length == 0)
+        {
+            if (clock.Elapsed >= SteamAppearTimeout) return false;
+            Thread.Sleep(100);
+        }
+        Thread.Sleep(500);
+        if (SteamPids().Contains(pids[0])) LaunchedPid = pids[0];
+        return true;
+    }
+
+    private static int[] RunningSteamPids()
+    {
+        var procs = Process.GetProcessesByName("steam");
+        try { return [.. procs.Select(p => p.Id)]; }
+        finally { foreach (var p in procs) p.Dispose(); }
+    }
+
+    // ── PreferSystem32Images (upstream issue 167) ───────────────────
+    // A setup opened by a browser can carry this mitigation into us, and a child inherits it from its parent.
+    // A Steam started directly would then load System32's dwmapi, xinput1_4 and winmm instead of the ones next
+    // to steam.exe, and every added game would be missing from the library.
+
+    /// <summary>PROCESS_MITIGATION_IMAGE_LOAD_POLICY.Flags: PreferSystem32Images is the third bit (winnt.h).</summary>
+    internal static bool HasPreferSystem32Images(uint imageLoadFlags) => (imageLoadFlags & 0x4) != 0;
+
+    private static bool CurrentProcessPrefersSystem32() =>
+        GetProcessMitigationPolicy(GetCurrentProcess(), 10 /* ProcessImageLoadPolicy */, out uint flags, sizeof(uint))
+        && HasPreferSystem32Images(flags);
+
+    private static Process? LaunchProcess(ProcessStartInfo info, bool viaDesktopShell)
+    {
+        if (!viaDesktopShell) return Process.Start(info);
+        ShellExecuteFromDesktop(info);
+        return null;
+    }
+
+    /// <summary>
+    /// Has the desktop's own Explorer process run the file, so the child gets Explorer's mitigations and not
+    /// ours, with the folder and arguments asked for. Passing the path to explorer.exe also drops the
+    /// mitigation, but starts the file in System32, and the engine takes the current directory for the Steam
+    /// folder. A creation-time "always off" policy does not override the inherited one.
+    /// </summary>
+    internal static void ShellExecuteFromDesktop(ProcessStartInfo info, int show = 1 /* SW_SHOWNORMAL */)
+    {
+        var shellWindows = Type.GetTypeFromCLSID(new Guid("9BA05972-F6A8-11CF-A442-00A0C90A8F39"), throwOnError: true)!;
+        dynamic windows = Activator.CreateInstance(shellWindows)!;
+        object location = 0, root = 0;
+        int hwnd = 0;
+        dynamic desktop = windows.FindWindowSW(ref location, ref root, 8 /* SWC_DESKTOP */, ref hwnd,
+            1 /* SWFO_NEEDDISPATCH */);
+        desktop.Document.Application.ShellExecute(info.FileName, info.Arguments, info.WorkingDirectory, "open", show);
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern nint GetCurrentProcess();
+
+    [DllImport("kernel32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetProcessMitigationPolicy(nint process, int policy, out uint flags, nuint length);
 
     /// <summary>PID of the steam.exe THIS session successfully launched (cleared when Steam is stopped by
     /// us). Never persisted.</summary>
-    public static int? LaunchedPid { get; private set; }
+    public static int? LaunchedPid { get; internal set; }
 
     /// <summary>True once THIS session launched a Steam. Not proof it is still the one running — the tray
     /// gate uses <see cref="SteamRunningIsTheOneWeLaunched"/>.</summary>

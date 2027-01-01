@@ -791,7 +791,7 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
                     disabledMillenniumEntries = SetMillenniumLuatoolsEnabled(enable: false);
                 }
 
-                if (wasRunning) steam.StartSteam();
+                if (wasRunning) await Task.Run(steam.StartSteam, CancellationToken.None); // off the UI thread: it can wait
             }
 
             // Ensure the CDP marker junction exists — independent of whether the DLL itself changed (a

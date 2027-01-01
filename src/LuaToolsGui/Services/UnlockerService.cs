@@ -77,7 +77,10 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
             Owner: AppConfig.OstNightlyOwner, Repo: AppConfig.OstNightlyRepo,
             FixedTag: null,
             PlaceFiles: ["dwmapi.dll", "xinput1_4.dll", "OpenSteamTool.dll"],
-            ZipAssetPattern: "OpenSteamTool-{version}-Release.zip"),
+            ZipAssetPattern: "OpenSteamTool-{version}-Release.zip",
+            // Retired: it is built from upstream main (2a08b0b), whose dwmapi.dll forwards to "DWMAPI.*", that
+            // is to itself. Steam 11.34.72.15 and later then fail with "Failed to load steamui.dll".
+            Retired: true),
     ];
 
     /// <inheritdoc cref="AllModes"/>
