@@ -283,8 +283,11 @@ public partial class FixItemVm : ObservableObject
         SlotStateChanged?.Invoke();
     }
 
+    // Parsed invariant: under "th" a date with no offset was read as a Buddhist year. Shown in the UI calendar.
     private static string FormatDate(string? iso) =>
-        DateTimeOffset.TryParse(iso, out var d) ? d.UtcDateTime.ToString("d MMM yyyy") : "";
+        DateTimeOffset.TryParse(iso, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+            ? d.UtcDateTime.ToString("d MMM yyyy")
+            : "";
 }
 
 /// <summary>

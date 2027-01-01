@@ -67,7 +67,7 @@ public partial class App : Application
 
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(CrashLogPath)!);
             System.IO.File.AppendAllText(CrashLogPath,
-                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {source}: {detail}{Environment.NewLine}{Environment.NewLine}");
+                $"[{AppLog.Stamp(DateTime.Now)}] {source}: {detail}{Environment.NewLine}{Environment.NewLine}");
         }
         catch { /* the crash logger must never itself throw */ }
     }
@@ -680,7 +680,7 @@ public partial class App : Application
         {
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(CrashLogPath)!);
             System.IO.File.AppendAllText(CrashLogPath,
-                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] BUILD: this binary does not identify as " +
+                $"[{AppLog.Stamp(DateTime.Now)}] BUILD: this binary does not identify as " +
                 $"'{BuildIdentity.AmethystProductMarker}' — it may be an official LuaTools build, which " +
                 $"ships telemetry and the DonateKeys upload.{Environment.NewLine}");
         }
@@ -710,7 +710,7 @@ public partial class App : Application
         {
             System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(CrashLogPath)!);
             System.IO.File.AppendAllText(CrashLogPath,
-                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {tag}: {LogSanitizer.SanitizePath(message)}{Environment.NewLine}");
+                $"[{AppLog.Stamp(DateTime.Now)}] {tag}: {LogSanitizer.SanitizePath(message)}{Environment.NewLine}");
         }
         catch { /* logging a non-fatal problem must never itself break startup */ }
     }

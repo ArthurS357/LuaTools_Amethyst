@@ -34,6 +34,9 @@ public static class AppLog
     /// One previous generation is kept as .1 so a just-reproduced problem isn't rolled away.</summary>
     private const long MaxBytes = 2 * 1024 * 1024;
 
+    /// <summary>Time stamp for crash.log and the uninstall log: Gregorian, with ':', under any UI language.</summary>
+    internal static string Stamp(DateTime time) => time.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+
     public static void Log(string msg)
     {
         try

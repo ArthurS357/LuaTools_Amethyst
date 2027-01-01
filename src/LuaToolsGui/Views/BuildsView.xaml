@@ -96,6 +96,7 @@
                         Margin="{DynamicResource SpaceLeft8}"
                         VerticalAlignment="Center"
                         AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_SortBy}"
+                        ItemContainerStyle="{StaticResource FilterOptionItemStyle}"
                         ItemTemplate="{StaticResource FilterOptionTemplate}"
                         ItemsSource="{Binding SortOptions}"
                         SelectedItem="{Binding SelectedSort}"
@@ -471,6 +472,7 @@
                         MinWidth="72"
                         AutomationProperties.Name="{x:Static res:Strings.Manage_ResultsPerPage}"
                         Margin="{DynamicResource SpaceLeft8}"
+                        ItemContainerStyle="{StaticResource FilterOptionItemStyle}"
                         ItemTemplate="{StaticResource FilterOptionTemplate}"
                         ItemsSource="{Binding PageSizeOptions}"
                         SelectedItem="{Binding SelectedPageSize}" />

@@ -7,7 +7,7 @@ using LuaToolsGui.Models;
 namespace LuaToolsGui.Services;
 
 /// <summary>Outcome of a Steamless run over a game's executables.</summary>
-public record SteamlessResult(int Patched, int Unchanged, int Total, string? Error)
+public record SteamlessResult(int Patched, int Unchanged, int Total, string? Error, int Errored = 0)
 {
     public bool Failed => Error is not null;
 }
@@ -16,8 +16,8 @@ public record SteamlessResult(int Patched, int Unchanged, int Total, string? Err
 /// Runs <c>Steamless.CLI.exe</c> (atom0s/Steamless) to strip SteamStub DRM from a game's executable(s).
 /// The tool is downloaded once from GitHub (via <see cref="GithubProxy"/>, so it works in blocked regions)
 /// and cached under %AppData%\LuaToolsAmethyst\steamless. The target exe(s) are resolved precisely from Steam's
-/// own launch config (<see cref="SteamDepotInfo"/> → config.launch); if that's unavailable we fall back to a
-/// filtered recursive scan of the install folder. Each patched exe is backed up to <c>&lt;exe&gt;.bak</c>
+/// own launch config (<see cref="SteamDepotInfo"/> → config.launch); if that's unavailable, or none of those had
+/// DRM, we fall back to a filtered recursive scan of the install folder. Each patched exe is backed up to <c>&lt;exe&gt;.bak</c>
 /// first. Steamless silently no-ops on exes without DRM, so over-selection is harmless.
 /// </summary>
 public class SteamlessService(GithubProxy gh, SteamLibraryService library, SteamDepotInfo depots)
@@ -127,11 +127,31 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
         if (cli is null)
             return new SteamlessResult(0, 0, 0, "tool");
 
-        var exes = await ResolveExesAsync(appId, installDir, ct);
-        if (exes.Count == 0)
-            return new SteamlessResult(0, 0, 0, "no-exe");
+        var info = await depots.GetAsync(appId, ct);
+        return await PatchInstallAsync(installDir, info?.LaunchExes ?? [],
+            (exe, token) => RunCliAsync(cli, exe, token), ct);
+    }
 
-        return await PatchExesAsync(exes, (exe, token) => RunCliAsync(cli, exe, token), ct);
+    /// <summary>
+    /// Patch what Steam launches (config.launch). The rest of the folder follows when none of it had DRM: a launcher
+    /// can sit in front of the real SteamStub exe, which the launch config never names.
+    /// </summary>
+    internal static async Task<SteamlessResult> PatchInstallAsync(string installDir, IEnumerable<string> launchExes,
+        Func<string, CancellationToken, Task> runCli, CancellationToken ct)
+    {
+        var launch = ContainedLaunchExes(installDir, launchExes);
+        var first = await PatchExesAsync(launch, runCli, ct);
+        // An exe that failed (locked, timed out) may be the protected one: report it rather than patch around it.
+        if (first.Patched > 0 || first.Errored > 0) return first;
+
+        ct.ThrowIfCancellationRequested();
+        var others = await Task.Run(() => ScanExes(installDir).Except(launch, StringComparer.OrdinalIgnoreCase).ToList(), ct);
+        var rest = await PatchExesAsync(others, runCli, ct);
+
+        int total = first.Total + rest.Total;
+        return total == 0
+            ? new SteamlessResult(0, 0, 0, "no-exe")
+            : rest with { Unchanged = first.Unchanged + rest.Unchanged, Total = total };
     }
 
     /// <summary>Run <paramref name="runCli"/> on each exe and swap its output in. The runner is a parameter so
@@ -139,7 +159,7 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
     internal static async Task<SteamlessResult> PatchExesAsync(
         IReadOnlyList<string> exes, Func<string, CancellationToken, Task> runCli, CancellationToken ct)
     {
-        int patched = 0, unchanged = 0;
+        int patched = 0, unchanged = 0, errored = 0;
         foreach (string exe in exes)
         {
             ct.ThrowIfCancellationRequested();
@@ -173,29 +193,24 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
             {
                 AppLog.Log($"Steamless: {ex.GetType().Name}: {LogSanitizer.SanitizePath(ex.Message)} ({LogSanitizer.SanitizePath(exe)}); left unchanged.");
                 unchanged++;
+                errored++;
                 try { File.Delete(unpacked); } catch { /* stray partial */ }
             }
         }
-        return new SteamlessResult(patched, unchanged, exes.Count, null);
+        return new SteamlessResult(patched, unchanged, exes.Count, null, errored);
     }
 
-    /// <summary>The exe(s) to patch: precise from Steam's launch config, else a filtered folder scan.</summary>
-    private async Task<IReadOnlyList<string>> ResolveExesAsync(long appId, string installDir, CancellationToken ct)
+    /// <summary>
+    /// Every .exe in the folder, minus redists, launchers and the like. Junctions and symlinks are not followed:
+    /// they can lead out of the game folder, and what is found here gets rewritten.
+    /// </summary>
+    private static List<string> ScanExes(string installDir)
     {
-        // Primary: exact executables Steam launches (config.launch), resolved to existing files on disk.
-        var info = await depots.GetAsync(appId, ct);
-        if (info is { LaunchExes.Count: > 0 })
-        {
-            var resolved = ContainedLaunchExes(installDir, info.LaunchExes);
-            if (resolved.Count > 0) return resolved;
-        }
-
-        // Fallback: scan every .exe, minus redists/launchers/etc. (game manifests sometimes omit launch).
+        var options = new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
         try
         {
-            return Directory.EnumerateFiles(installDir, "*.exe", SearchOption.AllDirectories)
+            return Directory.EnumerateFiles(Path.GetFullPath(installDir), "*.exe", options)
                 .Where(p => !SkipPatterns.Any(s => Path.GetFileName(p).Contains(s, StringComparison.OrdinalIgnoreCase)))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
         }
         catch { return []; }

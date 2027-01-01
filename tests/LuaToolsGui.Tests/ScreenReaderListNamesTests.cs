@@ -1,8 +1,10 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using AwesomeAssertions;
 using LuaToolsGui.Models;
+using LuaToolsGui.Resources;
 using LuaToolsGui.Services;
 using LuaToolsGui.Services.AppInfo;
 using LuaToolsGui.Services.Backups;
@@ -99,5 +101,38 @@ public class ScreenReaderListNamesTests(ThemeHost host)
         var blank = new LaunchEntryViewModel(new LaunchOption { OsList = "windows" });
 
         host.On(_ => Announce("LaunchOptionsDialog", blank).Names.Should().Equal("windows"));
+    }
+    [Fact]
+    public void The_active_build_picker_reads_the_build_label() =>
+        new VariantRowViewModel(new LuaVariant("h", LuaVariantKind.Default, null, "My build",
+            DateTime.UnixEpoch, null, new Dictionary<string, string>(), 0, 0))
+            .ToString().Should().Be("My build");
+
+    // The stored values are English keys; the row shows a translation and so must the screen reader.
+    [Theory]
+    [InlineData("ManageView", 7)]
+    [InlineData("BuildsView", 2)]
+    [InlineData("FixesView", 2)]
+    public void A_filter_dropdown_names_its_items_in_the_ui_language_not_by_their_stored_key(string page, int dropdowns)
+    {
+        host.On(app =>
+        {
+            var view = CompiledBaml.LoadView($"Views/{page}.xaml");
+            var boxes = Tree(view).OfType<ComboBox>()
+                .Where(b => b.ItemTemplate == view.Resources["FilterOptionTemplate"]).ToList();
+
+            boxes.Should().HaveCount(dropdowns);
+            foreach (var style in boxes.Select(b => b.ItemContainerStyle))
+            {
+                style.Should().NotBeNull();
+                style.BasedOn.Should().BeSameAs(app.FindResource(typeof(ComboBoxItem)),
+                    "the item keeps WPF-UI's template and states");
+                // "Hide adult" reads differently in every language, English included.
+                AutomationProperties.GetName(new ComboBoxItem { DataContext = "Hide adult", Style = style })
+                    .Should().Be(Strings.Manage_Content_HideAdult);
+                AutomationProperties.GetName(new ComboBoxItem { DataContext = "Any", Style = style })
+                    .Should().Be(Strings.Manage_Opt_Any);
+            }
+        });
     }
 }

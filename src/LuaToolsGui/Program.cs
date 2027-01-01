@@ -175,7 +175,7 @@ public static class Program
             {
                 string log = Path.Combine(Path.GetTempPath(), "luatools-uninstall.log");
                 File.AppendAllText(log,
-                    $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] cleanup finished with " +
+                    $"[{Services.AppLog.Stamp(DateTime.Now)}] cleanup finished with " +
                     $"{report.Failures.Count} problem(s): {string.Join("; ", report.Failures)}" +
                     Environment.NewLine);
             }

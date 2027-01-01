@@ -42,6 +42,12 @@
                  Hover, pressed, disabled and the keyboard focus ring (DefaultControlFocusVisualStyle) all
                  come from WPF-UI's templates. Keyed: nothing changes until a page opts in. -->
 
+            <!-- Filter, sort and page-size dropdowns: the stored value is an English key, so a screen reader is given
+                 the label the row shows instead of the item's ToString(). -->
+            <Style x:Key="FilterOptionItemStyle" BasedOn="{StaticResource {x:Type ComboBoxItem}}" TargetType="ComboBoxItem">
+                <Setter Property="AutomationProperties.Name" Value="{Binding Converter={StaticResource FilterOptionDisplay}}" />
+            </Style>
+
             <!-- Icon-only button. Its accessible name IS its ToolTip, so a caller that sets the (localized)
                  ToolTip cannot ship a button a screen reader announces as a bare glyph. 32x32 hit target. -->
             <Style x:Key="IconButtonStyle" BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">

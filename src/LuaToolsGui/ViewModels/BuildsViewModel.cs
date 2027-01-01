@@ -118,6 +118,8 @@ public partial class VariantRowViewModel : ObservableObject
 
     public string Label => Variant.DisplayLabel;
 
+    public override string ToString() => Label; // what a screen reader says for the picker's value
+
     /// <summary>Sub-line: "8 depots · 3 DLC · Pinned" plus provenance and edit state when they apply.</summary>
     public string Meta
     {
