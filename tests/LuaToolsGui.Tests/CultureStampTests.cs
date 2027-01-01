@@ -90,6 +90,18 @@ public sealed class CultureStampTests
     public void The_crash_and_uninstall_logs_format_no_date_under_the_ui_culture(string file) =>
         File.ReadAllText(Path.Combine(RepoRoot(), "src", "LuaToolsGui", file)).Should().NotContain("{DateTime.Now:");
 
+    [Theory]
+    [InlineData("2026-11-20")]
+    [InlineData("2026-11-20T00:00:00Z")]
+    [InlineData("2026-11-19T21:00:00-03:00")]
+    public void A_catalog_date_is_read_as_utc_so_it_never_moves_a_day(string iso)
+    {
+        var parsed = FixItemVm.ParseCatalogDate(iso)!.Value;
+
+        parsed.Offset.Should().Be(TimeSpan.Zero);
+        parsed.UtcDateTime.Should().Be(new DateTime(2026, 11, 20, 0, 0, 0, DateTimeKind.Utc));
+    }
+
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

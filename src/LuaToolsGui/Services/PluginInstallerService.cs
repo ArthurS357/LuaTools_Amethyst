@@ -288,10 +288,12 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
         catch (Exception ex) { AppLog.Log($"PluginInstaller: manifest unreadable: {ex.GetType().Name}: {ex.Message}"); return null; }
     }
 
-    private static void WriteManifest(Manifest m)
+    // Temp file + rename, never in place: this is the only record of where the install came from and of
+    // what uninstall has to restore.
+    private static void WriteManifest(string path, Manifest m)
     {
-        Directory.CreateDirectory(FrontendDir);
-        File.WriteAllText(ManifestPath, JsonSerializer.Serialize(m));
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        AtomicFile.WriteAllText(path, JsonSerializer.Serialize(m), inPlaceFallback: false);
     }
 
     // ── GitHub ──
@@ -765,33 +767,28 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
             if (dllNeedsUpdate)
             {
                 bool wasRunning = SteamService.IsSteamRunning(); // disposes the Process snapshot
-                steam.StopSteam();
-                await Task.Delay(1200, ct); // let file handles on the loader DLLs release after the kill
-
-                foreach (var slot in Slots)
+                await WithSteamStoppedAsync(wasRunning, steam.StopSteam, async () =>
                 {
-                    File.Copy(slotDlPaths[slot], Path.Combine(steamDir, slot.DllAsset), overwrite: true);
-                    // Each proxy forwards to <name>_real.dll — a copy of the machine's own matching
-                    // System32 file. Refresh it on every DLL update so it always matches the current OS build.
-                    if (SlotRealPath(slot) is { } real && File.Exists(slot.SystemSourcePath))
-                        File.Copy(slot.SystemSourcePath, real, overwrite: true);
-                }
-                // Remove any legacy slot (psapi/dbghelp + their _real) — leaving one would run the loader
-                // payload an extra time (double LuaTools launch / CDP hook).
-                foreach (var legacy in LegacyDllPaths)
-                    if (File.Exists(legacy)) { try { File.Delete(legacy); } catch { /* locked/again next time */ } }
+                    await Task.Delay(1200, ct); // let file handles on the loader DLLs release after the kill
 
-                // 3) A live Millennium luatools plugin would inject the frontend redundantly — disable it in
-                //    Millennium's config (reversibly) so LuaLoader is the sole injector (leaves the Millennium
-                //    mod itself alone). Steam is stopped here, so the edit can't be clobbered and takes effect
-                //    on the restart below. Also migrate away any leftover folder-rename from older builds.
-                if (MillenniumPresent)
-                {
-                    RestoreMillenniumPluginFolder(steamDir);
-                    disabledMillenniumEntries = SetMillenniumLuatoolsEnabled(enable: false);
-                }
+                    foreach (var slot in Slots)
+                        CopyLoaderSlot(slotDlPaths[slot], Path.Combine(steamDir, slot.DllAsset),
+                            slot.SystemSourcePath, SlotRealPath(slot));
+                    // Remove any legacy slot (psapi/dbghelp + their _real) — leaving one would run the loader
+                    // payload an extra time (double LuaTools launch / CDP hook).
+                    foreach (var legacy in LegacyDllPaths)
+                        if (File.Exists(legacy)) { try { File.Delete(legacy); } catch { /* locked/again next time */ } }
 
-                if (wasRunning) await Task.Run(steam.StartSteam, CancellationToken.None); // off the UI thread: it can wait
+                    // 3) A live Millennium luatools plugin would inject the frontend redundantly — disable it in
+                    //    Millennium's config (reversibly) so LuaLoader is the sole injector (leaves the Millennium
+                    //    mod itself alone). Steam is stopped here, so the edit can't be clobbered and takes effect
+                    //    on the restart below. Also migrate away any leftover folder-rename from older builds.
+                    if (MillenniumPresent)
+                    {
+                        RestoreMillenniumPluginFolder(steamDir);
+                        disabledMillenniumEntries = SetMillenniumLuatoolsEnabled(enable: false);
+                    }
+                }, () => _ = steam.StartSteam(), ct);
             }
 
             // Ensure the CDP marker junction exists — independent of whether the DLL itself changed (a
@@ -805,7 +802,7 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
             if (CdpMarkerPath is { } markerPath && MayEnableCdp())
                 CreateCdpMarkerJunction(markerPath);
 
-            WriteManifest(new Manifest
+            WriteManifest(ManifestPath, new Manifest
             {
                 Tag = latest.TagName,
                 Source = source.Slug,
@@ -890,6 +887,33 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
             return ok;
         }
         catch { return false; }
+    }
+
+    /// <summary>Stop Steam, swap the files, and bring Steam back even when the swap fails — but only a Steam
+    /// that was running, and not after a cancel.</summary>
+    internal static async Task WithSteamStoppedAsync(bool wasRunning, Action stop, Func<Task> swap, Action start,
+        CancellationToken ct)
+    {
+        try
+        {
+            stop();
+            await swap();
+        }
+        finally
+        {
+            if (wasRunning && !ct.IsCancellationRequested)
+                await Task.Run(start, CancellationToken.None); // off the UI thread: it can wait
+        }
+    }
+
+    /// <summary>Each proxy forwards to <c>&lt;name&gt;_real.dll</c> — a copy of the machine's own matching
+    /// System32 file, refreshed on every DLL update so it matches the current OS build. It goes in FIRST: a
+    /// failure then never leaves a new proxy whose target is missing.</summary>
+    internal static void CopyLoaderSlot(string proxySource, string proxyDest, string systemSource, string? realDest)
+    {
+        if (realDest is not null && File.Exists(systemSource))
+            File.Copy(systemSource, realDest, overwrite: true);
+        File.Copy(proxySource, proxyDest, overwrite: true);
     }
 
     // ── Uninstall ──

@@ -649,6 +649,9 @@ public class HttpServerService : IHostedService
             var path = _installer.ReadInstalledLua(appId);
             if (path is not null)
             {
+                // Same order as GameCleanupService: store any loose <appid>_<buildid>.lua first, or the next
+                // Depots visit "discovers" it as new and re-creates the live lua being deleted here.
+                _services.GetService<LuaVault>()?.AdoptLooseBuildLuas(appId);
                 File.Delete(path);
                 var disabled = Path.Combine(Path.GetDirectoryName(path)!, $"{appId}.lua.disabled");
                 if (File.Exists(disabled)) File.Delete(disabled);

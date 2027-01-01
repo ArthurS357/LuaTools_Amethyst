@@ -313,8 +313,8 @@ public sealed class CacheService
 
         // Atomic write (temp file + rename), matching SettingsService. A plain WriteAllText here meant a
         // kill mid-write left a truncated cache.json — Load() then swallowed the parse error and silently
-        // reset everything, losing the permanent DonatedAppIds dedup list (so keys get re-donated) along
-        // with the Steam API rate-limit window. Guarded for the same reason Save() is over there.
+        // reset everything, including the Steam API rate-limit window. Guarded for the same reason Save() is
+        // over there.
         try
         {
             string json = JsonSerializer.Serialize(_cache, JsonWriteOptions);

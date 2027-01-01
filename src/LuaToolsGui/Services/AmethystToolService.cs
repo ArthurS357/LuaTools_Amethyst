@@ -116,7 +116,8 @@ public class AmethystToolService(SteamService steam, GithubProxy gh, DownloadNot
     private static void WriteManifest(string path, Manifest m)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        File.WriteAllText(path, JsonSerializer.Serialize(m));
+        // Temp file + rename, never in place: the only record of the backup folder to restore from.
+        AtomicFile.WriteAllText(path, JsonSerializer.Serialize(m), inPlaceFallback: false);
     }
 
     /// <summary>Names present directly in the Steam root, for the pure policy to consult.</summary>

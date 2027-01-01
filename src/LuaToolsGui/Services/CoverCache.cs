@@ -392,6 +392,11 @@ public class CoverCache
         return buffer.ToArray();
     }
 
+    /// <summary>Temp file + rename: a write cut short never leaves a truncated cover, which
+    /// <see cref="GetLocalPath"/> would trust forever.</summary>
+    internal static Task SaveCoverAsync(string path, byte[] bytes, CancellationToken ct) =>
+        Task.Run(() => AtomicFile.WriteAllBytes(path, bytes, inPlaceFallback: false), ct);
+
     private async Task<string?> DownloadAsync(long appid, string path, string remoteUrl, CancellationToken ct)
     {
         try
@@ -402,7 +407,7 @@ public class CoverCache
             try
             {
                 Directory.CreateDirectory(CoversDir);
-                await File.WriteAllBytesAsync(path, bytes, ct);
+                await SaveCoverAsync(path, bytes, ct);
                 _validatedPaths[appid] = path;
                 InvalidateDecoded(appid);
             }

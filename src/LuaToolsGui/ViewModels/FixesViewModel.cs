@@ -285,9 +285,14 @@ public partial class FixItemVm : ObservableObject
 
     // Parsed invariant: under "th" a date with no offset was read as a Buddhist year. Shown in the UI calendar.
     private static string FormatDate(string? iso) =>
-        DateTimeOffset.TryParse(iso, CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
-            ? d.UtcDateTime.ToString("d MMM yyyy")
-            : "";
+        ParseCatalogDate(iso) is { } d ? d.UtcDateTime.ToString("d MMM yyyy") : "";
+
+    /// <summary>A catalog date with no offset is UTC: read as local time it showed the day before in UTC+.</summary>
+    internal static DateTimeOffset? ParseCatalogDate(string? iso) =>
+        DateTimeOffset.TryParse(iso, CultureInfo.InvariantCulture,
+            DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var d)
+            ? d
+            : null;
 }
 
 /// <summary>

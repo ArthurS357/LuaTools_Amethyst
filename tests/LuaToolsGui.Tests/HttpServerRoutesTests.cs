@@ -34,6 +34,7 @@ public sealed class HttpServerRoutesTests : IDisposable
     private readonly string _baseUrl;
     private readonly string _luaPath;
     private readonly LuaInstaller _installer;
+    private readonly LuaVault _vault;
 
     public HttpServerRoutesTests()
     {
@@ -46,10 +47,10 @@ public sealed class HttpServerRoutesTests : IDisposable
         var settings = new SettingsService(_dir) { SteamPathOverride = steamRoot };
         var cache = new CacheService(Path.Combine(_dir, "cache"));
         var steam = new SteamService(settings);
-        var vault = new LuaVault(() => steam.StPlugInDir, Path.Combine(_dir, "vault"));
+        var vault = _vault = new LuaVault(() => steam.StPlugInDir, Path.Combine(_dir, "vault"));
         var installer = _installer = new LuaInstaller(steam, settings, cache, vault);
         var server = new HttpServerService(installer, steam, cache,
-            new ServiceCollection().BuildServiceProvider(), NullLogger<HttpServerService>.Instance)
+            new ServiceCollection().AddSingleton(vault).BuildServiceProvider(), NullLogger<HttpServerService>.Instance)
         {
             BaseDirectory = Path.Combine(_dir, "app-bin"),
         };
@@ -180,6 +181,21 @@ public sealed class HttpServerRoutesTests : IDisposable
     }
 
     // ── Legitimate: the app's own bridge must keep working (false-positive guard) ──
+
+    [Fact]
+    public async Task Removing_from_the_store_page_stores_loose_builds_so_they_cannot_bring_the_game_back()
+    {
+        File.WriteAllText(_luaPath, "addappid(730)");
+        File.WriteAllText(Path.Combine(_stPlugIn, $"{AppId}_12345.lua"), "addappid(731)");
+
+        using var res = await Send(HttpMethod.Post, "/remove/730", token: true);
+
+        res.StatusCode.Should().Be(HttpStatusCode.OK);
+        File.Exists(_luaPath).Should().BeFalse();
+        _vault.GetVariants(AppId).Should().Contain(v => v.BuildId == "12345");
+        _vault.AdoptLooseBuildLuasAndReport(AppId).Should().BeFalse(
+            "a build seen as new on the next Depots visit would be applied, re-creating the removed lua");
+    }
 
     [Fact]
     public async Task A_POST_with_a_valid_token_removes_the_lua()
