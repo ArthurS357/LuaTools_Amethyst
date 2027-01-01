@@ -346,7 +346,10 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Spustit se systémem Windows</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Automaticky spustit LuaTools při startu systému Windows.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimalizovat do oznamovací oblasti</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Při zavření okna nechat LuaTools běžet v oznamovací oblasti místo ukončení. Dvojklikem na ikonu obnovíte okno.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Při zavření okna</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>Co udělá tlačítko pro zavření okna. Po minimalizaci do oznamovací oblasti okno obnovíte dvojklikem na ikonu.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Zavřít jen LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>Zavřít LuaTools i Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Otevřít LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Ukončit</value></data>
 

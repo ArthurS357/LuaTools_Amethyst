@@ -10,6 +10,14 @@ public enum WindowCloseAction
     Shutdown,
 }
 
+/// <summary>The user's choice for the window's close button, in the order Settings lists them.</summary>
+public enum CloseChoice
+{
+    Tray,
+    App,
+    AppAndSteam,
+}
+
 /// <summary>
 /// The tray icon, behind an interface.
 ///
@@ -83,10 +91,11 @@ public interface ITrayWindow
 public sealed class TrayService : IDisposable
 {
     private readonly ITrayIcon _icon;
+    private readonly Func<Func<Task>?>? _steamStopForClose;
     private readonly ITrayWindow _window;
     private readonly Func<bool> _closeToTrayEnabled;
     private readonly Func<Task>? _beforeTrayExit;
-    private bool _trayExitStarted;
+    private bool _exitStarted;
 
     /// <summary>Cap on <c>beforeTrayExit</c>: the user clicked Exit, so the app must go regardless.</summary>
     internal static readonly TimeSpan BeforeTrayExitBound = TimeSpan.FromSeconds(5);
@@ -95,6 +104,16 @@ public sealed class TrayService : IDisposable
     /// by the loader (<c>--tray-locked</c>), or this session launched the running Steam itself.</summary>
     internal static string? SteamExitReason(bool launchedTrayLocked, bool steamLaunchedByUs) =>
         steamLaunchedByUs ? "launched by us" : launchedTrayLocked ? "tray-locked" : null;
+
+    /// <summary>Whether the X hides to the tray. "Close LuaTools and Steam" wins over the loader's session
+    /// tray-lock: with Steam going down there is nothing left to stay resident for.</summary>
+    internal static bool KeepsInTray(CloseChoice choice, bool sessionTrayLock) =>
+        choice == CloseChoice.Tray || (choice == CloseChoice.App && sessionTrayLock);
+
+    /// <summary>Whether this close must also close Steam. Never while the app is quitting on its own (language
+    /// relaunch, startup guard, Windows sign-out): only the user's close button asks for that.</summary>
+    internal static bool ClosesSteam(CloseChoice choice, bool appQuitting, Func<bool> isSteamRunning) =>
+        choice == CloseChoice.AppAndSteam && !appQuitting && isSteamRunning();
 
     /// <summary>True once the user picked the tray's "Exit" — the flag that lets the next close through.</summary>
     public bool ExitRequested { get; private set; }
@@ -110,9 +129,12 @@ public sealed class TrayService : IDisposable
     /// <param name="beforeTrayExit">Runs before the tray's "Exit" closes the window — and ONLY from the tray
     /// item, never from the window's X. Best-effort: bounded by <see cref="BeforeTrayExitBound"/>, and a
     /// failure never stops the exit. Null skips straight to <see cref="RequestExit"/>.</param>
+    /// <param name="steamStopForClose">Evaluated at each window close: the Steam stop to run before quitting,
+    /// or null for a close that leaves Steam alone.</param>
     public TrayService(ITrayIcon icon, ITrayWindow window, Func<bool> closeToTrayEnabled,
-        Func<Task>? beforeTrayExit = null)
+        Func<Task>? beforeTrayExit = null, Func<Func<Task>?>? steamStopForClose = null)
     {
+        _steamStopForClose = steamStopForClose;
         _icon = icon;
         _window = window;
         _closeToTrayEnabled = closeToTrayEnabled;
@@ -124,15 +146,17 @@ public sealed class TrayService : IDisposable
 
     /// <summary>The tray's "Exit": run <c>beforeTrayExit</c> (if any), then <see cref="RequestExit"/>. A second
     /// click while the first is still waiting is ignored. Synchronous when there is no pre-exit step.</summary>
-    internal async Task ExitFromTrayAsync()
-    {
-        if (_trayExitStarted) return;
-        _trayExitStarted = true;
+    internal Task ExitFromTrayAsync() => ExitAsync(_beforeTrayExit);
 
-        if (_beforeTrayExit is not null)
+    private async Task ExitAsync(Func<Task>? preExit)
+    {
+        if (_exitStarted) return;
+        _exitStarted = true;
+
+        if (preExit is not null)
         {
             _icon.Visible = false;
-            try { await _beforeTrayExit().WaitAsync(BeforeTrayExitBound); }
+            try { await preExit().WaitAsync(BeforeTrayExitBound); }
             catch (Exception ex) { AppLog.Log($"tray exit: pre-exit step failed, exiting anyway: {LogSanitizer.Sanitize(ex)}"); }
         }
 
@@ -155,6 +179,14 @@ public sealed class TrayService : IDisposable
     /// </summary>
     public WindowCloseAction HandleCloseRequest()
     {
+        if (!ExitRequested && _steamStopForClose?.Invoke() is { } stopSteam)
+        {
+            _window.HideWindow();
+            // Yield first: Close() is not legal inside the Closing handler that is calling this.
+            _ = ExitAsync(async () => { await Task.Yield(); await stopSteam(); });
+            return WindowCloseAction.HideToTray;
+        }
+
         var action = Decide(ExitRequested, _closeToTrayEnabled());
 
         if (action is WindowCloseAction.HideToTray)

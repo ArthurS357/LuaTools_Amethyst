@@ -160,7 +160,10 @@ public static class Strings
     public static string Settings_StartWithWindows => Get(nameof(Settings_StartWithWindows));
     public static string Settings_StartWithWindows_Hint => Get(nameof(Settings_StartWithWindows_Hint));
     public static string Settings_MinimizeToTray => Get(nameof(Settings_MinimizeToTray));
-    public static string Settings_MinimizeToTray_Hint => Get(nameof(Settings_MinimizeToTray_Hint));
+    public static string Settings_CloseAction => Get(nameof(Settings_CloseAction));
+    public static string Settings_CloseAction_Hint => Get(nameof(Settings_CloseAction_Hint));
+    public static string Settings_CloseAction_App => Get(nameof(Settings_CloseAction_App));
+    public static string Settings_CloseAction_AppAndSteam => Get(nameof(Settings_CloseAction_AppAndSteam));
     public static string Settings_Maintenance_Title => Get(nameof(Settings_Maintenance_Title));
     public static string Settings_Backups_Title => Get(nameof(Settings_Backups_Title));
     public static string Settings_Backups_Subtitle => Get(nameof(Settings_Backups_Subtitle));

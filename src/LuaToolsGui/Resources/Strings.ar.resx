@@ -372,7 +372,10 @@
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>التشغيل مع بدء Windows</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>تشغيل LuaTools تلقائيًا عند بدء تشغيل Windows.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>التصغير إلى علبة النظام</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>عند إغلاق النافذة، أبقِ LuaTools قيد التشغيل في علبة النظام بدلاً من الخروج. انقر نقرًا مزدوجًا على الأيقونة للاستعادة.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>عند إغلاق النافذة</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>ما يفعله زر إغلاق النافذة. عند تصغيرها إلى علبة النظام، انقر نقرًا مزدوجًا على الأيقونة لاستعادتها.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>إغلاق LuaTools فقط</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>إغلاق LuaTools وSteam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>فتح LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>خروج</value></data>
 

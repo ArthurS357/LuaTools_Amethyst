@@ -201,7 +201,6 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <Border Style="{StaticResource RowIconTileStyle}">
                                 <ui:SymbolIcon HorizontalAlignment="Center" VerticalAlignment="Center" Symbol="ArrowMinimize24" />
@@ -210,20 +209,25 @@
                                 Grid.Column="1"
                                 Margin="{DynamicResource SpaceLeft12}"
                                 VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_MinimizeToTray}" />
+                                <TextBlock Style="{StaticResource TextBodyStrong}" Text="{x:Static res:Strings.Settings_CloseAction}" />
                                 <TextBlock
                                     Margin="{DynamicResource SpaceTop4}"
                                     Style="{StaticResource TextCaption}"
-                                    Text="{x:Static res:Strings.Settings_MinimizeToTray_Hint}"
+                                    Text="{x:Static res:Strings.Settings_CloseAction_Hint}"
                                     TextWrapping="Wrap" />
+                                <ComboBox
+                                    x:Name="CloseChoicePicker"
+                                    MinWidth="260"
+                                    Margin="{DynamicResource SpaceTop8}"
+                                    HorizontalAlignment="Left"
+                                    AutomationProperties.HelpText="{x:Static res:Strings.Settings_CloseAction_Hint}"
+                                    AutomationProperties.Name="{x:Static res:Strings.Settings_CloseAction}"
+                                    SelectedIndex="{Binding CloseChoiceIndex, Mode=TwoWay}">
+                                    <ComboBoxItem Content="{x:Static res:Strings.Settings_MinimizeToTray}" />
+                                    <ComboBoxItem Content="{x:Static res:Strings.Settings_CloseAction_App}" />
+                                    <ComboBoxItem Content="{x:Static res:Strings.Settings_CloseAction_AppAndSteam}" />
+                                </ComboBox>
                             </StackPanel>
-                            <ui:ToggleSwitch
-                                Grid.Column="2"
-                                Margin="{DynamicResource SpaceLeft12}"
-                                VerticalAlignment="Center"
-                                AutomationProperties.HelpText="{x:Static res:Strings.Settings_MinimizeToTray_Hint}"
-                                AutomationProperties.Name="{x:Static res:Strings.Settings_MinimizeToTray}"
-                                IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
                         </Grid>
                     </StackPanel>
                 </Border>

@@ -346,7 +346,10 @@ Esto borra los archivos .lua de Steam\config\stplug-in. Reinicia Steam después 
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Iniciar con Windows</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Inicia LuaTools automáticamente cuando se inicia Windows.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizar a la bandeja del sistema</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Al cerrar la ventana, mantén LuaTools ejecutándose en la bandeja del sistema en lugar de salir. Haz doble clic en el icono para restaurar.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Al cerrar la ventana</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>Qué hace el botón de cerrar de la ventana. Si está minimizada en la bandeja, haz doble clic en el ícono para restaurarla.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Cerrar solo LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>Cerrar LuaTools y Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Abrir LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Salir</value></data>
 

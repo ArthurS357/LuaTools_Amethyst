@@ -346,7 +346,10 @@ Thao tác này sẽ xóa các tệp .lua khỏi Steam\config\stplug-in. Sau đó
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Khởi động cùng Windows</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Tự động khởi chạy LuaTools khi Windows khởi động.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Thu nhỏ vào khay hệ thống</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Khi bạn đóng cửa sổ, giữ LuaTools chạy trong khay hệ thống thay vì thoát. Nhấp đúp vào biểu tượng khay để khôi phục.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Khi đóng cửa sổ</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>Chức năng của nút đóng cửa sổ. Khi cửa sổ được thu nhỏ xuống khay hệ thống, nhấp đúp vào biểu tượng để khôi phục.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Chỉ đóng LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>Đóng LuaTools và Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Mở LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Thoát</value></data>
 

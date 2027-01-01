@@ -346,7 +346,10 @@
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Εκκίνηση με τα Windows</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Εκκινεί το LuaTools αυτόματα κατά την εκκίνηση των Windows.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Ελαχιστοποίηση στην περιοχή ειδοποιήσεων</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Όταν κλείνετε το παράθυρο, διατηρήστε το LuaTools σε λειτουργία στην περιοχή ειδοποιήσεων αντί να γίνεται έξοδος. Κάντε διπλό κλικ στο εικονίδιο για επαναφορά.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Κατά το κλείσιμο του παραθύρου</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>Τι κάνει το κουμπί κλεισίματος του παραθύρου. Όταν είναι ελαχιστοποιημένο στην περιοχή ειδοποιήσεων, κάντε διπλό κλικ στο εικονίδιο για να το επαναφέρετε.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Κλείσιμο μόνο του LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>Κλείσιμο του LuaTools και του Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Άνοιγμα του LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Έξοδος</value></data>
 

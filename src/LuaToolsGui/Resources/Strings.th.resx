@@ -346,7 +346,10 @@
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>เริ่มพร้อม Windows</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>เปิด LuaTools โดยอัตโนมัติเมื่อ Windows เริ่มทำงาน</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>ย่อไปที่ถาดระบบ</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>เมื่อคุณปิดหน้าต่าง ให้ LuaTools ทำงานต่อในถาดระบบแทนที่จะออกจากโปรแกรม ดับเบิลคลิกที่ไอคอนถาดเพื่อคืนค่า</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>เมื่อปิดหน้าต่าง</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>การทำงานของปุ่มปิดหน้าต่าง หากย่อไปที่ถาดระบบ ให้ดับเบิลคลิกไอคอนเพื่อเปิดหน้าต่างกลับมา</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>ปิดเฉพาะ LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>ปิด LuaTools และ Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>เปิด LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>ออก</value></data>
 

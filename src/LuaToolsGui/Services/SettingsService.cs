@@ -113,6 +113,10 @@ public class AppSettings
     // "never set" (→ default OFF) is distinguishable from an explicit choice.
     public bool? MinimizeToTray { get; set; }
 
+    // "Close LuaTools and Steam" for the window's close button. Read and written only through CloseChoice, and
+    // only counts while MinimizeToTray is off, so the two never contradict each other. Nullable: default OFF.
+    public bool? CloseSteamWithWindow { get; set; }
+
     // When true, FastFetch auto-picks the first available source and downloads immediately.
     // Nullable so "never set" (→ default OFF) is distinguishable from an explicit choice.
     public bool? FastFetch { get; set; }
@@ -610,6 +614,20 @@ public sealed class SettingsService
     /// </summary>
     public bool WantsResidentTrayApp => _settings.MinimizeToTray is true;
 
+    /// <summary>What the window's close button does. Stored as <see cref="MinimizeToTray"/> plus one more flag,
+    /// so a settings.json from before this choice existed reads exactly as it did.</summary>
+    public CloseChoice CloseChoice
+    {
+        get => MinimizeToTray ? CloseChoice.Tray
+            : _settings.CloseSteamWithWindow is true ? CloseChoice.AppAndSteam : CloseChoice.App;
+        set
+        {
+            _settings.MinimizeToTray = value == CloseChoice.Tray;
+            _settings.CloseSteamWithWindow = value == CloseChoice.AppAndSteam ? true : null;
+            Save();
+        }
+    }
+
     /// <summary>When true, FastFetch auto-picks the first available source and downloads immediately (default OFF).</summary>
     public bool FastFetch
     {
@@ -783,6 +801,7 @@ public sealed class SettingsService
             && _settings.HubcapApiKey is null
             && _settings.StartWithWindows is null
             && _settings.MinimizeToTray is null
+            && _settings.CloseSteamWithWindow is null
             && _settings.FastFetch is null
             && _settings.EnableSourceAvailabilityChecks is null
             && _settings.InsecureMetadataNotice is null

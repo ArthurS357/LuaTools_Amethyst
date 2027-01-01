@@ -346,7 +346,10 @@ Dadurch werden die .lua-Dateien aus Steam\config\stplug-in gelöscht. Starte Ste
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Mit Windows starten</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Startet LuaTools automatisch beim Start von Windows.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>In den Infobereich minimieren</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Beim Schließen des Fensters LuaTools im Infobereich weiterlaufen lassen, statt zu beenden. Zum Wiederherstellen auf das Symbol doppelklicken.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Beim Schließen des Fensters</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>Was die Schließen-Schaltfläche des Fensters bewirkt. Wurde es in den Infobereich minimiert, stellt ein Doppelklick auf das Symbol es wieder her.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Nur LuaTools beenden</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>LuaTools und Steam beenden</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>LuaTools öffnen</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Beenden</value></data>
 

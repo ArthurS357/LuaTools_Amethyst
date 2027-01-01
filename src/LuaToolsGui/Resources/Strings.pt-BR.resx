@@ -353,7 +353,10 @@ Isso exclui os arquivos .lua de Steam\config\stplug-in. Reinicie o Steam depois 
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Iniciar com o Windows</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Inicia o LuaTools automaticamente quando o Windows é iniciado.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizar para a bandeja do sistema</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Ao fechar a janela, mantenha o LuaTools em execução na bandeja do sistema em vez de sair. Clique duas vezes no ícone para restaurar.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Ao fechar a janela</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>O que o botão de fechar da janela faz. Quando ela for minimizada para a bandeja, clique duas vezes no ícone para restaurá-la.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Fechar somente o LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>Fechar o LuaTools e a Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Abrir o LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Sair</value></data>
 

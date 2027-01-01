@@ -451,7 +451,7 @@ public partial class App : Application
             MessageBox.Show(
                 string.Format(LuaToolsGui.Resources.Strings.App_StartupFailed, LogSanitizer.SanitizePath(ex.Message), CrashLogPath),
                 "LuaTools", MessageBoxButton.OK, MessageBoxImage.Error);
-            Shutdown(1);
+            Quit(1);
         }
     }
 
@@ -898,7 +898,7 @@ public partial class App : Application
                 switch (guard)
                 {
                     case StartupGuardOutcome.Exit:
-                        Shutdown();
+                        Quit();
                         return;
                     case StartupGuardOutcome.ContinueAnyway:
                         toasts.Show(LuaToolsGui.Resources.Strings.Guard_Title,
@@ -1534,6 +1534,22 @@ public partial class App : Application
         _ = _host.Services.GetRequiredService<DepotCacheMigrationService>().RunAsync();
     }
 
+    /// <summary>True once the app is quitting on its own or Windows is ending the session: a window closing then
+    /// is not the user's close button.</summary>
+    internal bool IsQuitting { get; private set; }
+
+    private void Quit(int exitCode = 0)
+    {
+        IsQuitting = true;
+        Shutdown(exitCode);
+    }
+
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+    {
+        IsQuitting = true;
+        base.OnSessionEnding(e);
+    }
+
     protected override void OnExit(ExitEventArgs e)
     {
         // No more relaunch signals once we are going down: their callbacks use the dispatcher and the host.
@@ -1611,7 +1627,7 @@ public partial class App : Application
         catch { /* if relaunch fails, the user can reopen manually */ }
         finally
         {
-            Shutdown();
+            Quit();
         }
     }
 
@@ -1671,7 +1687,7 @@ public partial class App : Application
                     {
                         // Declined. A cold launch existed only to run this install — don't leave a ghost
                         // process (or tray icon) behind.
-                        if (_exitAfterSilentInstall) Shutdown();
+                        if (_exitAfterSilentInstall) Quit();
                         break;
                     }
 

@@ -346,7 +346,10 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Windows ile başlat</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Windows başladığında LuaTools'u otomatik olarak başlat.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Sistem tepsisine küçült</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Pencereyi kapattığınızda çıkmak yerine LuaTools'u sistem tepsisinde çalışır durumda tutun. Geri yüklemek için tepsi simgesine çift tıklayın.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Pencere kapatılırken</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>Pencerenin kapatma düğmesinin yaptığı işlem. Bildirim alanına küçültüldüğünde geri getirmek için simgeye çift tıklayın.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Yalnızca LuaTools'u kapat</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>LuaTools ve Steam'i kapat</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>LuaTools'u aç</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Çıkış</value></data>
 

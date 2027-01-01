@@ -346,7 +346,10 @@ Tämä poistaa .lua-tiedostot sijainnista Steam\config\stplug-in. Käynnistä St
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Käynnistä Windowsin mukana</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Käynnistä LuaTools automaattisesti, kun Windows käynnistyy.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Pienennä ilmaisinalueelle</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Kun suljet ikkunan, pidä LuaTools käynnissä ilmaisinalueella sen sijaan, että ohjelma suljetaan. Palauta kaksoisnapsauttamalla kuvaketta.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>Kun ikkuna suljetaan</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>Mitä ikkunan sulkemispainike tekee. Kun ikkuna on pienennetty ilmaisinalueelle, palauta se kaksoisnapsauttamalla kuvaketta.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>Sulje vain LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>Sulje LuaTools ja Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>Avaa LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Lopeta</value></data>
 

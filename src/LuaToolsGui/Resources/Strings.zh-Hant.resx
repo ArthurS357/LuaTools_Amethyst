@@ -346,7 +346,10 @@
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>隨 Windows 啟動</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>在 Windows 啟動時自動執行 LuaTools。</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>最小化至系統匣</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>關閉視窗時讓 LuaTools 留在系統匣繼續執行，而非結束程式。雙擊系統匣圖示即可還原。</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>關閉視窗時</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>視窗關閉按鈕的行為。最小化到系統匣後，按兩下圖示即可還原視窗。</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>僅關閉 LuaTools</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>關閉 LuaTools 和 Steam</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>開啟 LuaTools</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>結束</value></data>
 

@@ -243,16 +243,18 @@ public partial class SettingsViewModel : ObservableObject
             key.DeleteValue(RunValueName, throwOnMissingValue: false);
     }
 
-    /// <summary>Minimize to the system tray instead of the taskbar. Persisted via SettingsService.</summary>
-    [ObservableProperty] private bool _minimizeToTray;
+    /// <summary>What the window's close button does, as an index into <see cref="CloseChoice"/>. Persisted via
+    /// SettingsService.</summary>
+    [ObservableProperty] private int _closeChoiceIndex;
 
-    partial void OnMinimizeToTrayChanged(bool value)
+    partial void OnCloseChoiceIndexChanged(int value)
     {
-        _settings.MinimizeToTray = value;
-        if (!value) RequestShowWindow?.Invoke(); // turning it off restores the window if it's hidden in the tray
+        if (value < 0) return; // no selection is not a choice
+        _settings.CloseChoice = (CloseChoice)value;
+        if (value != (int)CloseChoice.Tray) RequestShowWindow?.Invoke(); // restore a window hidden in the tray
     }
 
-    /// <summary>Set by App: restore the main window from the tray (used when Minimize-to-tray is turned off).</summary>
+    /// <summary>Set by App: restore the main window from the tray (used when the tray option is left).</summary>
     public Action? RequestShowWindow { get; set; }
 
     // ── Appearance ──────────────────────────────────────────────────
@@ -408,7 +410,7 @@ public partial class SettingsViewModel : ObservableObject
         _fastFetch = settings.FastFetch;
         _selectedDnsMode = DnsModeOptions.First(o => o.Mode == settings.DnsMode); // field init: no write-back
         _startWithWindows = settings.StartWithWindows; // default OFF — init without triggering the registry write
-        _minimizeToTray = settings.MinimizeToTray;
+        _closeChoiceIndex = (int)settings.CloseChoice;
         _enableGlassmorphism = settings.EnableGlassmorphism; // default ON — init without re-applying or saving
         _hubcapIsKeyConfigured = !string.IsNullOrEmpty(settings.HubcapApiKey);
         if (settings.HubcapKeyIsSessionOnly) // legacy plaintext key scrubbed from disk at startup

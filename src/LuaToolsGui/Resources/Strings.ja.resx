@@ -346,7 +346,10 @@
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Windows と同時に起動</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Windows の起動時に LuaTools を自動的に起動します。</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>システムトレイに最小化</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>ウィンドウを閉じたときに終了せず、LuaTools をシステムトレイで実行し続けます。トレイアイコンをダブルクリックすると元に戻ります。</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>ウィンドウを閉じるとき</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>ウィンドウの閉じるボタンの動作です。トレイに最小化した場合は、アイコンをダブルクリックすると元に戻ります。</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>LuaTools のみ終了する</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>LuaTools と Steam を終了する</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>LuaTools を開く</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>終了</value></data>
 

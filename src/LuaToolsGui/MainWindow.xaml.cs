@@ -41,21 +41,28 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
                 LuaToolsGui.Resources.Strings.Tray_Open,
                 LuaToolsGui.Resources.Strings.Tray_Exit),
             this,
-            closeToTrayEnabled: () => _settings.MinimizeToTray || Program.SessionTrayLock,
+            closeToTrayEnabled: () => TrayService.KeepsInTray(_settings.CloseChoice, Program.SessionTrayLock),
             // Loader-launched session, or a Steam this session started: the tray "Exit" closes Steam first,
             // then the app. Graceful (-shutdown) only, never a kill — Kill(entireProcessTree) on a Steam that
             // launched this process would take this process down mid-exit, and a forced kill costs Steam its
             // clean shutdown. Evaluated at Exit, not here: the launched PID changes at runtime.
             beforeTrayExit: () =>
-            {
-                if (TrayService.SteamExitReason(Program.LaunchedTrayLocked, SteamService.SteamRunningIsTheOneWeLaunched()) is not { } why)
-                    return Task.CompletedTask;
-                return Task.Run(() =>
-                {
-                    AppLog.Log($"tray exit: killing Steam ({why})");
-                    AppLog.Log($"tray exit: Steam {steam.StopSteamGraceful(allowKill: false, grace: TimeSpan.FromSeconds(3))}");
-                });
-            });
+                TrayService.SteamExitReason(Program.LaunchedTrayLocked, SteamService.SteamRunningIsTheOneWeLaunched())
+                    is { } why
+                    ? StopSteamBeforeExit("tray exit", why)
+                    : Task.CompletedTask,
+            // The X with "Close LuaTools and Steam": the same graceful stop, whoever started Steam.
+            steamStopForClose: () =>
+                TrayService.ClosesSteam(_settings.CloseChoice, Application.Current is App { IsQuitting: true },
+                    SteamService.IsSteamRunning)
+                    ? () => StopSteamBeforeExit("window close", "chosen in Settings")
+                    : null);
+
+        Task StopSteamBeforeExit(string from, string why) => Task.Run(() =>
+        {
+            AppLog.Log($"{from}: closing Steam ({why})");
+            AppLog.Log($"{from}: Steam {steam.StopSteamGraceful(allowKill: false, grace: TimeSpan.FromSeconds(3))}");
+        });
 
         Closing += OnWindowClosing;
 
@@ -414,11 +421,10 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow, ITrayWindow
 
     // ── System tray ─────────────────────────────────────────────────
 
-    /// <summary>Clicking the window's close (X) button hides to the tray instead of quitting, when the
-    /// MinimizeToTray setting is on (the default) OR the app was launched with --tray-locked (the loader
-    /// passes this to keep the backend alive — session-only, doesn't touch the saved setting). Either way,
-    /// only the tray "Exit" item actually closes the app. The rule itself is
-    /// <see cref="TrayService.Decide"/>.</summary>
+    /// <summary>The window's close (X) button follows <see cref="SettingsService.CloseChoice"/>: hide to the tray
+    /// (the default), quit, or close Steam and quit. A --tray-locked launch (the loader passes this to keep the
+    /// backend alive — session-only) also hides on "quit". The rules are <see cref="TrayService.KeepsInTray"/>,
+    /// <see cref="TrayService.ClosesSteam"/> and <see cref="TrayService.Decide"/>.</summary>
     private void OnWindowClosing(object? sender, System.ComponentModel.CancelEventArgs e) =>
         e.Cancel = _tray.HandleCloseRequest() is WindowCloseAction.HideToTray;
 

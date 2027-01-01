@@ -346,7 +346,10 @@
   <data name="Settings_StartWithWindows" xml:space="preserve"><value>Windows 시작 시 실행</value></data>
   <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Windows가 시작될 때 LuaTools를 자동으로 실행합니다.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>시스템 트레이로 최소화</value></data>
-  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>창을 닫을 때 종료하지 않고 LuaTools를 시스템 트레이에서 계속 실행합니다. 트레이 아이콘을 두 번 클릭하면 복원됩니다.</value></data>
+  <data name="Settings_CloseAction" xml:space="preserve"><value>창을 닫을 때</value></data>
+  <data name="Settings_CloseAction_Hint" xml:space="preserve"><value>창의 닫기 버튼이 하는 동작입니다. 트레이로 최소화한 경우 아이콘을 두 번 클릭하면 복원됩니다.</value></data>
+  <data name="Settings_CloseAction_App" xml:space="preserve"><value>LuaTools만 종료</value></data>
+  <data name="Settings_CloseAction_AppAndSteam" xml:space="preserve"><value>LuaTools와 Steam 종료</value></data>
   <data name="Tray_Open" xml:space="preserve"><value>LuaTools 열기</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>종료</value></data>
 
