@@ -141,7 +141,10 @@ public sealed class VaultBrowserTests(ThemeHost host) : IDisposable
                 var view = new VaultView(vm);
                 window = Ui111.Offscreen(view, 760, 560);
                 window.Show();
-                Ui111.Pump(window);
+                // Loaded starts LoadAsync, which reads the index on the thread pool: pumping the dispatcher alone
+                // does not wait for it, and every empty state stays collapsed while it runs.
+                SpinWait.SpinUntil(() => { Ui111.Pump(window); return !vm.IsLoading; }, TimeSpan.FromSeconds(10))
+                    .Should().BeTrue("the vault must finish loading");
                 view.NotConfiguredState.IsVisible.Should().BeTrue();
                 view.VaultList.IsVisible.Should().BeFalse();
                 view.FilterBar.ActualWidth.Should().BeLessThanOrEqualTo(760);

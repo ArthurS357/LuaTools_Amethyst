@@ -270,37 +270,28 @@ public class DenuvoFixRevertTests : IDisposable
     public async Task Two_concurrent_applies_to_the_same_game_folder_are_serialized_without_overlap()
     {
         Existing("shared.dll", "original");
-        string zip1 = Archive(("shared.dll", "patched-1"), ("only1.dll", "one"));
+        string zip1 = Archive(("shared.dll", "patched-1"), ("only1.dll", "one"), ("broken.dll", "x"));
+        MakeUnextractable(zip1, "broken.dll");
         string zip2 = Archive(("shared.dll", "patched-2"), ("only2.dll", "two"));
 
-        using var firstHoldCts = new CancellationTokenSource();
-        var gateField = typeof(DenuvoFixService).GetMethod("GateFor", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
-        var gate = (SemaphoreSlim)gateField.Invoke(null, [_game])!;
-
-        // Hold the per-folder gate to prove ApplyAsync waits on it and respects CancellationToken / serialization.
-        await gate.WaitAsync();
-        bool secondCompletedWhileGateHeld = false;
-
-        var apply1Task = Task.Run(async () =>
+        Task<FixApplyResult> apply1, apply2;
+        lock (LogLock)
         {
-            var r = await _fixes.ApplyAsync(zip1, AppId, "fix-concurrent-1", _game);
-            secondCompletedWhileGateHeld = gate.CurrentCount > 0;
-            return r;
-        });
+            // The broken entry logs, so apply1 stays inside the per-folder gate until this lock is released.
+            apply1 = Task.Run(() => _fixes.ApplyAsync(zip1, AppId, "fix-concurrent-1", _game));
+            SpinWait.SpinUntil(() => File.Exists(GamePath("only1.dll")), TimeSpan.FromSeconds(10)).Should().BeTrue();
 
-        await Task.Delay(40);
-        apply1Task.IsCompleted.Should().BeFalse("ApplyAsync must wait on the per-installDir SemaphoreSlim gate");
+            // Called on this thread on purpose: ungated it runs to the end right here (the lock is reentrant),
+            // gated it comes back pending. No delay to tune.
+            apply2 = _fixes.ApplyAsync(zip2, AppId, "fix-concurrent-2", _game);
+            apply2.IsCompleted.Should().BeFalse("the second apply must wait for the first one to finish");
+        }
 
-        var apply2Task = Task.Run(() => _fixes.ApplyAsync(zip2, AppId, "fix-concurrent-2", _game));
-        gate.Release();
-
-        var results = await Task.WhenAll(apply1Task, apply2Task);
-        results[0].Ok.Should().BeTrue();
-        results[1].Ok.Should().BeTrue();
-        secondCompletedWhileGateHeld.Should().BeFalse();
+        (await apply1).Outcome.Should().Be(FixApplyOutcome.PartiallyApplied);
+        (await apply2).Ok.Should().BeTrue();
+        File.ReadAllText(GamePath("shared.dll")).Should().Be("patched-2");
         DenuvoFixService.IsApplied(_game, "fix-concurrent-1").Should().BeTrue();
         DenuvoFixService.IsApplied(_game, "fix-concurrent-2").Should().BeTrue();
-        File.Exists(GamePath("only1.dll")).Should().BeTrue();
         File.Exists(GamePath("only2.dll")).Should().BeTrue();
     }
 
@@ -599,17 +590,18 @@ public class DenuvoFixRevertTests : IDisposable
         File.WriteAllBytes(zip, bytes);
     }
 
+    private static object LogLock => typeof(AppLog)
+        .GetField("_lock", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+        .GetValue(null)!;
+
     /// <summary>Apply an archive with one unextractable entry, and make the final record write fail. That
     /// entry logs between the two record writes, so holding the log's lock parks the apply exactly there,
     /// once <paramref name="reachedEntries"/> says the provisional record is on disk.</summary>
     private async Task<FixApplyResult> ApplyWithSettleBlocked(string zip, Func<bool> reachedEntries)
     {
-        object logLock = typeof(AppLog)
-            .GetField("_lock", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
-            .GetValue(null)!;
         Task<FixApplyResult> apply;
         FileStream blocked;
-        lock (logLock)
+        lock (LogLock)
         {
             apply = Task.Run(() => Apply(zip));
             SpinWait.SpinUntil(reachedEntries, TimeSpan.FromSeconds(10)).Should().BeTrue();

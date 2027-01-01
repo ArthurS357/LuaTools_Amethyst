@@ -764,6 +764,9 @@ public sealed class GamesHubPanelUiTests(ThemeHost host) : IDisposable
                 window.HandleShellShortcut(Key.K, ModifierKeys.Control).Should().BeTrue();
                 Pump(window);
                 h.ManageView.SearchBox.IsKeyboardFocusWithin.Should().BeTrue();
+                // The tab switch started a library scan on the thread pool, and Refresh stays disabled until it ends.
+                SpinWait.SpinUntil(() => { Pump(window); return !h.ManageVm.IsLoading; }, TimeSpan.FromSeconds(10))
+                    .Should().BeTrue("the library scan must finish");
                 h.GamesView.TryRefresh().Should().BeTrue();
 
                 // Switch to Downloads tab: F5 refreshes Downloads; Ctrl+K switches to Add and focuses Add SearchBox.

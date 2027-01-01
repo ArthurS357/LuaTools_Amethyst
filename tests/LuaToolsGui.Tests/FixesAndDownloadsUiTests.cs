@@ -309,13 +309,18 @@ public sealed class FixesAndDownloadsUiTests(ThemeHost host) : IDisposable
                 window.UpdateLayout();
                 Flush();
                 gridOverlay.Opacity.Should().Be(0, "tab switch must reset card hover overlay");
+            });
+            // Re-hosting the view raised Loaded again: wait for that reload, which collapses the list while it runs.
+            await WaitUntilAsync(() => !env.Vm.IsLoading);
 
+            host.On(_ =>
+            {
                 // Switch to List mode and verify list virtualization + hover reset.
                 env.Vm.ViewMode = LibraryViewMode.List;
-                window.UpdateLayout();
+                window!.UpdateLayout();
                 Flush();
 
-                view.GameScroller.ItemsSource.Should().BeNull();
+                view!.GameScroller.ItemsSource.Should().BeNull();
                 view.GameListView.GameList.ItemsSource.Should().NotBeNull();
                 VirtualizingPanel.GetIsVirtualizing(view.GameListView.GameList).Should().BeTrue();
                 VirtualizingPanel.GetVirtualizationMode(view.GameListView.GameList).Should().Be(VirtualizationMode.Recycling);
