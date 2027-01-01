@@ -1,6 +1,48 @@
 # Changelog
 
-## 1.11.4 · 2026-12-30 (manutencao, release publica, `Latest`)
+## 1.11.5 · 2027-01-01 (manutencao, release publica, `Latest`)
+
+Release de manutencao: o motor fixado passa ao `AmethystTool v1.8.7`, o botao X da janela ganha tres opcoes, o BetterSteamTools Nightly e aposentado e entram correcoes de compatibilidade com a Steam e de integridade de arquivos. Nenhuma requisicao de rede nova, nenhum pacote NuGet novo. O `settings.json` ganha um campo opcional (`CloseSteamWithWindow`) e segue compativel.
+
+### Motor (`AmethystTool v1.8.6` para `v1.8.7`)
+
+- **`seteticketurl` so no `manifest.lua`:** fora dele a chamada deixa de existir. A verificacao de compatibilidade do sandbox (`LuaManifestValidator.ScreenForEngine`) sinaliza esses arquivos; a tela de instalacao nao muda.
+- **Limites Lua:** `table.sort` recusa tabela com metatable; `table.move`, `insert`, `remove` e `concat` param em `2^20`.
+- **Outras mudancas:** a API de estatisticas comeca desligada antes da leitura do config e o popup *Missing Signatures* mostra hooks criticos ausentes em builds Release.
+- **Pin (`AppConfig`):** `AmethystTool-v1.8.7.zip`, SHA-256 `be169d4e...3b3d0ed3`. Atualizar o app nao troca o motor ja instalado: atualize pela pagina Extensoes.
+
+### Botao X
+
+- **Tres opcoes em Configuracoes:** minimizar para a bandeja (padrao), fechar somente o LuaTools ou fechar o LuaTools e a Steam. Quem ja tinha escolhido mantem o comportamento.
+- So o X do usuario fecha a Steam, pedindo que ela saia (`allowKill: false`), nunca matando o processo. Troca de idioma, guard de inicializacao e logoff do Windows nao mexem nela.
+
+### Compatibilidade com a Steam
+
+- **BetterSteamTools Nightly aposentado:** o `dwmapi.dll` dele encaminha para si mesmo e a Steam `11.34.72.15` em diante falha com "Failed to load steamui.dll". Uma instalacao ativa mantem o cartao para desinstalar.
+- **`PreferSystem32Images`:** se o LuaTools foi aberto com essa mitigacao, reinicios da Steam e links `steam://` com a Steam fechada passam pelo shell do desktop, para a Steam nao herdar a mitigacao e ignorar as DLLs ao lado do `steam.exe`.
+- **Remover DRM:** se nada no `config.launch` tinha SteamStub, procura no resto da pasta do jogo sem seguir junctions, e para no primeiro exe que nao conseguir processar.
+
+### Integridade, acessibilidade e datas
+
+- Registros de instalacao (plugin e `AmethystTool`) e capas em cache passam por arquivo temporario; a troca do loader copia cada DLL `_real` antes do proxy e reabre a Steam mesmo quando uma copia falha.
+- Remover um jogo pela pagina da loja guarda antes os luas de build soltos.
+- Leitores de tela leem o rotulo do seletor de build e os nomes traduzidos nas listas de filtro, ordenacao e tamanho de pagina.
+- Data de catalogo sem offset nao vira ano budista em `th` nem dia anterior em fusos `UTC+`; logs de crash e de desinstalacao gravam hora gregoriana com `:`.
+
+### Textos
+
+- A dica de *Nivel de log do motor* diz que so tem efeito em builds Debug do motor (o Release fixado nao grava log).
+- `Amethyst_Description` traduzida nos 28 idiomas que ainda estavam em ingles.
+
+### Testes
+
+- A suite roda isolada do `%APPDATA%` real e sem rede; quatro testes intermitentes de UI e concorrencia estabilizados.
+
+### Versao
+
+- `<Version>` `1.11.4` para `1.11.5`; entrada `1.11.5` em `Changelog.cs` e `ChangelogTests`; `Latest` do `README.md` na `v1.11.5`.
+
+## 1.11.4 · 2026-12-30 (manutencao, release publica)
 
 Release de manutencao para a Steam `11.36.18.21`: o motor fixado passa ao `AmethystTool v1.8.6`, a limpeza do cache AppInfo entende o layout novo da Steam e as datas deixam de seguir o idioma da interface. Nenhum recurso novo, nenhuma requisicao de rede nova, nenhum pacote NuGet novo, `settings.json` inalterado.
 

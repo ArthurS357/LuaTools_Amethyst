@@ -19,7 +19,7 @@ public class ChangelogTests
     [Fact]
     public void The_assembly_reports_the_version_this_release_claims()
     {
-        AppVersion.Current.Should().Be("1.11.4");
+        AppVersion.Current.Should().Be("1.11.5");
     }
 
     [Fact]
@@ -53,6 +53,30 @@ public class ChangelogTests
         text.Should().ContainEquivalentOf("memory for the session only");    // never written to settings.json
         text.Should().ContainEquivalentOf("%USERPROFILE%");                  // profile masking in logs
         text.Should().ContainEquivalentOf("DNS fallback");                   // Auto clears the failure flag
+    }
+
+    [Fact]
+    public void The_1_11_5_entry_names_the_engine_bump_the_close_choice_and_the_compat_fixes()
+    {
+        var entry = Changelog.Entries.Single(e => e.Version == "1.11.5");
+        entry.Released.Should().Be("2027-01-01");
+        entry.Summary.Should().ContainEquivalentOf("Maintenance release");
+        string text = string.Join(" ", entry.Highlights);
+
+        text.Should().ContainEquivalentOf("v1.8.7");
+        text.Should().ContainEquivalentOf("does not replace an installed AmethystTool"); // the user must act
+        text.Should().ContainEquivalentOf("seteticketurl");
+        text.Should().ContainEquivalentOf("manifest.lua");
+        text.Should().ContainEquivalentOf("Close LuaTools and Steam");
+        text.Should().ContainEquivalentOf("never killed");
+        text.Should().ContainEquivalentOf("Nightly");
+        text.Should().ContainEquivalentOf("steamui.dll");
+        text.Should().ContainEquivalentOf("desktop shell");
+        text.Should().ContainEquivalentOf("junctions");
+        text.Should().ContainEquivalentOf("Screen readers");
+        text.Should().ContainEquivalentOf("Debug builds");
+        text.Should().ContainEquivalentOf("No new network request");
+        (entry.Summary + text).Should().NotContain("\u2014", "the interface text drops long dashes");
     }
 
     [Fact]

@@ -13,7 +13,7 @@ enable/disable), manages unlocker modes, launches games through Steam, and injec
 into Steam's store pages. It ships translated in 29 languages and installs via Velopack; updating itself
 is opt-in (see [Updating](#updating)).
 
-Latest public release: **[v1.11.4](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.4)** (2026-12-30), a maintenance release for Steam 11.36.18.21 (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
+Latest public release: **[v1.11.5](https://github.com/ArthurS357/LuaTools_Amethyst/releases/tag/v1.11.5)** (2027-01-01), a maintenance release with AmethystTool v1.8.7 (1.11.0 was the last big feature release) · Repository: <https://github.com/ArthurS357/LuaTools_Amethyst>
 
 **Maintenance mode.** Since 1.11.0 the project is in maintenance and stabilization: new versions bring only bug,
 security and Steam compatibility fixes.
@@ -335,6 +335,8 @@ Three things about it are worth knowing before you press it:
   (`be169d4e7ab2311adf4db794b5a73a8eb68973d6c9fd59a7b165e3f53b3d0ed3`), whatever the release metadata says;
   any other release needs the SHA-256 GitHub itself publishes for the asset (a digest served by a mirror is
   refused). If it is missing or does not match, the install stops. There is no setting to turn the check off.
+- **`seteticketurl` only in `manifest.lua` (v1.8.7).** In any other `.lua` the call no longer exists, and the sandbox
+  compatibility check flags those files.
 - **The engine's Lua sandbox (v1.8.3, Lua 5.5.0).** AmethystTool v1.8.3 loads only `base`, `coroutine`, `table`,
   `string`, `math` and `utf8`; `os`, `io`, `package`, `debug`, `require`, `load`, `dofile`, `loadfile`,
   `collectgarbage` and `xpcall` are gone (`pcall` stays), `setmetatable` refuses `__gc` and `__close`, a script
@@ -530,16 +532,21 @@ opens the About page, where the manual check already lives. Home holds no second
 ## Closing the window leaves LuaTools in the tray
 
 Clicking the window's **X** hides LuaTools to the system tray and leaves it running. The tray icon
-double-clicks to restore, and its right-click menu offers **Open** and **Exit**: **Exit** is the only
-thing that actually quits.
+double-clicks to restore, and its right-click menu offers **Open** and **Exit**: **Exit** quits.
 
 That is the default because the window is not the whole app. LuaTools runs a local HTTP bridge on
 `127.0.0.1:6767` that the Steam store-page plugin talks to; quitting takes it down, and the store-page
 integration then stops answering with nothing on screen to say why. It used to quit, with close-to-tray
 available but switched off by default.
 
-Turn it off under **Settings → Startup → Minimize to System Tray** and the X button quits again. The
-choice is persisted, so this default only decides for anyone who has not expressed one.
+**Settings → Startup → When closing the window** has three choices:
+
+- **Minimize to System Tray** (default).
+- **Close LuaTools only**: the X quits.
+- **Close LuaTools and Steam**: the X also asks Steam to exit. It is never killed, and only your click on the X does
+  this: a language relaunch, the startup guard and Windows sign-out leave Steam alone.
+
+The choice is persisted, so the default only decides for anyone who has not expressed one.
 
 One deliberate exception: a headless `luatools://install/silent/<appid>` launch (which any web page can
 trigger) still exits once it has reported the result, unless you have explicitly asked for a tray-resident
@@ -661,6 +668,16 @@ Public in 1.10.5 (built in the 1.10.1 to 1.10.3 internal builds):
   for screen readers.
 - **Cards and headers.** Manage and Depots grid cards have one uniform width, matching Fixes, and the game header on a
   Depots page wraps flush with the title.
+
+Public in 1.11.5, a maintenance release:
+
+- **AmethystTool v1.8.7.** The engine pin moves to `v1.8.7`. Update the engine on the Extensions page; updating the app
+  does not replace an installed AmethystTool.
+- **Close button.** Three choices: tray, close LuaTools only, or close LuaTools and Steam.
+- **Steam compatibility.** The BetterSteamTools Nightly is retired, Steam is no longer started with a System32 DLL
+  preference inherited from LuaTools, and Remove Steam DRM looks behind launchers.
+- **Safer writes and screen readers.** Install records and covers survive a failed write, and more lists are named for
+  screen readers.
 
 Public in 1.11.4, a maintenance release:
 

@@ -29,6 +29,21 @@ public static class Changelog
     /// <summary>Newest first. Keep in step with docs/CHANGELOG.md and the csproj &lt;Version&gt;.</summary>
     public static IReadOnlyList<ChangelogEntry> Entries { get; } =
     [
+        new("1.11.5", "2027-01-01",
+            "Maintenance release: the engine pin moves to AmethystTool v1.8.7, the window's close button gets a choice, the BetterSteamTools Nightly is retired, and Steam compatibility and data safety fixes land.",
+            [
+                "Engine v1.8.7 (from v1.8.6): seteticketurl now works only in manifest.lua and some table functions got limits. Update it on the Extensions page; updating the app does not replace an installed AmethystTool.",
+                "The sandbox compatibility check now flags seteticketurl outside manifest.lua.",
+                "Close button: choose Minimize to System Tray (default), Close LuaTools only, or Close LuaTools and Steam. Your saved setting keeps its behaviour, and Steam is asked to exit, never killed.",
+                "BetterSteamTools Nightly retired: its proxy DLL stops Steam 11.34.72.15 and later from loading steamui.dll. An existing install can still be uninstalled.",
+                "If LuaTools was started preferring System32 DLLs, restarts and steam:// links start Steam through the desktop shell, so it keeps loading the DLLs in its own folder.",
+                "Remove Steam DRM also checks the rest of the game folder when no launch exe had SteamStub, without following junctions, and stops on an exe it cannot process.",
+                "A failed write keeps the old install records and covers, the loader swap copies the _real DLLs first and reopens Steam, and removing a game from the store page also stores its loose build luas.",
+                "Screen readers get the build label in the active build picker and translated names in the filter, sort and page size lists.",
+                "A catalog date with no offset no longer shows the wrong day or a Thai year, and the crash and uninstall logs use one date format.",
+                "The engine log level hint says it only has an effect on Debug builds of the engine, and the AmethystTool description is translated in every language.",
+                "No new network request. settings.json gains one optional field and stays compatible.",
+            ]),
         new("1.11.4", "2026-12-30",
             "Maintenance release for Steam 11.36.18.21: the engine pin moves to AmethystTool v1.8.6, clearing the AppInfo cache handles Steam's new folder layout, and dates no longer follow the interface language.",
             [
