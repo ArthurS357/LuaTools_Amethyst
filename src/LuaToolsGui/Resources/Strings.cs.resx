@@ -490,7 +490,7 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in. Poté restartujte Steam,
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam odmítl tuto hru otevřít. Zkontrolujte, zda je Steam správně nainstalován.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam se nepodařilo spustit. Nastavte jeho umístění v Nastavení a zkuste to znovu.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Nezávislý fork BetterSteamTools zaměřený na soukromí: automatické aktualizace jsou vypnuté a nic se neodesílá zpět. Injektuje se nativně ze složky Steamu. Instalace tam umístí čtyři soubory, to, co tam už bylo, nejdřív uloží do složky záloh a restartuje Steam, aby se načetl.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool byl nainstalován. Steam byl restartován, aby se načetl.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Instalace AmethystTool selhala: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Nejnovější verze AmethystTool nepublikuje {0}.</value></data>
@@ -1180,7 +1180,7 @@ Tím se smažou pouze aktivní soubory .lua ze Steam\config\stplug-in. {1} z tě
   <data name="Compare_Close" xml:space="preserve"><value>Zavřít porovnání</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Pro tuto hru není v trezoru ověřená kopie.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Úroveň logu enginu</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Zapisuje jen [log] level do amethysttool.toml. debug a trace vytvářejí větší logy. Pro použití restartujte Steam.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Má účinek jen v Debug sestaveních enginu: sestavení Release, které aplikace instaluje, žádné logy nezapisuje. Zapisuje jen [log] level do amethysttool.toml. Pro použití restartujte Steam.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Úroveň logu nastavena na {0}. Pro použití restartujte Steam.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Úroveň logu se nepodařilo nastavit: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Nejprve nainstalujte AmethystTool: není žádný amethysttool.toml k úpravě.</value></data>

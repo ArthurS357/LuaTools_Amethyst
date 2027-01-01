@@ -510,7 +510,7 @@
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam 拒绝打开此游戏。请检查 Steam 是否正确安装。</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>无法启动 Steam。请在设置中指定其位置后重试。</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>注重隐私的 BetterSteamTools 独立分支：自动更新已关闭，且不回传任何数据。从 Steam 文件夹原生注入。安装时会在该文件夹放入四个文件，原有内容先保存到备份文件夹，然后重启 Steam 以加载。</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool 已安装。已重启 Steam 以加载它。</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>AmethystTool 安装失败：{0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>最新的 AmethystTool 版本未发布 {0}。</value></data>
@@ -1200,7 +1200,7 @@ SHA-256 {3}
   <data name="Compare_Close" xml:space="preserve"><value>关闭比较</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>此游戏在保险库中没有已验证的副本。</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>引擎日志级别</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>只写入 amethysttool.toml 中的 [log] level。debug 和 trace 会生成更大的日志。重启 Steam 后生效。</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>仅对引擎的 Debug 构建有效：应用安装的 Release 构建不写日志文件。只写入 amethysttool.toml 中的 [log] level。重启 Steam 后生效。</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>日志级别已设为 {0}。重启 Steam 后生效。</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>无法设置日志级别：{0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>请先安装 AmethystTool：没有可编辑的 amethysttool.toml。</value></data>

@@ -1180,7 +1180,7 @@ Isso exclui apenas os arquivos .lua ativos em Steam\config\stplug-in. {1} destes
   <data name="Compare_Close" xml:space="preserve"><value>Fechar a comparação</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Não há cópia verificada no cofre para este jogo.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Nível de log do motor</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Grava só [log] level no amethysttool.toml. debug e trace geram logs maiores. Reinicie a Steam para aplicar.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Só tem efeito em builds Debug do motor: o build Release que o app instala não grava arquivos de log. Grava só [log] level no amethysttool.toml. Reinicie a Steam para aplicar.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Nível de log definido como {0}. Reinicie a Steam para aplicar.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Não foi possível definir o nível de log: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Instale o AmethystTool primeiro: não há amethysttool.toml para editar.</value></data>

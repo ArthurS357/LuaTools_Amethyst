@@ -490,7 +490,7 @@ Questo elimina i file .lua da Steam\config\stplug-in. Riavvia Steam in seguito a
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam ha rifiutato di aprire questo gioco. Verifica che Steam sia installato correttamente.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Impossibile avviare Steam. Imposta il suo percorso nelle Impostazioni e riprova.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Fork indipendente di BetterSteamTools incentrato sulla privacy: l'aggiornamento automatico è disattivato e non viene inviato nulla. Si inietta in modo nativo dalla cartella di Steam. L'installazione vi colloca quattro file, conservando prima in una cartella di backup ciò che già c'era, e riavvia Steam perché venga caricato.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool installato. Steam è stato riavviato per caricarlo.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Installazione di AmethystTool non riuscita: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>L’ultima versione di AmethystTool non pubblica {0}.</value></data>
@@ -1180,7 +1180,7 @@ Questo elimina solo i file .lua attivi da Steam\config\stplug-in. {1} di questi 
   <data name="Compare_Close" xml:space="preserve"><value>Chiudi il confronto</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Nessuna copia verificata nella cassaforte per questo gioco.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Livello di log del motore</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Scrive solo [log] level in amethysttool.toml. debug e trace producono log più grandi. Riavvia Steam per applicare.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Ha effetto solo sulle build Debug del motore: la build Release installata dall'app non scrive file di log. Scrive solo [log] level in amethysttool.toml. Riavvia Steam per applicare.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Livello di log impostato su {0}. Riavvia Steam per applicare.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Impossibile impostare il livello di log: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Installa prima AmethystTool: non c'è nessun amethysttool.toml da modificare.</value></data>

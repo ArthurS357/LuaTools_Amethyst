@@ -102,21 +102,15 @@ internal static partial class LuaManifestValidator
     [GeneratedRegex(@"(?<![\w.:])seteticketurl\b", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
     private static partial Regex EticketUrlRegex();
 
-    /// <summary><see cref="Screen"/> plus the rules that depend on which file this is, for the compatibility
-    /// check. The install screen does not use it: there the directive is still a known one.</summary>
-    public static LuaScreenResult ScreenForEngine(string lua, string path)
-    {
-        var screen = Screen(lua);
-        if (screen.Rejected || Path.GetFileName(path).Equals("manifest.lua", StringComparison.OrdinalIgnoreCase))
-            return screen;
-        // Screen accepted the file, so Strip and the regexes already coped with it.
-        return EticketUrlRegex().IsMatch(Strip(lua, blankStrings: true))
-            ? LuaScreenResult.Reject("uses 'seteticketurl', which AmethystTool only allows in manifest.lua")
-            : screen;
-    }
+    /// <summary><see cref="Screen(string)"/> plus the rules that depend on which file this is, for the
+    /// compatibility check. The install screen does not use it: there the directive is still a known one.</summary>
+    public static LuaScreenResult ScreenForEngine(string lua, string path) => Screen(lua,
+        flagEticketUrl: !Path.GetFileName(path).Equals("manifest.lua", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Screen lua source. Never throws — a screening failure must not become an install crash.</summary>
-    public static LuaScreenResult Screen(string lua)
+    public static LuaScreenResult Screen(string lua) => Screen(lua, flagEticketUrl: false);
+
+    private static LuaScreenResult Screen(string lua, bool flagEticketUrl)
     {
         if (string.IsNullOrWhiteSpace(lua)) return LuaScreenResult.Accept(0);
 
@@ -165,6 +159,9 @@ internal static partial class LuaManifestValidator
                 return LuaScreenResult.Reject(
                     $"uses '{(lib.Groups["lib"].Success ? lib.Groups["lib"].Value : lib.Groups["fn"].Value)}', " +
                     "which the AmethystTool sandbox removed");
+
+            if (flagEticketUrl && EticketUrlRegex().IsMatch(blank))
+                return LuaScreenResult.Reject("uses 'seteticketurl', which AmethystTool only allows in manifest.lua");
         }
         catch (RegexMatchTimeoutException)
         {

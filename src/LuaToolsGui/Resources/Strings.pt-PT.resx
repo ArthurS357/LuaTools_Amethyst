@@ -490,7 +490,7 @@ Isto elimina os ficheiros .lua de Steam\config\stplug-in. Reinicie o Steam depoi
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>O Steam recusou abrir este jogo. Verifique se o Steam está instalado corretamente.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Não foi possível iniciar o Steam. Defina a localização em Definições e tente novamente.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Fork independente do BetterSteamTools focado na privacidade: a atualização automática está desativada e nada é enviado de volta. Injeta nativamente a partir da pasta do Steam. A instalação coloca lá quatro ficheiros, guardando primeiro numa pasta de cópia de segurança o que já existia, e reinicia o Steam para que seja carregado.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool instalado. O Steam foi reiniciado para o carregar.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Falha ao instalar o AmethystTool: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>A versão mais recente do AmethystTool não publica {0}.</value></data>
@@ -1180,7 +1180,7 @@ Isto elimina apenas os ficheiros .lua ativos em Steam\config\stplug-in. {1} dest
   <data name="Compare_Close" xml:space="preserve"><value>Fechar a comparação</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Não existe cópia verificada no cofre para este jogo.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Nível de registo do motor</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Escreve só [log] level no amethysttool.toml. debug e trace criam registos maiores. Reinicie o Steam para aplicar.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Só tem efeito em compilações Debug do motor: a compilação Release que a aplicação instala não grava ficheiros de registo. Escreve só [log] level no amethysttool.toml. Reinicie o Steam para aplicar.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Nível de registo definido como {0}. Reinicie o Steam para aplicar.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Não foi possível definir o nível de registo: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Instale primeiro o AmethystTool: não existe amethysttool.toml para editar.</value></data>

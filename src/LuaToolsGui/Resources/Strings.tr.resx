@@ -490,7 +490,7 @@ Bu işlem, .lua dosyalarını Steam\config\stplug-in konumundan siler. Değişik
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam bu oyunu açmayı reddetti. Steam'in doğru yüklendiğinden emin olun.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam başlatılamadı. Konumunu Ayarlar'da belirtip tekrar deneyin.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Gizliliğe odaklanan bağımsız bir BetterSteamTools çatalı: otomatik güncelleme kapalıdır ve geriye hiçbir şey gönderilmez. Steam klasöründen yerel olarak enjekte edilir. Kurulum oraya dört dosya koyar, var olanları önce bir yedek klasörüne alır ve yüklenmesi için Steam'i yeniden başlatır.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool kuruldu. Yüklenmesi için Steam yeniden başlatıldı.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>AmethystTool kurulumu başarısız: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>En son AmethystTool sürümü {0} yayımlamıyor.</value></data>
@@ -1180,7 +1180,7 @@ Bu işlem yalnızca Steam\config\stplug-in içindeki etkin .lua dosyalarını si
   <data name="Compare_Close" xml:space="preserve"><value>Karşılaştırmayı kapat</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Bu oyun için doğrulanmış kasa kopyası yok.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Motor günlük düzeyi</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>amethysttool.toml içine yalnızca [log] level yazar. debug ve trace daha büyük günlükler oluşturur. Uygulamak için Steam'i yeniden başlatın.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Yalnızca motorun Debug derlemelerinde etkilidir: uygulamanın kurduğu Release derlemesi günlük dosyası yazmaz. amethysttool.toml içine yalnızca [log] level yazar. Uygulamak için Steam'i yeniden başlatın.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Günlük düzeyi {0} olarak ayarlandı. Uygulamak için Steam'i yeniden başlatın.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Günlük düzeyi ayarlanamadı: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Önce AmethystTool'u yükleyin: düzenlenecek amethysttool.toml yok.</value></data>

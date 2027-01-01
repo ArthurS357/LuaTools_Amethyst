@@ -490,7 +490,7 @@ Ini menghapus file .lua dari Steam\config\stplug-in. Mulai ulang Steam setelahny
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam menolak membuka game ini. Pastikan Steam terpasang dengan benar.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam tidak dapat dijalankan. Tentukan lokasinya di Pengaturan lalu coba lagi.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Fork BetterSteamTools independen yang berfokus pada privasi: pembaruan otomatis dinonaktifkan dan tidak ada yang dikirim balik. Diinjeksi secara native dari folder Steam. Pemasangan menaruh empat file di sana, lebih dulu menyimpan yang sudah ada ke folder cadangan, lalu memulai ulang Steam agar dimuat.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool terpasang. Steam dimulai ulang agar dimuat.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Pemasangan AmethystTool gagal: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Rilis AmethystTool terbaru tidak menerbitkan {0}.</value></data>
@@ -1180,7 +1180,7 @@ Ini hanya menghapus file .lua aktif dari Steam\config\stplug-in. {1} dari game t
   <data name="Compare_Close" xml:space="preserve"><value>Tutup perbandingan</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Tidak ada salinan brankas terverifikasi untuk game ini.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Level log mesin</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Hanya menulis [log] level di amethysttool.toml. debug dan trace menghasilkan log lebih besar. Mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Hanya berpengaruh pada build Debug mesin: build Release yang dipasang aplikasi tidak menulis file log. Hanya menulis [log] level di amethysttool.toml. Mulai ulang Steam untuk menerapkan.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Level log diatur ke {0}. Mulai ulang Steam untuk menerapkan.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Tidak dapat mengatur level log: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Pasang AmethystTool terlebih dahulu: tidak ada amethysttool.toml untuk diedit.</value></data>

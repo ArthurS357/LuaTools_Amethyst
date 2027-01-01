@@ -490,7 +490,7 @@ Thao tác này sẽ xóa các tệp .lua khỏi Steam\config\stplug-in. Sau đó
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam đã từ chối mở trò chơi này. Hãy kiểm tra xem Steam đã được cài đặt đúng chưa.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Không thể khởi động Steam. Hãy đặt vị trí của Steam trong Cài đặt rồi thử lại.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Bản fork độc lập của BetterSteamTools tập trung vào quyền riêng tư: tự động cập nhật đã bị tắt và không có gì được gửi về. Được nạp trực tiếp từ thư mục Steam. Khi cài đặt, bốn tệp được đặt vào đó, những gì có sẵn được giữ lại trước trong một thư mục sao lưu, rồi Steam khởi động lại để tải.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>Đã cài đặt AmethystTool. Steam đã khởi động lại để nạp nó.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Cài đặt AmethystTool thất bại: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Bản phát hành AmethystTool mới nhất không công bố {0}.</value></data>
@@ -1180,7 +1180,7 @@ Thao tác này chỉ xóa các tệp .lua đang hoạt động trong Steam\confi
   <data name="Compare_Close" xml:space="preserve"><value>Đóng so sánh</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Không có bản sao đã xác minh trong kho cho trò chơi này.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Mức nhật ký của động cơ</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Chỉ ghi [log] level trong amethysttool.toml. debug và trace tạo nhật ký lớn hơn. Khởi động lại Steam để áp dụng.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Chỉ có tác dụng với bản dựng Debug của động cơ: bản dựng Release mà ứng dụng cài đặt không ghi tệp nhật ký. Chỉ ghi [log] level trong amethysttool.toml. Khởi động lại Steam để áp dụng.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Đã đặt mức nhật ký thành {0}. Khởi động lại Steam để áp dụng.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Không thể đặt mức nhật ký: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Hãy cài AmethystTool trước: không có amethysttool.toml để chỉnh sửa.</value></data>

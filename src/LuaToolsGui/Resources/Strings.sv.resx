@@ -490,7 +490,7 @@ Detta tar bort .lua-filerna från Steam\config\stplug-in. Starta om Steam efter�
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam vägrade att öppna det här spelet. Kontrollera att Steam är korrekt installerat.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam kunde inte startas. Ange dess plats i Inställningar och försök igen.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Fristående fork av BetterSteamTools med fokus på integritet: automatisk uppdatering är avstängd och inget skickas tillbaka. Injiceras inbyggt från Steam-mappen. Installationen lägger fyra filer där, sparar först det som redan fanns i en säkerhetskopieringsmapp och startar om Steam så att de läses in.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool installerades. Steam startades om så att det läses in.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Installationen av AmethystTool misslyckades: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Den senaste AmethystTool-versionen publicerar inte {0}.</value></data>
@@ -1180,7 +1180,7 @@ Detta tar endast bort de aktiva .lua-filerna från Steam\config\stplug-in. {1} a
   <data name="Compare_Close" xml:space="preserve"><value>Stäng jämförelsen</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Ingen verifierad valvkopia för det här spelet.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Motorns loggnivå</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Skriver bara [log] level i amethysttool.toml. debug och trace ger större loggar. Starta om Steam för att tillämpa.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Har bara effekt i Debug-byggen av motorn: Release-bygget som appen installerar skriver inga loggfiler. Skriver bara [log] level i amethysttool.toml. Starta om Steam för att tillämpa.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Loggnivån är satt till {0}. Starta om Steam för att tillämpa.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Kunde inte ställa in loggnivån: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Installera AmethystTool först: det finns ingen amethysttool.toml att redigera.</value></data>

@@ -1215,7 +1215,7 @@ This deletes only the active .lua files from Steam\config\stplug-in. {1} of thes
   <data name="Compare_Close" xml:space="preserve"><value>Close the comparison</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>No verified vault copy for this game.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Engine log level</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Writes only [log] level in amethysttool.toml. debug and trace write bigger logs. Restart Steam to apply.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Only has an effect on Debug builds of the engine: the Release build the app installs writes no log files. Writes only [log] level in amethysttool.toml. Restart Steam to apply.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Log level set to {0}. Restart Steam to apply.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Could not set the log level: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Install AmethystTool first: there is no amethysttool.toml to edit.</value></data>

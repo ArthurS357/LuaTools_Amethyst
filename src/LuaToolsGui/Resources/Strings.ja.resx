@@ -490,7 +490,7 @@
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam がこのゲームを開けませんでした。Steam が正しくインストールされているか確認してください。</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam を起動できませんでした。設定でその場所を指定して、もう一度お試しください。</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>プライバシーを重視した BetterSteamTools の独立フォークです。自動更新は無効で、何も送信されません。Steam フォルダーからネイティブに読み込まれます。インストールではそこに 4 つのファイルを配置し、既にあるものは先にバックアップ フォルダーへ保管して、読み込ませるために Steam を再起動します。</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool をインストールしました。読み込むため Steam を再起動しました。</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>AmethystTool のインストールに失敗しました: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>最新の AmethystTool リリースは {0} を公開していません。</value></data>
@@ -1180,7 +1180,7 @@ Steam\config\stplug-in 内の有効な .lua ファイルのみが削除されま
   <data name="Compare_Close" xml:space="preserve"><value>比較を閉じる</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>このゲームの検証済みコピーは保管庫にありません。</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>エンジンのログレベル</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>amethysttool.toml の [log] level だけを書き込みます。debug と trace はログが大きくなります。適用するには Steam を再起動してください。</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>エンジンの Debug ビルドでのみ有効です。アプリがインストールする Release ビルドはログファイルを書き込みません。amethysttool.toml の [log] level だけを書き込みます。適用するには Steam を再起動してください。</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>ログレベルを {0} に設定しました。適用するには Steam を再起動してください。</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>ログレベルを設定できませんでした: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>先に AmethystTool をインストールしてください: 編集する amethysttool.toml がありません。</value></data>

@@ -490,7 +490,7 @@
   <data name="Manage_Play_Failed_Body" xml:space="preserve"><value>Steam отказа да отвори тази игра. Проверете дали Steam е инсталиран правилно.</value></data>
   <data name="Manage_Play_SteamUnavailable_Body" xml:space="preserve"><value>Steam не можа да бъде стартиран. Задайте местоположението му в Настройки и опитайте отново.</value></data>
   <data name="Amethyst_CardTitle" xml:space="preserve"><value>AmethystTool</value></data>
-  <data name="Amethyst_Description" xml:space="preserve"><value>Independent BetterSteamTools fork focused on privacy: auto-update is disabled and nothing is reported back. Injects natively from the Steam folder. Installing places four files there, keeping anything already present in a backup folder first, and restarts Steam so it loads.</value></data>
+  <data name="Amethyst_Description" xml:space="preserve"><value>Независим форк на BetterSteamTools с фокус върху поверителността: автоматичното обновяване е изключено и нищо не се изпраща обратно. Инжектира се естествено от папката на Steam. Инсталирането поставя там четири файла, като първо запазва вече наличното в резервна папка, и рестартира Steam, за да се зареди.</value></data>
   <data name="Amethyst_Toast_Installed" xml:space="preserve"><value>AmethystTool е инсталиран. Steam беше рестартиран, за да го зареди.</value></data>
   <data name="Amethyst_Toast_Failed" xml:space="preserve"><value>Инсталирането на AmethystTool се провали: {0}</value></data>
   <data name="Amethyst_Err_MissingAsset" xml:space="preserve"><value>Най-новото издание на AmethystTool не публикува {0}.</value></data>
@@ -1180,7 +1180,7 @@ SHA-256 {3}
   <data name="Compare_Close" xml:space="preserve"><value>Затвори сравнението</value></data>
   <data name="Compare_NoVaultCopy" xml:space="preserve"><value>Няма проверено копие в трезора за тази игра.</value></data>
   <data name="Engine_LogLevel_Label" xml:space="preserve"><value>Ниво на журнала на двигателя</value></data>
-  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Записва само [log] level в amethysttool.toml. debug и trace създават по-големи журнали. Рестартирайте Steam, за да се приложи.</value></data>
+  <data name="Engine_LogLevel_Hint" xml:space="preserve"><value>Има ефект само при Debug компилации на двигателя: Release версията, която приложението инсталира, не записва журнали. Записва само [log] level в amethysttool.toml. Рестартирайте Steam, за да се приложи.</value></data>
   <data name="Engine_LogLevel_Saved" xml:space="preserve"><value>Нивото на журнала е {0}. Рестартирайте Steam, за да се приложи.</value></data>
   <data name="Engine_LogLevel_Failed" xml:space="preserve"><value>Нивото на журнала не можа да бъде зададено: {0}</value></data>
   <data name="Engine_LogLevel_NoConfig" xml:space="preserve"><value>Първо инсталирайте AmethystTool: няма amethysttool.toml за редактиране.</value></data>
