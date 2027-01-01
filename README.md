@@ -330,9 +330,9 @@ Three things about it are worth knowing before you press it:
   and your previous one is in that folder. The settings you changed in `[compatibility]`, `[shadow]`, `[log]`,
   `[manifest]` (`url`, `failover`, `url_template`), `[remote] url_template` and `[lua] paths` are copied into
   the new file.
-- **An unverifiable release is refused, not installed.** The pinned `v1.8.6` archive
-  (`AmethystTool-v1.8.6.zip`) must match the SHA-256 compiled into the app
-  (`5d53c58782580e9a47fc2d924bf0f99dea58f551e3d8b808e6c2db83a9b6ea3c`), whatever the release metadata says;
+- **An unverifiable release is refused, not installed.** The pinned `v1.8.7` archive
+  (`AmethystTool-v1.8.7.zip`) must match the SHA-256 compiled into the app
+  (`be169d4e7ab2311adf4db794b5a73a8eb68973d6c9fd59a7b165e3f53b3d0ed3`), whatever the release metadata says;
   any other release needs the SHA-256 GitHub itself publishes for the asset (a digest served by a mirror is
   refused). If it is missing or does not match, the install stops. There is no setting to turn the check off.
 - **The engine's Lua sandbox (v1.8.3, Lua 5.5.0).** AmethystTool v1.8.3 loads only `base`, `coroutine`, `table`,

@@ -29,7 +29,7 @@ public static class SandboxCompatScan
                 items.Add(new SandboxScanItem(appId, false, Strings.Engine_Scan_Unreadable));
                 continue;
             }
-            var screen = LuaManifestValidator.Screen(text);
+            var screen = LuaManifestValidator.ScreenForEngine(text, path);
             items.Add(new SandboxScanItem(appId, !screen.Rejected, screen.Reason));
         }
         return items;

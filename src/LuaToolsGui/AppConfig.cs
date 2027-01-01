@@ -317,19 +317,19 @@ public static class AppConfig
     // matching digest) and having every later check pass. Compiled in on purpose: NOT settings-driven, so
     // no configuration file can redirect an install that lands next to steam.exe.
     //
-    // The asset is matched by prefix + ".zip" (e.g. "AmethystTool-v1.8.6.zip") rather than by an exact
+    // The asset is matched by prefix + ".zip" (e.g. "AmethystTool-v1.8.7.zip") rather than by an exact
     // name, so a new release installs without an app rebuild while still refusing every other asset in the
-    // release. For the pinned v1.8.6 build, the compiled-in SHA-256 below is ALWAYS required (mirroring
+    // release. For the pinned v1.8.7 build, the compiled-in SHA-256 below is ALWAYS required (mirroring
     // SteamlessPinnedSha256), while future releases continue requiring a well-formed published digest
-    // (fail-closed). The zip pin covers the AmethystTool.dll inside it (v1.8.6: SHA-256 9958C9AB...9A58AFFC),
+    // (fail-closed). The zip pin covers the AmethystTool.dll inside it (v1.8.7: SHA-256 791E270D...4ED43DF2),
     // and the health scan compares the installed files against the hashes recorded from that verified zip.
     public const string AmethystToolOwner = "ArthurS357";
     public const string AmethystToolRepo = "BetterSteamTools-Amethyst";
     public const string AmethystToolAssetPrefix = "AmethystTool-";
-    public const string AmethystToolPinnedTag = "v1.8.6";
-    public const string AmethystToolPinnedAssetName = "AmethystTool-v1.8.6.zip";
+    public const string AmethystToolPinnedTag = "v1.8.7";
+    public const string AmethystToolPinnedAssetName = "AmethystTool-v1.8.7.zip";
     public const string AmethystToolPinnedSha256 =
-        "5d53c58782580e9a47fc2d924bf0f99dea58f551e3d8b808e6c2db83a9b6ea3c";
+        "be169d4e7ab2311adf4db794b5a73a8eb68973d6c9fd59a7b165e3f53b3d0ed3";
 
     // ── GitHub proxy mirrors (for blocked/throttled regions, e.g. China) ──────────────
     // github.com / api.github.com are often unreachable in some countries. Any GitHub request is tried

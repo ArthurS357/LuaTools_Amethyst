@@ -1,3 +1,4 @@
+using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -95,6 +96,24 @@ internal static partial class LuaManifestValidator
     /// Run on the view with strings emptied, so a title or URL saying "os" is not a reference.</summary>
     [GeneratedRegex(@"(?<![\w.:])(?<lib>os|io|package|debug|load)\b", RegexOptions.None, matchTimeoutMilliseconds: 250)]
     private static partial Regex BareLibraryRegex();
+
+    /// <summary>AmethystTool v1.8.7 gives this one only to manifest.lua. Any case, as there; any use of the name,
+    /// since calling it through an alias fails too.</summary>
+    [GeneratedRegex(@"(?<![\w.:])seteticketurl\b", RegexOptions.IgnoreCase, matchTimeoutMilliseconds: 250)]
+    private static partial Regex EticketUrlRegex();
+
+    /// <summary><see cref="Screen"/> plus the rules that depend on which file this is, for the compatibility
+    /// check. The install screen does not use it: there the directive is still a known one.</summary>
+    public static LuaScreenResult ScreenForEngine(string lua, string path)
+    {
+        var screen = Screen(lua);
+        if (screen.Rejected || Path.GetFileName(path).Equals("manifest.lua", StringComparison.OrdinalIgnoreCase))
+            return screen;
+        // Screen accepted the file, so Strip and the regexes already coped with it.
+        return EticketUrlRegex().IsMatch(Strip(lua, blankStrings: true))
+            ? LuaScreenResult.Reject("uses 'seteticketurl', which AmethystTool only allows in manifest.lua")
+            : screen;
+    }
 
     /// <summary>Screen lua source. Never throws — a screening failure must not become an install crash.</summary>
     public static LuaScreenResult Screen(string lua)
